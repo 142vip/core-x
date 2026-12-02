@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## v0.0.1-alpha.13 (2026-12-02)
+
+### ✨ Features
+
+- 接入 `taste` 与 `impeccable` &nbsp;-&nbsp; by **chufan** [<samp>(24540)</samp>](https://github.com/142vip/core-x/commit/2454003a)
+
+### 📖 Documentation
+
+- 写明 `taste` 与 `impeccable` 的用法 &nbsp;-&nbsp; by **chufan** [<samp>(72368)</samp>](https://github.com/142vip/core-x/commit/72368f7d)
+
+**Release New Version v0.0.1-alpha.13 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
 ## v0.0.1-alpha.12 (2026-11-19)
 
 ### ✨ Features
