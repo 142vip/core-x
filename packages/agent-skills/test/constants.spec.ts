@@ -8,8 +8,15 @@ import {
 } from '../src/core/constants'
 
 describe('agent-skills 常量', () => {
-  it('只同步四个通用 skill，不含 business-map', () => {
-    expect(CORE_SKILL_NAMES).toEqual(['workflow', 'code-dev', 'self-check', 'commit'])
+  it('只同步通用 skill，不含 business-map', () => {
+    expect(CORE_SKILL_NAMES).toEqual([
+      'workflow',
+      'code-dev',
+      'self-check',
+      'commit',
+      'taste',
+      'impeccable',
+    ])
     expect(CORE_SKILL_NAMES).not.toContain(BUSINESS_MAP_SKILL_NAME)
   })
 

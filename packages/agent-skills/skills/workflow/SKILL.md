@@ -1,6 +1,6 @@
 ---
 name: agent-workflow
-description: 跨项目高效执行管线与知识沉淀规范。当开始一个编码任务、不确定改动落点、需要决定执行顺序、组织回复结构、或沉淀可复用经验时使用。覆盖默认读取顺序、场景策略（小改 / 单模块 / 跨模块 / 仅文档 / 调查类）、规则治理分层与知识写回、回复模板（含未覆盖与风险）。按意图触发。
+description: 跨项目高效执行管线与知识沉淀规范。当开始一个编码任务、不确定改动落点、需要决定执行顺序、组织回复结构、沉淀可复用经验，或要做页面与视觉时使用。覆盖默认读取顺序、场景策略（小改 / 单模块 / 跨模块 / 仅文档 / 调查类）、页面视觉技能选型、规则治理分层与知识写回、回复模板（含未覆盖与风险）。按意图触发。
 ---
 
 # 高效执行管线（通用核心）
@@ -17,12 +17,13 @@ description: 跨项目高效执行管线与知识沉淀规范。当开始一个�
 - 仅改文档 / 规范 / 协作文件
 - 需要沉淀可复用经验（知识写回）
 - 任务收尾：交付结果后**不主动提交**；用户明确要求提交时才进入 `commit` 流程
+- 新建页面、改布局、改视觉、评审界面：先做下面的技能选型，再进入对应技能
 
 ## 默认读取顺序（全工具）
 
 1. 下游仓库根 `AGENTS.md`（L0 真源）
 2. 若存在 `.agents/README.md`：本仓命令、CI、基座与验证（入库上下文；不使用 `.agents/project/`）
-3. 按意图加载对应 skill（`workflow` / `code-dev` / `self-check` / `commit` / 本地 `business-map`）
+3. 按意图加载对应 skill（`workflow` / `code-dev` / `self-check` / `commit` / `taste` / `impeccable` / 本地 `business-map`）。页面与视觉先按「页面与视觉」只选后两个里的一个
 4. 目标应用 / 包 `README` + 同模块 3～5 个现有文件（对齐风格）
 5. 若存在根 `TODO.md`：任务结束按 `self-check` 维护
 6. （可选）工具专属薄入口（`.codex/` / `.workbuddy/` / `.cursor/rules` 等）
@@ -76,6 +77,23 @@ description: 跨项目高效执行管线与知识沉淀规范。当开始一个�
 
 只读 + 总结；不写文件除非用户要产出文档；可写工具侧记忆笔记。
 
+## 页面与视觉
+
+做页面、改布局、改视觉、评审界面时，先选一个技能，只加载那一个。调用时直接说「使用 taste」或「使用 impeccable」。不要两个同时改同一屏。
+
+| 任务 | 技能 |
+|------|------|
+| 从零新建对外落地页或公司站，且允许更换信息架构和文案 | `taste`。按其正文执行，含它自己的检查门禁 |
+| 已有产品里的界面：后台、表单、文档、组件，或在现有结构上打磨 | `impeccable`。按其命令表执行；还没有产品事实文件时，先按它的 init，不要直接重做 |
+
+约束：
+
+- 下游 `AGENTS.md` 或业务落点写了「保持现有结构 / 不改文案 / 不换配色」时，走 `impeccable` 的打磨命令。不跑 `taste` 的整页重做，也不把它的类名、调色板、静态资源写进已有组件。
+- `impeccable` 不拿 `taste` 的起步页当设计系统。
+- 某个仓库有哪些页面、断点、组件库，只写在该仓库，不写进这两个技能。
+- 这两个目录是随包同步的技能快照。要改选型约束，只改本 skill。不要为了适配某一个仓库去改它们的正文。
+- 纯服务端、无界面的任务，两个都不用。
+
 ## 规则治理与知识沉淀
 
 ### 分层模型（下游仓库参考结构）
@@ -83,7 +101,7 @@ description: 跨项目高效执行管线与知识沉淀规范。当开始一个�
 | 层 | 位置 | 写什么 |
 |------|------|--------|
 | **L0** | 根 `AGENTS.md` | 本仓边界、编码纪律、栈摘要、Git |
-| **L1a** | 通用 skills（`@142vip/agent-skills` 真源 → `.agents/skills/` 镜像） | 跨项目流程：`workflow` / `code-dev` / `self-check` / `commit` |
+| **L1a** | 通用 skills（`@142vip/agent-skills` 真源 → `.agents/skills/` 镜像） | 跨项目流程：`workflow` / `code-dev` / `self-check` / `commit`；页面视觉：`taste` / `impeccable` |
 | **L1b** | `.agents/skills/business-map`（仅本仓） | 本仓业务落点 |
 | **L1c** | `.agents/README.md` | 本仓命令、CI、基座（不另建 `.agents/project/`） |
 | **L2** | 工具薄入口（`.codex/` / `.workbuddy/README.md` / `CLAUDE.md` 等） | **仅**工具操作差异 |
@@ -104,7 +122,7 @@ description: 跨项目高效执行管线与知识沉淀规范。当开始一个�
 ### 铁律
 
 - **单一真源**：通用流程只维护在 `@142vip/agent-skills` 包内 `skills/<name>/SKILL.md`
-- **下游禁止手改镜像**：`vip-agent-skills` / `fa ai` 已覆盖的 `workflow` / `code-dev` / `self-check` / `commit` **不得**在下游仓本地改完就提交；改进必须回写真源 skill → 发版 → 下游 upgrade + sync
+- **下游禁止手改镜像**：`vip-agent-skills` / `fa ai` 已覆盖的 `workflow` / `code-dev` / `self-check` / `commit` / `taste` / `impeccable` **不得**在下游仓本地改完就提交；改进必须回写真源 skill → 发版 → 下游 upgrade + sync
 - **禁止只改镜像不改包**（真源仓内误改镜像 → 同一任务回写包内文件）
 - `business-map` 等业务落点 skill **永不**进 npm 包、永不被同步工具覆盖
 - 工具薄入口**禁止**复制编码纪律全文（只补「怎么搜 / 怎么改 / 怎么批」差异）

@@ -9,6 +9,8 @@ export const CORE_SKILL_NAMES = [
   'code-dev',
   'self-check',
   'commit',
+  'taste',
+  'impeccable',
 ] as const
 
 export type CoreSkillName = (typeof CORE_SKILL_NAMES)[number]

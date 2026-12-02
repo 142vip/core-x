@@ -77,7 +77,7 @@ describe('syncAgentSkills', () => {
     return root
   }
 
-  it('同步四个通用 skill，并写入基线，不改动 business-map', () => {
+  it('同步通用 skill，并写入基线，不改动 business-map', () => {
     const targetRoot = roots[1]
     const businessMap = join(targetRoot, '.agents', 'skills', BUSINESS_MAP_SKILL_NAME, 'SKILL.md')
     mkdirSync(join(targetRoot, '.agents', 'skills', BUSINESS_MAP_SKILL_NAME), { recursive: true })
