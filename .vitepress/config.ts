@@ -115,6 +115,9 @@ export default defineVipVitepressConfig({
   description: SITE_DESCRIPTION,
   // typedoc-github-wiki-theme 的 `../wiki/` 链专为 GitHub Wiki 设计，站内无对应页
   ignoreDeadLinks: [/\.\.\/wiki\//],
+  // 这里会覆盖包内默认排除项，所以 node_modules、scripts 要保留。
+  // 技能 Markdown 里有示例标签，不是文档页；扫进来会按 Vue 模板编译失败。
+  srcExclude: ['node_modules', 'scripts', 'packages/agent-skills/skills', '.agents/skills'],
   head: seoHead,
   themeConfig: getVipThemeConfig({
     logo: getVipBrandCdnUrl('svg/x-logo.svg'),
