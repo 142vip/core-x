@@ -16,6 +16,7 @@ description: 跨项目高质量代码生成规范（code-dev）。当用户要�
 - 实现新功能、新接口、新页面、新组件
 - 修复 Bug / 重构 / 编写 TypeScript · Vue · NestJS（或本仓等价栈）
 - 生成工具函数、类型定义、常量与枚举
+- 页面、布局、视觉：不在本 skill 另写一套视觉标准。先按 `workflow` 的「页面与视觉」选定 `taste` 或 `impeccable`，再按那个技能执行。组件的类型、接口和最小改动仍遵守本 skill
 
 ## 前置：确认改动落点
 
@@ -516,7 +517,7 @@ pnpm install
 
 ### 下游镜像（强制 · 消费方必守）
 
-已由 `vip-agent-skills` / `fa ai` 写入下游的通用 skill（`workflow` · `code-dev` · `self-check` · `commit`）：
+已由 `vip-agent-skills` / `fa ai` 写入下游的通用 skill（`workflow` · `code-dev` · `self-check` · `commit` · `taste` · `impeccable`）：
 
 | 禁止 | 应做 |
 |------|------|

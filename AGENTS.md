@@ -127,14 +127,16 @@ AGENTS.md → .agents/README.md → workflow skill
 
 完整治理、目录职责、防凌乱维护规则见 **`.agents/README.md`**。
 
-### 共用 Skills（4 个）
+### 共用 Skills
 
 | Skill | 真源 / 镜像 | 触发场景 |
 |-------|-------------|----------|
-| `workflow` | 真源 `packages/agent-skills/skills/workflow` → 镜像 `.agents/skills/workflow` | 任务开始：执行管线、读取顺序、场景策略 |
+| `workflow` | 真源 `packages/agent-skills/skills/workflow` → 镜像 `.agents/skills/workflow` | 任务开始：执行管线、读取顺序、场景策略；页面视觉先在这里选型 |
 | `code-dev` | 同上（`code-dev`） | 写代码、修 Bug、重构 |
 | `self-check` | 同上（`self-check`） | 改完验证、交付验收 |
 | `commit` | 同上（`commit`） | 分类提交（用户明确要求时） |
+| `taste` | 同上（`taste`） | 从零新建、且允许换信息架构和文案的对外落地页 |
+| `impeccable` | 同上（`impeccable`） | 已有界面的打磨、评审和视觉修正 |
 
 运行时读取路径仍是 `.agents/skills/<name>/SKILL.md`。通用包说明见 `packages/agent-skills/README.md`。
 
@@ -144,7 +146,7 @@ AGENTS.md → .agents/README.md → workflow skill
 packages/agent-skills/skills/**   ← 唯一真源（发 npm）
         │  fa ai / pnpm exec vip-agent-skills --target .
         ▼
-.agents/skills/{workflow,code-dev,self-check,commit}   ← 本仓镜像（供 Agent 加载）
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable}   ← 本仓镜像（供 Agent 加载）
         ✗ 禁止只改镜像却不改包
 ```
 

@@ -4,7 +4,7 @@
 
 ## 定位
 
-通用 Agent Skills 真源包：维护 `workflow` / `code-dev` / `self-check` / `commit` 四套通用 Skill，并提供 API 与 CLI 将包内 `skills/` 同步到下游项目 `.agents/skills/`。永不创建、覆盖或删除下游本地的 `business-map` skill。
+通用 Agent Skills 真源包：维护 `workflow` / `code-dev` / `self-check` / `commit`，以及页面视觉技能 `taste` / `impeccable`。提供 API 与 CLI 将包内 `skills/` 同步到下游项目 `.agents/skills/`。永不创建、覆盖或删除下游本地的 `business-map` skill。
 
 ## 功能
 
@@ -19,12 +19,16 @@
 - `code-dev/SKILL.md`
 - `self-check/SKILL.md`
 - `commit/SKILL.md`
+- `taste/`：从零新建对外落地页（含检查脚本与素材）。已有产品界面不要用它
+- `impeccable/`：已有界面的打磨、评审和视觉修正
+
+页面与视觉的选型写在 `workflow` 的「页面与视觉」。这两个目录随包同步；选型约束只改 `workflow`，不要为了某一个仓库改它们的正文。
 
 `code-dev` 在写代码前先列必须到达的调用方、测试、配置与导出，再按序取第一个能完整工作的方案：不做没人要的能力、复用本仓已有实现、标准库或平台能力、已安装依赖（不为几行新增依赖）、一眼能懂的一行、否则最少能工作的代码。非平凡新逻辑留一个小测试。信任边界校验、防数据丢失的错误处理、安全与无障碍不删。`workflow` 回复末尾用一两句写明跳过项与风险。
 
 ### 常量（`src/core/constants.ts`）
 
-- `CORE_SKILL_NAMES`：`['workflow', 'code-dev', 'self-check', 'commit']`（`as const`）
+- `CORE_SKILL_NAMES`：`['workflow', 'code-dev', 'self-check', 'commit', 'taste', 'impeccable']`（`as const`）
 - `CoreSkillName`：`(typeof CORE_SKILL_NAMES)[number]`
 - `BUSINESS_MAP_SKILL_NAME`：`'business-map'`（仅下游本地 skill，包内不同步）
 - `DOWNSTREAM_SKILLS_SEGMENTS`：`['.agents', 'skills']`
