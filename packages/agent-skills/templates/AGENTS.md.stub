@@ -1,7 +1,8 @@
 # <ProjectName> 项目开发指南
 
 > **L0 真源**：本仓库 AI / Agent 规范以本文件为准。
-> 通用流程 skill 来自已安装的 `@142vip/agent-skills`（`workflow` / `code-dev` / `self-check` / `commit`）。
+> 通用 skill 来自已安装的 `@142vip/agent-skills`（`workflow` / `code-dev` / `self-check` / `commit`，以及页面视觉 `taste` / `impeccable`）。
+> 技能跨 Agent / 模型通用，按自然语言加载；`taste` / `impeccable` 的项目事实推荐写根 `PRODUCT.md`，审计与评审报告落 `.impeccable/{audit,critique}/`。
 > 用 `pnpm exec vip-agent-skills --target .` 刷到 `.agents/skills/`；`--check` 可检测漂移。
 > **业务落点 / 模块地图**（若有）只放在本仓 `.agents/skills/` 下的本地 skill，**永不**打进 `@142vip/agent-skills`。
 

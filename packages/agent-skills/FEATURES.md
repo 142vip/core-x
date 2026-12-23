@@ -24,6 +24,15 @@
 
 页面与视觉的选型写在 `workflow` 的「页面与视觉」。这两个目录随包同步；选型约束只改 `workflow`，不要为了某一个仓库改它们的正文。
 
+#### 跨 Agent / 模型通用化约定
+
+- 技能正文只依赖 Markdown 与可选脚本（Node 22+ / 自包含引擎），不绑定特定 IDE、Agent 或模型；下游任何宿主都从 `.agents/skills/<name>/` 加载。
+- 脚本路径统一写 `<skill-dir>`（本 `SKILL.md` 所在目录），禁止硬编码 `.agents/skills/<name>/scripts`，保证从下游镜像与 npm 包路径直接复用。
+- `taste/SKILL.md`、`impeccable/SKILL.md` 顶部固定两节：「通用执行协议（跨 Agent / 模型）」说明技能目录解析、自然语言调用（`/taste`、`$impeccable` 仅为简写）、能力适配与降级、范围与交付；「项目事实与审查产物（推荐实践）」说明 `PRODUCT.md`、`DESIGN.md`、`.impeccable/{audit,critique}` 的格式与落盘约定。
+- 宿主专属机制只作可选增强：frontmatter 不写宿主生命周期钩子（如 Claude Code 的 `hooks`）；`references/gate.md`、`reference/hooks.md` 保留多宿主示例并声明不支持时可跳过、手动自检。
+- 降级要求统一：无 shell / 浏览器 / 子代理 / 结构化提问时走顺序或手动路径，交付中必须标明未验证项，不得声称门禁或检查已通过。
+- 以上约定由 `test/skills.spec.ts` 校验，改技能时不要破坏。
+
 `code-dev` 在写代码前先列必须到达的调用方、测试、配置与导出，再按序取第一个能完整工作的方案：不做没人要的能力、复用本仓已有实现、标准库或平台能力、已安装依赖（不为几行新增依赖）、一眼能懂的一行、否则最少能工作的代码。非平凡新逻辑留一个小测试。信任边界校验、防数据丢失的错误处理、安全与无障碍不删。`workflow` 回复末尾用一两句写明跳过项与风险。
 
 ### 常量（`src/core/constants.ts`）
@@ -97,6 +106,8 @@ vip-agent-skills [options]
 ## 最佳实践
 
 - 改 Skill 内容只改 `packages/agent-skills/skills/**`，再 `fa ai` 或 `vip-agent-skills --target .` 刷新下游 `.agents/skills/`
+- 新增或修改技能保持宿主无关：能力用「有 / 没有」描述并提供降级路径，宿主名称只作为举例；不要写死某工具专属 frontmatter 或快捷命令
+- 业务项目按技能内推荐实践维护 `PRODUCT.md`（产品事实）、`DESIGN.md`（视觉系统）与 `.impeccable/{audit,critique}/` 报告，便于 `impeccable` 与 `taste` 跨会话复用上下文
 - CI 防漂移：`vip-agent-skills --check --target .`，不一致 exit 1
 - 下游业务 skill 放 `business-map/`，同步逻辑永不触碰
 - 程序化集成优先 `syncAgentSkills`，CLI 与 `fa ai` 共用同一实现

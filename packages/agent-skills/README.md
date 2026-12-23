@@ -18,6 +18,7 @@ pnpm add -D @142vip/agent-skills
 
 - 内置通用 Skill：`workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`
 - 页面与视觉先看 `workflow` 的「页面与视觉」：新建落地页用 `taste`，已有界面打磨用 `impeccable`，不要两个同时改同一屏
+- **跨 Agent / 模型通用**：全部 skill 只依赖 Markdown 与可选脚本，不绑定 Claude / Codex / Cursor / WorkBuddy 等宿主；`taste`、`impeccable` 内置「通用执行协议」，统一用 `<skill-dir>` 定位脚本、用自然语言触发，宿主能力不足时按协议降级并在交付里标明未验证项
 - `syncAgentSkills` API：将包内 skills 同步到下游 `.agents/skills/`
 - `check` 模式：比对下游镜像与包内 skills 是否一致
 - 永不创建 / 覆盖 / 删除下游本地 `business-map`
@@ -54,6 +55,23 @@ pnpm add -D @142vip/agent-skills
 ```
 
 点名页面和那一块，写上不能动的东西，给一个对照，一次只改一块，改完看正在跑的页面。
+
+### 跨 Agent 复用约定
+
+- 真源只有本包 `skills/`：下游项目安装后执行 `vip-agent-skills --target .`（或 `fa ai`）即得到 `.agents/skills/` 镜像，任意能读写文件、执行命令的 Agent / 模型都从镜像加载同一份流程。
+- 两个视觉技能不依赖宿主专属机制：`/taste`、`$impeccable` 等快捷命令只是简写，没注册也能按「使用 taste」「使用 impeccable」自然语言执行；钩子（hook）属于可选增强，宿主不支持时跳过并按技能内说明手动跑门禁或 `detect`。
+- 能力差异在技能内自行适配：无 shell / 浏览器 / 子代理 / 结构化提问时走降级路径，交付里写清未执行的检查，不得声称已通过。
+
+### 项目侧最佳实践
+
+参考 `142vip-oauth` 的落地方式，业务仓库可与两个视觉技能配合维护以下文件：
+
+| 文件 | 作用 |
+|------|------|
+| `PRODUCT.md` | 产品长期事实，首行带 `<!-- impeccable:product-schema 1 -->`；含 Platform / Users / Product Purpose / Positioning / Operating Context / Capabilities and Constraints / Brand Commitments / Evidence on Hand / Product Principles |
+| `DESIGN.md` 与 `.impeccable/design.json` | 视觉系统与 token 记录；与代码不一致时报告，不顺手重写 |
+| `.impeccable/audit/`、`.impeccable/critique/` | 审计 / 评审报告，文件名 `<UTC时间>__<target-slug>.md`；frontmatter 记录 `target`、`title`、`timestamp`、`slug`、`total_score`、`max_score`、`p0_count`…`p3_count`；目录 `.gitignore` 忽略运行产物、只保留 `ignore.md` |
+| `.taste-skill/` | `taste` 的本地运行态，写进仓库 `.gitignore`，不提交 |
 
 ## 配置
 

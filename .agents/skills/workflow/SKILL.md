@@ -92,6 +92,8 @@ description: 跨项目高效执行管线与知识沉淀规范。当开始一个�
 - `impeccable` 不拿 `taste` 的起步页当设计系统。
 - 某个仓库有哪些页面、断点、组件库，只写在该仓库，不写进这两个技能。
 - 这两个目录是随包同步的技能快照。要改选型约束，只改本 skill。不要为了适配某一个仓库去改它们的正文。
+- 两个技能都不绑定宿主：自然语言「使用 taste」「使用 impeccable」即可，`/taste`、`$impeccable` 只是简写；宿主缺 shell、浏览器或子代理时按各自「通用执行协议」降级，并在交付里写明未验证项。
+- 项目事实与审查产物按技能内推荐实践维护：根 `PRODUCT.md` 记产品事实，`DESIGN.md` / `.impeccable/design.json` 记视觉系统，`.impeccable/{audit,critique}/` 存审计与评审报告，`.taste-skill/` 写进 `.gitignore` 不提交。
 - 纯服务端、无界面的任务，两个都不用。
 
 ## 规则治理与知识沉淀
