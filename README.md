@@ -12,6 +12,7 @@
 
 ### 示例项目
 
+- [`data-source-demo`](https://github.com/142vip/core-x/tree/main/apps/data-source-demo)
 - [`egg-demo`](https://github.com/142vip/core-x/tree/main/apps/egg-demo)
 - [`nest-demo`](https://github.com/142vip/core-x/tree/main/apps/nest-demo)
 - [`vitepress-demo`](https://github.com/142vip/core-x/tree/main/apps/vitepress-demo)
@@ -90,14 +91,14 @@ npx fa run clean
 
 ## 仓库架构
 
-pnpm 9 + Turbo monorepo：`packages/` 含 31 个可发布 `@142vip/*` npm 包，`apps/` 含 4 个 `*-demo` 示例。
+pnpm 9 + Turbo monorepo：`packages/` 含 31 个可发布 `@142vip/*` npm 包，`apps/` 含 5 个 `*-demo` 示例。
 
 ```mermaid
 flowchart TB
   ROOT["core-x · pnpm9 + turbo"]
 
   PKGS["packages/ · 31 × @142vip/*"]
-  APPS["apps/ · 4 × *-demo"]
+  APPS["apps/ · 5 × *-demo"]
   VP[".vitepress/ · 根文档站 :8080"]
   DOCS["docs/ · index · apis · wiki"]
   SCR["scripts/ · ci · 发布 · commit"]
@@ -119,7 +120,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  DEMO["apps/*-demo ×4"] --> PKG["@142vip/* ×31"]
+  DEMO["apps/*-demo ×5"] --> PKG["@142vip/* ×31"]
   PKG --> UTIL["utils · open-source"]
   PKG --> CLI["fairy-cli · release-version · eslint-config"]
   PKG --> FW["Nest · Egg · VitePress · VuePress"]

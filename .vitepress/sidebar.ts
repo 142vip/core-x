@@ -37,6 +37,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
   {
     text: `🎮 ${ProjectId.DEMO}`,
     items: [
+      { text: 'data-source-demo', link: '/apps/data-source-demo/index.md' },
       { text: 'egg-demo', link: '/apps/egg-demo/index.md' },
       { text: 'nest-demo', link: '/apps/nest-demo/index.md' },
       { text: 'vitepress-demo', link: '/apps/vitepress-demo/index.md' },

@@ -29,7 +29,7 @@ CI/CD/钩子/分支变    →  图4 开发与发布 · 07§5 分支流
 
 ### 图2 · 技术分层 `flowchart LR`
 
-`demo×4` → `pkg×30` → `utils·open-source` / `CLI三件套` / `四大框架族`。
+`demo×5` → `pkg×30` → `utils·open-source` / `CLI三件套` / `四大框架族`。
 
 ### 图3 · 模块发布 `flowchart LR`
 

@@ -18,7 +18,7 @@
 ### 资产规模
 
 - **packages/**：31 个 `@142vip/*` 可发布包（unbuild 18 · tsc 5 · Egg 插件源码直发 8）
-- **apps/**：4 个 `*-demo`（egg / nest / vitepress / vuepress，均 `private`）
+- **apps/**：5 个 `*-demo`（data-source / egg / nest / vitepress / vuepress，均 `private`）
 - 完整清单与 CI 事实见 `.cursor/rules/engineering/16-全仓资产清单.mdc`
 
 ### 包边界
