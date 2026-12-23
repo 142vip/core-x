@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## v0.0.1-alpha.14 (2026-12-23)
+
+### ✨ Features
+
+- Taste 去除宿主绑定并新增通用执行协议 &nbsp;-&nbsp; by **chufan** [<samp>(7e823)</samp>](https://github.com/142vip/core-x/commit/7e82327d)
+- Impeccable 入口与评审生成流程改为跨 Agent 能力适配 &nbsp;-&nbsp; by **chufan** [<samp>(783eb)</samp>](https://github.com/142vip/core-x/commit/783eb1c5)
+- Impeccable 编排与素材代理说明改为宿主无关 &nbsp;-&nbsp; by **chufan** [<samp>(dddb1)</samp>](https://github.com/142vip/core-x/commit/dddb1564)
+
+### 💅 Refactors
+
+- Impeccable 审查与诊断参考文档改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(166ec)</samp>](https://github.com/142vip/core-x/commit/166ec54c)
+- Impeccable 文档与初始化参考改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(c99d6)</samp>](https://github.com/142vip/core-x/commit/c99d6a81)
+- Impeccable 视觉调整参考文档改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(e0a2e)</samp>](https://github.com/142vip/core-x/commit/e0a2ec08)
+
+### 📖 Documentation
+
+- 补充跨 Agent 复用约定与项目最佳实践 &nbsp;-&nbsp; by **chufan** [<samp>(ed9a5)</samp>](https://github.com/142vip/core-x/commit/ed9a5847)
+
+**Release New Version v0.0.1-alpha.14 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
 ## v0.0.1-alpha.13 (2026-12-02)
 
 ### ✨ Features
