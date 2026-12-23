@@ -1,7 +1,7 @@
 {
   "name": "data-source-demo",
   "type": "module",
-  "version": "0.0.1-alpha.1",
+  "version": "0.0.1-alpha.2",
   "private": true,
   "packageManager": "pnpm@9.6.0",
   "description": "@142vip/data-source 模块验证 Demo：多数据源接入、连接测试、查询分析与元信息浏览控制台",
