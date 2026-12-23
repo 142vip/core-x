@@ -8,9 +8,9 @@
   The spokes print as wire in the ink on every paper (dark wire on light paper, bright on dark).
   Rendered: a black tread with tan gum sidewalls, an alloy rim, black spokes and a hub in the accent.
 */
-import { definePrint } from '../_print-core/print3d.js';
+import { definePrint } from '../_print-core/print3d.js'
 
-const DEG = Math.PI / 180;
+const DEG = Math.PI / 180
 
 const glsl = /* glsl */ `
 const vec3 HUB = vec3(0.0, 0.5, 0.0);           // the tyre (outer radius 0.496) stands on the floor
@@ -104,7 +104,7 @@ void surf(float id, vec3 p, vec3 n, inout Surf s) {
     s.albedo = 0.22; s.gloss = 0.7; s.shine = 60.0;
   }
 }
-`;
+`
 
 export default definePrint({
   id: 'print-wheel',
@@ -135,7 +135,7 @@ export default definePrint({
   // the wheel rolls on its axle: slowly at rest, faster while the step is on (at most about 220
   // degrees a second, under the 7.5 degrees a frame at which 24 spokes would strobe at 60 Hz)
   update(state, dt) {
-    const e = state.step * state.step * (3 - 2 * state.step);
-    return { spin: state.spin - dt * (18 + 200 * e) * Math.min(state.params.speed, 1.5) * DEG };
+    const e = state.step * state.step * (3 - 2 * state.step)
+    return { spin: state.spin - dt * (18 + 200 * e) * Math.min(state.params.speed, 1.5) * DEG }
   },
-});
+})

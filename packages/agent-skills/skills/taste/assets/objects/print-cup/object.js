@@ -6,7 +6,7 @@
   Turns slowly on the saucer's axis. Hover: the light follows the pointer and the cup leans toward
   it. Click or Enter: rings run out across the coffee, catch the light and settle.
 */
-import { definePrint } from '../_print-core/print3d.js';
+import { definePrint } from '../_print-core/print3d.js'
 
 const glsl = /* glsl */ `
 // revolved profiles in (radius, height); every line has its own thickness, so lips and rims are round
@@ -108,7 +108,7 @@ void surf(float id, vec3 p, vec3 n, inout Surf s) {
     s.coord = r;
   }
 }
-`;
+`
 
 export default definePrint({
   id: 'print-cup',
@@ -135,4 +135,4 @@ export default definePrint({
     tile: { transparent: 1, size: 0.92, y: -0.1 },
     hero: { transparent: 1, size: 1.0, x: 0.2, y: -0.1, narrow: { size: 0.8, x: 0.05, y: -0.26 } },
   },
-});
+})

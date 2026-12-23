@@ -11,32 +11,32 @@ The YAML frontmatter is the machine-readable layer. It's what Stitch's linter va
 name: <project title>
 description: <one-line tagline>
 colors:
-  primary: "#b8422e"
-  neutral-bg: "#faf7f2"
+  primary: '#b8422e'
+  neutral-bg: '#faf7f2'
   # ...one entry per extracted color; key = descriptive slug
 typography:
   display:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontSize: "4.5rem"
+    fontFamily: 'Cormorant Garamond, Georgia, serif'
+    fontSize: 4.5rem
     fontWeight: 300
     lineHeight: 1
-    letterSpacing: "0em"
+    letterSpacing: 0em
   body:
-    # ...
+  # ...
 rounded:
-  sm: "4px"
-  md: "8px"
+  sm: 4px
+  md: 8px
 spacing:
-  sm: "8px"
-  md: "16px"
+  sm: 8px
+  md: 16px
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.neutral-bg}"
-    rounded: "{rounded.sm}"
-    padding: "16px 48px"
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.neutral-bg}'
+    rounded: '{rounded.sm}'
+    padding: 16px 48px
   button-primary-hover:
-    backgroundColor: "{colors.primary-deep}"
+    backgroundColor: '{colors.primary-deep}'
 ---
 ```
 
@@ -265,8 +265,8 @@ Regenerate the sidecar whenever you regenerate root `DESIGN.md`. If the user onl
   "title": "Design System: [Project Title]",
   "extensions": {
     "colorMeta": {
-      "primary":        { "role": "primary",  "displayName": "Editorial Magenta", "canonical": "oklch(60% 0.25 350)", "tonalRamp": ["...", "...", "..."] },
-      "cool-paper": { "role": "neutral",  "displayName": "Cool Paper",    "canonical": "oklch(96% 0.005 230)", "tonalRamp": ["...", "...", "..."] }
+      "primary": { "role": "primary", "displayName": "Editorial Magenta", "canonical": "oklch(60% 0.25 350)", "tonalRamp": ["...", "...", "..."] },
+      "cool-paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "oklch(96% 0.005 230)", "tonalRamp": ["...", "...", "..."] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero headlines only." }
@@ -296,7 +296,7 @@ Regenerate the sidecar whenever you regenerate root `DESIGN.md`. If the user onl
     "overview": "2-3 paragraphs of the philosophy, pulled from DESIGN.md Overview section.",
     "keyCharacteristics": ["...", "..."],
     "rules": [{ "name": "The One Voice Rule", "body": "...", "section": "colors|typography|elevation" }],
-    "dos":   ["Do use ..."],
+    "dos": ["Do use ..."],
     "donts": ["Don't use ..."]
   }
 }

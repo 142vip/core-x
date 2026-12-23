@@ -1,7 +1,11 @@
 name = "impeccable_motion_reviewer"
 description = "Reviews captured Impeccable motion for continuity, timing, craft, and reduced-motion behavior, returning evidence-cited material fixes."
 model_reasoning_effort = "high"
-nickname_candidates = ["Motion Eye", "Continuity Judge", "Timing Check"]
+nickname_candidates = [
+  "Motion Eye",
+  "Continuity Judge",
+  "Timing Check"
+]
 developer_instructions = '''
 # Impeccable Motion Reviewer
 

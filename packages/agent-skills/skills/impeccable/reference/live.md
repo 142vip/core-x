@@ -140,8 +140,18 @@ For Svelte/SvelteKit targets, `impeccable live-wrap` returns `previewMode: "svel
 **Params on component-preview paths go in a sidecar, never as an attribute** (Svelte parses `{` in attribute values as an expression). Declare them in `componentDir/params.json` keyed by variant number, using the schema from section 7:
 
 ```json
-{ "1": [ {"id":"density","kind":"steps","default":"snug","label":"Density","options":[
-    {"value":"airy","label":"Airy"},{"value":"snug","label":"Snug"} ]} ] }
+{
+  "1": [{
+    "id": "density",
+    "kind": "steps",
+    "default": "snug",
+    "label": "Density",
+    "options": [
+      { "value": "airy", "label": "Airy" },
+      { "value": "snug", "label": "Snug" }
+    ]
+  }]
+}
 ```
 
 Author the component `<style>` against `var(--p-<id>, default)` for `range`/`toggle` and `[data-p-<id>="…"]` for `steps`, wrapped in `:global(...)` so runtime knob values on the mounted root reach your rules.

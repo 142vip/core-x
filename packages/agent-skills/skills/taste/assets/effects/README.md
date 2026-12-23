@@ -69,9 +69,10 @@ node scripts/effects.mjs pick --palette dark --slots hero:dotted-globe,card,band
 In the browser, the same code:
 
 ```js
-import { pick } from './assets/effects/pick.js';
-const index = await fetch('./assets/effects/index.json').then(r => r.json());
-const { picks } = pick(index.effects, { palette: fx.paletteKind(palette), slots: ['hero', 'card', 'card'], history });
+import { pick } from './assets/effects/pick.js'
+
+const index = await fetch('./assets/effects/index.json').then(r => r.json())
+const { picks } = pick(index.effects, { palette: fx.paletteKind(palette), slots: ['hero', 'card', 'card'], history })
 // picks: [{ slot: 'hero', id: 'god-rays' }, ...]; history: the ids of earlier picks, oldest first
 // a named slot: slots: ['hero:dotted-globe', 'card'] (or { slot: 'hero', id: 'dotted-globe' })
 ```

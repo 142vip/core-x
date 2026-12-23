@@ -51,7 +51,7 @@ Create systematic improvement plan:
 
 ```javascript
 // Lazy load heavy component
-const HeavyChart = lazy(() => import('./HeavyChart'));
+const HeavyChart = lazy(() => import('./HeavyChart'))
 ```
 
 **Optimize CSS**:
@@ -88,16 +88,16 @@ const HeavyChart = lazy(() => import('./HeavyChart'));
 **Avoid Layout Thrashing**:
 ```javascript
 // ❌ Bad: Alternating reads and writes (causes reflows)
-elements.forEach(el => {
-  const height = el.offsetHeight; // Read (forces layout)
-  el.style.height = height * 2; // Write
-});
+elements.forEach((el) => {
+  const height = el.offsetHeight // Read (forces layout)
+  el.style.height = height * 2 // Write
+})
 
 // ✅ Good: Batch reads, then batch writes
-const heights = elements.map(el => el.offsetHeight); // All reads
+const heights = elements.map(el => el.offsetHeight) // All reads
 elements.forEach((el, i) => {
-  el.style.height = heights[i] * 2; // All writes
-});
+  el.style.height = heights[i] * 2 // All writes
+})
 ```
 
 **Optimize Rendering**:
@@ -141,12 +141,12 @@ elements.forEach((el, i) => {
 ```javascript
 // Efficiently detect when elements enter viewport
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
       // Element is visible, lazy load or animate
     }
-  });
-});
+  })
+})
 ```
 
 ### React/Framework Optimization

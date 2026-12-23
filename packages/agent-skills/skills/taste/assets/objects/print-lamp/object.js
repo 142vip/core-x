@@ -9,7 +9,7 @@
   rim, the rim and the inside of the shade light up, and a pool of warm light falls on the desk in
   front of the base; click again to switch it off.
 */
-import { definePrint } from '../_print-core/print3d.js';
+import { definePrint } from '../_print-core/print3d.js'
 
 const glsl = /* glsl */ `
 const vec3 BASE = vec3(-0.08, 0.0, 0.0);
@@ -172,7 +172,7 @@ float floorEmit(vec3 w) {
   return 0.9 * u_step * cone * cone * reach * clamp(0.5 / (0.12 + d * d), 0.0, 1.0);
 }
 
-`;
+`
 
 export default definePrint({
   id: 'print-lamp',
@@ -200,4 +200,4 @@ export default definePrint({
     tile: { transparent: 1, size: 0.78, y: -0.01 },
     hero: { transparent: 1, size: 1.0, x: 0.22, y: -0.06, narrow: { size: 0.72, x: 0.1, y: -0.2 } },
   },
-});
+})

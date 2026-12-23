@@ -158,7 +158,7 @@ whose builds sit in two or more folders below stop, and ignores a build idle for
 {
   "hooks": {
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook claude", "timeout": 600 } ] }
+      { "hooks": [{ "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook claude", "timeout": 600 }] }
     ]
   }
 }
@@ -170,7 +170,7 @@ whose builds sit in two or more folders below stop, and ignores a build idle for
 {
   "hooks": {
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook codex", "timeout": 600 } ] }
+      { "hooks": [{ "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook codex", "timeout": 600 }] }
     ]
   }
 }
@@ -182,7 +182,7 @@ whose builds sit in two or more folders below stop, and ignores a build idle for
 {
   "hooks": {
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook antigravity", "timeout": 600 } ] }
+      { "hooks": [{ "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook antigravity", "timeout": 600 }] }
     ]
   }
 }

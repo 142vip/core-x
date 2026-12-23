@@ -7,7 +7,7 @@
   pointer and the stack leans toward it. Click, Enter or focus: the cards fan out from the near edge like a hand being spread; click
   again to gather them.
 */
-import { definePrint } from '../_print-core/print3d.js';
+import { definePrint } from '../_print-core/print3d.js'
 
 const glsl = /* glsl */ `
 const vec2 FAN = vec2(0.0, 0.215);              // the fan's pivot, near the bottom edge
@@ -99,7 +99,7 @@ void surf(float id, vec3 p, vec3 n, inout Surf s) {
     }
   }
 }
-`;
+`
 
 export default definePrint({
   id: 'print-cards',
@@ -128,4 +128,4 @@ export default definePrint({
     tile: { transparent: 1, size: 1.0, y: -0.04 },
     hero: { transparent: 1, size: 1.05, x: 0.22, y: -0.04, narrow: { size: 0.8, x: 0.05, y: -0.22 } },
   },
-});
+})

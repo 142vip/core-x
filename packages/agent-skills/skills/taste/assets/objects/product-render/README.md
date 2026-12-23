@@ -100,8 +100,12 @@ with no still renders itself once on the page (`still` mode) and frees its conte
 
 ```json
 {
-  "id": "city-bike", "name": "City bicycle", "label": "A city bicycle with a front basket",
-  "units": "m", "angle": -34, "turn": { "mode": "sway", "amp": 22, "period": 24 },
+  "id": "city-bike",
+  "name": "City bicycle",
+  "label": "A city bicycle with a front basket",
+  "units": "m",
+  "angle": -34,
+  "turn": { "mode": "sway", "amp": 22, "period": 24 },
   "materials": { "frame": { "kind": "paint", "color": "accent", "finish": "gloss" } },
   "parts": [
     { "type": "wheel", "at": [-0.53, 0.35, 0], "r": 0.35, "spokes": 36, "wall": "#c7a57a" },
