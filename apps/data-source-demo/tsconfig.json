@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
     "lib": [
       "ES2022"
     ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": [
       "node",
       "jest"
@@ -14,11 +14,11 @@
     "strictNullChecks": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "noEmit": true,
+    "sourceMap": false,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "sourceMap": false
+    "skipLibCheck": true
   },
   "include": [
     "src/config.ts",
