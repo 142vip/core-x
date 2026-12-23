@@ -131,28 +131,26 @@ the report and finish; do not rerun. Above the line: every open FAIL with where 
 waiver, the first WARNs. `--quick` (the checker at 1440 and 390, the layout check at 1440) is never a round. The crops are in
 `.taste-skill/gate/consistency`.
 
-## As a hook
+## As a hook (optional, host-dependent)
 
-In Claude Code the skill's own frontmatter adds the gate as a Stop hook once the skill is invoked. The
-command is one POSIX `sh` line (Git Bash on Windows, `sh` on macOS and Linux) that runs the first
-`gate.mjs` it finds, in this order: `$CLAUDE_SKILL_DIR/scripts/`, `$CLAUDE_PLUGIN_ROOT/scripts/` and
-`$CLAUDE_PLUGIN_ROOT/skills/taste-skill/scripts/` (a plugin install), each only when the variable is
-set; then the install folders by name, `$CLAUDE_PROJECT_DIR/.claude/skills/taste/`,
-`$CLAUDE_PROJECT_DIR/.agents/skills/taste/`, `~/.claude/skills/taste/`
-and `~/.agents/skills/taste/` (`npx skills`, `install.sh`). When it finds none, the stop
-is allowed with no hook error; when the folder has a `.taste-skill` it writes
-`.taste-skill/gate-hook-missing.txt` (the time and the variables it read), and when a build is armed
-there or one folder below it prints `tasteskill gate: gate.mjs not found (CLAUDE_PLUGIN_ROOT=...)` on
-stderr, so a hook that never reached the gate shows in the transcript. A skill installed under another
-folder name, other apps, or a Claude Code without skill hooks take one of these. Each runs in every
+The finish gate does not require hooks: any agent/model can run the manual gate above before delivery.
+Hosts that support stop hooks can wire `gate.mjs` so a build is checked automatically when the session
+ends. Hook support differs by host; if the current host does not support hooks, skip this section and
+run the manual gate instead (report that automatic hook checking was not run). The script accepts
+`--hook claude`、`--hook codex`、`--hook antigravity` to match each host's output contract.
+
+For hosts that can run a POSIX `sh` command (Git Bash on Windows, `sh` on macOS and Linux), call
+`node "<skill-dir>/scripts/gate.mjs" --hook <host>`; replace `<skill-dir>` with this skill's folder
+(see SKILL.md 通用执行协议). When a hook cannot find `gate.mjs`, the stop is allowed with no hook
+error; with a `.taste-skill` folder the hook writes `.taste-skill/gate-hook-missing.txt`, and an
+armed build prints `tasteskill gate: gate.mjs not found (...)` on stderr. Each hook runs in every
 session of the project and finds a build in its folder or one or two below. Where none is active it
 exits at once, but once for a tasteskill page (a `page-type` meta) changed in the last day in the
 folder or one below that was never armed: it says how to arm it (`.taste-skill/unarmed.json` records
 that it told). It holds only the first session it blocks, lets an orchestrator
-whose builds sit in two or more folders below stop, and ignores a build idle for 24 hours. Replace
-`/path/to/skill` with the skill's folder.
+whose builds sit in two or more folders below stop, and ignores a build idle for 24 hours.
 
-**Claude Code**, `.claude/settings.json` (blocks with JSON on stdout):
+Example — **Claude Code**, `.claude/settings.json` (blocks with JSON on stdout):
 
 ```json
 {
@@ -164,7 +162,7 @@ whose builds sit in two or more folders below stop, and ignores a build idle for
 }
 ```
 
-**Codex**, `.codex/hooks.json` (the same output as Claude Code: `{"decision":"block","reason":...}`):
+Example — **Codex**, `.codex/hooks.json` (the same output as Claude Code: `{"decision":"block","reason":...}`):
 
 ```json
 {
@@ -176,7 +174,7 @@ whose builds sit in two or more folders below stop, and ignores a build idle for
 }
 ```
 
-**Antigravity**, `.agents/hooks.json` (it answers `{"decision":"continue","reason":...}` to keep the agent working):
+Example — **Antigravity**, `.agents/hooks.json` (it answers `{"decision":"continue","reason":...}` to keep the agent working):
 
 ```json
 {

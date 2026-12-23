@@ -12,12 +12,6 @@ description: >-
   product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or
   inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says
   a page looks generic, templated or "AI-made".
-hooks:
-  Stop:
-    - hooks:
-        - type: command
-          command: 'for f in ${CLAUDE_SKILL_DIR:+"$CLAUDE_SKILL_DIR/scripts/gate.mjs"} ${CLAUDE_PLUGIN_ROOT:+"$CLAUDE_PLUGIN_ROOT/scripts/gate.mjs" "$CLAUDE_PLUGIN_ROOT/skills/taste-skill/scripts/gate.mjs"} ${CLAUDE_PROJECT_DIR:+"$CLAUDE_PROJECT_DIR/.claude/skills/taste/scripts/gate.mjs" "$CLAUDE_PROJECT_DIR/.agents/skills/taste/scripts/gate.mjs"} ${HOME:+"$HOME/.claude/skills/taste/scripts/gate.mjs" "$HOME/.agents/skills/taste/scripts/gate.mjs"}; do if [ -f "$f" ]; then exec node "$f" --hook claude; fi; done; if [ -d .taste-skill ]; then printf "%s gate.mjs not found; CLAUDE_PLUGIN_ROOT=%s CLAUDE_PROJECT_DIR=%s HOME=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${CLAUDE_PLUGIN_ROOT-}" "${CLAUDE_PROJECT_DIR-}" "${HOME-}" > .taste-skill/gate-hook-missing.txt 2>/dev/null; fi; for d in .taste-skill */.taste-skill; do if [ -f "$d/build.json" ]; then echo "tasteskill gate: gate.mjs not found (CLAUDE_PLUGIN_ROOT=${CLAUDE_PLUGIN_ROOT-}); the build in $d is not checked" >&2; break; fi; done; exit 0'
-          timeout: 600
 ---
 
 # tasteskill 2.5
@@ -26,7 +20,22 @@ Build the website a good company would ship: it says plainly what is sold, shows
 every screen, and looks made for this client, not from a template and not like an art piece.
 figma.com and x.ai are the bar (in words: `layout-v4.md` section 1).
 
-`<skill>` is this folder. It needs Node 22+ and Chrome, Edge or Chromium (ffmpeg optional).
+`<skill>` / `<skill-dir>` is the directory containing this `SKILL.md` (downstream default `.agents/skills/taste`; npm package path `node_modules/@142vip/agent-skills/skills/taste`). It needs Node 22+ and Chrome, Edge or Chromium (ffmpeg optional).
+
+## 通用执行协议（跨 Agent / 模型）
+
+本技能由 Markdown、Node 脚本与静态素材组成，不绑定特定 Agent、IDE 或模型；Claude、Codex、Cursor、WorkBuddy、DeepSeek 及其他能读写文件、执行命令的宿主共用同一流程。
+
+- **技能目录**：文中 `<skill>` 即 `<skill-dir>`（本 `SKILL.md` 所在目录）；下游默认 `.agents/skills/taste`，从 npm 包加载时为 `node_modules/@142vip/agent-skills/skills/taste`，宿主注入路径时以宿主为准。
+- **调用方式**：直接说「使用 taste」或英文 `use taste`；`/taste` 等快捷命令非必需，未注册也能按自然语言执行本流程。
+- **运行前提与能力适配**：先检查 Node 22+ 与 Chrome/Edge/Chromium（以及 shell、截图/浏览器、子代理等工具）。检查脚本与门禁必须通过 shell 运行；没有 shell/浏览器时说明缺失项，能完成的部分照常做，自动检查未运行要写进「未验证」，不得声称 `GATE: PASS`。有独立子代理时可按 `references/` 要求分派，没有则顺序执行。
+- **范围与事实**：仅用于从零新建、且用户允许更换信息架构与文案的对外落地页；已有产品页面/后台/表单改用 `impeccable`，不要两者改同一屏。先读仓库 `AGENTS.md`、`PRODUCT.md`、`README` 与既有品牌素材；不编造事实、评价、客户或数据；只动目标页面，不顺手改仓库其他页面。
+- **本地状态**：`.taste-skill/` 与截图输出是构建/门禁运行态，写进仓库 `.gitignore`，不提交；被用户要求停止时按 `references/gate.md` 使用 `--done` 并如实报告未通过项。
+
+## 项目事实与交付（推荐实践）
+
+- 产品事实与约束以仓库根 `PRODUCT.md`、`README` 与已有设计资料为准；用户未提供的素材、事实按 `copy.md` 的假设规则标注，不伪造。
+- 交付先给 `GATE:` 行，再报告假设、素材来源/stand-in、未通过的 FAIL/WARN 与未验证项；没有执行的检查不要写成通过。
 
 ## House rules
 
@@ -277,8 +286,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    ```
 
    Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, three
-   rounds at most (in Claude Code it also runs when you finish; a stop before your first gate run is
-   no round, and to ask the user something after a block, just stop again). When the user tells you
+   rounds at most (宿主配置了结束/Stop 钩子时结束前也会自动运行；没有钩子的宿主在交付前手动执行。首次手动门禁前不计轮次，被拦截后要向用户提问可直接结束)。When the user tells you
    to stop, or to ship the page as it is, run `gate.mjs --done "<what they said>"` (`GATE: DONE`)
    and report the open FAILs.
    `GATE: SETUP` (no page yet, a framework's source shell, a page that is not local): arm what a
