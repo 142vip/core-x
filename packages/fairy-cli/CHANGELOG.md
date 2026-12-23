@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 
+## v0.0.3-alpha.44 (2026-12-23)
+
+### 🐛 Bug Fixes
+
+- 忽略 agent-skills 视觉技能目录的 ESLint 校验 &nbsp;-&nbsp; by **chufan** [<samp>(cc582)</samp>](https://github.com/142vip/core-x/commit/cc5821c3)
+
+**Release New Version v0.0.3-alpha.44 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/fairy-cli)**
+
 ## v0.0.3-alpha.43 (2026-12-02)
 
 **No Significant Changes**
