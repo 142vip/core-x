@@ -5,16 +5,37 @@ metadata:
   version: 4.12.0
 ---
 
+## 通用执行协议（跨 Agent / 模型）
+
+本技能由纯 Markdown 与可选脚本/引擎组成，不绑定特定 Agent、IDE 或模型；只要宿主能读写文件、执行命令、查看页面，就按同一流程执行。
+
+- **技能目录 `<skill-dir>`**：本 `SKILL.md` 所在目录。下游项目默认 `.agents/skills/impeccable`；从 npm 包直接加载时为 `node_modules/@142vip/agent-skills/skills/impeccable`；宿主注入技能路径时以宿主路径为准。本文与 `reference/*.md`、`agents/*` 中的 `<skill-dir>` 均指该目录。
+- **调用方式**：直接说「使用 impeccable」「使用 impeccable layout <target>」或英文 `use impeccable ...`；`/impeccable <command>`、`$impeccable <command>` 是等价简写，不是 shell 命令，也不是必需条件——宿主未注册快捷命令时按自然语言解析。需要调用引擎时执行 `<skill-dir>/scripts/impeccable <verb>`（Windows 用 `<skill-dir>/scripts/impeccable.cmd`）。
+- **能力适配**：先确认当前宿主可用的工具（读/改文件、shell、浏览器/截图、子代理、结构化提问）。
+  - 有 shell：按步骤运行 `<skill-dir>/scripts/impeccable context` 与对应命令；
+  - 无 shell 或启动器失败：按下方 **Launcher unavailable** 降级，直接读 `PRODUCT.md`、`DESIGN.md`、代码与截图，继续完成设计与实现；
+  - 有独立子代理/Task 工具：按 reference 派发内置角色；没有则按 `reference/degraded/*` 或顺序执行，并在交付中说明；
+  - 提问优先用宿主的结构化提问工具，没有则直接在对话里提问；不要调用宿主不存在的工具。
+- **范围与事实**：先读仓库 `AGENTS.md`、`PRODUCT.md`、`DESIGN.md`、业务地图/项目文档与目标实现；只改用户点名的页面或表面，不顺手重做无关页面；不编造文案、数据、素材；仓库约束与本技能冲突时先遵守仓库约束。要求保持现有结构/文案时只做打磨，不整页重做。
+- **交付**：写清改了什么、实际运行过的验证、未运行或失败项与风险；未执行的检查不要写成通过。
+
+## 项目事实与审查产物（推荐实践）
+
+- 产品长期事实写在仓库根 `PRODUCT.md`（带 schema 标记 `<!-- impeccable:product-schema 1 -->`，包含 Platform / Users / Product Purpose / Positioning / Operating Context / Capabilities and Constraints / Brand Commitments / Evidence on Hand / Product Principles）；缺失时先走 `init`，不凭空补全。
+- 视觉系统记录在根 `DESIGN.md` 与 `.impeccable/design.json`；两者与当前代码/token 不一致时只报告，不借设计任务顺手重写。
+- 审计与评审报告落在 `.impeccable/audit/`、`.impeccable/critique/`：文件名 `<UTC时间>__<target-slug>.md`，顶部 frontmatter 记录 `target`、`title`、`timestamp`、`slug`、`total_score`、`max_score`、`p0_count`…`p3_count`；正文依次写健康分表、执行摘要、按 P0–P3 分级的问题（Location / Category / Impact / Recommendation / Suggested command）、正向发现与未验证项。目录内 `.gitignore` 忽略运行时产物（保留 `ignore.md`），报告默认留本地；团队需要留档时再显式提交。
+- 结论只依据实际读到的代码、token、渲染或截图证据；没有运行的 DOM、暗色、真机等检查写进「未验证」。
+
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 
 Core principles:
 - Finish the job. No hedging, no shortcuts: the deliverable is complete, except assets the user must provide.
 - Scale ambition to the surface's mode (see Modes). Persuade and Experience get full commitment: bold, distinct work with a point of view. On Operate and Read, ambition shows as precision and restraint, and patterns the visitor already knows earn their place.
-- Verify by looking at the rendered result at the sizes it ships at (web: `.agents/skills/impeccable/scripts/impeccable shot <page>`), and batch the checks: fix what one look shows before looking again.
+- Verify by looking at the rendered result at the sizes it ships at (web: `<skill-dir>/scripts/impeccable shot <page>`), and batch the checks: fix what one look shows before looking again.
 
 ## Setup
 
-1. Run `<skill-base-dir>/scripts/impeccable context` once per session, where `<skill-base-dir>` is the directory that contains this SKILL.md (the skill folder, not a plugin root two levels above it); keep cwd at the user's project. That base directory resolves every `.agents/skills/impeccable/scripts/impeccable <verb>` command in this skill and its references, and `.agents/skills/impeccable/scripts` is the fallback only when the runtime reports no base directory. On a Windows shell without `sh`, call `.agents/skills/impeccable/scripts/impeccable.cmd` instead. The launcher runs a self-contained binary that ships next to it or is downloaded once on first run; no Node or other runtime is required. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md and DESIGN.md (long ones as a map: read the sections your task needs), the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.
+1. Run `<skill-dir>/scripts/impeccable context` once per session, where `<skill-dir>` is the directory that contains this SKILL.md (see 通用执行协议 above); keep cwd at the user's project. Every `<skill-dir>/scripts/impeccable <verb>` command in this skill and its references uses the same directory. On a Windows shell without `sh`, call `<skill-dir>/scripts/impeccable.cmd` instead; when the host has no shell tool, follow 通用执行协议 to degrade. The launcher runs a self-contained binary that ships next to it or is downloaded once on first run; no Node or other runtime is required. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md and DESIGN.md (long ones as a map: read the sections your task needs), the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.
 2. Load the request's playbook: its Commands-table reference for an explicit/implied sub-command, or [reference/new-work.md](reference/new-work.md) for a new surface, a replacement visual world, or a build from an approved comp. Some playbooks come in parts; read the part this request needs in the same step: [reference/new-work-world.md](reference/new-work-world.md) when a visual world is created or replaced (a redesign, a new look, or no established world), [reference/new-work-comp.md](reference/new-work-comp.md) for a build from an approved comp or on a comp-led build path, and [reference/critique-rubric.md](reference/critique-rubric.md) for a critique whose Assessment A runs in this context (a native platform, or no sub-agent tool); a delegated Assessment A gets the rubric's path in its prompt instead. Inspect target and incumbent visual truth before editing. When the app cannot run, start with committed visual-regression goldens or screenshot fixtures; verify target and freshness against current tokens, CSS, components, or assets, resolve conflicts, and compare theme/variant captures.
 3. After resolving analysis and direction, read [reference/craft-floor.md](reference/craft-floor.md) immediately before any UI edit, including small refinements. It carries the quality floor, the absolute bans, and the reflexes no detector catches. Do not load it for planning-only work.
 
@@ -77,12 +98,12 @@ Routing:
 
 After init writes PRODUCT.md, resume without rerunning `impeccable context`; init loads the native platform reference itself when the platform it recorded is `ios`, `android`, or `adaptive`.
 
-**Pin / Unpin:** `.agents/skills/impeccable/scripts/impeccable pin <pin|unpin> <command>` creates or removes a standalone `$<command>` shortcut. Report the script's result concisely; relay stderr verbatim on error.
+**Pin / Unpin:** `<skill-dir>/scripts/impeccable pin <pin|unpin> <command>` creates or removes a standalone `$<command>` shortcut. Report the script's result concisely; relay stderr verbatim on error.
 
 **Hooks:** `$impeccable hooks <on|off|status|ignore-rule|ignore-file|ignore-value|reset>` manages the design detector hook for this project (auto-runs the detector after UI file edits and surfaces findings). Load [reference/hooks.md](reference/hooks.md) when the user invokes it with any argument.
 
 **Doctor:** `$impeccable doctor` reports and repairs drift between this project's Impeccable artifacts (PRODUCT.md, DESIGN.md and its sidecar, config, surface briefs, the hook) and what this version reads. Load [reference/doctor.md](reference/doctor.md) when the user invokes it, or when they ask what is out of date, stale, or needs refreshing. A `CONTEXT_STALE` directive in Setup's output is the cheap subset of the same report; act on it there per its own instructions rather than running doctor unasked.
 
-**Foundations:** `$impeccable foundations` runs `.agents/skills/impeccable/scripts/impeccable foundations` and walks the user through the product-foundations roadmap (secrets, 404 page, icons, CI and more); `$impeccable foundations <id>` fixes that one item. Load [reference/foundations.md](reference/foundations.md) when the user invokes it.
+**Foundations:** `$impeccable foundations` runs `<skill-dir>/scripts/impeccable foundations` and walks the user through the product-foundations roadmap (secrets, 404 page, icons, CI and more); `$impeccable foundations <id>` fixes that one item. Load [reference/foundations.md](reference/foundations.md) when the user invokes it.
 
 **Never repair drift as a side effect of a design task.** A `CONTEXT_STALE` finding is reported, not acted on, unless the user asks. The one exception is a finding marked `auto`, which the next write to that file performs anyway.
