@@ -640,8 +640,8 @@ importers:
         specifier: 2.1.0
         version: 2.1.0(typedoc-plugin-markdown@4.12.0(typedoc@0.28.20(typescript@5.9.3)))
       typedoc-plugin-frontmatter:
-        specifier: 1.3.1
-        version: 1.3.1(typedoc-plugin-markdown@4.12.0(typedoc@0.28.20(typescript@5.9.3)))
+        specifier: 1.3.3
+        version: 1.3.3(typedoc-plugin-markdown@4.12.0(typedoc@0.28.20(typescript@5.9.3)))(typedoc@0.28.20(typescript@5.9.3))
       typedoc-plugin-markdown:
         specifier: 4.12.0
         version: 4.12.0(typedoc@0.28.20(typescript@5.9.3))
@@ -10893,10 +10893,12 @@ packages:
     peerDependencies:
       typedoc-plugin-markdown: '>=4.3.0'
 
-  typedoc-plugin-frontmatter@1.3.1:
-    resolution: {integrity: sha512-wXKnhpiOuG3lY9GGKiKcXNrhKbPYm/jA5wbzGE/kKdwlSu8++ZbEuKA0K2dvIna3F+5EQrv+3AeObHkS1QP7JA==}
+  typedoc-plugin-frontmatter@1.3.3:
+    resolution: {integrity: sha512-J7MUgoyJ0M6Mk1MLOzsy2U1YIrE64F2VQLHzzphmXmsjc8di572QsFvCoueaT+9JvQ7KkjyKcV6tUzit0szBiw==}
+    engines: {node: '>= 18'}
     peerDependencies:
-      typedoc-plugin-markdown: '>=4.9.0'
+      typedoc: 0.28.x
+      typedoc-plugin-markdown: '>=4.11.0'
 
   typedoc-plugin-markdown@4.12.0:
     resolution: {integrity: sha512-eJDEMAfxCmede22c/Jw7d0FA13ggAQv+KkwQYKYCdqI02cin6Rc9QRwbG/7XvvHWinuFejySnZVUWDtvGk3Vbg==}
@@ -23690,7 +23692,7 @@ snapshots:
 
   ts-declaration-location@1.0.7(typescript@5.9.3):
     dependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       typescript: 5.9.3
     optional: true
 
@@ -23857,8 +23859,9 @@ snapshots:
     dependencies:
       typedoc-plugin-markdown: 4.12.0(typedoc@0.28.20(typescript@5.9.3))
 
-  typedoc-plugin-frontmatter@1.3.1(typedoc-plugin-markdown@4.12.0(typedoc@0.28.20(typescript@5.9.3))):
+  typedoc-plugin-frontmatter@1.3.3(typedoc-plugin-markdown@4.12.0(typedoc@0.28.20(typescript@5.9.3)))(typedoc@0.28.20(typescript@5.9.3)):
     dependencies:
+      typedoc: 0.28.20(typescript@5.9.3)
       typedoc-plugin-markdown: 4.12.0(typedoc@0.28.20(typescript@5.9.3))
       yaml: 2.9.0
 
@@ -24448,13 +24451,13 @@ snapshots:
 
   vue-sfc-transformer@0.1.14(vue@3.5.40(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.40(typescript@5.9.2)
     optional: true
 
   vue-sfc-transformer@0.1.14(vue@3.5.48(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.48(typescript@5.9.2)
     optional: true
 
