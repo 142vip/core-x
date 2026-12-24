@@ -133,6 +133,9 @@ importers:
 
   apps/vuepress-demo:
     devDependencies:
+      '@142vip/cdn':
+        specifier: 0.0.1-alpha.3
+        version: 0.0.1-alpha.3
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../../packages/open-source

@@ -1,3 +1,4 @@
+import { getProductionCdnUrl } from '@142vip/cdn'
 import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
 import { vipDocSite, VipPackageJSON } from '@142vip/utils'
 import {
@@ -11,36 +12,48 @@ import {
 
 const pkg = VipPackageJSON.getPackageJSON<{ description: string }>()
 
+/** 品牌与开源项目 Logo（生产 CDN，参考 142vip-oauth vip-main） */
+const VIP_LOGO_URL = getProductionCdnUrl('media/svg/x-logo.svg')
+const VIP_FAVICON_URL = getProductionCdnUrl('media/icons/x-favicon.ico')
+const LOGO_408_URL = getProductionCdnUrl('408/logo-408.png')
+const LOGO_JS_COLLECTION_URL = getProductionCdnUrl('jsc/logo-jsc.png')
+
 /**
  * 导航栏
  */
 export const navbarConfig = defineVipNavbarConfig([
-  { text: '🔥 首页', link: '/' },
+  { text: '首页', icon: 'ri:home-5-line', link: '/' },
   {
-    text: '💻 示例文档',
+    text: '示例文档',
+    icon: 'ri:file-list-line',
     children: [
-      { text: '👩🏻‍💻 示例文档-1', link: '/example/test-1.md' },
-      { text: '👨🏻‍💻 示例文档-2', link: '/example/test-2.md' },
-      { text: '👨🏻 示例文档-3', link: '/example/test-3.md' },
+      { text: '示例文档-1', icon: 'ri:file-text-line', link: '/example/test-1.md' },
+      { text: '示例文档-2', icon: 'ri:file-list-2-line', link: '/example/test-2.md' },
+      { text: '示例文档-3', icon: 'ri:file-list-3-line', link: '/example/test-3.md' },
     ],
   },
   {
-    text: '👉 了解更多',
+    text: '了解更多',
+    icon: 'ri:more-line',
     children: [
-      { text: '📄 更新日志', link: '/changelog' },
+      { text: '更新日志', icon: 'ri:history-line', link: '/changelog' },
       {
         text: '开源博客',
+        icon: 'ri:open-source-line',
         children: [
           {
-            text: '🤡 Core-X',
+            text: 'Core-X',
+            icon: VIP_LOGO_URL,
             link: OPEN_SOURCE_ADDRESS.SITE_DEPLOY_CORE_X_GITHUB,
           },
           {
-            text: '📙 408CSFamily',
+            text: '408CSFamily',
+            icon: LOGO_408_URL,
             link: OPEN_SOURCE_ADDRESS.SITE_DEPLOY_408CS_FAMILY_GITHUB,
           },
           {
-            text: '📘 JavaScriptCollection',
+            text: 'JavaScriptCollection',
+            icon: LOGO_JS_COLLECTION_URL,
             link: OPEN_SOURCE_ADDRESS.SITE_DEPLOY_JavaScriptCollection_GITHUB,
           },
         ],
@@ -105,10 +118,10 @@ export default defineVipVuepressConfig({
     // theme-hope 默认 chunk 告警阈值较低，大文档站需通过插件 extendsBundlerOptions 合并
     createVipViteBuildPlugin(),
   ],
-  // 默认会给 favicon；需要时可自行传 head
-  // head: [
-  //   ['link', { rel: 'icon', href: 'favicon.ico' }],
-  // ],
+  // 默认会给 favicon；站点使用品牌 CDN 图标时显式声明 head
+  head: [
+    ['link', { rel: 'icon', href: VIP_FAVICON_URL }],
+  ],
   source: '',
   markdown: {
     importCode: {
@@ -123,6 +136,9 @@ export default defineVipVuepressConfig({
   },
   // 主题配置
   theme: getVipHopeTheme({
+    // 站点 Logo 与 favicon
+    logo: VIP_LOGO_URL,
+    favicon: VIP_FAVICON_URL,
     // 导航栏
     navbar: navbarConfig,
     // 侧边栏
