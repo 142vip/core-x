@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.27 (2026-12-24)
+
+### 🐛 Bug Fixes
+
+- 修复深色模式切换时滚动条跳色与导航栏品牌区闪动 &nbsp;-&nbsp; by **chufan** [<samp>(2b0a8)</samp>](https://github.com/142vip/core-x/commit/2b0a85f0)
+
+### 📖 Documentation
+
+- 同步主题切换滚动条与导航栏修复说明 &nbsp;-&nbsp; by **chufan** [<samp>(972d6)</samp>](https://github.com/142vip/core-x/commit/972d63a6)
+
+**Release New Version v0.0.1-alpha.27 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.26 (2026-12-24)
 
 ### ✨ Features
