@@ -33,6 +33,7 @@ export interface DefineVipVuepressConfigOptions {
  * - 无 `head` 时补 favicon
  * - `shouldPrefetch: false`
  * - 注入 {@link createVipColorModeTransitionPlugin}，修复深色模式切换闪屏
+ * - `markdown.assets.aliasSupport` → `@-prefix`（未显式配置时），避免相对图片路径被当作别名解析失败
  *
  * 可选第二参数 `appBuildLog`：注入 `buildTime` meta + 客户端 `setupVipAppBuildLog`
  *（客户端从 `@142vip/vue/utils` 导入，避免 SSR 拉主入口 constants 中的 `.jpg`）。
@@ -90,6 +91,19 @@ export function defineVipVuepressConfig(
 
   if (config.shouldPrefetch == null) {
     config.shouldPrefetch = false
+  }
+
+  // VuePress 2.0.0-rc.33 起 markdown.assets.aliasSupport 默认为 true，`images/a.png` 这类相对路径会被当成别名，
+  // 构建时按裸模块解析失败；默认按相对路径处理，同时保留 `@` 前缀别名写法
+  const markdown = config.markdown ?? {}
+  if (markdown.assets !== false) {
+    config.markdown = {
+      ...markdown,
+      assets: {
+        aliasSupport: '@-prefix',
+        ...markdown.assets,
+      },
+    }
   }
 
   return config
