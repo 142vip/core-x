@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.26 (2026-12-24)
+
+### ✨ Features
+
+- 合并主题默认 markdown 与 plugins 并修正默认 logo &nbsp;-&nbsp; by **chufan** [<samp>(a4d74)</samp>](https://github.com/142vip/core-x/commit/a4d745ce)
+
+### 🐛 Bug Fixes
+
+- 修复深色模式切换时页面闪屏 &nbsp;-&nbsp; by **chufan** [<samp>(a5b89)</samp>](https://github.com/142vip/core-x/commit/a5b894b6)
+
+### 📖 Documentation
+
+- 同步闪屏修复、依赖基线升级与主题默认配置说明 &nbsp;-&nbsp; by **chufan** [<samp>(ce615)</samp>](https://github.com/142vip/core-x/commit/ce615ccf)
+
+### 📦 Build
+
+- 升级 VuePress 依赖并适配 SSR 外置策略 &nbsp;-&nbsp; by **chufan** [<samp>(fd424)</samp>](https://github.com/142vip/core-x/commit/fd42410b)
+
+**Release New Version v0.0.1-alpha.26 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.25 (2026-09-22)
 
 ### ✨ Features
