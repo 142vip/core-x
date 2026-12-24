@@ -10,17 +10,15 @@ const COLOR_MODE_STYLE_ID = 'vip-vuepress-color-mode-transition'
 const COLOR_MODE_TRANSITION_DURATION = '400ms'
 
 /**
- * 主题切换期间同步滚动条颜色与顶部导航栏过渡的样式。
+ * 主题切换期间同步滚动条颜色的样式。
  *
- * 1. 滚动条：浏览器根元素快照不包含原生滚动条，主题切换时 `data-theme` 立即变化，
- *    滚动条会瞬间跳色，而页面主体仍在 400ms 圆形扩散动画中，有垂直滚动条的页面
- *    右侧会出现一条明显闪动的滚动条。这里用接近 Chrome 原生 `thin` 滚动条的半透明
- *    配色，并在 `:active-view-transition` 期间对 `scrollbar-color` 启用与扩散动画
- *    同长的过渡；无 View Transition 时仅保持相近的原生观感。
- * 2. 顶部导航栏：圆形扩散边界扫过左侧 logo 与 title 的横向宽度只需 1~2 帧，
- *    品牌区会被瞬间切开发亮/发暗的闪变。将 `.vp-navbar` 命名为独立的 View
- *    Transition 快照组，让整条导航栏（含 logo 与 title）以与扩散动画相同的 400ms
- *    线性时长淡入淡出，不再被圆形边界切割。
+ * 浏览器根元素快照不包含原生滚动条，主题切换时 `data-theme` 立即变化，滚动条会瞬间跳色，
+ * 而页面主体仍在 400ms 圆形扩散动画中，有垂直滚动条的页面右侧会出现一条明显闪动的滚动条。
+ * 这里使用接近 Chrome 原生 `thin` 滚动条的半透明配色，并在 `:active-view-transition` 期间
+ * 对 `scrollbar-color` 启用与扩散动画同长的过渡；无 View Transition 时仅保持相近的原生观感。
+ *
+ * 顶部导航栏不单独声明 `view-transition-name`，让它留在根快照内，与页面主体共用同一次
+ * 圆形扩散，避免导航栏先淡入淡出、主体后扩散的割裂感。
  */
 const COLOR_MODE_TRANSITION_STYLES = `
 :root {
@@ -41,22 +39,6 @@ html * {
 
 html:active-view-transition {
   transition: scrollbar-color ${COLOR_MODE_TRANSITION_DURATION} linear;
-}
-
-/* 顶部导航栏独立成组：避免圆形边界快速扫过左侧 logo 与 title 造成闪动 */
-.vp-navbar {
-  view-transition-name: vip-vuepress-navbar;
-}
-
-/* 导航栏快照组默认 z-index 为 auto，显式抬高到根快照组之上 */
-::view-transition-group(vip-vuepress-navbar) {
-  z-index: 180;
-}
-
-::view-transition-old(vip-vuepress-navbar),
-::view-transition-new(vip-vuepress-navbar) {
-  animation-duration: ${COLOR_MODE_TRANSITION_DURATION};
-  animation-timing-function: linear;
 }
 `
 
@@ -85,9 +67,8 @@ function injectColorModeStyles(): void {
  *    终态保持到视图切换结束，不影响其他动画行为。
  * 2. 滚动条闪动：根元素快照不包含原生滚动条，主题切换瞬间滚动条会立即跳色。
  *    注入样式让 `scrollbar-color` 在 View Transition 激活期间与圆形扩散同步过渡。
- * 3. 导航栏品牌区闪动：圆形扩散边界扫过左侧 logo 与 title 只在 1~2 帧内完成，
- *    品牌区会闪一下。注入样式将 `.vp-navbar` 独立成 View Transition 快照组，
- *    与扩散动画同步淡入淡出。
+ * 3. 导航栏同步：不单独拆分 `.vp-navbar` 快照组，让导航栏与页面主体一起参与根快照的
+ *    圆形扩散，保持整页过渡动效一致。
  */
 function patchColorModeTransition(): void {
   if (typeof Element === 'undefined' || typeof document === 'undefined') {
