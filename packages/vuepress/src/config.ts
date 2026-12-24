@@ -5,6 +5,7 @@ import { navbar, sidebar } from 'vuepress-theme-hope'
 import {
   createVipAppBuildLogPlugin,
   createVipColorModeTransitionPlugin,
+  createVipSearchStylePlugin,
   getVuepressDefaultViteBundler,
 } from './plugins'
 
@@ -33,6 +34,7 @@ export interface DefineVipVuepressConfigOptions {
  * - 无 `head` 时补 favicon
  * - `shouldPrefetch: false`
  * - 注入 {@link createVipColorModeTransitionPlugin}，修复深色模式切换闪屏
+ * - 注入 {@link createVipSearchStylePlugin}，修复搜索框聚焦时双层边框
  * - `markdown.assets.aliasSupport` → `@-prefix`（未显式配置时），避免相对图片路径被当作别名解析失败
  *
  * 可选第二参数 `appBuildLog`：注入 `buildTime` meta + 客户端 `setupVipAppBuildLog`
@@ -79,6 +81,8 @@ export function defineVipVuepressConfig(
     ...(config.plugins ?? []),
     // 默认注入：修复 theme-hope 深色模式切换时旧快照闪现一帧的问题
     createVipColorModeTransitionPlugin(),
+    // 默认注入：去掉搜索框聚焦时 theme-hope 叠加的外描边
+    createVipSearchStylePlugin(),
     ...(appBuild != null ? [createVipAppBuildLogPlugin()] : []),
   ]
 

@@ -5,6 +5,7 @@ export default defineBuildConfig({
     'src/index',
     'src/client',
     'src/client-color-mode',
+    'src/client-search',
   ],
   declaration: true,
   clean: true,

@@ -1,4 +1,25 @@
+import type { PluginObject } from '@vuepress/core'
 import type { SlimSearchLocaleData } from '@vuepress/plugin-slimsearch'
+import { fileURLToPath } from 'node:url'
+
+/**
+ * 客户端配置产物绝对路径。
+ *
+ * 本文件会被 unbuild 打入 `dist/index.mjs`，运行时 `import.meta.url` 指向 `dist/index.mjs`，
+ * 因此 `./client-search.mjs` 即同一 `dist` 目录下的客户端入口产物。
+ */
+const VIP_SEARCH_CLIENT = fileURLToPath(new URL('./client-search.mjs', import.meta.url))
+
+/**
+ * 注册搜索框样式修复的客户端配置。
+ * 由 `defineVipVuepressConfig` 默认追加，无需使用方手动配置。
+ */
+export function createVipSearchStylePlugin(): PluginObject {
+  return {
+    name: '@142vip/vuepress/search-style',
+    clientConfigFile: VIP_SEARCH_CLIENT,
+  }
+}
 
 /**
  * 搜索框支持中文
