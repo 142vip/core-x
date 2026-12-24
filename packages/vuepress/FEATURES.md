@@ -24,7 +24,7 @@ defineVipVuepressConfig(config, options?): VipVuepressUserConfig
 - `locales`：未传 → `{ '/': { lang: 'zh-CN' } }`；已传则保留用户配置，仅当存在 `'/'` 且缺 `lang` 时补全（不新增路径、不覆盖字段）
 - `lang` 缺失时 → `'zh-CN'`
 - `bundler` 缺失时 → `getVuepressDefaultViteBundler({ appBuild })`
-- `plugins` 末尾默认追加 `createVipColorModeTransitionPlugin()`（闪屏修复）；启用 `appBuildLog` 时再追加 `createVipAppBuildLogPlugin()`
+- `plugins` 末尾默认追加 `createVipColorModeTransitionPlugin()`（闪屏修复）与 `createVipSearchStylePlugin()`（搜索框聚焦描边修复）；启用 `appBuildLog` 时再追加 `createVipAppBuildLogPlugin()`
 - `head` 缺失时 → favicon link；若启用 `appBuildLog` 另追加 `buildTime` meta
 - `shouldPrefetch` 缺失时 → `false`
 - `markdown.assets` 不为 `false` 且未显式配置 `aliasSupport` 时 → `'@-prefix'`（`images/a.png` 等按相对路径解析，`@` 开头仍按别名解析，默认保留用户其余 `markdown` / `assets` 配置）
@@ -56,7 +56,9 @@ options.appBuildLog?: { version: string; buildTime?: string }
   - theme-hope 的深色模式切换使用 View Transitions API，其 `animate()` 未设 `fill`，动画结束到伪元素树销毁之间旧主题快照会完整闪现一帧（浅色→深色表现为整页闪一下）
   - 客户端补丁（`src/client-color-mode.ts`）仅对带 `pseudoElement` 的动画补 `fill: 'both'`，并带标记防止热更新重复包装
   - 页面存在垂直滚动条时，根元素快照不包含原生滚动条，`data-theme` 切换瞬间滚动条会跳色；补丁在支持 View Transitions 时注入样式，在 `html:active-view-transition` 期间对根元素 `scrollbar-color` 做 400ms 线性过渡（与圆形扩散同步），并将后代重置为 `auto` 以避免影响嵌套滚动容器
-  - 圆形扩散边界扫过顶部导航栏左侧 logo 与 title 只需 1~2 帧，品牌区会闪一下；补丁将 `.vp-navbar` 声明为独立 View Transition 快照组（`view-transition-name: vip-vuepress-navbar`），并以 400ms 线性时长与扩散动画同步淡入淡出
+  - 不拆分 `.vp-navbar` 独立快照组，导航栏与页面主体一起参与根快照的圆形扩散，保持整页切换动效一致
+- `createVipSearchStylePlugin()` → `plugin-slim-search.ts`；`clientConfigFile` 指向 `dist/client-search.mjs`
+  - `@vuepress/search-helper` 的 `.vp-search-input` 已有 2px 强调色边框，theme-hope 全局 `:focus-visible` 又叠加 2px 外描边，输入时呈现双层边框；客户端注入样式仅对输入框取消 `outline`，保留组件自身边框
 - `getVuepressDefaultViteBundler({ appBuild? })` → `plugin-vite-bundler.ts`；`ssr.noExternal` 含 `VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES`
 - `VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES`：`(string | RegExp)[]`，覆盖 `@142vip/vue`、`@142vip/cdn`、`/^@vuepress\//`、`/^vuepress(?:-|$)/`、`vue-router`、`@vue/devtools-api`、`@vue/devtools-kit`
   - 原因：VuePress 生态辅助包常含 CSS / `@internal/*` 虚拟模块；`@vuepress/client` 依赖的 `vue-router`（5.x）与 devtools（8.x）若被 Node 外置，会从产物目录解析到工作区被 hoist 的旧版本导致启动报错
