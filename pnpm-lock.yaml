@@ -588,8 +588,8 @@ importers:
         specifier: 4.0.9
         version: 4.0.9
       '@types/lodash':
-        specifier: 4.17.15
-        version: 4.17.15
+        specifier: 4.17.28
+        version: 4.17.28
       '@types/qs':
         specifier: 6.9.18
         version: 6.9.18
@@ -4032,11 +4032,11 @@ packages:
   '@types/lodash-es@4.17.12':
     resolution: {integrity: sha512-0NgftHUcV4v34VhXm8QBSftKVXtbkBG3ViCjs6+eJ5a6y6Mi/jiFGPc1sC7QK+9BFhWrURE3EOggmWaSxL9OzQ==}
 
-  '@types/lodash@4.17.15':
-    resolution: {integrity: sha512-w/P33JFeySuhN6JLkysYUK2gEmy9kHHFN7E8ro0tkfmlDOgxBDzWEZ/J8cWA+fHqFevpswDTFZnDx+R9lbL6xw==}
-
   '@types/lodash@4.17.24':
     resolution: {integrity: sha512-gIW7lQLZbue7lRSWEFql49QJJWThrTFFeIMJdp3eH4tKoxm1OvEPg02rm4wCCSHS0cL3/Fizimb35b7k8atwsQ==}
+
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/markdown-it@14.1.2':
     resolution: {integrity: sha512-promo4eFwuiW+TfGxhi+0x3czqTYJkG8qB17ZUJiVF10Xm7NLVRSLUsfRTU/6h1e24VvRnXCx+hG7li58lkzog==}
@@ -15141,11 +15141,11 @@ snapshots:
 
   '@types/lodash-es@4.17.12':
     dependencies:
-      '@types/lodash': 4.17.15
-
-  '@types/lodash@4.17.15': {}
+      '@types/lodash': 4.17.28
 
   '@types/lodash@4.17.24': {}
+
+  '@types/lodash@4.17.28': {}
 
   '@types/markdown-it@14.1.2':
     dependencies:
@@ -23690,7 +23690,7 @@ snapshots:
 
   ts-declaration-location@1.0.7(typescript@5.9.3):
     dependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       typescript: 5.9.3
     optional: true
 
@@ -24448,13 +24448,13 @@ snapshots:
 
   vue-sfc-transformer@0.1.14(vue@3.5.40(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.40(typescript@5.9.2)
     optional: true
 
   vue-sfc-transformer@0.1.14(vue@3.5.48(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.48(typescript@5.9.2)
     optional: true
 
