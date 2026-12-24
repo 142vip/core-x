@@ -19,7 +19,7 @@ pnpm add -D @142vip/vuepress
 ## 功能
 
 - `defineVipVuepressConfig`：默认 `locales['/'].lang` / `lang` 为 `zh-CN`，补全 `bundler`、favicon、`shouldPrefetch`
-- 默认注入 `createVipColorModeTransitionPlugin`：修复 theme-hope 深色模式切换时旧主题快照闪现一帧（闪屏）的问题，无需使用方手动配置
+- 默认注入 `createVipColorModeTransitionPlugin`：修复 theme-hope 深色模式切换时旧主题快照闪现一帧（闪屏）、有垂直滚动条时滚动条跳色、以及顶部导航栏左侧 logo 与 title 被圆形扩散边界切割闪动的问题，无需使用方手动配置
 - 可选 `appBuildLog`：构建时间 meta + 控制台版本日志（`@142vip/vue/utils`）
 - `getVipHopeTheme`：基于 theme-hope 的默认插件与 Markdown 能力；未写时默认 `author` / `docsDir` / `docsBranch` / `contributors`；`markdown` / `plugins` 与用户配置浅合并，不丢默认能力
 - `defineVipNavbarConfig` / `defineVipSidebarConfig`：导航与侧栏
