@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "vuepress dev docs --clean-cache",
-    "build": "vuepress build docs"
+    "build": "vuepress build docs --temp docs/.vuepress/.temp/build --cache docs/.vuepress/.cache/build"
   },
   "devDependencies": {
     "@142vip/open-source": "workspace:*",
