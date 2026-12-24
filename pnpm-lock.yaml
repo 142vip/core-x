@@ -606,8 +606,8 @@ importers:
         specifier: workspace:*
         version: link:../open-source
       '@142vip/vue':
-        specifier: 0.1.6-alpha.32
-        version: 0.1.6-alpha.32(@element-plus/icons-vue@2.3.2(vue@3.5.40(typescript@5.9.3)))(element-plus@2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(pinia@3.0.4(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3))
+        specifier: 0.1.6-alpha.38
+        version: 0.1.6-alpha.38(@142vip/axios@0.0.1-alpha.13)(@element-plus/icons-vue@2.3.2(vue@3.5.40(typescript@5.9.3)))(element-plus@2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(pinia@3.0.4(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3))
       '@element-plus/icons-vue':
         specifier: 2.3.2
         version: 2.3.2(vue@3.5.40(typescript@5.9.3))
@@ -622,7 +622,7 @@ importers:
         version: 11.16.0
       vitepress:
         specifier: 1.6.4
-        version: 1.6.4(@algolia/client-search@5.15.0)(@types/node@26.6.3)(async-validator@4.2.5)(axios@1.17.0)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.6)(qrcode@1.5.4)(sass-embedded@1.109.0)(sass@1.102.0)(search-insights@2.17.2)(terser@5.44.0)(typescript@5.9.3)
+        version: 1.6.4(@algolia/client-search@5.15.0)(@types/node@26.6.3)(async-validator@4.2.5)(axios@1.20.0)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.6)(qrcode@1.5.4)(sass-embedded@1.109.0)(sass@1.102.0)(search-insights@2.17.2)(terser@5.44.0)(typescript@5.9.3)
       vue:
         specifier: 3.5.40
         version: 3.5.40(typescript@5.9.3)
@@ -713,14 +713,6 @@ packages:
 
   '@142vip/open-source@0.0.1-alpha.4':
     resolution: {integrity: sha512-8SS1ftuyi/07Sv6TXU9PDQMwjL+G12u+iF7IGpByUIjg1i+5YW1j5XIowQxkw5WwLtwHvvk+1A76neaLRN6heQ==}
-
-  '@142vip/vue@0.1.6-alpha.32':
-    resolution: {integrity: sha512-yyiYZpq87SpW0gl4rzHITDfwPk4TOHXjTe9YqjF07WkOeiaL/yg050wIORbMlbgdvyDOPsgL6Gk5MN3twYYEEA==}
-    peerDependencies:
-      '@element-plus/icons-vue': 2.3.2
-      element-plus: 2.13.6
-      pinia: 3.0.4
-      vue: 3.5.31
 
   '@142vip/vue@0.1.6-alpha.35':
     resolution: {integrity: sha512-KCi3ixxa/mvIKNJ5HnNiWSDeC+p4u6u01aSLhuaaQTN8mgHs/v08ZRhmlyY8JwIRD2mEKu8CnB5yUIYYz2KODQ==}
@@ -9677,10 +9669,6 @@ packages:
     resolution: {integrity: sha512-YWWTjgABSKcvs/nWBi9PycY/JiPJqOD4JA6o9Sej2AtvSGarXxKC3OQSk4pAarbdQlKAh5D4FCQkJNkW+GAn3w==}
     engines: {node: '>=0.6'}
 
-  qs@6.15.0:
-    resolution: {integrity: sha512-mAZTtNCeetKMH+pSjrb76NAM8V9a05I9aBZOHztWy/UqcJdQYNsf59vrRKWnojAT9Y+GbIvoTBC++CPHqpDBhQ==}
-    engines: {node: '>=0.6'}
-
   qs@6.15.3:
     resolution: {integrity: sha512-O9gl3zCl5h5blw1KGUzQKhA5oUXSl8rwUIM5o0S3nCXMliSvy5Dzx7/DJcI+SwgICv+IneSZwhBh1oSyEHA71A==}
     engines: {node: '>=0.6'}
@@ -11883,24 +11871,6 @@ snapshots:
 
   '@142vip/open-source@0.0.1-alpha.4': {}
 
-  '@142vip/vue@0.1.6-alpha.32(@element-plus/icons-vue@2.3.2(vue@3.5.40(typescript@5.9.3)))(element-plus@2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(pinia@3.0.4(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3))':
-    dependencies:
-      '@142vip/cdn': 0.0.1-alpha.3
-      '@142vip/open-source': 0.0.1-alpha.4
-      '@element-plus/icons-vue': 2.3.2(vue@3.5.40(typescript@5.9.3))
-      axios: 1.17.0
-      axios-retry: 4.5.0(axios@1.17.0)
-      copy-to-clipboard: 4.0.2
-      defu: 6.1.7
-      element-plus: 2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
-      localforage: 1.10.0
-      pinia: 3.0.4(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
-      qs: 6.15.0
-      vue: 3.5.40(typescript@5.9.3)
-    transitivePeerDependencies:
-      - debug
-      - supports-color
-
   '@142vip/vue@0.1.6-alpha.35(@element-plus/icons-vue@2.3.2(vue@3.5.40(typescript@5.9.2)))(element-plus@2.13.7(typescript@5.9.2)(vue@3.5.40(typescript@5.9.2)))(pinia@3.0.4(typescript@5.9.2)(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))':
     dependencies:
       '@142vip/cdn': 0.0.1-alpha.3
@@ -11917,6 +11887,19 @@ snapshots:
     transitivePeerDependencies:
       - debug
       - supports-color
+
+  '@142vip/vue@0.1.6-alpha.38(@142vip/axios@0.0.1-alpha.13)(@element-plus/icons-vue@2.3.2(vue@3.5.40(typescript@5.9.3)))(element-plus@2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(pinia@3.0.4(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3))':
+    dependencies:
+      '@142vip/axios': 0.0.1-alpha.13
+      '@142vip/cdn': 0.0.1-alpha.3
+      '@142vip/open-source': 0.0.1-alpha.4
+      '@element-plus/icons-vue': 2.3.2(vue@3.5.40(typescript@5.9.3))
+      copy-to-clipboard: 4.0.2
+      defu: 6.1.7
+      element-plus: 2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
+      localforage: 1.10.0
+      pinia: 3.0.4(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
+      vue: 3.5.40(typescript@5.9.3)
 
   '@142vip/vue@0.1.6-alpha.38(@142vip/axios@0.0.1-alpha.13)(@element-plus/icons-vue@2.3.2(vue@3.5.48(typescript@5.9.2)))(element-plus@2.13.7(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))':
     dependencies:
@@ -16410,14 +16393,14 @@ snapshots:
       '@vueuse/shared': 15.1.0(vue@3.5.48(typescript@5.9.2))
       vue: 3.5.48(typescript@5.9.2)
 
-  '@vueuse/integrations@12.5.0(async-validator@4.2.5)(axios@1.17.0)(change-case@5.4.4)(focus-trap@7.6.4)(qrcode@1.5.4)(typescript@5.9.3)':
+  '@vueuse/integrations@12.5.0(async-validator@4.2.5)(axios@1.20.0)(change-case@5.4.4)(focus-trap@7.6.4)(qrcode@1.5.4)(typescript@5.9.3)':
     dependencies:
       '@vueuse/core': 12.5.0(typescript@5.9.3)
       '@vueuse/shared': 12.5.0(typescript@5.9.3)
       vue: 3.5.48(typescript@5.9.3)
     optionalDependencies:
       async-validator: 4.2.5
-      axios: 1.17.0
+      axios: 1.20.0
       change-case: 5.4.4
       focus-trap: 7.6.4
       qrcode: 1.5.4
@@ -22503,10 +22486,6 @@ snapshots:
     dependencies:
       side-channel: 1.1.0
 
-  qs@6.15.0:
-    dependencies:
-      side-channel: 1.1.1
-
   qs@6.15.3:
     dependencies:
       es-define-property: 1.0.1
@@ -23690,7 +23669,7 @@ snapshots:
 
   ts-declaration-location@1.0.7(typescript@5.9.3):
     dependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       typescript: 5.9.3
     optional: true
 
@@ -24345,7 +24324,7 @@ snapshots:
       tsx: 4.23.15
       yaml: 2.9.0
 
-  vitepress@1.6.4(@algolia/client-search@5.15.0)(@types/node@26.6.3)(async-validator@4.2.5)(axios@1.17.0)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.6)(qrcode@1.5.4)(sass-embedded@1.109.0)(sass@1.102.0)(search-insights@2.17.2)(terser@5.44.0)(typescript@5.9.3):
+  vitepress@1.6.4(@algolia/client-search@5.15.0)(@types/node@26.6.3)(async-validator@4.2.5)(axios@1.20.0)(change-case@5.4.4)(lightningcss@1.33.0)(postcss@8.5.6)(qrcode@1.5.4)(sass-embedded@1.109.0)(sass@1.102.0)(search-insights@2.17.2)(terser@5.44.0)(typescript@5.9.3):
     dependencies:
       '@docsearch/css': 3.8.2
       '@docsearch/js': 3.8.2(@algolia/client-search@5.15.0)(search-insights@2.17.2)
@@ -24358,7 +24337,7 @@ snapshots:
       '@vue/devtools-api': 7.7.6
       '@vue/shared': 3.5.18
       '@vueuse/core': 12.5.0(typescript@5.9.3)
-      '@vueuse/integrations': 12.5.0(async-validator@4.2.5)(axios@1.17.0)(change-case@5.4.4)(focus-trap@7.6.4)(qrcode@1.5.4)(typescript@5.9.3)
+      '@vueuse/integrations': 12.5.0(async-validator@4.2.5)(axios@1.20.0)(change-case@5.4.4)(focus-trap@7.6.4)(qrcode@1.5.4)(typescript@5.9.3)
       focus-trap: 7.6.4
       mark.js: 8.11.1
       minisearch: 7.1.1
@@ -24448,13 +24427,13 @@ snapshots:
 
   vue-sfc-transformer@0.1.14(vue@3.5.40(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.40(typescript@5.9.2)
     optional: true
 
   vue-sfc-transformer@0.1.14(vue@3.5.48(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.48(typescript@5.9.2)
     optional: true
 
