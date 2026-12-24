@@ -128,3 +128,18 @@
 .DocSearch {
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
+
+/**
+ * Component: Nav Logo
+ * 导航文字通过 v-html 渲染，内嵌的开源项目 CDN Logo 与文字基线对齐
+ * -------------------------------------------------------------------------- */
+
+.vip-nav-logo {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  border-radius: 4px;
+  object-fit: contain;
+}

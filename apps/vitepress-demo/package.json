@@ -18,6 +18,7 @@
     "homePage": "https://142vip.cn"
   },
   "devDependencies": {
+    "@142vip/cdn": "0.0.1-alpha.3",
     "@142vip/open-source": "workspace:*",
     "@142vip/utils": "workspace:*",
     "@142vip/vitepress": "workspace:*"

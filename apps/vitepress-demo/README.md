@@ -32,9 +32,10 @@ cd apps/vitepress-demo && pnpm build
 | 能力 | 用法 |
 |------|------|
 | 站点配置 | `defineVipVitepressConfig(config, { mermaid: true })` |
+| 品牌图标 | `@142vip/cdn` 生产 CDN Logo 与 favicon |
 | 主题 | `defineVipExtendsTheme()` |
 | 图渲染 | ` ```mermaid `，可选 `theme=forest` 等 |
-| 依赖 | 只依赖 `@142vip/vitepress`，peer 由包内锁定 |
+| 依赖 | 运行时仅依赖 `@142vip/vitepress`，peer 由包内锁定 |
 
 ## 证书
 
