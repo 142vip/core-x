@@ -629,7 +629,7 @@ importers:
     devDependencies:
       mkdist:
         specifier: 2.4.1
-        version: 2.4.1(sass@1.102.0)(typescript@5.9.3)(vue-sfc-transformer@0.2.5(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3))
+        version: 2.4.1(sass@1.102.0)(typescript@5.9.3)(vue-sfc-transformer@0.3.7(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3))
       sass:
         specifier: 1.102.0
         version: 1.102.0
@@ -655,8 +655,8 @@ importers:
         specifier: 0.11.2
         version: 0.11.2(magic-string@1.5.3)(rolldown@1.6.0)
       vue-sfc-transformer:
-        specifier: 0.2.5
-        version: 0.2.5(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
+        specifier: 0.3.7
+        version: 0.3.7(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
 
   packages/vuepress:
     dependencies:
@@ -1094,11 +1094,6 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  '@babel/parser@7.29.7':
-    resolution: {integrity: sha512-hnORnjP/1P/zFEndoeX+n+t1RwWRJiJpM/jO7FW32Kn9r5+sJB2JWOdYo4L6k78j15eCwY3Gm/7364B1EMwtNg==}
-    engines: {node: '>=6.0.0'}
-    hasBin: true
-
   '@babel/parser@7.29.9':
     resolution: {integrity: sha512-CjXrNHTnvqBVqHgdBysY3vk2T8tpJHb5/RMeHJBTyVa9xgugCB0CJTx/3oO8RV2QRQP391RWpB7D6hLjm8V9uA==}
     engines: {node: '>=6.0.0'}
@@ -1210,10 +1205,6 @@ packages:
 
   '@babel/types@7.29.20':
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
-    engines: {node: '>=6.9.0'}
-
-  '@babel/types@7.29.7':
-    resolution: {integrity: sha512-4zBIxpPzowiZpusoFkyGVwakdRJUyuH5PxQ/PrqghfdFWWasvnCdPfQXHrenDai+gyLARulZjZowCOj6fjT4pA==}
     engines: {node: '>=6.9.0'}
 
   '@babel/types@7.29.8':
@@ -11467,8 +11458,8 @@ packages:
       esbuild: '*'
       vue: ^3.5.13
 
-  vue-sfc-transformer@0.2.5:
-    resolution: {integrity: sha512-e+yWjXmWH/088bFrgpvVZ4x/4TkgRKM3L9yreSVlzphEy03auX7zgycyHFLEyCizMDmUh+Q2aXYRb3tjETtCyQ==}
+  vue-sfc-transformer@0.3.7:
+    resolution: {integrity: sha512-89a8CagmZZilyXqIaXLE+NhjZgoSdqF7xzzUJa9rDE2uIO6gaBoLLCGgGRF4yBBY6ovH6Xty5PzkxrUyE21+4Q==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@volar/typescript': ^2.4.0
@@ -11476,12 +11467,14 @@ packages:
       '@vue/language-core': ^3.0.0
       esbuild: '*'
       rolldown: '>=1.0.0-beta.0'
-      typescript: '>=5.0.0'
+      typescript: '>=5.0.0 <7.0.0-0'
       vue: ^3.5.13
     peerDependenciesMeta:
       '@volar/typescript':
         optional: true
       '@vue/language-core':
+        optional: true
+      esbuild:
         optional: true
       rolldown:
         optional: true
@@ -12443,10 +12436,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.20
 
-  '@babel/parser@7.29.7':
-    dependencies:
-      '@babel/types': 7.29.7
-
   '@babel/parser@7.29.9':
     dependencies:
       '@babel/types': 7.29.8
@@ -12562,11 +12551,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
-
-  '@babel/types@7.29.7':
-    dependencies:
-      '@babel/helper-string-parser': 7.29.7
-      '@babel/helper-validator-identifier': 7.29.7
 
   '@babel/types@7.29.8':
     dependencies:
@@ -18652,6 +18636,7 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.2
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
+    optional: true
 
   escalade@3.1.2: {}
 
@@ -21445,7 +21430,7 @@ snapshots:
     dependencies:
       minimist: 1.2.8
 
-  mkdist@2.4.1(sass@1.102.0)(typescript@5.9.3)(vue-sfc-transformer@0.2.5(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3)):
+  mkdist@2.4.1(sass@1.102.0)(typescript@5.9.3)(vue-sfc-transformer@0.3.7(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)))(vue@3.5.40(typescript@5.9.3)):
     dependencies:
       autoprefixer: 10.4.21(postcss@8.5.6)
       citty: 0.1.6
@@ -21464,7 +21449,7 @@ snapshots:
       sass: 1.102.0
       typescript: 5.9.3
       vue: 3.5.40(typescript@5.9.3)
-      vue-sfc-transformer: 0.2.5(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
+      vue-sfc-transformer: 0.3.7(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
 
   mkdist@2.4.1(sass@1.109.0)(typescript@5.9.2)(vue-sfc-transformer@0.1.14(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2)):
     dependencies:
@@ -23690,7 +23675,7 @@ snapshots:
 
   ts-declaration-location@1.0.7(typescript@5.9.3):
     dependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       typescript: 5.9.3
     optional: true
 
@@ -24448,25 +24433,23 @@ snapshots:
 
   vue-sfc-transformer@0.1.14(vue@3.5.40(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.40(typescript@5.9.2)
     optional: true
 
   vue-sfc-transformer@0.1.14(vue@3.5.48(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.48(typescript@5.9.2)
     optional: true
 
-  vue-sfc-transformer@0.2.5(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)):
+  vue-sfc-transformer@0.3.7(@vue/compiler-core@3.5.48)(esbuild@0.28.2)(rolldown@1.6.0)(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3)):
     dependencies:
-      '@babel/parser': 7.29.7
       '@vue/compiler-core': 3.5.48
-      esbuild: 0.28.2
-      pathe: 2.0.3
       tinyglobby: 0.2.17
       vue: 3.5.40(typescript@5.9.3)
     optionalDependencies:
+      esbuild: 0.28.2
       rolldown: 1.6.0
       typescript: 5.9.3
 
