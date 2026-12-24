@@ -4,6 +4,7 @@ import { createVipAppBuildTime } from '@142vip/vue/vite'
 import { navbar, sidebar } from 'vuepress-theme-hope'
 import {
   createVipAppBuildLogPlugin,
+  createVipColorModeTransitionPlugin,
   getVuepressDefaultViteBundler,
 } from './plugins'
 
@@ -31,6 +32,7 @@ export interface DefineVipVuepressConfigOptions {
  * - `bundler` → Vite
  * - 无 `head` 时补 favicon
  * - `shouldPrefetch: false`
+ * - 注入 {@link createVipColorModeTransitionPlugin}，修复深色模式切换闪屏
  *
  * 可选第二参数 `appBuildLog`：注入 `buildTime` meta + 客户端 `setupVipAppBuildLog`
  *（客户端从 `@142vip/vue/utils` 导入，避免 SSR 拉主入口 constants 中的 `.jpg`）。
@@ -70,11 +72,14 @@ export function defineVipVuepressConfig(
         content: appBuild.buildTime,
       }],
     ]
-    config.plugins = [
-      ...(config.plugins ?? []),
-      createVipAppBuildLogPlugin(),
-    ]
   }
+
+  config.plugins = [
+    ...(config.plugins ?? []),
+    // 默认注入：修复 theme-hope 深色模式切换时旧快照闪现一帧的问题
+    createVipColorModeTransitionPlugin(),
+    ...(appBuild != null ? [createVipAppBuildLogPlugin()] : []),
+  ]
 
   // 配置ico
   if (config.head == null) {
