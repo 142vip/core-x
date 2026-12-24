@@ -122,7 +122,7 @@ const baseThemeOptions: ThemeOptions = {
   print: false,
   hostname: 'https://142vip.cn',
   favicon: '/favicon.ico',
-  logo: '/favicon.icon',
+  logo: '/favicon.ico',
 
   // 导航栏布局
   navbarLayout: {
@@ -218,6 +218,8 @@ const baseThemeOptions: ThemeOptions = {
  * 合并用户主题配置与包内默认项；用户已写字段优先，未写则补全。
  *
  * 默认补全：`author`、`docsDir`、`docsBranch`、`contributors`。
+ * `markdown` 与 `plugins` 采用浅合并，避免用户只改一个子项时丢失包内默认的
+ * Mermaid、代码高亮语言、SlimSearch 中文等能力。
  */
 function resolveVipHopeThemeOptions(userConfig: ThemeOptions): ThemeOptions {
   return {
@@ -227,6 +229,10 @@ function resolveVipHopeThemeOptions(userConfig: ThemeOptions): ThemeOptions {
     docsDir: userConfig.docsDir ?? VUEPRESS_DEFAULT_DOCS_DIR,
     docsBranch: userConfig.docsBranch ?? VIP_VUEPRESS_DEFAULT_DOCS_BRANCH,
     contributors: userConfig.contributors ?? true,
+    markdown: {
+      ...baseThemeOptions.markdown,
+      ...userConfig.markdown,
+    },
     plugins: {
       ...baseThemePluginOptions,
       ...userConfig.plugins,
