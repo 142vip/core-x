@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.28 (2026-12-24)
+
+### ✨ Features
+
+- 默认注入搜索框聚焦外描边修复插件 &nbsp;-&nbsp; by **chufan** [<samp>(45a73)</samp>](https://github.com/142vip/core-x/commit/45a73271)
+
+### 🐛 Bug Fixes
+
+- 兼容 rc.33 配置文件漏写相对路径前缀 &nbsp;-&nbsp; by **chufan** [<samp>(7fd05)</samp>](https://github.com/142vip/core-x/commit/7fd05b59)
+- 默认 markdown.assets.aliasSupport 设为 @-prefix &nbsp;-&nbsp; by **chufan** [<samp>(57e80)</samp>](https://github.com/142vip/core-x/commit/57e80a88)
+- 导航栏与页面主体统一深色模式切换动效 &nbsp;-&nbsp; by **chufan** [<samp>(5fe5e)</samp>](https://github.com/142vip/core-x/commit/5fe5e957)
+
+### 📖 Documentation
+
+- 同步 CLI 路径兼容与 markdown.assets 默认说明 &nbsp;-&nbsp; by **chufan** [<samp>(c18bb)</samp>](https://github.com/142vip/core-x/commit/c18bbacd)
+- 同步主题切换与搜索框描边修复说明 &nbsp;-&nbsp; by **chufan** [<samp>(8745e)</samp>](https://github.com/142vip/core-x/commit/8745e0f3)
+
+**Release New Version v0.0.1-alpha.28 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.27 (2026-12-24)
 
 ### 🐛 Bug Fixes
