@@ -11,7 +11,7 @@
 ### 子路径
 
 - `@142vip/vuepress`：主入口（`src/index.ts` → `config` + `theme`）
-- bin：`vuepress`（`bin/vuepress.js`，转发 VuePress CLI）
+- bin：`vuepress`（`bin/vuepress.js`，转发 VuePress CLI；自动修正配置中漏写 `./` 的相对路径导入，兼容 VuePress `rc.33` rolldown 配置加载）
 
 ### 站点配置（`src/config.ts`）
 
@@ -27,6 +27,7 @@ defineVipVuepressConfig(config, options?): VipVuepressUserConfig
 - `plugins` 末尾默认追加 `createVipColorModeTransitionPlugin()`（闪屏修复）；启用 `appBuildLog` 时再追加 `createVipAppBuildLogPlugin()`
 - `head` 缺失时 → favicon link；若启用 `appBuildLog` 另追加 `buildTime` meta
 - `shouldPrefetch` 缺失时 → `false`
+- `markdown.assets` 不为 `false` 且未显式配置 `aliasSupport` 时 → `'@-prefix'`（`images/a.png` 等按相对路径解析，`@` 开头仍按别名解析，默认保留用户其余 `markdown` / `assets` 配置）
 
 第二参数：
 

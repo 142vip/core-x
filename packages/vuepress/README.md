@@ -18,7 +18,7 @@ pnpm add -D @142vip/vuepress
 
 ## 功能
 
-- `defineVipVuepressConfig`：默认 `locales['/'].lang` / `lang` 为 `zh-CN`，补全 `bundler`、favicon、`shouldPrefetch`
+- `defineVipVuepressConfig`：默认 `locales['/'].lang` / `lang` 为 `zh-CN`，补全 `bundler`、favicon、`shouldPrefetch`；默认 `markdown.assets.aliasSupport` 为 `@-prefix`（`images/a.png` 等按相对路径解析，保留 `@` 别名）
 - 默认注入 `createVipColorModeTransitionPlugin`：修复 theme-hope 深色模式切换时旧主题快照闪现一帧（闪屏）、有垂直滚动条时滚动条跳色、以及顶部导航栏左侧 logo 与 title 被圆形扩散边界切割闪动的问题，无需使用方手动配置
 - 可选 `appBuildLog`：构建时间 meta + 控制台版本日志（`@142vip/vue/utils`）
 - `getVipHopeTheme`：基于 theme-hope 的默认插件与 Markdown 能力；未写时默认 `author` / `docsDir` / `docsBranch` / `contributors`；`markdown` / `plugins` 与用户配置浅合并，不丢默认能力
@@ -27,7 +27,7 @@ pnpm add -D @142vip/vuepress
 - `DocsSidebarLink` / `DocsSidebarGroup` 等侧栏配置类型
 - 内置 Mermaid、代码高亮语言、slimsearch 中文、复制代码
 - `getVuepressDefaultViteBundler`：锁定包内 `@vueuse/*` 解析，`ssr.noExternal` 覆盖 VuePress 生态 / `vue-router` / `@vue/devtools-*`，避免 monorepo 多版本 hoist 冲突
-- bin：`vuepress`（转发至 bundled CLI）
+- bin：`vuepress`（转发至 bundled CLI；自动兼容配置文件中漏写 `./` 的相对路径，如 `.vuepress/config`，对应 VuePress `rc.33` 改用 rolldown 解析配置后的变化）
 
 ## 配置
 
