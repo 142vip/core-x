@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.29 (2026-12-26)
+
+### ✨ Features
+
+- 默认启用 KaTeX 并关闭 activeHeaderLinks &nbsp;-&nbsp; by **chufan** [<samp>(2b7c1)</samp>](https://github.com/142vip/core-x/commit/2b7c1ad0)
+
+### 💅 Refactors
+
+- 主题改为继承上游并拆分扩展模块 &nbsp;-&nbsp; by **chufan** [<samp>(fb1f7)</samp>](https://github.com/142vip/core-x/commit/fb1f77a0)
+
+### 📖 Documentation
+
+- 重写使用文档并补充继承维护与升级说明 &nbsp;-&nbsp; by **chufan** [<samp>(bbc6f)</samp>](https://github.com/142vip/core-x/commit/bbc6fdb0)
+
+**Release New Version v0.0.1-alpha.29 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.28 (2026-12-24)
 
 ### ✨ Features
