@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.32 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- 修复连续深浅色切换残留动画导致的白屏与动效割裂 &nbsp;-&nbsp; by **chufan** [<samp>(872c3)</samp>](https://github.com/142vip/core-x/commit/872c39de)
+
+**Release New Version v0.0.1-alpha.32 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.31 (2026-12-26)
 
 ### 🐛 Bug Fixes
