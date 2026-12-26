@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.30 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- 修复深浅色切换时导航栏先变、动效割裂与页面闪屏 &nbsp;-&nbsp; by **chufan** [<samp>(08f45)</samp>](https://github.com/142vip/core-x/commit/08f458ae)
+
+**Release New Version v0.0.1-alpha.30 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.29 (2026-12-26)
 
 ### ✨ Features
