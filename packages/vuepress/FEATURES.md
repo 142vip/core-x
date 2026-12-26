@@ -43,7 +43,7 @@ options.appBuildLog?: { version: string; buildTime?: string }
 
 - `getVipHopeTheme(userConfig)`：合并 `baseThemeOptions` 与用户配置，`checkVuePress: false`；`markdown` / `plugins` 采用浅合并，避免用户只改子项时丢失默认 Mermaid、高亮语言、SlimSearch 中文等能力
 - 用户未写时默认补全：`author` → `OPEN_SOURCE_AUTHOR`；`docsDir` → `VUEPRESS_DEFAULT_DOCS_DIR`（`'docs'`）；`docsBranch` → `VIP_VUEPRESS_DEFAULT_DOCS_BRANCH`（`'next'`）；`contributors` → `true`
-- 默认 `favicon` / `logo` 指向 `/favicon.ico`
+- 默认 `favicon` / `logo` 指向 `/favicon.ico`；`markdown.math.type` 默认 `katex`，`plugins.activeHeaderLinks` 默认 `false`（避免滚动到底部时页面跳回顶部）
 - `VIP_VUEPRESS_DEFAULT_DOCS_BRANCH`：默认文档分支常量
 - `handleImportCodePath(pathArray, cwd?)`：Markdown 代码块路径别名
 

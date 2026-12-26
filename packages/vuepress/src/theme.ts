@@ -91,6 +91,8 @@ export const baseThemePluginOptions: ThemePluginsOptions = {
   nprogress: true,
   // 开发环境，开启git记录
   git: true,
+  // 滚动时同步路由 hash 会在滚动到底部时触发路由滚动，导致页面跳回上方，默认关闭
+  activeHeaderLinks: false,
 }
 
 /**
@@ -177,6 +179,10 @@ const baseThemeOptions: ThemeOptions = {
     vuePlayground: true,
     // 文件导入配置别名
     include: true,
+    // 数学公式（KaTeX）：支持 $...$ 与 $$...$$
+    math: {
+      type: 'katex',
+    },
     // mermaid
     mermaid: true,
     // 自定义对齐

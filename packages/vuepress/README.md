@@ -26,7 +26,7 @@ pnpm add -D @142vip/vuepress
 - `defineVipNavbarConfig` / `defineVipSidebarConfig`：导航与侧栏
 - `createVipViteBuildPlugin`：合并 Vite 构建参数（chunk 告警阈值）
 - `DocsSidebarLink` / `DocsSidebarGroup` 等侧栏配置类型
-- 内置 Mermaid、代码高亮语言、slimsearch 中文、复制代码
+- 内置 Mermaid、KaTeX 数学公式、代码高亮语言、slimsearch 中文、复制代码；默认关闭 `activeHeaderLinks`（避免滚动到底部时页面跳回顶部）
 - `getVuepressDefaultViteBundler`：锁定包内 `@vueuse/*` 解析，`ssr.noExternal` 覆盖 VuePress 生态 / `vue-router` / `@vue/devtools-*`，避免 monorepo 多版本 hoist 冲突
 - bin：`vuepress`（转发至 bundled CLI；自动兼容配置文件中漏写 `./` 的相对路径，如 `.vuepress/config`，对应 VuePress `rc.33` 改用 rolldown 解析配置后的变化）
 
