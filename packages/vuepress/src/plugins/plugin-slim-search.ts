@@ -12,7 +12,7 @@ const VIP_SEARCH_CLIENT = fileURLToPath(new URL('./client-search.mjs', import.me
 
 /**
  * 注册搜索框样式修复的客户端配置。
- * 由 `defineVipVuepressConfig` 默认追加，无需使用方手动配置。
+ * 由 {@link getVipHopeTheme} 随主题对象注册，无需使用方手动配置。
  */
 export function createVipSearchStylePlugin(): PluginObject {
   return {
