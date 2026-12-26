@@ -2,11 +2,9 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/vuepress?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/vuepress)
 
-VuePress 使用的最佳实践，基于 vuepress-theme-hope 的封装
+VuePress 2 站点配置与主题封装。包内已带 `vuepress` 和主题依赖，安装后可以直接搭建文档站。
 
 ## 安装
-
-包内已 bundled `vuepress`、`vuepress-theme-hope`；使用方通常无需单独声明 `vuepress`。
 
 ```shell
 # npm
@@ -16,58 +14,164 @@ npm install -D @142vip/vuepress
 pnpm add -D @142vip/vuepress
 ```
 
-## 功能
+## 快速开始
 
-- `defineVipVuepressConfig`：默认 `locales['/'].lang` / `lang` 为 `zh-CN`，补全 `bundler`、favicon、`shouldPrefetch`；默认 `markdown.assets.aliasSupport` 为 `@-prefix`（`images/a.png` 等按相对路径解析，保留 `@` 别名）
-- 默认注入 `createVipColorModeTransitionPlugin`：修复 theme-hope 深色模式切换时旧主题快照闪现一帧（闪屏）、有垂直滚动条时滚动条跳色，导航栏与页面主体共用同一次圆形扩散，无需使用方手动配置
-- 默认注入 `createVipSearchStylePlugin`：去掉搜索框聚焦时 theme-hope 叠加的外描边（保留搜索组件自身边框）
-- 可选 `appBuildLog`：构建时间 meta + 控制台版本日志（`@142vip/vue/utils`）
-- `getVipHopeTheme`：基于 theme-hope 的默认插件与 Markdown 能力；未写时默认 `author` / `docsDir` / `docsBranch` / `contributors`；`markdown` / `plugins` 与用户配置浅合并，不丢默认能力
-- `defineVipNavbarConfig` / `defineVipSidebarConfig`：导航与侧栏
-- `createVipViteBuildPlugin`：合并 Vite 构建参数（chunk 告警阈值）
-- `DocsSidebarLink` / `DocsSidebarGroup` 等侧栏配置类型
-- 内置 Mermaid、KaTeX 数学公式、代码高亮语言、slimsearch 中文、复制代码；默认关闭 `activeHeaderLinks`（避免滚动到底部时页面跳回顶部）
-- `getVuepressDefaultViteBundler`：锁定包内 `@vueuse/*` 解析，`ssr.noExternal` 覆盖 VuePress 生态 / `vue-router` / `@vue/devtools-*`，避免 monorepo 多版本 hoist 冲突
-- bin：`vuepress`（转发至 bundled CLI；自动兼容配置文件中漏写 `./` 的相对路径，如 `.vuepress/config`，对应 VuePress `rc.33` 改用 rolldown 解析配置后的变化）
-
-## 配置
-
-单语言中文站一般不必手写 `locales` / `lang`：
+`vuepress.config.ts`：
 
 ```ts
-import { defineVipVuepressConfig, getVipHopeTheme } from '@142vip/vuepress'
+import { defineVipVuepressConfig } from '@142vip/vuepress'
 
 export default defineVipVuepressConfig({
   title: '我的文档',
-  description: '…',
+  description: '……',
+})
+```
+
+不传 `theme` 时默认使用内置主题 `getVipHopeTheme()`。需要自定义导航、侧栏等信息时显式传入：
+
+```ts
+import {
+  defineVipVuepressConfig,
+  getVipHopeTheme,
+  navbar,
+  sidebar,
+} from '@142vip/vuepress'
+
+export default defineVipVuepressConfig({
+  title: '我的文档',
   theme: getVipHopeTheme({
-    navbar: [],
-    sidebar: {},
-    // author / docsDir / docsBranch / contributors 可省略，走包内默认
+    navbar: navbar([
+      { text: '首页', link: '/' },
+    ]),
+    sidebar: sidebar({
+      '/guide/': ['README.md', 'start.md'],
+    }),
   }),
 }, {
-  // 可选：浏览器控制台打印版本与更新时间
+  // 可选：控制台输出版本与构建时间
   appBuildLog: { version: '1.0.0' },
 })
 ```
 
-包内默认（未传 `locales` 时）等价于：
+## 默认配置
 
-```text
-locales: {
-  '/': {
-    lang: 'zh-CN',
+`defineVipVuepressConfig` 会在不改动原对象的前提下补全：
+
+- `lang` / `locales`：默认中文（`'/' → zh-CN`）；已传 `locales` 时保留原配置，只在根路径缺 `lang` 时补 `zh-CN`
+- `theme`：未传时使用 `getVipHopeTheme()`
+- `bundler`：Vite
+- `shouldPrefetch: false`
+- `markdown.assets.aliasSupport: '@-prefix'`：`images/a.png` 按相对路径解析，`@` 开头仍按别名解析
+- 不注入 favicon `head`，站点图标统一由主题的 `favicon` 处理
+
+`getVipHopeTheme(options?, behavior?)` 继承上游主题并叠加以下默认项：
+
+- 主题行为默认 `custom: true`、`compact: false`、`check: true`、`debug: false`、`checkVuePress: false`
+- 默认注册两个客户端修复：深色切换闪屏（含滚动条同步）与搜索框聚焦外描边；可用 `clientFixes` 全部或按项关闭
+- 默认 `author`、`docsDir`、`docsBranch`、`contributors`、`hostname`、`favicon`、`logo`、`navbarLayout`、`pageInfo`、`changelog`、`repoLabel`
+- Markdown 默认开启任务列表、KaTeX、Mermaid、代码块选项卡、行内代码对齐、`<sub>`/`<sup>`、代码演示等，代码高亮使用 Shiki 并内置常用语言
+- 插件默认启用阅读时间、移动端复制代码按钮、SlimSearch 中文文案、进度条、Git 信息；默认关闭 `activeHeaderLinks`，避免页面触底时跳回顶部
+- 水印默认关闭，需要时在 `plugins.watermark` 中自行开启
+
+## 常用配置
+
+### 配置合并规则
+
+用户配置与包内默认项递归合并，用户值优先：
+
+- `plugins`、`markdown` 等普通对象只写差异项即可，不会丢掉默认能力
+- 数组、基本值和 `false` 整体替换；关闭某个默认插件写 `false`，例如 `plugins: { slimsearch: false }`
+- `markdown.highlighter` 显式配置时整体替换，避免默认 Shiki 的 `langs` 混入 PrismJS 配置
+- 需要临时恢复旧的顶层覆盖行为时，可传 `getVipHopeTheme(options, { mergeMode: 'shallow' })`
+- 站点配置里的 `markdown` 是 VuePress 核心配置（如 `importCode`、`headers`、`assets`）；主题增强项（如 `math`、`mermaid`、`tabs`、`highlighter`）写在 `getVipHopeTheme({ markdown })`
+
+### 覆盖主题组件
+
+`getVipHopeTheme` 第二个参数支持主题行为选项，并额外支持 `alias`：
+
+```ts
+import path from 'node:path'
+import { getVipHopeTheme } from '@142vip/vuepress'
+
+export default getVipHopeTheme(
+  {
+    navbar: [],
+    sidebar: {},
   },
-}
+  {
+    alias: {
+      '@theme-hope/components/home/HomePage': path.resolve(__dirname, './components/HomePage.vue'),
+    },
+  },
+)
 ```
 
-自定义示例（用户字段优先，缺 `lang` 时才补 `zh-CN`）：
+需要再包一层自定义主题时，直接继承即可：
+
+```ts
+export default defineVipVuepressConfig({
+  theme: {
+    name: 'my-theme',
+    extends: getVipHopeTheme({ navbar: [], sidebar: {} }),
+  },
+})
+```
+
+### 完全接管主题配置
+
+不使用包内默认项时，可以直接用透传的 `hopeTheme`：
+
+```ts
+import { defineVipVuepressConfig, hopeTheme } from '@142vip/vuepress'
+
+export default defineVipVuepressConfig({
+  theme: hopeTheme({
+    navbar: [],
+    sidebar: {},
+  }),
+})
+```
+
+使用时注意 `hopeTheme` 不会合并包内默认项，也不会注册内置客户端修复；`locales`、`bundler` 等站点配置仍由 `defineVipVuepressConfig` 补全。
+
+### 水印（默认关闭）
+
+水印不随主题开启，可在 `plugins.watermark` 中启用或自定义：
+
+```ts
+theme: getVipHopeTheme({
+  plugins: {
+    watermark: {
+      enabled: true,
+      watermarkOptions: {
+        content: '我的站点',
+      },
+    },
+  },
+})
+```
+
+`watermark: true` 也可以开启，使用插件默认参数；更多样式项参考 `@vuepress/plugin-watermark` 的 `watermarkOptions`。
+
+### 自定义 favicon
+
+```ts
+theme: getVipHopeTheme({
+  logo: 'https://cdn.example.com/logo.svg',
+  // favicon 由主题写入页头，不要再在站点 head 里手写 <link rel="icon">
+  favicon: 'https://cdn.example.com/favicon.ico',
+})
+```
+
+站点 `head` 用于其它标签，例如 `meta` 或统计脚本。使用 `appBuildLog` 时，`buildTime` meta 会自动追加。
+
+### 多语言
 
 ```ts
 export default defineVipVuepressConfig({
   locales: {
     '/': {
-      // lang 可省略，默认 zh-CN
+      // 可省略，默认补 zh-CN
       title: '中文站',
     },
     '/en/': {
@@ -79,27 +183,42 @@ export default defineVipVuepressConfig({
 })
 ```
 
-大文档站构建 chunk 告警：
+### 大文档站 chunk 告警
 
 ```ts
 import { createVipViteBuildPlugin, defineVipVuepressConfig } from '@142vip/vuepress'
 
 export default defineVipVuepressConfig({
   plugins: [createVipViteBuildPlugin()],
-  // ...
 })
 ```
 
+## 升级说明
+
+当前版本重构了主题参与 VuePress 构建的方式，从旧版本升级时注意：
+
+1. `getVipHopeTheme` 现在返回 `ThemeObject`（`{ name, extends, plugins, alias? }`），不再返回主题函数。作为 `theme` 使用时无需改动；需要再次继承时用 `extends: getVipHopeTheme(...)`
+2. 内置客户端修复改为随 `getVipHopeTheme()` 注册。使用 `defineVipVuepressConfig` 默认主题或 `getVipHopeTheme` 时自动生效；若自行提供 `theme`，需要手动加入 `createVipColorModeTransitionPlugin()` 和 `createVipSearchStylePlugin()`
+3. `defineVipVuepressConfig` 不再往 `head` 注入 favicon，默认图标由主题 `favicon: '/favicon.ico'` 注入。自定义 favicon 改写到 `getVipHopeTheme({ favicon })`，并删除手写的 `<link rel="icon">`
+4. `defineVipVuepressConfig` 不再修改入参对象，请使用返回值
+5. `defineVipNavbarConfig` / `defineVipSidebarConfig` 已移除，改为使用透传的 `navbar` / `sidebar`
+6. 主题默认从 `compact: true`、`custom: false` 调整为 `compact: false`、`custom: true`。使用旧版废弃配置时请按迁移表调整，短期过渡可传 `getVipHopeTheme(options, { compact: true })`
+7. 主题配置改为递归合并。若之前依赖「传 `plugins` 或 `markdown` 整体覆盖默认」，现在请显式关闭不需要的项（如 `plugins: { slimsearch: false }`），或临时传 `{ mergeMode: 'shallow' }`
+8. `DocsSidebar*` 类型现在等价于上游侧栏类型，字段按最新类型调整
+9. 上游主题升级若带来个别默认项变化，可通过 `clientFixes`、`mergeMode`、`check: false` 等参数临时规避，或直接使用透传的 `hopeTheme`；升级检查清单见 [FEATURES.md](./FEATURES.md)
+
+上游主题已移除或废弃配置的逐项迁移表、模块结构说明见 [FEATURES.md](./FEATURES.md)。
+
 ## 使用
 
-开发与构建（使用包内 bin）：
+开发与构建：
 
 ```shell
 pnpm vuepress dev docs
 pnpm vuepress build docs
 ```
 
-代码块路径别名（Markdown `<!-- @include -->`）：
+Markdown 引入代码文件时的路径替换：
 
 ```ts
 import { handleImportCodePath } from '@142vip/vuepress'
@@ -107,19 +226,17 @@ import { handleImportCodePath } from '@142vip/vuepress'
 const resolver = handleImportCodePath([['@code', './code']])
 ```
 
-默认文档目录常量：`VUEPRESS_DEFAULT_DOCS_DIR`（`'docs'`）。
+常量：`VUEPRESS_DEFAULT_DOCS_DIR`（`'docs'`）、`VIP_VUEPRESS_DEFAULT_DOCS_BRANCH`（`'next'`）。
 
-## 升级
+## 更新依赖
 
 ```shell
-# 依赖更新
 pnpm upgrade @142vip/vuepress
 ```
 
 ## 参考
 
 - [@142vip/vuepress](https://www.npmjs.com/package/@142vip/vuepress)
-- [vuepress-theme-hope](https://theme-hope.vuejs.press/)
 
 ## 证书
 
