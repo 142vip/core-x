@@ -117,7 +117,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - `createVipAppBuildLogPlugin()` → `plugin-app-build-log.ts`；`clientConfigFile` 指向 `dist/client.mjs`；由 `defineVipVuepressConfig` 的 `appBuildLog` 启用
 - `createVipColorModeTransitionPlugin()` → `plugin-color-mode-transition.ts`；`clientConfigFile` 指向 `dist/client-color-mode.mjs`；由 `getVipHopeTheme()` 随主题注册
   - theme-hope 的深色模式切换使用 View Transitions API，其 `animate()` 未设 `fill`，动画结束到伪元素树销毁之间旧主题快照会完整闪现一帧（浅色→深色表现为整页闪一下）
-  - 客户端补丁（`src/client-color-mode.ts`）仅对带 `pseudoElement` 的动画补 `fill: 'both'`，并带标记防止热更新重复包装
+  - 补充 `fill: 'both'` 的客户端补丁 `src/client-color-mode.ts` 带标记防止热更新重复包装；同时收集本批次带 `pseudoElement` 的动画，在 `transition.finished` 时 `cancel()`，避免残留终态 `clip-path`（如 `::view-transition-old(root)` 停在 `circle(0px)`）作用到下一次切换导致旧快照整页不可见、页面发白
+  - 深色→浅色时 theme-hope 在 `await transition.ready` 后才给 `::view-transition-new(root)` 挂 `clip-path` 扩散动画，而新快照处于顶层且未裁剪，等待挂载的空窗期会先整帧显示浅色页面、再播扩散动画；补丁包装 `document.startViewTransition`，仅在 `data-theme` 实际变化时给根元素挂 `.vip-vuepress-color-mode-view-transition`（`finished` 后移除），样式据此在动画挂载前把浅色新快照预裁剪为 `circle(0px)`，扩散由 WAAPI 动画接管，且不影响路由切换等其它 View Transition
   - 页面存在垂直滚动条时，根元素快照不包含原生滚动条，`data-theme` 切换瞬间滚动条会跳色；补丁在支持 View Transitions 时注入样式，在 `html:active-view-transition` 期间对根元素 `scrollbar-color` 做 400ms 线性过渡（与圆形扩散同步），并将后代重置为 `auto` 以避免影响嵌套滚动容器
   - View Transition 不会停止实时 DOM 的 CSS 过渡：`@vuepress/helper` normalize.css 的 `html, body` 背景过渡会让画布在快照透明区域下持续渐变（整页发灰/闪一下），组件 0.15s~0.3s 的颜色过渡会让新快照停在旧色、与导航栏等无过渡元素的切换时机错位；补丁在 `html:active-view-transition` 期间冻结 `body` 及后代的 `transition`（仅保留根元素滚动条过渡），让页面与导航栏在一帧内同步翻转
   - 不支持 View Transition（含 `prefers-reduced-motion: reduce`、主题 `pure` 模式）的直切降级路径，由 `MutationObserver` 监听 `data-theme` 并临时给根元素挂 `.vip-vuepress-color-mode-switching` 两帧禁用过渡，保证所有颜色同帧切换

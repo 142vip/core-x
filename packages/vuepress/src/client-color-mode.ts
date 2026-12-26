@@ -3,14 +3,29 @@ import { defineClientConfig } from 'vuepress/client'
 /** 补丁标记：热更新重复执行客户端配置时，避免对 `animate` 反复包装 */
 const VIEW_TRANSITION_PATCH_FLAG = '__vipVuepressViewTransitionPatched__'
 
+/** 生命周期补丁标记：避免对 `startViewTransition` 反复包装 */
+const VIEW_TRANSITION_LIFECYCLE_FLAG = '__vipVuepressViewTransitionLifecyclePatched__'
+
 /** 注入样式标签的 id，避免热更新重复插入 `<style>` */
 const COLOR_MODE_STYLE_ID = 'vip-vuepress-color-mode-transition'
 
 /** 非 View Transition 场景下，主题切换瞬间临时禁用过渡的根元素 class */
 const COLOR_MODE_SWITCHING_CLASS = 'vip-vuepress-color-mode-switching'
 
+/** 深浅色切换触发的 View Transition 期间挂在根元素上的 class：预裁剪新快照，避免动画挂载前闪屏 */
+const COLOR_MODE_VIEW_TRANSITION_CLASS = 'vip-vuepress-color-mode-view-transition'
+
 /** 与 theme-hope `ColorModeSwitch` 的圆形扩散动画时长保持一致（400ms） */
 const COLOR_MODE_TRANSITION_DURATION = '400ms'
+
+/**
+ * 当前 View Transition 批次创建的伪元素动画。
+ *
+ * `fill: 'both'` 会让动画结束后仍保持终态；若不在过渡结束时 `cancel()`，残留动画会继续
+ * 作用到下一次过渡的同名伪元素（如把 `::view-transition-old(root)` 裁成 `circle(0px)`），
+ * 导致旧快照整页不可见、页面发白。
+ */
+let viewTransitionAnimations: Animation[] = []
 
 /**
  * 主题切换期间同步滚动条颜色与实时 DOM 过渡的样式。
@@ -28,7 +43,13 @@ const COLOR_MODE_TRANSITION_DURATION = '400ms'
  *      背景不带过渡会先变、文字与页面背景慢半拍，动效割裂。
  *    因此在切换期间只允许 View Transition 伪元素做扩散动画，实时 DOM 的 `transition`
  *    全部禁用（保留 `html` 自身的 `scrollbar-color` 过渡）。
- * 3. 降级一致性：不支持 View Transition、命中 `prefers-reduced-motion: reduce` 或主题 `pure`
+ * 3. 深色 → 浅色先闪一下：theme-hope 在 `await transition.ready` 之后才给
+ *    `::view-transition-new(root)` 挂 `clip-path` 扩散动画。新快照处于顶层，在等待动画挂载的
+ *    空窗期里尚未被裁剪，会先整帧显示浅色页面（导航栏整条先变白、页面随后从点击处重新扩散），
+ *    表现为"页面先变成浅色、再播动效"。因此深浅色切换触发过渡时，在 `updateCallbackDone` 阶段
+ *    给根元素挂 `.vip-vuepress-color-mode-view-transition`，先把浅色新快照裁剪为 `circle(0px)`，
+ *    由后续动画接管扩散；仅对 `data-theme` 发生变化的 View Transition 生效，不影响路由切换等其它过渡。
+ * 4. 降级一致性：不支持 View Transition、命中 `prefers-reduced-motion: reduce` 或主题 `pure`
  *    模式时，theme-hope 会直接切换 `data-theme`，同样会被上述过渡拖成"导航栏先变、页面闪一下"。
  *    此时由脚本在 `data-theme` 变化瞬间给根元素加上 `.vip-vuepress-color-mode-switching`，
  *    两帧后移除，让所有颜色一次性切换。
@@ -64,6 +85,11 @@ html.${COLOR_MODE_SWITCHING_CLASS} *,
 html.${COLOR_MODE_SWITCHING_CLASS} *::before,
 html.${COLOR_MODE_SWITCHING_CLASS} *::after {
   transition: none !important;
+}
+
+/* 深色 → 浅色：动画挂载前先把新快照裁成 0，避免先整帧闪出浅色页面，扩散由动画接管 */
+html.${COLOR_MODE_VIEW_TRANSITION_CLASS}[data-theme="light"]::view-transition-new(root) {
+  clip-path: circle(0px);
 }
 `
 
@@ -127,6 +153,69 @@ function watchColorModeSwitchFallback(): void {
 }
 
 /**
+ * 包装 `document.startViewTransition`，标记由深浅色切换触发的过渡。
+ *
+ * 深浅色切换时 `data-theme` 会更新，据此判定该过渡属于主题切换：在 `updateCallbackDone`
+ * 阶段给根元素挂 `.vip-vuepress-color-mode-view-transition`，样式据此在扩散动画挂载前
+ * 预先把浅色新快照裁剪为 `circle(0px)`，避免「页面先闪成浅色、再播扩散动画」；
+ * 过渡结束后移除该 class，不影响路由切换等其它 View Transition。
+ *
+ * 注意：不要在 `ready` 之后改动实时 DOM（例如隐藏 `body` 子节点）。Chromium 的新快照
+ * 可能延后到 `ready` 之后的一帧才真正截取，此时改 DOM 会把「空白画面」写进新快照，
+ * 导致扩散区域整片变白；预裁剪只作用于 `::view-transition` 伪元素，不触碰快照内容。
+ *
+ * 过渡结束时除移除预裁剪 class 外，还需 `cancel()` 本批次的伪元素动画，避免 `fill: 'both'`
+ * 的残留终态污染下一次切换。
+ */
+function patchViewTransitionLifecycle(): void {
+  const originalStartViewTransition = document.startViewTransition
+  if (typeof originalStartViewTransition !== 'function') {
+    return
+  }
+  if (Object.prototype.hasOwnProperty.call(originalStartViewTransition, VIEW_TRANSITION_LIFECYCLE_FLAG)) {
+    return
+  }
+
+  const rootElement = document.documentElement
+  // 过渡批次：连续点击时旧过渡的收尾 Promise 不能误清新过渡的标记
+  let generation = 0
+
+  const patchedStartViewTransition: typeof originalStartViewTransition = (...args) => {
+    const currentGeneration = ++generation
+    const themeBefore = rootElement.dataset.theme
+    // 本批次伪元素动画的收集容器，供 patchedAnimate 写入
+    const animations: Animation[] = []
+    viewTransitionAnimations = animations
+    const transition = originalStartViewTransition.apply(document, args)
+
+    const isCurrent = (): boolean => currentGeneration === generation
+
+    const markThemeChanged = (): void => {
+      if (isCurrent() && rootElement.dataset.theme !== themeBefore) {
+        rootElement.classList.add(COLOR_MODE_VIEW_TRANSITION_CLASS)
+      }
+    }
+    const cleanup = (): void => {
+      for (const animation of animations) {
+        animation.cancel()
+      }
+      animations.length = 0
+      if (isCurrent()) {
+        rootElement.classList.remove(COLOR_MODE_VIEW_TRANSITION_CLASS)
+      }
+    }
+
+    transition.updateCallbackDone.then(markThemeChanged).catch(() => {})
+    transition.finished.then(cleanup, cleanup)
+
+    return transition
+  }
+
+  Object.defineProperty(patchedStartViewTransition, VIEW_TRANSITION_LIFECYCLE_FLAG, { value: true })
+  document.startViewTransition = patchedStartViewTransition
+}
+
+/**
  * 修复 theme-hope 深色模式切换时的闪屏与动效不一致问题。
  *
  * 1. 整页闪屏：theme-hope 使用 View Transitions API 实现点击位置的圆形扩散切换，
@@ -134,12 +223,15 @@ function watchColorModeSwitchFallback(): void {
  *    400ms 动画结束后 `clip-path` 会回退到初始值，旧主题快照在视图切换伪元素树
  *    销毁前会完整重现一帧，浅色切换深色时表现为整页闪一下。
  *    仅为带 `pseudoElement` 的 view-transition 动画补上 `fill: 'both'`，让动画
- *    终态保持到视图切换结束，不影响其他动画行为。
+ *    终态保持到视图切换结束；同时收集这些动画，在 `transition.finished` 时 `cancel()`，
+ *    避免残留的终态 `clip-path` 作用到下一次切换的同名伪元素导致白屏。
  * 2. 实时 DOM 过渡干扰：见 {@link COLOR_MODE_TRANSITION_STYLES} 注释，切换期间冻结
  *    `transition`，让页面画布与所有组件颜色在一帧内完成翻转，只留快照扩散动画。
- * 3. 滚动条同步：根元素快照不含原生滚动条，通过 `:active-view-transition` 期间
+ * 3. 动画挂载前闪屏：见 {@link COLOR_MODE_TRANSITION_STYLES} 注释，深色 → 浅色时
+ *    在扩散动画挂载前预先裁剪新快照，消除"先变成浅色、再播动效"的突兀感。
+ * 4. 滚动条同步：根元素快照不含原生滚动条，通过 `:active-view-transition` 期间
  *    `scrollbar-color` 过渡与圆形扩散保持同步。
- * 4. 降级直切：通过 MutationObserver 在无扩散动画时短暂禁用过渡，保持整页同步切换。
+ * 5. 降级直切：通过 MutationObserver 在无扩散动画时短暂禁用过渡，保持整页同步切换。
  */
 function patchColorModeTransition(): void {
   if (typeof document === 'undefined') {
@@ -153,6 +245,8 @@ function patchColorModeTransition(): void {
     return
   }
 
+  patchViewTransitionLifecycle()
+
   const originalAnimate = Element.prototype.animate
   if (typeof originalAnimate !== 'function') {
     return
@@ -163,10 +257,12 @@ function patchColorModeTransition(): void {
 
   const patchedAnimate: typeof originalAnimate = function (this: Element, keyframes, options) {
     if (options != null && typeof options === 'object' && 'pseudoElement' in options) {
-      return originalAnimate.call(this, keyframes, {
+      const animation = originalAnimate.call(this, keyframes, {
         ...options,
         fill: 'both',
       })
+      viewTransitionAnimations.push(animation)
+      return animation
     }
 
     return originalAnimate.call(this, keyframes, options)
