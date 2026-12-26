@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.8 (2026-12-26)
+
+### ✨ Features
+
+- 导航与首页图标改用语义图标与 CDN Logo &nbsp;-&nbsp; by **chufan** [<samp>(12219)</samp>](https://github.com/142vip/core-x/commit/12219e45)
+
+**Release New Version v0.0.1-alpha.8 [👉 View New Package On NPM](https://www.npmjs.com/package/vitepress-demo)**
+
 ## v0.0.1-alpha.7 (2026-09-11)
 
 ### ✨ Features
