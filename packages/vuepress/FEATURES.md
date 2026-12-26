@@ -119,6 +119,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
   - theme-hope 的深色模式切换使用 View Transitions API，其 `animate()` 未设 `fill`，动画结束到伪元素树销毁之间旧主题快照会完整闪现一帧（浅色→深色表现为整页闪一下）
   - 客户端补丁（`src/client-color-mode.ts`）仅对带 `pseudoElement` 的动画补 `fill: 'both'`，并带标记防止热更新重复包装
   - 页面存在垂直滚动条时，根元素快照不包含原生滚动条，`data-theme` 切换瞬间滚动条会跳色；补丁在支持 View Transitions 时注入样式，在 `html:active-view-transition` 期间对根元素 `scrollbar-color` 做 400ms 线性过渡（与圆形扩散同步），并将后代重置为 `auto` 以避免影响嵌套滚动容器
+  - View Transition 不会停止实时 DOM 的 CSS 过渡：`@vuepress/helper` normalize.css 的 `html, body` 背景过渡会让画布在快照透明区域下持续渐变（整页发灰/闪一下），组件 0.15s~0.3s 的颜色过渡会让新快照停在旧色、与导航栏等无过渡元素的切换时机错位；补丁在 `html:active-view-transition` 期间冻结 `body` 及后代的 `transition`（仅保留根元素滚动条过渡），让页面与导航栏在一帧内同步翻转
+  - 不支持 View Transition（含 `prefers-reduced-motion: reduce`、主题 `pure` 模式）的直切降级路径，由 `MutationObserver` 监听 `data-theme` 并临时给根元素挂 `.vip-vuepress-color-mode-switching` 两帧禁用过渡，保证所有颜色同帧切换
   - 不拆分 `.vp-navbar` 独立快照组，导航栏与页面主体一起参与根快照的圆形扩散，保持整页切换动效一致
 - `createVipSearchStylePlugin()` → `plugin-slim-search.ts`；`clientConfigFile` 指向 `dist/client-search.mjs`；由 `getVipHopeTheme()` 随主题注册
   - `@vuepress/search-helper` 的 `.vp-search-input` 已有 2px 强调色边框，theme-hope 全局 `:focus-visible` 又叠加 2px 外描边，输入时呈现双层边框；客户端注入样式仅对输入框取消 `outline`，保留组件自身边框
