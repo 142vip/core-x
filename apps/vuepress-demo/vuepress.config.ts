@@ -3,11 +3,11 @@ import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
 import { vipDocSite, VipPackageJSON } from '@142vip/utils'
 import {
   createVipViteBuildPlugin,
+  defineVipNavbarConfig,
+  defineVipSidebarConfig,
   defineVipVuepressConfig,
   getVipHopeTheme,
   handleImportCodePath,
-  navbar,
-  sidebar,
 } from '@142vip/vuepress'
 
 const pkg = VipPackageJSON.getPackageJSON<{ description: string }>()
@@ -21,7 +21,7 @@ const LOGO_JS_COLLECTION_URL = getProductionCdnUrl('jsc/logo-jsc.png')
 /**
  * 导航栏
  */
-export const navbarConfig = navbar([
+export const navbarConfig = defineVipNavbarConfig([
   { text: '首页', icon: 'ri:home-5-line', link: '/' },
   {
     text: '示例文档',
@@ -66,7 +66,7 @@ export const navbarConfig = navbar([
 /**
  * 侧边栏
  */
-export const sidebarConfig = sidebar({
+export const sidebarConfig = defineVipSidebarConfig({
   '/example': [
     {
       text: '示例文档',
