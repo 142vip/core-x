@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.9 (2026-12-26)
+
+### ✨ Features
+
+- 导航与首页图标改用语义图标与 CDN Logo &nbsp;-&nbsp; by **chufan** [<samp>(efc63)</samp>](https://github.com/142vip/core-x/commit/efc637d8)
+- 适配主题继承并改用透传的导航与侧栏助手 &nbsp;-&nbsp; by **chufan** [<samp>(e843e)</samp>](https://github.com/142vip/core-x/commit/e843e8c3)
+
+### 🐛 Bug Fixes
+
+- 构建使用独立临时目录避免覆盖 dev 搜索配置 &nbsp;-&nbsp; by **chufan** [<samp>(4e304)</samp>](https://github.com/142vip/core-x/commit/4e304499)
+
+**Release New Version v0.0.1-alpha.9 [👉 View New Package On NPM](https://www.npmjs.com/package/vuepress-demo)**
+
 ## v0.0.1-alpha.8 (2026-09-28)
 
 ### ✨ Features
