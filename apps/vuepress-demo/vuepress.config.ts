@@ -3,11 +3,11 @@ import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
 import { vipDocSite, VipPackageJSON } from '@142vip/utils'
 import {
   createVipViteBuildPlugin,
-  defineVipNavbarConfig,
-  defineVipSidebarConfig,
   defineVipVuepressConfig,
   getVipHopeTheme,
   handleImportCodePath,
+  navbar,
+  sidebar,
 } from '@142vip/vuepress'
 
 const pkg = VipPackageJSON.getPackageJSON<{ description: string }>()
@@ -21,7 +21,7 @@ const LOGO_JS_COLLECTION_URL = getProductionCdnUrl('jsc/logo-jsc.png')
 /**
  * 导航栏
  */
-export const navbarConfig = defineVipNavbarConfig([
+export const navbarConfig = navbar([
   { text: '首页', icon: 'ri:home-5-line', link: '/' },
   {
     text: '示例文档',
@@ -66,7 +66,7 @@ export const navbarConfig = defineVipNavbarConfig([
 /**
  * 侧边栏
  */
-export const sidebarConfig = defineVipSidebarConfig({
+export const sidebarConfig = sidebar({
   '/example': [
     {
       text: '示例文档',
@@ -118,10 +118,6 @@ export default defineVipVuepressConfig({
     // theme-hope 默认 chunk 告警阈值较低，大文档站需通过插件 extendsBundlerOptions 合并
     createVipViteBuildPlugin(),
   ],
-  // 默认会给 favicon；站点使用品牌 CDN 图标时显式声明 head
-  head: [
-    ['link', { rel: 'icon', href: VIP_FAVICON_URL }],
-  ],
   source: '',
   markdown: {
     importCode: {
@@ -136,7 +132,7 @@ export default defineVipVuepressConfig({
   },
   // 主题配置
   theme: getVipHopeTheme({
-    // 站点 Logo 与 favicon
+    // 站点 Logo 与 favicon（favicon 由主题注入页头，无需在站点 head 中重复声明 link）
     logo: VIP_LOGO_URL,
     favicon: VIP_FAVICON_URL,
     // 导航栏
@@ -149,20 +145,8 @@ export default defineVipVuepressConfig({
     copyright: copyrightHtmlStr,
     // 仓库
     repo: '142vip/core-x/tree/next/packages/vuepress',
-    repoLabel: 'GitHub',
-    // `author` / `docsDir` / `docsBranch` / `contributors` 由 getVipHopeTheme 默认注入
-
-    changelog: true,
-
-    plugins: {
-      // 水印
-      watermark: {
-        enabled: false,
-        watermarkOptions: {
-          content: OPEN_SOURCE_AUTHOR.name,
-        },
-      },
-    },
+    // `author` / `docsDir` / `docsBranch` / `contributors` / `repoLabel` / `changelog`
+    // 均由 getVipHopeTheme 默认注入，仅按需覆写
   }),
 }, {
   appBuildLog: { version: pkg.version },
