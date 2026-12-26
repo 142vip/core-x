@@ -37,7 +37,7 @@ src/
 | 内置客户端修复 | `src/plugins/plugin-color-mode-transition.ts`、`src/plugins/plugin-slim-search.ts` | 随 `getVipHopeTheme()` 注册，不依赖站点配置 |
 | 站点配置补全 | `src/config.ts` | `locales` / `lang` / 默认主题 / Vite bundler / `markdown.assets` |
 | 构建与 SSR 适配 | `src/plugins/plugin-vite-bundler.ts`、`src/plugins/plugin-vite-build.ts`、`src/plugins/plugin-app-build-log.ts` | `@vueuse/*` 版本锁定、`ssr.noExternal`、chunk 阈值、构建日志 |
-| 上游助手与类型适配 | `src/index.ts`、`src/sidebar.ts` | 再导出 `navbar` / `sidebar` 等与类型，减少下游直接依赖 |
+| 上游助手与类型适配 | `src/config.ts`、`src/index.ts`、`src/sidebar.ts` | 提供 `defineVipNavbarConfig` / `defineVipSidebarConfig`，再导出 `navbar` / `sidebar` 与类型，下游只需依赖本包 |
 
 维护约定：
 
@@ -131,6 +131,12 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - `createVipViteBuildPlugin({ chunkSizeWarningLimit? })` → `plugin-vite-build.ts`；`extendsBundlerOptions` 合并 Vite `chunkSizeWarningLimit`（默认 8192）与 `ssr.noExternal`
 - `slimSearchCNLocals` → `plugin-slim-search.ts`（SlimSearch 中文文案）
 
+### 导航栏与侧栏助手（`src/config.ts`）
+
+- `defineVipNavbarConfig(options: NavbarOptions): NavbarOptions` → 调用 theme-hope `navbar`，作为导航栏配置的统一入口
+- `defineVipSidebarConfig(options: SidebarOptions): SidebarOptions` → 调用 theme-hope `sidebar`，作为侧边栏配置的统一入口
+- 设计目的：`@142vip/vuepress` 作为下游与 `vuepress-theme-hope` 之间的中间层，下游在配置与处理类型（`NavbarOptions`、`SidebarOptions` 等）时只需从本包导入，不过度依赖上游包；内部固定入口也便于日后统一拓展或替换上游实现
+
 ### 透传（`src/index.ts`）
 
 - 值：`arraySidebar`、`hopeTheme`、`navbar`、`objectSidebar`、`sidebar`（来自 `vuepress-theme-hope`）
@@ -156,9 +162,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 2. 内置客户端修复改由 `getVipHopeTheme()` 注册；自定义 `theme` 需自行加入 `createVipColorModeTransitionPlugin()` / `createVipSearchStylePlugin()`
 3. `defineVipVuepressConfig` 不再注入 favicon `head`；favicon 统一由主题 `favicon` 注入（默认 `/favicon.ico`），自定义图标写在 `getVipHopeTheme({ favicon })`
 4. `defineVipVuepressConfig` 不修改入参，返回新对象
-5. `defineVipNavbarConfig` / `defineVipSidebarConfig` 已移除，改用透传的 `navbar` / `sidebar`
-6. 主题默认行为变为 `compact: false`、`custom: true`、`check: true`、`checkVuePress: false`；废弃配置按下表迁移（过渡期可 `{ compact: true }`）
-7. 嵌套对象改为递归合并；需禁用默认项写 `false`；`markdown.highlighter` 显式配置整体替换
+5. 主题默认行为变为 `compact: false`、`custom: true`、`check: true`、`checkVuePress: false`；废弃配置按下表迁移（过渡期可 `{ compact: true }`）
+6. 嵌套对象改为递归合并；需禁用默认项写 `false`；`markdown.highlighter` 显式配置整体替换
 
 ### 上游配置迁移表
 
@@ -210,6 +215,7 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 ## 最佳实践
 
 - 单语言中文站：不必重复写 `locales` / `lang` / `theme`
+- 导航栏 / 侧栏配置用 `defineVipNavbarConfig` / `defineVipSidebarConfig`，类型从 `@142vip/vuepress` 导入，不直接依赖 `vuepress-theme-hope`
 - 需要控制台版本日志时传 `appBuildLog`
 - Markdown 源码引入用 `handleImportCodePath`
 - 主题配置只写差异项，包内会递归补全默认；不要手写 favicon `head`

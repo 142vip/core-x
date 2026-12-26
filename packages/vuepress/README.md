@@ -31,19 +31,19 @@ export default defineVipVuepressConfig({
 
 ```ts
 import {
+  defineVipNavbarConfig,
+  defineVipSidebarConfig,
   defineVipVuepressConfig,
   getVipHopeTheme,
-  navbar,
-  sidebar,
 } from '@142vip/vuepress'
 
 export default defineVipVuepressConfig({
   title: '我的文档',
   theme: getVipHopeTheme({
-    navbar: navbar([
+    navbar: defineVipNavbarConfig([
       { text: '首页', link: '/' },
     ]),
-    sidebar: sidebar({
+    sidebar: defineVipSidebarConfig({
       '/guide/': ['README.md', 'start.md'],
     }),
   }),
@@ -52,6 +52,8 @@ export default defineVipVuepressConfig({
   appBuildLog: { version: '1.0.0' },
 })
 ```
+
+导航栏与侧栏统一使用 `defineVipNavbarConfig` / `defineVipSidebarConfig`；`NavbarOptions`、`SidebarOptions` 等类型也由 `@142vip/vuepress` 统一导出，下游无需直接依赖 `vuepress-theme-hope`。透传的 `navbar` / `sidebar` 仍保留可用。
 
 ## 默认配置
 
@@ -201,11 +203,10 @@ export default defineVipVuepressConfig({
 2. 内置客户端修复改为随 `getVipHopeTheme()` 注册。使用 `defineVipVuepressConfig` 默认主题或 `getVipHopeTheme` 时自动生效；若自行提供 `theme`，需要手动加入 `createVipColorModeTransitionPlugin()` 和 `createVipSearchStylePlugin()`
 3. `defineVipVuepressConfig` 不再往 `head` 注入 favicon，默认图标由主题 `favicon: '/favicon.ico'` 注入。自定义 favicon 改写到 `getVipHopeTheme({ favicon })`，并删除手写的 `<link rel="icon">`
 4. `defineVipVuepressConfig` 不再修改入参对象，请使用返回值
-5. `defineVipNavbarConfig` / `defineVipSidebarConfig` 已移除，改为使用透传的 `navbar` / `sidebar`
-6. 主题默认从 `compact: true`、`custom: false` 调整为 `compact: false`、`custom: true`。使用旧版废弃配置时请按迁移表调整，短期过渡可传 `getVipHopeTheme(options, { compact: true })`
-7. 主题配置改为递归合并。若之前依赖「传 `plugins` 或 `markdown` 整体覆盖默认」，现在请显式关闭不需要的项（如 `plugins: { slimsearch: false }`），或临时传 `{ mergeMode: 'shallow' }`
-8. `DocsSidebar*` 类型现在等价于上游侧栏类型，字段按最新类型调整
-9. 上游主题升级若带来个别默认项变化，可通过 `clientFixes`、`mergeMode`、`check: false` 等参数临时规避，或直接使用透传的 `hopeTheme`；升级检查清单见 [FEATURES.md](./FEATURES.md)
+5. 主题默认从 `compact: true`、`custom: false` 调整为 `compact: false`、`custom: true`。使用旧版废弃配置时请按迁移表调整，短期过渡可传 `getVipHopeTheme(options, { compact: true })`
+6. 主题配置改为递归合并。若之前依赖「传 `plugins` 或 `markdown` 整体覆盖默认」，现在请显式关闭不需要的项（如 `plugins: { slimsearch: false }`），或临时传 `{ mergeMode: 'shallow' }`
+7. `DocsSidebar*` 类型现在等价于上游侧栏类型，字段按最新类型调整
+8. 上游主题升级若带来个别默认项变化，可通过 `clientFixes`、`mergeMode`、`check: false` 等参数临时规避，或直接使用透传的 `hopeTheme`；升级检查清单见 [FEATURES.md](./FEATURES.md)
 
 上游主题已移除或废弃配置的逐项迁移表、模块结构说明见 [FEATURES.md](./FEATURES.md)。
 

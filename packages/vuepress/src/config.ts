@@ -1,5 +1,7 @@
 import type { UserConfig } from '@vuepress/cli'
+import type { NavbarOptions, SidebarOptions } from 'vuepress-theme-hope'
 import { createVipAppBuildTime } from '@142vip/vue/vite'
+import { navbar, sidebar } from 'vuepress-theme-hope'
 import { createVipAppBuildLogPlugin, getVuepressDefaultViteBundler } from './plugins'
 import { getVipHopeTheme } from './theme'
 
@@ -118,4 +120,18 @@ export function resolveVipVuepressLocales(
       lang: 'zh-CN',
     },
   }
+}
+
+/**
+ * 导航栏
+ */
+export function defineVipNavbarConfig(options: NavbarOptions): NavbarOptions {
+  return navbar(options)
+}
+
+/**
+ * 侧边栏
+ */
+export function defineVipSidebarConfig(options: SidebarOptions): SidebarOptions {
+  return sidebar(options)
 }
