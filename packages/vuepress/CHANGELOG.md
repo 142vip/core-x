@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.33 (2026-12-29)
+
+### ✨ Features
+
+- 增加文档渲染插件与快捷入口配置 &nbsp;-&nbsp; by **chufan** [<samp>(75953)</samp>](https://github.com/142vip/core-x/commit/75953461)
+- 实现分级导航与移动端阅读组件 &nbsp;-&nbsp; by **chufan** [<samp>(79591)</samp>](https://github.com/142vip/core-x/commit/795915e2)
+- 按站点配置注册主题组件与样式 &nbsp;-&nbsp; by **chufan** [<samp>(2cf9d)</samp>](https://github.com/142vip/core-x/commit/2cf9dd2e)
+
+**Release New Version v0.0.1-alpha.33 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.32 (2026-12-26)
 
 ### 🐛 Bug Fixes
