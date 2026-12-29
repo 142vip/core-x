@@ -1,4 +1,4 @@
-import type { DefaultTheme } from 'vitepress/theme'
+import type { DefaultTheme } from 'vitepress'
 import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { VipJSON, VipNodeJS, VipPackageJSON } from '@142vip/utils'
 import {
@@ -117,7 +117,15 @@ export default defineVipVitepressConfig({
   ignoreDeadLinks: [/\.\.\/wiki\//],
   // 这里会覆盖包内默认排除项，所以 node_modules、scripts 要保留。
   // 技能 Markdown 里有示例标签，不是文档页；扫进来会按 Vue 模板编译失败。
-  srcExclude: ['node_modules', 'scripts', 'packages/agent-skills/skills', '.agents/skills'],
+  srcExclude: [
+    'node_modules',
+    'scripts',
+    'packages/agent-skills/skills',
+    '.agents/skills',
+    // 两个独立站点各有自己的 public 目录和路由，根站只收录应用 README 和更新日志。
+    'apps/vuepress-demo/docs',
+    'apps/vitepress-demo/docs',
+  ],
   head: seoHead,
   themeConfig: getVipThemeConfig({
     logo: getVipBrandCdnUrl('svg/x-logo.svg'),
