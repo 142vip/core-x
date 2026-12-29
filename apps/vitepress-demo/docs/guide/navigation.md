@@ -1,0 +1,87 @@
+# 导航与搜索
+
+文章标题改了，顶部菜单和侧栏往往要改两次。用一份 `posts` 数组就可以同时生成这两处链接。`defineVipNavbarConfig` 和 `defineVipSidebarConfig` 负责 TypeScript 类型提示，不会扫描目录。
+
+## 共用文章列表
+
+在 `docs/posts/` 下新建 `release.md` 和 `rollback.md`，分别写上一级标题「发布文档」和「回滚版本」。站点配置如下：
+
+```ts [.vitepress/config.ts]
+import {
+  defineVipNavbarConfig,
+  defineVipSidebarConfig,
+  defineVipVitepressConfig,
+  zhLocalSearch,
+} from '@142vip/vitepress'
+
+const posts = [
+  { text: '发布文档', link: '/posts/release' },
+  { text: '回滚版本', link: '/posts/rollback' },
+]
+
+export default defineVipVitepressConfig({
+  title: '开发笔记',
+  srcDir: 'docs',
+  themeConfig: {
+    nav: defineVipNavbarConfig([
+      { text: '发布手册', items: posts, activeMatch: '^/posts/' },
+    ]),
+    sidebar: {
+      '/posts/': defineVipSidebarConfig([
+        { text: '发布手册', items: posts },
+      ]),
+    },
+    search: zhLocalSearch,
+    backTop: true,
+  },
+}, { brand: false, mermaid: true })
+```
+
+打开「发布文档」，侧栏会列出两篇文章。返回首页时看不到这组侧栏，因为它只匹配 `/posts/`。如果所有页面都需要相同的侧栏，把 `defineVipSidebarConfig(...)` 返回的数组直接赋给 `sidebar`。
+
+分组默认展开且没有折叠按钮。需要折叠按钮时，加上 `collapsed: false` 表示默认展开，`collapsed: true` 表示默认收起。
+
+## 中文本地搜索
+
+`zhLocalSearch` 已包含 `provider: 'local'` 和搜索框、结果页的中文文案。打开本站搜索框，输入 `VipProjectTable`，用方向键选中「项目目录」，按回车即可进入示例。
+
+需要默认显示搜索摘要时，保留 `options` 里的中文翻译，只改 `detailedView`：
+
+```ts
+import { zhLocalSearch } from '@142vip/vitepress'
+
+const search = {
+  ...zhLocalSearch,
+  options: {
+    ...zhLocalSearch.options,
+    detailedView: true,
+  },
+}
+```
+
+将上面的 `search` 放到 `themeConfig.search`。单篇文章可在文件开头写 `search: false` 排除索引，但知道网址的读者仍能访问文章。
+
+## 已有 Algolia 索引
+
+`zhSearch` 只提供 Algolia 的中文文案，不包含索引和密钥。下面的配置替换本地搜索，不需要同时引入 `zhLocalSearch`。
+
+```ts [.vitepress/config.ts]
+import { defineVipVitepressConfig, zhSearch } from '@142vip/vitepress'
+
+export default defineVipVitepressConfig({
+  srcDir: 'docs',
+  themeConfig: {
+    search: {
+      provider: 'algolia',
+      options: {
+        appId: process.env.ALGOLIA_APP_ID ?? '',
+        indexName: process.env.ALGOLIA_INDEX_NAME ?? '',
+        apiKey: process.env.ALGOLIA_SEARCH_KEY ?? '',
+        locales: zhSearch,
+      },
+    },
+  },
+}, { brand: false })
+```
+
+在启动或构建前设置这三个环境变量。搜索配置会发给浏览器，`ALGOLIA_SEARCH_KEY` 只能使用允许公开、仅有搜索权限的密钥。不要填写管理密钥。
