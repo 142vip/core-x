@@ -666,12 +666,21 @@ importers:
 
   packages/vuepress:
     dependencies:
+      '@142vip/cdn':
+        specifier: 0.0.1-alpha.3
+        version: 0.0.1-alpha.3
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../open-source
       '@142vip/vue':
         specifier: 0.1.6-alpha.38
         version: 0.1.6-alpha.38(@142vip/axios@0.0.1-alpha.13)(@element-plus/icons-vue@2.3.2(vue@3.5.48(typescript@5.9.2)))(element-plus@2.13.7(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))
+      '@iconify-json/lucide':
+        specifier: 1.2.169
+        version: 1.2.169
+      '@iconify-json/ri':
+        specifier: 1.2.10
+        version: 1.2.10
       '@vue/repl':
         specifier: 4.7.2
         version: 4.7.2
@@ -679,6 +688,9 @@ importers:
         specifier: 2.0.0-rc.33
         version: 2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0)
       '@vuepress/helper':
+        specifier: 2.0.0-rc.144
+        version: 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
+      '@vuepress/plugin-git':
         specifier: 2.0.0-rc.144
         version: 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-slimsearch':
@@ -693,6 +705,12 @@ importers:
       '@vueuse/shared':
         specifier: 15.1.0
         version: 15.1.0(vue@3.5.48(typescript@5.9.2))
+      iconify-icon:
+        specifier: 2.3.0
+        version: 2.3.0
+      markdown-it:
+        specifier: 15.2.1
+        version: 15.2.1
       mermaid:
         specifier: 12.4.1
         version: 12.4.1
@@ -707,7 +725,7 @@ importers:
         version: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
       vuepress-theme-hope:
         specifier: 2.0.0-rc.112
-        version: 2.0.0-rc.112(eei7mirw7xaixbcdpnxqivk3le)
+        version: 2.0.0-rc.112(zdlaa2rsxwmowjvjvk2ou6xvma)
 
 packages:
 
@@ -2108,6 +2126,12 @@ packages:
 
   '@iarna/toml@2.2.5':
     resolution: {integrity: sha512-trnsAYxU3xnS1gPHPyU961coFyLkh4gAD/0zQ5mymY4yOZ+CYvsPqUbOFSw0aDM4y0tV7tiFxL/1XfXPNC6IPg==}
+
+  '@iconify-json/lucide@1.2.169':
+    resolution: {integrity: sha512-GnhLzCgHttslo1V6BpHHDVh12jlEoG0xkpSxrCjMU4k3iJBBeWrOudNNgc6xmfDZ3NDc8LSy2kOrsGmwNgI9TQ==}
+
+  '@iconify-json/ri@1.2.10':
+    resolution: {integrity: sha512-WWMhoncVVM+Xmu9T5fgu2lhYRrKTEWhKk3Com0KiM111EeEsRLiASjpsFKnC/SrB6covhUp95r2mH8tGxhgd5Q==}
 
   '@iconify-json/simple-icons@1.2.23':
     resolution: {integrity: sha512-ySyZ0ZXdNveWnR71t7XGV7jhknxSlTtpM2TyIR1cUHTUzZLP36hYHTNqb2pYYsCzH5ed85KTTKz7vYT33FyNIQ==}
@@ -7414,6 +7438,9 @@ packages:
     resolution: {integrity: sha512-cfdlzpZVMyz4+23+X34wTIbT/nRz3BKO/F1uy8zeAcZblM5OvQNFQ3pGyRVc4PH7RJN21STFCC/18RctpM7sAg==}
     engines: {node: '>=6.0'}
 
+  iconify-icon@2.3.0:
+    resolution: {integrity: sha512-C0beI9oTDxQz6voI5CKl7MiJf0Lw4UU8K4G4t6pcUDClLmCvuMOpcvd8MAztQ2SfoH0iv7WHdxBFjekKPFKH2Q==}
+
   iconv-lite@0.4.24:
     resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
     engines: {node: '>=0.10.0'}
@@ -8468,9 +8495,6 @@ packages:
 
   mdn-data@2.35.0:
     resolution: {integrity: sha512-k+1+dEIm2z/BEfdvYzT/fIyAGeDBo/1AJNJI4ilFXJRYoxP/3Ds+GP8shAOIq8jYXY9N5nGB3Ag104NsagmLAA==}
-
-  mdurl@2.0.0:
-    resolution: {integrity: sha512-Lf+9+2r+Tdp5wXDXC4PcIBjTDtq4UKjCPMQhKIuzpJNW0b96kVqSwW0bT7FhRSfmAiFYgP+SCRvdrDozfh0U5w==}
 
   mdurl@2.1.0:
     resolution: {integrity: sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==}
@@ -13190,6 +13214,14 @@ snapshots:
   '@iarna/toml@2.2.5':
     optional: true
 
+  '@iconify-json/lucide@1.2.169':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/ri@1.2.10':
+    dependencies:
+      '@iconify/types': 2.0.0
+
   '@iconify-json/simple-icons@1.2.23':
     dependencies:
       '@iconify/types': 2.0.0
@@ -15931,7 +15963,7 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-icon@2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)':
+  '@vuepress/plugin-icon@2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)':
     dependencies:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.8
@@ -15940,6 +15972,8 @@ snapshots:
       '@vueuse/core': 15.1.0(vue@3.5.48(typescript@5.9.2))
       vue: 3.5.48(typescript@5.9.2)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
+    optionalDependencies:
+      iconify-icon: 2.3.0
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
       - '@vuepress/bundler-vite'
@@ -16009,7 +16043,7 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-file-tree@2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)':
+  '@vuepress/plugin-markdown-file-tree@2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)':
     dependencies:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.8
@@ -16018,6 +16052,8 @@ snapshots:
       '@vuepress/helper': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       vue: 3.5.48(typescript@5.9.2)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
+    optionalDependencies:
+      iconify-icon: 2.3.0
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
       - '@vuepress/bundler-vite'
@@ -19662,6 +19698,10 @@ snapshots:
       - debug
       - supports-color
 
+  iconify-icon@2.3.0:
+    dependencies:
+      '@iconify/types': 2.0.0
+
   iconv-lite@0.4.24:
     dependencies:
       safer-buffer: 2.1.2
@@ -20935,7 +20975,7 @@ snapshots:
       argparse: 2.0.1
       entities: 4.5.0
       linkify-it: 5.0.2
-      mdurl: 2.0.0
+      mdurl: 2.1.0
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
@@ -21100,8 +21140,6 @@ snapshots:
   mdn-data@2.12.2: {}
 
   mdn-data@2.35.0: {}
-
-  mdurl@2.0.0: {}
 
   mdurl@2.1.0: {}
 
@@ -23696,7 +23734,7 @@ snapshots:
 
   ts-declaration-location@1.0.7(typescript@5.9.3):
     dependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       typescript: 5.9.3
     optional: true
 
@@ -24454,13 +24492,13 @@ snapshots:
 
   vue-sfc-transformer@0.1.14(vue@3.5.40(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.40(typescript@5.9.2)
     optional: true
 
   vue-sfc-transformer@0.1.14(vue@3.5.48(typescript@5.9.2)):
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.21
       vue: 3.5.48(typescript@5.9.2)
     optional: true
 
@@ -24572,7 +24610,7 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  vuepress-theme-hope@2.0.0-rc.112(eei7mirw7xaixbcdpnxqivk3le):
+  vuepress-theme-hope@2.0.0-rc.112(zdlaa2rsxwmowjvjvk2ou6xvma):
     dependencies:
       '@vuepress/helper': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-active-header-links': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
@@ -24583,12 +24621,12 @@ snapshots:
       '@vuepress/plugin-copy-code': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-copyright': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-git': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
-      '@vuepress/plugin-icon': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
+      '@vuepress/plugin-icon': 2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)
       '@vuepress/plugin-links-check': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
       '@vuepress/plugin-markdown-chart': 2.0.0-rc.144(3wyxkb66yymgks72xuynrr2jse)
       '@vuepress/plugin-markdown-ext': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
       '@vuepress/plugin-markdown-field': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
-      '@vuepress/plugin-markdown-file-tree': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
+      '@vuepress/plugin-markdown-file-tree': 2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)
       '@vuepress/plugin-markdown-hint': 2.0.0-rc.144(3sbhb6dyokg2hrwqjywlhpggti)
       '@vuepress/plugin-markdown-image': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
       '@vuepress/plugin-markdown-include': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
