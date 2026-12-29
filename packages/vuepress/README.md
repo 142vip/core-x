@@ -72,10 +72,11 @@ export default defineVipVuepressConfig({
 - 默认注册两个客户端修复：深色切换闪屏（含滚动条同步）与搜索框聚焦外描边；可用 `clientFixes` 全部或按项关闭
 - 默认增强导航、侧栏、搜索、滚动条、目录、首页、内容区和悬浮提示；可用 `enhance` 全部或按项关闭（`false` / `{ navbar?: boolean; search?: boolean; scrollbar?: boolean; toc?: boolean; sidebar?: boolean; content?: boolean; home?: boolean; tooltip?: boolean }`）
 - 默认开启 Dock，提供快捷链接、专栏、联系作者、明暗切换和回到顶部。`behavior.dock` 可按项配置；`dock: false` 关闭整组工具。
-- 闭源站点开关：`behavior.closedSource: true` 时仅生产构建移除仓库链接、编辑此页、贡献者、更新日志与作者外链，并剥离正文 GitHub 链接；如开发环境也不允许编辑，在第一个参数设置 `editLink: false`
+- 闭源站点开关：`behavior.closedSource: true` 时仅生产构建移除仓库链接、编辑此页、贡献者、更新日志与作者外链，并剥离 Markdown 中的 GitHub 仓库链接；如开发环境也不允许编辑，在第一个参数设置 `editLink: false`
 - 主题色动态化：包内视觉令牌（导航、侧栏、搜索、表格、目录、Dock、悬浮按钮等）统一由 `--vp-c-accent*` 经 `color-mix` 派生，配合站点 `$theme-color` 多色列表即可跟随主题色切换器动态变色
 - 默认 `author`、`docsDir`、`docsBranch`、`contributors`（默认 `'content'`，贡献者以二级标题区块展示在正文末尾，不再重复出现在页脚元信息；显式传 `true` 时同样按 `'content'` 处理；页面 frontmatter 支持 `contributors: [{ name, email?, avatar? }]` 显式指定列表，`contributors: false` 隐藏区块）、`hostname`、`favicon`、`logo`、`navbarLayout`、`pageInfo`、`changelog`、`repoLabel`
-- 更新日志沿用 Git 插件的提交、标签与仓库链接，点击「查看日志」展开。文章日期与提交日期统一使用北京时间 `YYYY-MM-DD`，例如 `2026-01-04`。
+- 更新日志沿用 Git 插件的提交、标签与仓库链接，点击「最近 10 条提交」展开。文章日期与提交日期统一使用北京时间 `YYYY-MM-DD`，例如 `2026-01-04`。
+- 正文插图按可用宽度缩放。思维导图、流程图和时序图使用 `mermaid` 代码块，首行分别写 `mindmap`、`flowchart TD` 或 `sequenceDiagram`。图表支持预览和下载，点击预览或按 `Esc` 关闭。最近更新时间在页脚右侧。
 - Markdown 默认开启任务列表、KaTeX、Mermaid、代码块选项卡、行内代码对齐、`<sub>`/`<sup>`、代码演示等，代码高亮使用 Shiki 并内置常用语言
 - 插件默认启用阅读时间、移动端复制代码按钮、SlimSearch 中文文案、进度条、Git 信息；默认关闭 `activeHeaderLinks`，避免页面触底时跳回顶部
 - 图标默认离线打包（`plugins.icon.offline: true`）：将导航栏、侧栏、页面与 Dock 快捷链接实际使用的 Iconify 图标内联进构建产物，不依赖运行时 CDN / Iconify API，弱网或受限网络下也能稳定显示图标；包内已声明 `iconify-icon` 与 `@iconify-json/ri`、`@iconify-json/lucide`，站点若使用其它前缀需自行安装 `@iconify-json/<prefix>`，也可在 `plugins.icon` 中传入 `offline: false` 恢复上游运行时加载
@@ -102,7 +103,7 @@ export default defineVipVuepressConfig({
 - 悬浮提示：统一 balloon 气泡的圆角、留白、投影与亮暗自适应底色，缩短出现 / 消失动效并延迟出现避免误触闪烁，清理页面元信息提示文案末尾的装饰 emoji（如「写作日期📅」→「写作日期」），触屏设备不显示气泡
 - 滚动条：页面、侧边栏、目录、下拉面板、搜索结果等滚动区统一为细滚动条（WebKit 4px 透明轨道 + 圆角滑块，Firefox `thin` 降级），亮 / 暗色与 hover / active 状态自适应
 - 目录：标题默认为「目录」，可用 `metaLocales.toc` 改名。1280px 以下从左下角打开，宽屏在正文右侧常驻。
-- 更新日志与贡献者：日志按日期对齐，手机上摘要另起一行，保留行内 Markdown。贡献者按二级标题区块上下排列为无序列表，不提供点击跳转，默认最多展示 5 位，超过后折叠并提供「展开全部（N 位）」/「收起」按钮
+- 更新日志与贡献者：日志按日期对齐，每页最多显示最近 10 条提交，摘要单行截断，保留行内 Markdown。贡献者按二级标题区块上下排列为无序列表，不提供点击跳转，默认最多展示 5 位，超过后折叠并提供「展开全部（N 位）」/「收起」按钮
 - Markdown：行内代码用等宽字和浅底，引用仅保留左边线。链接悬停变色，不加下划线；键盘聚焦有轮廓。宽表格、长代码在各自区域横向滚动，代码组选项卡保留复制入口。
 - 侧边栏：720px 起全部展开，不显示折叠按钮。手机抽屉中分组默认展开，`expanded: false` 让非当前组初始收起，`collapsible: false` 固定展开。打开侧栏、导航菜单或搜索时隐藏底部操作。
 - 上一页 / 下一页：改为等宽双列卡片，悬停轻浮并切换主题色描边、箭头随方向滑动，仅剩一项时占满整行
@@ -181,9 +182,45 @@ export default defineVipVuepressConfig({
 })
 ```
 
-- 仅在 `NODE_ENV=production` 生效：删除 `repo` / `docsRepo`、关闭 `editLink` / `repoDisplay` / `contributors` / `changelog`、从 `navbarLayout` 过滤 `Repo`、`author` 只保留姓名；同时注册 `createVipClosedSourcePlugin()` 剥离 Markdown 正文中的 GitHub 链接与裸 URL
+- 仅在 `NODE_ENV=production` 生效：删除 `repo` / `docsRepo`、关闭 `editLink` / `repoDisplay` / `contributors` / `changelog`、从 `navbarLayout` 过滤 `Repo`、`author` 只保留姓名；同时注册 `createVipClosedSourcePlugin()` 剥离 Markdown 正文中的 GitHub 链接与裸 URL，保留 `https://github.com/142vip` 和 `https://github.com/mmdapl` 账号主页。独立的变更记录页需同时从 `pagePatterns` 排除并移除导航入口，构建前检查原始 HTML 和代码示例。
 - 开发模式不受 `closedSource` 影响，是否显示「编辑此页」由 `editLink` 决定
 - 站点自身内容（footer、首页 / README 的仓库卡片、贡献 / 趋势徽章、GitHub Pages 入口、clone 段落）需同步清理；Dock 联系作者中的平台主页属于联系信息，默认保留
+
+闭源生产构建会覆盖单页的 `editLink`、`contributors` 和 `changelog` 设置，移除已生成的贡献者和提交记录。需要保留最近更新时间时，不要关闭整个 Git 插件。
+
+### 外链、联系作者、广告与赞助商
+
+外链确认、广告和赞助位默认关闭。把 `business` 放在 `getVipHopeTheme` 的第二个参数里，不要写进 `plugins`。
+
+```ts
+getVipHopeTheme({}, {
+  business: {
+    confirmExternal: true,
+    ads: {
+      reading: { name: '图解计算机网络', link: 'https://example.org/network', description: '从一次网页请求读懂分层与封装' },
+    },
+    sponsors: [
+      { name: '示例书店', link: 'https://example.org/', logo: '/book.svg', description: '计算机读物' },
+    ],
+  },
+})
+```
+
+- 外链确认：点击站外 HTTP(S) 链接时显示目标主机和地址。当前来源、`142vip.cn` 及其子域直达。下载、锚点、邮件和电话链接沿用浏览器行为。按 `Esc` 取消。此功能不接管脚本跳转或浏览器右键菜单。
+- 联系作者：在 Markdown 中写 `<VipContact />`。使用与悬浮面板相同的本地二维码，即使关掉 Dock 也能显示。
+- 打印时隐藏悬浮按钮、图表操作栏和外链确认弹窗。正文中的配图和图表保留，纸张大小与分页由站点控制。
+- 广告位：写 `<VipAd placement="reading" />`，按名称读取 `business.ads.reading`，带「广告」标识。删除该项即可撤下，不会显示占位框。
+- 赞助位：在希望展示的位置写 `<VipSponsors />`，默认按可用宽度排成网格；`<VipSponsors compact />` 使用紧凑横排。没有数据时不渲染。名称和 HTTPS 地址必填，标志及说明可选。广告和赞助位共用字段，标志可用站点根路径（如 `/network.svg`）或 HTTPS 地址。只填写公开信息，不支持投放脚本。打印时隐藏，链接带 `rel="sponsored noopener noreferrer"`。
+
+### 图表和标记
+
+`mermaid`、`echarts`、`mark` 默认开启。用 `==关键条件==` 标记重点。ECharts 用 `echarts` 围栏写 JSON，图表库在需要时加载。表格与独立公式超宽时可在内容区内横向滚动。
+
+正文插图用 `![说明](./diagram.svg)`，点击放大，按 `Esc` 退出。预览时保留图片四角，不裁掉边缘的标注。链接里的图片默认用于跳转；图标、徽章等不需要放大的图片可以写成 `<img src="/logo.svg" alt="站点标志" no-view>`。
+
+```ts
+getVipHopeTheme({ markdown: { echarts: false, mark: false } })
+```
 
 ### 右下角 Dock
 
