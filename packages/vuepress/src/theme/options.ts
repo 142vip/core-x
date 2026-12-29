@@ -4,7 +4,7 @@ import type { ResolvedVipDockOptions } from './dock'
 import type { VipVuepressThemeMergeMode } from './merge'
 import process from 'node:process'
 import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
-import { VIP_VUEPRESS_DEFAULT_DOCS_BRANCH, VUEPRESS_DEFAULT_DOCS_DIR } from '../constants'
+import { VIP_CHANGELOG_LIMIT, VIP_VUEPRESS_DEFAULT_DOCS_BRANCH, VUEPRESS_DEFAULT_DOCS_DIR } from '../constants'
 import { slimSearchCNLocals } from '../plugins'
 import { collectDockIconNames } from './dock'
 import { VIP_THEME_RUNTIME_ICON_NAMES } from './icons'
@@ -35,11 +35,10 @@ export const baseThemePluginOptions: ThemePluginsOptions = {
   },
   nprogress: true,
   // 基于 Git 提供贡献者、创建时间、最后更新时间
-  // 更新日志入口统一为「查看日志」，与页面底部更新日志区块语义一致
   git: {
     locales: {
       '/': {
-        viewChangelog: '查看日志',
+        viewChangelog: `最近 ${VIP_CHANGELOG_LIMIT} 条提交`,
       },
     },
   },
@@ -247,7 +246,8 @@ export function resolveVipHopeThemeOptions(
   if (resolved.contributors === true) {
     resolved.contributors = 'content'
   }
-  if (closedSource && process.env.NODE_ENV === 'production') {
+  const privateBuild = closedSource && process.env.NODE_ENV === 'production'
+  if (privateBuild) {
     stripOpenSourceInfo(resolved)
   }
 
@@ -255,6 +255,10 @@ export function resolveVipHopeThemeOptions(
   const shouldDisableBackToTop = dockOptions != null && userConfig.plugins?.backToTop === undefined
   // 克隆 plugins 再修改，避免污染模块级共享的 baseThemePluginOptions
   const plugins: ThemePluginsOptions = { ...(resolved.plugins ?? {}) }
+  // 插件显式配置优先于主题开关，闭源构建不能让它重新启用提交和作者。
+  if (privateBuild && plugins.git !== false) {
+    plugins.git = { ...(typeof plugins.git === 'object' ? plugins.git : {}), contributors: false, changelog: false }
+  }
   if (shouldDisableBackToTop) {
     // 上游运行时支持 `plugins.backToTop: false`，但插件检查清单漏登记了该键，
     // 普通赋值会在构建日志中触发 "not supported by theme" 警告。

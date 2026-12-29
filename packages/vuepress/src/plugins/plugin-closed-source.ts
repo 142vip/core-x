@@ -1,4 +1,5 @@
 import type { PluginObject } from '@vuepress/core'
+import type { GitPluginPageData } from '@vuepress/plugin-git'
 import type { MarkdownIt, Token } from 'markdown-it'
 
 /**
@@ -14,12 +15,15 @@ const GITHUB_URL_PREFIX_PATTERN = /^https?:\/\/(?:www\.)?github\.com\//i
 /** 匹配行内文本中裸露的 GitHub 链接，用于统一脱敏替换 */
 const GITHUB_URL_IN_TEXT_PATTERN = /https?:\/\/(?:www\.)?github\.com\/[^\s<>"'）)\]】]+/gi
 
+/** 只放行账号根路径，不能把仓库、提交或带重定向参数的链接当作主页。 */
+const PUBLIC_PROFILE = /^https:\/\/(?:www\.)?github\.com\/(?:142vip|mmdapl)\/?$/i
+
 function isGithubLink(token: Token): boolean {
   if (token.type !== 'link_open') {
     return false
   }
   const href = token.attrGet('href')
-  return typeof href === 'string' && GITHUB_URL_PREFIX_PATTERN.test(href)
+  return typeof href === 'string' && GITHUB_URL_PREFIX_PATTERN.test(href) && !PUBLIC_PROFILE.test(href)
 }
 
 /** 剥离行内 token 中的 GitHub 链接外壳；纯 URL 文本直接丢弃，其余内容保留为普通文本 */
@@ -38,7 +42,7 @@ function stripGithubLinks(children: Token[]): Token[] {
     }
     if (child.type === 'text' || child.type === 'code_inline') {
       // 只移除网址本身，保留行内代码的缩进和相邻强调、链接之间的空格。
-      child.content = child.content.replace(GITHUB_URL_IN_TEXT_PATTERN, '')
+      child.content = child.content.replace(GITHUB_URL_IN_TEXT_PATTERN, url => PUBLIC_PROFILE.test(url) ? url : '')
       if (child.content === '') {
         continue
       }
@@ -69,6 +73,17 @@ export function createVipClosedSourcePlugin(): PluginObject {
     name: '@142vip/vuepress/closed-source',
     extendsMarkdown: (md) => {
       installGithubLinkStrip(md)
+    },
+    extendsPage(page) {
+      // Git 插件优先读取单页设置。清掉已经生成的记录，仍保留创建和更新时间。
+      page.frontmatter.changelog = false
+      page.frontmatter.contributors = false
+      page.frontmatter.editLink = false
+      const { git } = page.data as Partial<GitPluginPageData>
+      if (git) {
+        delete git.changelog
+        delete git.contributors
+      }
     },
   }
 }

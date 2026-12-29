@@ -3,7 +3,7 @@
  *
  * 更新日志与贡献者由 `@vuepress/plugin-git` 注入到 `[vp-content]` 末尾（与 `#markdown-content` 同级）：
  * - 正文沿用站点文字颜色，强调色用于链接与交互反馈
- * - 更新日志：包内插件只渲染 commit subject 的行内 Markdown，窄屏摘要换行展示
+ * - 更新日志：摘要保留行内 Markdown，窄屏优先显示提交编号和日期
  * - 贡献者：由包内 `GitContributors` 组件渲染为无序列表（不可点击跳转）
  * - 文档表格：外层 `.vip-table-wrapper` 承担圆角边框与横向滚动，内部 table 保持原生布局撑满容器
  *
@@ -291,6 +291,25 @@ html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav
   }
 }
 
+/* 编辑链接在左，时间始终靠右；空间不足时允许整组移到下一行。 */
+html .vp-page-meta .update-time {
+  margin-inline-start: auto;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-mute);
+}
+
+html .vp-page-meta .update-time time { white-space: nowrap; }
+
+html .vp-page-meta .git-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 日志与正文共用底色，用字重和等宽日期列区分信息层级。 */
 html [vp-content] .vp-changelog-wrapper {
   --changelog-bg: transparent;
@@ -301,17 +320,36 @@ html [vp-content] .vp-changelog-wrapper {
 }
 
 html [vp-content] .vp-changelog-header {
+  white-space: nowrap;
+  flex-wrap: wrap;
+  gap: 0.375rem;
   min-height: 2.75rem;
   padding: 0.5rem 0;
   font-weight: 500;
 }
 
 html [vp-content] .vp-latest-updated {
+  order: 1;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   min-width: 0;
   color: var(--vp-c-text);
   line-height: 1.5;
+}
+
+html [vp-content] .vip-updated-label {
+  margin-inline-end: 0.375rem;
+}
+
+@media (max-width: 419px) {
+  html [vp-content] .vp-latest-updated {
+    font-size: 0.75rem;
+  }
+
+  html [vp-content] .vp-latest-updated :is(.vip-updated-label, .vp-changelog-icon) {
+    display: none;
+  }
 }
 
 html [vp-content] .vp-changelog-icon {
@@ -369,7 +407,8 @@ html [vp-content] .vp-changelog-wrapper.active .vp-changelog-list {
 html [vp-content] .vp-changelog-list > li {
   display: flex;
   align-items: baseline;
-  gap: 0.625rem;
+  flex-wrap: nowrap;
+  gap: clamp(0.375rem, 1.5vw, 0.625rem);
   min-width: 0;
   padding-inline-start: 0;
 }
@@ -378,24 +417,26 @@ html [vp-content] .vp-changelog-list > li::before {
   content: none;
 }
 
-html [vp-content] .vp-changelog-message {
+html [vp-content] :is(.vp-changelog-tag, .vp-changelog-message) {
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html [vp-content] .vp-changelog-tag {
+  max-width: 25%;
+}
+
+html [vp-content] .vp-changelog-message {
+  flex: 1 1 0;
   margin: 0;
-  overflow-wrap: anywhere;
   line-height: 1.7;
 }
 
-@media (max-width: 719px) {
-  html [vp-content] .vp-changelog-list > li {
-    flex-wrap: wrap;
-    row-gap: 0.125rem;
-    margin-block: 0.875rem;
-  }
-
-  html [vp-content] .vp-changelog-message {
-    order: 1;
-    flex-basis: 100%;
-  }
+html [vp-content] .vp-changelog-list :is(.vp-changelog-hash, code) {
+  flex: none;
+  white-space: nowrap;
 }
 
 html [vp-content] .vp-changelog-message a {

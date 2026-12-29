@@ -7,14 +7,14 @@ function renderEntry(item: GitChangelogItem) {
   const url = item.tag ? item.tagUrl : item.commitUrl
   const link = url ? { href: url, target: '_blank', rel: 'noopener noreferrer' } : {}
   return h('li', {
-    key: item.tag ?? item.hash,
+    key: item.hash,
     class: item.tag ? 'vp-changelog-item-tag' : 'vp-changelog-item-commit',
   }, [
     h(url ? 'a' : 'span', { ...link, class: item.tag ? 'vp-changelog-tag' : 'vp-changelog-hash' }, [
       h('code', item.tag ?? item.hash.slice(0, 5)),
     ]),
     // 提交摘要已由 git 插件渲染为行内 Markdown，保留代码、链接和 issue 引用。
-    !item.tag && h('span', { class: 'vp-changelog-message', innerHTML: item.message }),
+    h('span', { class: 'vp-changelog-message', innerHTML: item.message }),
     h('span', { class: 'vp-changelog-date' }, [renderDate(item.time)]),
   ])
 }
@@ -35,6 +35,7 @@ export default defineComponent({
 
     return () => {
       const latest = entries.value[0]
+      const time = updated.value
       if (!latest) {
         return null
       }
@@ -50,7 +51,10 @@ export default defineComponent({
           }, [
             h('span', { class: 'vp-latest-updated' }, [
               h('span', { class: 'vp-changelog-icon' }),
-              renderDate(updated.value?.date.getTime() ?? latest.time),
+              time && h('span', { class: 'vip-updated-label' }, `${time.locale}: `),
+              time
+                ? h('time', { 'datetime': time.iso, 'data-allow-mismatch': 'text' }, time.text)
+                : renderDate(latest.time),
             ]),
             h('span', [locale.value.viewChangelog, h('span', { class: 'vp-changelog-menu-icon' })]),
           ]),
