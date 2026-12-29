@@ -208,4 +208,4 @@ git log -1 --format=%B | grep -Eiq 'Co-authored-by:[[:space:]]*Cursor|Made-with:
 ## 参考
 
 - 项目 L0：`AGENTS.md` §Git
-- 执行管线：`workflow` · 开发：`code-dev` · 自检 / TODO：`self-check`
+- 执行管线：`workflow` · 开发：`code-dev` · 自检 / TODO：`self-check` · 敏感信息：`sensitive-info`

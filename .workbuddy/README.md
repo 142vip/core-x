@@ -7,7 +7,7 @@
 
 1. 读根 `AGENTS.md`（L0 真源，含本仓栈与 Git 纪律）
 2. 读 `.agents/README.md`（入库上下文；与 `memory/` 会话笔记区分）
-3. 按意图加载通用 skill：`.agents/skills/<name>/SKILL.md`（`workflow` / `code-dev` / `self-check` / `commit`）
+3. 按意图加载通用 skill：`.agents/skills/<name>/SKILL.md`（`workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress`）
 4. 命令速查：`.agents/README.md`、根 `README`「使用」
 
 ## WorkBuddy 专有约定

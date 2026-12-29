@@ -64,7 +64,7 @@
 
 - **工程基座**：`@142vip/fairy-cli`。克隆后安装任选 `pnpm i`、`npx fa ci`、`npx fa i -f`（都会触发包内 postinstall 编译）。`hooks` 见根 `fairy.config.ts`（根 `package.json` 不写 lifecycle `postinstall`）
 - **入库上下文**：`.agents/README.md`
-- **Lint**：全仓 `npx fa lint` / `npx fa lint --fix`（子命令，不写进根 `package.json`，也不进 `fa run` 默认脚本）；局部 `npx fa lint -f <paths>`
+- **Lint**：全仓 `npx fa lint` / `npx fa lint --fix`（子命令，不写进根 `package.json`，也不进 `fa run` 默认脚本）；局部 `pnpm exec eslint --config packages/fairy-cli/config/default-eslint.config.mjs <paths> --max-warnings 0`
 - **清理**：`npx fa run clean:cache` 或 `npx fa run clean`
 - **Build（受影响）**：`cd packages/<dir> && pnpm build`
 - **测试**：牵连包 `pnpm test`；全仓 `pnpm test`（Turbo `^build`）；覆盖率本地 `pnpm test:coverage`；PR `pnpm verify`（`npx fa lint` + `pnpm test` + `pnpm build:docs`）
@@ -84,7 +84,7 @@
 
 1. **Rules 抽查**：改动路径对照本文档编码规范
 2. **死代码清理**：删除未使用 import / 变量 / 函数
-3. **局部 Lint**：`npx fa lint -f <paths>`（零 error、零 warning）
+3. **局部 Lint**：`pnpm exec eslint --config packages/fairy-cli/config/default-eslint.config.mjs <paths> --max-warnings 0`（零 error、零 warning）
 4. **受影响 Build**：只编改动波及的包 / demo
 5. **测试**：逻辑变更跑牵连包 `pnpm test`；交付前可 `pnpm verify`
 6. **文档同步**：改了 README / docs 时同步更新
@@ -137,6 +137,8 @@ AGENTS.md → .agents/README.md → workflow skill
 | `commit` | 同上（`commit`） | 分类提交（用户明确要求时） |
 | `taste` | 同上（`taste`） | 从零新建、且允许换信息架构和文案的对外落地页 |
 | `impeccable` | 同上（`impeccable`） | 已有界面的打磨、评审和视觉修正 |
+| `sensitive-info` | 同上（`sensitive-info`） | 敏感信息约束：向模型贴数据前脱敏，禁止透露账密、PII、企业与生产数据 |
+| `vuepress` | 同上（`vuepress`） | `@142vip/vuepress` 站点开发、主题 / 主题色 / Dock / 闭源模式与排查 |
 
 运行时读取路径仍是 `.agents/skills/<name>/SKILL.md`。通用包说明见 `packages/agent-skills/README.md`。
 
@@ -146,7 +148,7 @@ AGENTS.md → .agents/README.md → workflow skill
 packages/agent-skills/skills/**   ← 唯一真源（发 npm）
         │  fa ai / pnpm exec vip-agent-skills --target .
         ▼
-.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable}   ← 本仓镜像（供 Agent 加载）
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress}   ← 本仓镜像（供 Agent 加载）
         ✗ 禁止只改镜像却不改包
 ```
 

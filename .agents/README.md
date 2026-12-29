@@ -21,14 +21,14 @@
 └──────┬───────┘    └──────────────────┘    └─────────────────┘
        │ fa ai / vip-agent-skills（包 → 镜像）
        ▼
-.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable}  ← 镜像，非真源
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress}  ← 镜像，非真源
 .agents/skills/agent-skills.json                       ← 同步基线（check 比对）
 ```
 
 | 层级 | 路径 | 写什么 |
 |------|------|--------|
 | **L0** | `AGENTS.md` | 边界、编码纪律、栈摘要、自检、Git |
-| **L1a 真源** | `packages/agent-skills/skills/**` | 跨项目：`workflow` / `code-dev` / `self-check` / `commit` / `taste` / `impeccable` |
+| **L1a 真源** | `packages/agent-skills/skills/**` | 跨项目：`workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable` |
 | **L1a 镜像** | `.agents/skills/` 下同名目录 | 由 `fa ai` 从包刷出，供加载 |
 | **L2** | `.codex/README.md` · `.workbuddy/README.md` · `.cursor/README.md` | **仅**工具操作差异 |
 | **L3** | `.cursor/rules/**` | Cursor 触发层（内参，不对外） |
@@ -48,6 +48,8 @@
 | `commit` | `.../commit` | 分类提交（用户要求时） |
 | `taste` | `.../taste` | 从零新建、且允许换结构与文案的对外落地页 |
 | `impeccable` | `.../impeccable` | 已有界面的打磨、评审和视觉修正 |
+| `sensitive-info` | `.../sensitive-info` | 敏感信息约束：向模型贴数据前脱敏，禁止透露账密、PII、企业与生产数据 |
+| `vuepress` | `.../vuepress` | `@142vip/vuepress` 站点开发、主题定制、主题色 / Dock / 闭源模式 |
 
 ## 页面技能怎么用
 
@@ -134,7 +136,7 @@ pnpm exec vip-agent-skills --target . --check # 校验
 
 ### 验证
 
-1. 局部：`npx fa lint -f <paths>`
+1. 局部：`pnpm exec eslint --config packages/fairy-cli/config/default-eslint.config.mjs <paths> --max-warnings 0`
 2. 牵连：`cd packages/<pkg> && pnpm build` / `pnpm test`
 3. PR：`pnpm verify`（根脚本：`npx fa lint` + `pnpm test` + `pnpm build:docs`）
 4. 覆盖率仅本地：`pnpm test:coverage`（GitHub CI 不跑）
@@ -171,7 +173,7 @@ AGENTS.md → .agents/README.md（本节上下文）
 AGENTS.md
 packages/agent-skills/              # @142vip/agent-skills（通用 skill 真源 + CLI）
 .agents/README.md                   # 本文件 · 治理入口 + 本仓上下文
-.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable}/   # 镜像
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress}/   # 镜像
 .agents/skills/agent-skills.json    # 同步基线
 .codex/README.md · .workbuddy/README.md · .cursor/README.md
 .cursor/rules/**
