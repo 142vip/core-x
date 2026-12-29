@@ -56,8 +56,9 @@ let viewTransitionAnimations: Animation[] = []
  */
 const COLOR_MODE_TRANSITION_STYLES = `
 :root {
-  --vip-vuepress-scrollbar-thumb: rgb(0 0 0 / 23%);
-  --vip-vuepress-scrollbar-track: rgb(0 0 0 / 2%);
+  /* 与主题增强层的细滚动条变量打通；增强层关闭时回退到原生 thin 配色 */
+  --vip-vuepress-scrollbar-thumb: var(--vip-scrollbar-thumb, rgb(0 0 0 / 23%));
+  --vip-vuepress-scrollbar-track: var(--vip-scrollbar-track, rgb(0 0 0 / 2%));
   scrollbar-color: var(--vip-vuepress-scrollbar-thumb) var(--vip-vuepress-scrollbar-track);
 }
 
@@ -67,8 +68,8 @@ html * {
 }
 
 :root[data-theme="dark"] {
-  --vip-vuepress-scrollbar-thumb: rgb(255 255 255 / 30%);
-  --vip-vuepress-scrollbar-track: rgb(255 255 255 / 7%);
+  --vip-vuepress-scrollbar-thumb: var(--vip-scrollbar-thumb, rgb(255 255 255 / 30%));
+  --vip-vuepress-scrollbar-track: var(--vip-scrollbar-track, rgb(255 255 255 / 7%));
 }
 
 html:active-view-transition {
