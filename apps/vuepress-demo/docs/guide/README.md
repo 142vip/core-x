@@ -18,7 +18,7 @@ tag:
 - [安装与启动](./getting-started.md)：安装依赖、启动演示站、打包主题。
 - [主题配置](./configuration.md)：`getVipHopeTheme` 选项、Dock 配置与增强开关。
 - [主题功能](./theme/navbar.md)：导航栏、侧边栏、目录、Dock 与内容增强。
-- [Markdown 增强](./markdown/containers.md)：容器、选项卡、公式与 Mermaid 图表。
+- [Markdown 增强](./markdown/containers.md)：容器、选项卡、公式、Mermaid 与 ECharts 图表。
 
 ## 常用配置
 
@@ -29,6 +29,16 @@ tag:
 | 导航栏 / 侧栏助手 | `defineVipNavbarConfig` / `defineVipSidebarConfig` | 下游只需依赖本包即可完成配置 |
 | 右下角 Dock | `getVipHopeTheme(theme, { dock })` | 快捷链接、联系作者、专栏外链、外观切换、回到顶部 |
 | 内容增强 | `enhance.content` | 更新日志 Markdown 渲染与贡献者无序列表 |
+
+## 直接看效果
+
+| 想验证什么 | 试一试 |
+| --- | --- |
+| [广告与赞助商](../example/placements.md) | 对比单条广告、赞助商网格与紧凑横排，点开外链后按 Esc 返回 |
+| [图表与公式](./markdown/math-chart.md) | 放大思维导图，切换深浅模式，再点 ECharts 柱子查看数据 |
+| [代码与选项卡](./markdown/code.md) | 切换语言、复制代码，检查行号和高亮行是否一起变化 |
+| [页面元信息](../example/test-2.md) | 对照页面头部的阅读时间、作者和日期 |
+| [排版与更新日志](../example/test-1.md) | 在页尾展开最近的提交，缩窄窗口查看长标题 |
 
 ## 验证建议
 

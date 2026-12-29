@@ -18,6 +18,7 @@ const VIP_FAVICON_URL = getProductionCdnUrl('media/icons/vip-favicon.ico')
 
 /** 两套导航共用同一组链接，示例标题和路径只维护一次。 */
 const pageExamples = [
+  { text: '广告与赞助商', icon: 'lucide:megaphone', link: '/example/placements.md' },
   { text: '排版与更新日志', icon: 'ri:history-line', link: '/example/test-1.md' },
   { text: '页面元信息', icon: 'ri:file-list-2-line', link: '/example/test-2.md' },
   { text: '无目录页面', icon: 'ri:file-list-3-line', link: '/example/test-3.md' },
@@ -188,6 +189,22 @@ export default defineVipVuepressConfig({
     // `author` / `docsBranch` / `contributors` / `repoLabel` / `changelog`
     // 均由 getVipHopeTheme 默认注入，仅按需覆写
   }, {
+    business: {
+      confirmExternal: true,
+      // 仅作排版演示，示例域名不代表真实合作关系。
+      ads: {
+        reading: {
+          name: '图解计算机网络',
+          description: '从一次网页请求读懂分层与封装',
+          logo: '/network.svg',
+          link: 'https://example.org/network',
+        },
+      },
+      sponsors: [
+        { name: '示例工作室', logo: '/network.svg', link: 'https://example.org/', description: '技术图解与排版示例' },
+        { name: '示例书店', link: 'https://example.com/', description: '计算机读物与课程示例' },
+      ],
+    },
     // 预设入口使用主题默认值，只补一个可直接跳转的包文档链接。
     dock: {
       links: [{
