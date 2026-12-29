@@ -6,7 +6,7 @@ import VipOpenSource from './VipOpenSource.vue'
 import VipProjectTable from './VipProjectTable.vue'
 import VipTeam from './VipTeam.vue'
 
-export type { VipHomeTableConfig } from '../core/vip'
+export type { VipHomeTableConfig, VipProjectTableProps } from '../core/vip'
 
 export {
   VipContactAuthor,

@@ -1,10 +1,295 @@
-/**
- * `defineVipExtendsTheme` 主题样式（与 `theme/index.ts` 同目录）。
- *
- * - `.vip-element-plus-vp-theme` / `.vip-doc-section`：首页与文档内 EP 组件对齐 VP `--vp-c-*`
- * - `.vip-footer-host`：文档站 admin 页脚外壳（`global-footer` 槽位 + 暗色 token；间距由 `VipFooter` 内置样式负责）
- * - `.vip-footer-floating-dock`：`showBackTop` 时 `VipBackTop` 定位与安全区
- */
+/* 保留默认主题布局，组件和 Markdown 共用语义色与动效时长。 */
+:root {
+  --vp-c-brand-1: #155cca;
+  --vp-c-brand-2: #104dae;
+  --vp-c-brand-3: #1b62d9;
+  --vp-c-brand-soft: rgb(33 105 219 / 9%);
+  --vp-c-text-1: #192941;
+  --vp-c-text-2: #52627a;
+  --vp-c-bg-soft: #f5f8fc;
+  --vp-c-bg-alt: #f8fafd;
+  --vp-c-divider: #e0e6ee;
+  --vp-c-gutter: var(--vp-c-divider);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-code-bg: var(--vp-c-bg-soft);
+  --vp-code-color: var(--vp-c-brand-1);
+  --vp-code-block-bg: var(--vp-c-bg-soft);
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vip-table-head: var(--vp-c-bg-soft);
+  --vip-table-hover: color-mix(in srgb, var(--vp-c-brand-soft) 54%, var(--vp-c-bg));
+  --vip-radius: 10px;
+  --vip-ease: 180ms cubic-bezier(.2, .65, .35, 1);
+}
+
+html.dark {
+  --vp-c-brand-1: #86baff;
+  --vp-c-brand-2: #adceff;
+  --vp-c-brand-3: #215cc9;
+  --vp-c-brand-soft: rgb(94 158 255 / 15%);
+  --vp-c-text-1: #e4ebf6;
+  --vp-c-text-2: #abb8ce;
+  --vp-c-bg: #111722;
+  --vp-c-bg-soft: #1b2433;
+  --vp-c-bg-alt: #161e2a;
+  --vp-c-bg-elv: #1b2433;
+  --vp-c-divider: #2d394c;
+}
+
+/* 原生菜单和本地搜索仍由 VitePress 处理键盘、焦点和移动端抽屉。 */
+.VPNavBar .VPNavBarTitle .title {
+  letter-spacing: -0.025em;
+  font-size: 17px;
+}
+
+.VPNavBar .DocSearch-Button,
+.VPNavBar .VPMenu,
+.VPNavScreen .VPMenu {
+  border-radius: var(--vip-radius);
+}
+
+.VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 6px;
+}
+
+.VPSidebar .group + .group {
+  border: 0;
+  padding-top: 15px;
+}
+
+.VPSidebar .VPSidebarItem .link {
+  padding-inline: 10px;
+  border-radius: 6px;
+  transition: background-color var(--vip-ease);
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item .link {
+  background-color: var(--vp-c-brand-soft);
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item .text {
+  font-weight: 650;
+}
+
+.VPSidebar .VPSidebarItem .text {
+  padding-block: 6px;
+}
+
+.VPLocalNav .container,
+.VPSidebar .VPSidebarItem .item {
+  min-height: 36px;
+}
+
+.VPHome.VPHome {
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.VPHero .main .name,
+.VPHero .main .text {
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+
+.VPHero .main .tagline {
+  max-width: 26em;
+  font-size: clamp(16px, 1.55vw, 20px);
+  line-height: 1.75;
+  font-weight: 400;
+  padding-top: 18px;
+  text-wrap: balance;
+}
+
+.VPHero .main small {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--vp-c-text-2);
+  font: 13px var(--vp-font-family-mono);
+}
+
+.VPHero.has-image .image-container .image-src {
+  width: 100%;
+  max-width: min(100%, 480px);
+  max-height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .VPHero.has-image .image-container .image-src {
+    animation: vip-hero-enter 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @keyframes vip-hero-enter {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
+
+.VPHero .VPButton.medium {
+  border-radius: 8px;
+  padding-inline: 22px;
+  transition: background-color var(--vip-ease), transform var(--vip-ease);
+}
+
+.VPFeatures .VPFeature {
+  border-color: var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+  transition: border-color var(--vip-ease), transform var(--vip-ease), box-shadow var(--vip-ease);
+}
+
+.VPFeatures .VPFeature .icon {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border-radius: var(--vip-radius);
+}
+
+.VPFeature .icon svg:not([fill]) {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.VPFeature .box .title {
+  font-size: 18px;
+}
+
+.VPFeature .box .details {
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  .VPFeatures .VPFeature.link:hover {
+    border-color: var(--vp-c-brand-1);
+    box-shadow: 0 8px 24px var(--vp-c-brand-soft);
+    transform: translateY(-3px);
+  }
+
+  .VPSidebar .VPSidebarItem .link:hover {
+    background-color: var(--vp-c-bg-soft);
+  }
+}
+
+@media (max-width: 959px) {
+  .VPHero.has-image .image {
+    max-width: 100%;
+    margin: 0 auto 20px;
+    height: auto;
+  }
+
+  .VPHero.has-image .image-container {
+    height: clamp(140px, 40vw, 220px);
+    width: min(78vw, 360px);
+    transform: none;
+  }
+}
+
+/* 不影响 vp-raw 内嵌组件及代码组的标签切换。 */
+.vp-doc {
+  :is(p, li) {
+    line-height: 1.85;
+  }
+
+  a:not(.header-anchor, .vp-raw *) {
+    text-decoration: none;
+    transition: color var(--vip-ease);
+  }
+
+  :not(pre) > code {
+    font-size: .88em;
+    border-radius: 5px;
+    padding: .15em .36em;
+    overflow-wrap: anywhere;
+  }
+
+  // 表格内滚动，不让长字段撑开正文；列对齐交给 Markdown 的冒号语法。
+  .vip-table-scroll {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: var(--vip-radius);
+    scrollbar-width: thin;
+
+    &:focus-visible {
+      outline: 2px solid var(--vp-c-brand-1);
+      outline-offset: 3px;
+    }
+
+    > table {
+      display: table;
+      width: 100%;
+      margin: 0;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr, tr:nth-child(even) {
+      background-color: var(--vp-c-bg);
+      transition: background-color var(--vip-ease);
+    }
+
+    th, td {
+      padding: 12px clamp(12px, 1.2vw, 18px);
+      border: 0;
+      line-height: 1.65;
+      vertical-align: middle;
+    }
+
+    th {
+      padding-block: 10px;
+      background: var(--vip-table-head);
+      color: var(--vp-c-text-2);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    td {
+      border-top: 1px solid var(--vp-c-divider);
+      min-width: 5em;
+      word-break: normal;
+    }
+
+    :not(pre) > code {
+      white-space: nowrap;
+    }
+
+    tbody tr:focus-within {
+      background-color: var(--vip-table-hover);
+    }
+
+    @media (hover: hover) {
+      tbody tr:hover {
+        background-color: var(--vip-table-hover);
+      }
+    }
+  }
+
+  .custom-block {
+    border-radius: var(--vip-radius);
+    padding: 16px 20px;
+  }
+
+  div[class*='language-'] {
+    margin-inline: 0;
+    border-radius: var(--vip-radius);
+  }
+
+  .vp-code-group div[class*='language-'] {
+    border-radius: 0 0 var(--vip-radius) var(--vip-radius);
+  }
+
+  .vp-code-group .tabs {
+    margin-inline: 0;
+  }
+}
 
 /* Element Plus 令牌 → VitePress 主题变量（挂到有 EP 组件的根节点） */
 .vip-element-plus-vp-theme {
@@ -50,7 +335,7 @@
   color: var(--vp-c-text-1);
 }
 
-.vip-home-page .vip-doc-section h2,
+.vip-home-page .vip-doc-section > h2,
 :not(.vp-doc) > .vip-doc-section > h2 {
   margin: var(--vip-section-h2-margin-top) 0 var(--vip-section-h2-margin-bottom);
   padding-top: var(--vip-section-h2-padding-top);
@@ -81,8 +366,6 @@
 
 /* VitePress 文档站：`VipFooter` admin 变体固定暗色外壳（不随 VP 亮/暗切换） */
 .vip-footer-host {
-  position: relative;
-  z-index: var(--vp-z-index-footer);
   width: 100%;
 }
 
@@ -92,7 +375,7 @@ $vip-footer-dark-text: 235, 235, 245;
 /* 对齐 `@142vip/vue` admin 页脚槽位：`.global-footer` + `__surface`，不覆盖 `__inner` / 徽章区内边距 */
 .vip-footer-host .global-footer.vip-footer-host--dark {
   --base-text-color: #{$vip-footer-dark-text};
-  --primary-color: 60, 126, 109;
+  --primary-color: 33, 105, 219;
   color-scheme: dark;
 
   .global-footer__surface {
@@ -145,6 +428,40 @@ html.dark .vip-footer-floating-dock {
   --vip-fab-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
+@media (max-width: 768px) {
+  .vip-footer-host .global-footer__col {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .vip-footer-host .global-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .vip-footer-host .global-footer__inner {
+    padding: 36px 24px 108px;
+  }
+
+  .vip-footer-host .global-footer__list .el-link__inner {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .vip-footer-host .global-footer__sub {
+    display: none;
+  }
+
+  .vip-footer-host .global-footer__copyright,
+  .vip-footer-host .global-footer__list .el-link,
+  .vip-footer-host .global-footer__qrLabel,
+  .vip-footer-host .vip-footer-meta__release {
+    color: #b5bbc6;
+  }
+}
+
 @media (max-width: 640px) {
   .vip-footer-floating-dock {
     right: max(16px, env(safe-area-inset-right, 0px));
@@ -153,8 +470,16 @@ html.dark .vip-footer-floating-dock {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --vip-ease: 0s;
+  }
+
+  .VPFeatures .VPFeature.link,
+  .VPHero .VPButton.medium,
+  .VPSidebar .VPSidebarItem .link,
   .vip-footer-floating-dock .vip-back-top,
   .vip-footer-floating-dock .vip-back-top__icon {
     transition: none;
+    transform: none !important;
   }
 }

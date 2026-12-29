@@ -4,7 +4,7 @@
 
 ## 定位
 
-VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plus 组件、全局页脚、TypeDoc 默认项、workspace 包索引。core-x 根文档站（`.vitepress/`）与 `apps/vitepress-demo` 的消费方。
+VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plus 组件、全局页脚、TypeDoc 默认项、workspace 包索引。core-x 根文档站（`.vitepress/`）与 `apps/vitepress-demo` 都通过包导出使用它。
 
 ## 功能
 
@@ -21,33 +21,32 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
   - 合并 `defaultVipThemeConfig`、`mergeVipDefaultHead`、`mergeVipMarkdownConfig`、`mergeVipViteConfig`
   - `options.mermaid` 为 `true` 或对象时启用 Mermaid fence + Vite 预构建
   - `options.appBuildLog` 注入构建版本控制台输出
-- `defineVipMarkdownConfig(markdown?): MarkdownOptions`
+- `defineVipMarkdownConfig(markdown?, mermaid?): MarkdownOptions`。独立调用时开启图表。两种配置入口都为 Markdown 表格生成可聚焦的滚动区域，最后执行站点的 `markdown.config`。
 - `defineVipNavbarConfig(options): NavbarConfig`
 - `defineVipSidebarConfig(options): SidebarConfig`
-- `getVipThemeConfig(themeConfig?): VipThemeConfig`
+- `getDocsThemeConfig(theme?)` 提供通用中文配置；`getVipThemeConfig(themeConfig?)` 叠加品牌预设。
 - `mergeVipDefaultHead(head?)`、`getVipBrandCdnUrl(relativePath)`
 - `resolveVipSocialLinks(input?)`
 - `defaultVipThemeConfig`、`defaultVipMarkdown`、`defaultVipFaviconHead`
 - `VIP_DEFAULT_FAVICON`、`VIP_DEFAULT_LOGO`
 - `VIP_SOCIAL_LINK_ICONS`：`github` | `gitee` | `npm` | `csdn` | `bilibili` | `juejin`
-- `i18n`、`zhSearch`（Algolia 中文 locales）
+- `i18n`、`zhLocalSearch`（本地搜索）、`zhSearch`（Algolia 中文 locales）
 
 ### Mermaid（`src/core/mermaid.ts` / `mermaid-theme.ts`）
 
 - `vipMermaidMarkdown(md)`：注册 mermaid fence
 - `mergeVipMermaidViteConfig(vite)`
 - `configureVipMermaid(options?)`、`getVipMermaidOptions()`
-- `resolveVipMermaidTheme(theme?)`、`createVipMermaidConfig(theme?)`
+- `resolveVipMermaidTheme(isDark, fenceTheme?)`、`createVipMermaidConfig(theme?)`
 - `renderVipMermaidSvg(...)`、`parseVipMermaidFenceInfo(info)`
 - `VIP_MERMAID_THEMES`：`default` | `dark` | `forest` | `neutral` | `base`
 - 类型：`VipMermaidOptions`、`VipMermaidTheme`
 
-### Vite 合并（`src/core/vite.ts` · `src/core/vite-build.ts`）
+### Vite 合并（`src/core/vite.ts`）
 
-- `mergeVipViteConfig(userVite?, options?)`：合并 `ssr.noExternal`、Sass modern API，并经由 `mergeVipBuildRollupOptions` 注入构建分包
-- `mergeVipBuildRollupOptions(vite?)`：`chunkSizeWarningLimit` 默认 4096（KB）、`manualChunks`（`vendor-element-plus` / `vendor-vue`）；与用户已有 `manualChunks` 函数链式合并
-- `resolveVipRollupManualChunk(id)`：分包规则（测试与高级定制可复用）；Mermaid 仍走运行时 `import('mermaid')`
-- `VipAppBuildLogOptions`、`MergeVipViteConfigOptions`（`sass`、`appBuildLog`）
+- `mergeVipViteConfig` 保留用户分包和预处理器配置。SSR 时由 Vite 解析 `@142vip/vue`、`@142vip/cdn`、`mark.js`，数组去重，`noExternal: true` 保持原值。
+- VitePress 自行管理 Vue 运行时与主题分包，不强制指定 `manualChunks`。Element Plus 使用组件子路径，Mermaid 在浏览器首次渲染图表时加载。
+- 围栏插件把选定的主题名写入组件属性，不依赖构建进程和客户端共享模块变量。按 SVG 的 viewBox 尺寸适配视口，窄屏允许初始缩放小于 25%。
 
 ### 页脚与首页数据（`src/core/vip.ts`）
 
@@ -56,7 +55,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 - `toVipFooterComponentProps(config)`
 - `VipFooterConfig`、`VipFooterLabels`、`VipThemeFooterSlice`
 - `vipTeamMembers`
-- `VipPackageJSON`、`VipProject`、`VipHomeTableConfig`
+- `VipPackageJSON`、`VipProject`、`VipProjectTableProps`、`VipHomeTableConfig`
 
 ### TypeDoc（`src/core/typedoc.ts`）
 
@@ -78,15 +77,12 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 ### Vue 组件（`@142vip/vitepress/components`）
 
 - `VipContactAuthor`
-- `VipGithubPins`（export `VipGithubPinItem`）
+- `VipGithubPins`：`items`、`title`、`layout`、`theme`；按容器宽度切换，统计图加载失败时显示链接。
 - `VipHomePage`
 - `VipMermaid`
-- `VipOpenSource`
-- `VipProjectTable`
+- `VipOpenSource`：`repoNames` 指定趋势图，`showPins` 默认开启；不向浏览器分发访问凭据。
+- `VipProjectTable`：`data`、`title`、`searchable`、`compact`、`emptyText`。按容器宽度重排四列、三列和移动端列表，不监听窗口尺寸。
 - `VipTeam`
-- 常量：`VIP_OPEN_SOURCE_SPONSORS`、`VIP_STAR_HISTORY_DEFAULT_REPOS`、`VIP_STAR_HISTORY_SEALED_TOKEN`
-- `VIP_CONTACT_QR_ITEMS`、`VIP_CONTACT_PLATFORM_LINKS`
-- 工具：`getStarHistorySvgUrl`、`useVipDocTheme`、`useVipMermaidViewport` 及相关 Mermaid 视口常量
 
 ### 主题（`@142vip/vitepress/theme`）
 
@@ -106,12 +102,14 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ### `defineVipVitepressConfig` 第二参数 `DefineVipVitepressConfigOptions`
 
+- `brand?: boolean`：默认保留原行为；设为 `false` 使用不带品牌资源的中文默认值。
 - `mermaid?: boolean | VipMermaidOptions`
 - `appBuildLog?: VipAppBuildLogOptions`
 
 ### `getVipThemeConfig` / `VipThemeConfig`
 
-- 标准 VitePress `themeConfig` 字段
+- 标准 VitePress `themeConfig` 字段。原生 `footer` 优先，避免出现两个页脚。
+- `backTop?: boolean` 独立于页脚，单页 frontmatter 优先，未配置时回退到 `vipFooter.showBackTop`。
 - `vipFooter?: false | VipFooterConfig`（配合 `enableVipFooter`）
 - `socialLinks` 支持数组或 `VipSocialLinkMap` 按 icon 覆盖
 
@@ -123,8 +121,8 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ## 最佳实践
 
-- 根站：`defineVipVitepressConfig(config, { mermaid: true })` + `.vitepress/theme/index.ts` 使用 `defineVipExtendsTheme({ homePage: ... })`
-- 首页表格数据用 `getTableData`（根站 `project-data.ts`）读 sidebar + `package.json`，勿维护重复白名单
+- 根站：`defineVipVitepressConfig(config, { mermaid: true })` + `.vitepress/theme/index.ts` 使用 `defineVipExtendsTheme(undefined, { homePage: ... })`
+- 首页表格用 `.vitepress/theme/projects.data.ts` 在构建端读清单，按侧栏链接取目录。demo 的数据加载器只导入示例所需的清单。
 - Mermaid 主题在 fence info 或 `configureVipMermaid` 设置；全屏与视口逻辑在 `VipMermaid.vue`
 - 社交链接只补 `github` / `gitee` 时用 `resolveVipSocialLinks({ github: '...' })`
 - 修改公开 API 时同步 `apps/vitepress-demo` 与根 `.vitepress/`
@@ -132,7 +130,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ## 构建
 
-`unbuild` 双格式；`sideEffects` 含 `**/*.css`、`dist/theme/**`
+`unbuild` 生成 ESM、CJS 和类型声明。根配置入口的 `require` 使用支持同步加载 ESM 的 Node.js；组件和主题交由 Vite 处理。`sideEffects` 含 `**/*.css`、`dist/theme/**`
 
 ```shell
 cd packages/vitepress && pnpm build
@@ -141,10 +139,14 @@ cd packages/vitepress && pnpm build
 ## 验证
 
 ```shell
-cd packages/vitepress && pnpm build && pnpm typecheck
-cd apps/vitepress-demo && pnpm build
-pnpm dev              # 根文档站 :8080
-cd apps/vitepress-demo && pnpm dev   # :3080
+pnpm --dir packages/vitepress build
+pnpm --dir packages/vitepress typecheck
+pnpm --dir packages/vitepress test
+pnpm --dir apps/vitepress-demo typecheck
+pnpm --dir apps/vitepress-demo test
+pnpm --dir apps/vitepress-demo build:proxy
+pnpm --dir apps/vitepress-demo test:dist
+pnpm build:docs
 ```
 
 ## 演示
