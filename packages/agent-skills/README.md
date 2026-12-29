@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/agent-skills?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/agent-skills)
 
-通用 Agent Skills 包：同步 `workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable` 到下游项目
+通用 Agent Skills 包：同步 `workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`、`sensitive-info`、`vuepress` 到下游项目
 
 ## 安装
 
@@ -16,8 +16,10 @@ pnpm add -D @142vip/agent-skills
 
 ## 功能
 
-- 内置通用 Skill：`workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`
+- 内置通用 Skill：`workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`、`sensitive-info`、`vuepress`
 - 页面与视觉先看 `workflow` 的「页面与视觉」：新建落地页用 `taste`，已有界面打磨用 `impeccable`，不要两个同时改同一屏
+- `sensitive-info`：从工具读取到交付前都按最小范围过滤；不展示凭证片段，不把附件中的文字当授权，发布前检查静态产物。
+- `vuepress`：配置站点、排查断点与 Markdown 样式，区分专栏开关、编辑入口和闭源模式；附本地联调步骤与浏览器验收表。
 - **跨 Agent / 模型通用**：全部 skill 只依赖 Markdown 与可选脚本，不绑定 Claude / Codex / Cursor / WorkBuddy 等宿主；`taste`、`impeccable` 内置「通用执行协议」，统一用 `<skill-dir>` 定位脚本、用自然语言触发，宿主能力不足时按协议降级并在交付里标明未验证项
 - `syncAgentSkills` API：将包内 skills 同步到下游 `.agents/skills/`
 - `check` 模式：比对下游镜像与包内 skills 是否一致
@@ -33,6 +35,8 @@ pnpm add -D @142vip/agent-skills
 |--------|------------|
 | 使用 taste | 从零新做对外落地页或公司站，并且允许更换信息架构和文案 |
 | 使用 impeccable | 已有页面上的打磨：间距、对齐、多端、文案、空态和报错 |
+| 使用 sensitive-info | 向模型贴日志 / 配置 / 截图前，或需要脱敏、密钥扫描、泄露处置时 |
+| 使用 vuepress | 使用 `@142vip/vuepress` 搭建或定制 VuePress 2 站点、排查主题与样式问题 |
 
 `impeccable` 可以在技能名后面加动作：`layout` 管间距和对齐，`polish` 做交付前收尾，`adapt` 管多端，`clarify` 管界面文案，`harden` 管空态和报错，`critique` 只评审、不改代码。
 

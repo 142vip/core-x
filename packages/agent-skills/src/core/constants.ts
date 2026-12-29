@@ -11,6 +11,8 @@ export const CORE_SKILL_NAMES = [
   'commit',
   'taste',
   'impeccable',
+  'sensitive-info',
+  'vuepress',
 ] as const
 
 export type CoreSkillName = (typeof CORE_SKILL_NAMES)[number]

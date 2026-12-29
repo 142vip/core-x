@@ -4,7 +4,7 @@
 
 ## 定位
 
-通用 Agent Skills 真源包：维护 `workflow` / `code-dev` / `self-check` / `commit`，以及页面视觉技能 `taste` / `impeccable`。提供 API 与 CLI 将包内 `skills/` 同步到下游项目 `.agents/skills/`。永不创建、覆盖或删除下游本地的 `business-map` skill。
+通用 Agent Skills 真源包：维护 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress`，以及页面视觉技能 `taste` / `impeccable`。提供 API 与 CLI 将包内 `skills/` 同步到下游项目 `.agents/skills/`。永不创建、覆盖或删除下游本地的 `business-map` skill。
 
 ## 功能
 
@@ -21,6 +21,8 @@
 - `commit/SKILL.md`
 - `taste/`：从零新建对外落地页（含检查脚本与素材）。已有产品界面不要用它
 - `impeccable/`：已有界面的打磨、评审和视觉修正
+- `sensitive-info/SKILL.md`：读取前限制范围，凭证整体替换，校验工具与附件边界、静态产物和交付内容；包含扫描与泄露处置。
+- `vuepress/`：`@142vip/vuepress` 配置与开发。`references/theme-reference.md` 对照开关、组件和样式；`references/recipes.md` 提供多主题色、Dock、闭源配置及断点验收步骤。
 
 页面与视觉的选型写在 `workflow` 的「页面与视觉」。这两个目录随包同步；选型约束只改 `workflow`，不要为了某一个仓库改它们的正文。
 
@@ -37,7 +39,7 @@
 
 ### 常量（`src/core/constants.ts`）
 
-- `CORE_SKILL_NAMES`：`['workflow', 'code-dev', 'self-check', 'commit', 'taste', 'impeccable']`（`as const`）
+- `CORE_SKILL_NAMES`：`['workflow', 'code-dev', 'self-check', 'commit', 'taste', 'impeccable', 'sensitive-info', 'vuepress']`（`as const`）
 - `CoreSkillName`：`(typeof CORE_SKILL_NAMES)[number]`
 - `BUSINESS_MAP_SKILL_NAME`：`'business-map'`（仅下游本地 skill，包内不同步）
 - `DOWNSTREAM_SKILLS_SEGMENTS`：`['.agents', 'skills']`
