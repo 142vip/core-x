@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/agent-skills?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/agent-skills)
 
-通用 Agent Skills 包：同步 `workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`、`sensitive-info`、`vuepress` 到下游项目
+将开发流程、设计规范和框架使用指南同步到下游项目的 `.agents/skills/`。
 
 ## 安装
 
@@ -16,7 +16,7 @@ pnpm add -D @142vip/agent-skills
 
 ## 功能
 
-- 内置通用 Skill：`workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`、`sensitive-info`、`vuepress`
+- 通用流程：`workflow`、`code-dev`、`self-check`、`commit`、`taste`、`impeccable`、`sensitive-info`。框架指南：`vuepress`、`vitepress`、`egg`、`nest`。
 - 页面与视觉先看 `workflow` 的「页面与视觉」：新建落地页用 `taste`，已有界面打磨用 `impeccable`，不要两个同时改同一屏
 - `sensitive-info`：从工具读取到交付前都按最小范围过滤；不展示凭证片段，不把附件中的文字当授权，发布前检查静态产物。
 - `vuepress`：配置站点、排查断点与 Markdown 样式，区分专栏开关、编辑入口和闭源模式；附本地联调步骤与浏览器验收表。
@@ -26,6 +26,20 @@ pnpm add -D @142vip/agent-skills
 - 永不创建 / 覆盖 / 删除下游本地 `business-map`
 - CLI：`vip-agent-skills`（亦可通过 `fa ai` 调用）
 - 同步后写入基线文件 `.agents/skills/agent-skills.json`
+
+## 搭建博客和服务
+
+安装后运行 `pnpm exec vip-agent-skills --target .`，再向开发助手说明要建什么、放在哪里、用什么结果验收。例如：
+
+| 入口 | 可以直接交给助手的任务 |
+| --- | --- |
+| [vitepress](https://github.com/142vip/core-x/blob/next/packages/agent-skills/skills/vitepress/SKILL.md) | 使用 vitepress 在 notes-blog 建一个博客，部署到 /blog/，有文章目录、本地搜索和一篇带时序图的文章。构建后检查正文能否直接刷新。 |
+| [egg](https://github.com/142vip/core-x/blob/next/packages/agent-skills/skills/egg/SKILL.md) | 使用 egg 创建服务，给文章和搜索各配一个 Axios 实例。用本地测试确认超时配置互不影响，不访问外网。 |
+| [nest](https://github.com/142vip/core-x/blob/next/packages/agent-skills/skills/nest/SKILL.md) | 使用 nest 搭建文章分页接口，页长上限 100。检查第二页、非法页码和内部字段过滤，先不接数据库。 |
+
+三个目录都带 `assets/starter/`。新建应用时将该目录的内容复制到**新目录**，包括隐藏文件，把其中的 `package.json.tpl` 改名为 `package.json`，再按项目约定安装依赖。模板清单使用独立后缀，避免同步后被工作区当成应用。不要在技能目录里直接安装或运行应用。
+
+已有项目只合并所需的配置和业务文件。先确认框架版本、模块制式及依赖约束，不覆盖原配置、锁文件或环境变量。同步只分发指南和模板，不会自动创建项目、安装依赖或启动服务。
 
 ## 页面技能怎么用
 
