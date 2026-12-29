@@ -1,5 +1,3 @@
-import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
-
 /**
  * 右下角悬浮 Dock（外观切换 / 回到顶部 / 快捷链接 / VIP 联系作者与专栏外链）的配置类型与解析逻辑。
  *
@@ -70,7 +68,7 @@ export type VipVuepressDockBehaviorOptions = boolean | VipVuepressDockOptions
 /**
  * Dock 预设条目的内置图形。
  *
- * 功能入口统一使用 Iconify（Remix Icon）图标，经全局 `VPIcon` 渲染；
+ * 功能入口统一使用 Iconify图标，经全局 `VPIcon` 渲染；
  * 平台入口使用品牌 SVG 图形（微信公众平台 Logo 与各技术社区品牌），
  * 由 `theme-components/dock-graphics.ts` 统一映射，不依赖外链资源，离线构建同样完整。
  */
@@ -105,7 +103,9 @@ export interface VipVuepressDockPresetItem {
   description?: string
   /** 跳转地址；缺省时渲染为不可点击的信息行 */
   link?: string
-  /** 内置图形（Element Plus 图标或平台品牌图） */
+  /** 站点标志加载失败时回退到内置图形 */
+  logo?: string
+  /** Iconify 图标或平台品牌图 */
   graphic: VipVuepressDockGraphic
 }
 
@@ -118,87 +118,6 @@ const DEFAULT_DOCK_COLUMNS: readonly VipVuepressDockColumn[] = [
   VipVuepressDockColumn.Exam408,
   VipVuepressDockColumn.Code,
 ]
-
-/** 专栏外链预设文案与图形，链接统一取自 `@142vip/open-source` */
-const DOCK_COLUMN_PRESETS: Record<VipVuepressDockColumn, VipVuepressDockPresetItem> = {
-  [VipVuepressDockColumn.Vip]: {
-    text: '142vip 官网',
-    description: '142vip.cn',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP,
-    graphic: VipVuepressDockGraphic.Vip,
-  },
-  [VipVuepressDockColumn.Exam408]: {
-    text: '408 考试',
-    description: '408.142vip.cn',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_408,
-    graphic: VipVuepressDockGraphic.Exam408,
-  },
-  [VipVuepressDockColumn.Code]: {
-    text: 'JSC 工作编程',
-    description: 'code.142vip.cn',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_JSC,
-    graphic: VipVuepressDockGraphic.Code,
-  },
-}
-
-/** 从「微信公众号：储凡」这类展示名中提取作者昵称，避免信息行文案重复 */
-function resolveDockAuthorName(): string {
-  const parts = OPEN_SOURCE_ADDRESS.AUTHOR_NAME.split(/[：:]/)
-  const name = parts[parts.length - 1]?.trim() ?? ''
-  return name === '' ? OPEN_SOURCE_ADDRESS.AUTHOR_NAME : name
-}
-
-/** 联系作者预设：微信公众号与邮箱由二维码区块承接（见 `@142vip/vue/constants` 的 `VIP_CONTACT_QR_ITEMS`），其余为各技术社区主页 */
-export const VIP_DOCK_CONTACT_ITEMS: readonly VipVuepressDockPresetItem[] = [
-  {
-    text: '微信公众号',
-    description: resolveDockAuthorName(),
-    graphic: VipVuepressDockGraphic.Wechat,
-  },
-  {
-    text: '邮箱',
-    description: OPEN_SOURCE_ADDRESS.AUTHOR_EMAIL,
-    link: `mailto:${OPEN_SOURCE_ADDRESS.AUTHOR_EMAIL}`,
-    graphic: VipVuepressDockGraphic.Mail,
-  },
-  {
-    text: 'GitHub',
-    description: 'github.com/142vip',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_GITHUB_VIP,
-    graphic: VipVuepressDockGraphic.GitHub,
-  },
-  {
-    text: 'Gitee',
-    description: 'gitee.com/chufan443',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_GITEE_VIP,
-    graphic: VipVuepressDockGraphic.Gitee,
-  },
-  {
-    text: '掘金',
-    description: 'juejin.im',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_JUE_JIN,
-    graphic: VipVuepressDockGraphic.Juejin,
-  },
-  {
-    text: '哔哩哔哩',
-    description: 'space.bilibili.com',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_BILIBILI,
-    graphic: VipVuepressDockGraphic.Bilibili,
-  },
-  {
-    text: 'CSDN',
-    description: 'blog.csdn.net',
-    link: OPEN_SOURCE_ADDRESS.HOME_PAGE_CSDN,
-    graphic: VipVuepressDockGraphic.Csdn,
-  },
-]
-
-/** 按启用列表返回专栏外链条目，保持官网 → 408 → code 的固定顺序 */
-export function getVipDockColumnItems(columns: readonly VipVuepressDockColumn[]): VipVuepressDockPresetItem[] {
-  return DEFAULT_DOCK_COLUMNS
-    .filter(column => columns.includes(column))
-    .map(column => DOCK_COLUMN_PRESETS[column])
-}
 
 /** 归一化后的 Dock 配置，所有字段均为必填 */
 export interface ResolvedVipDockOptions {

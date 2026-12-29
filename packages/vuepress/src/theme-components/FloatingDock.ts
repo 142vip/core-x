@@ -1,11 +1,10 @@
-import type { VipContactQrItem } from '@142vip/vue/constants'
 import type { ComponentPublicInstance, PropType, VNode } from 'vue'
 import type { ResolvedVipDockOptions, VipVuepressDockLink, VipVuepressDockPresetItem } from '../theme/dock'
-import { VIP_CONTACT_QR_ITEMS } from '@142vip/vue/constants'
 import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref, Transition } from 'vue'
 import { AutoLink, onContentUpdated } from 'vuepress/client'
-import { getVipDockColumnItems, VIP_DOCK_CONTACT_ITEMS, VIP_DOCK_DEFAULTS, VipVuepressDockColumn, VipVuepressDockGraphic } from '../theme/dock'
+import { VIP_DOCK_DEFAULTS, VipVuepressDockColumn, VipVuepressDockGraphic } from '../theme/dock'
 import { VIP_THEME_RUNTIME_ICONS } from '../theme/icons'
+import { VipContact } from './Business'
 import { getDockBrandIconSource, getDockGraphicIconName } from './dock-graphics'
 import { renderVipIcon } from './icon'
 
@@ -14,7 +13,7 @@ import { renderVipIcon } from './icon'
  *
  * 设计对齐 142vip.cn 的右下角工具栏：
  * - 普通按钮只保留圆形悬浮按钮 + 悬停滑出的文字标签，移动端收敛尺寸
- * - 功能按钮统一使用 Iconify（Remix Icon）经全局 `VPIcon` 渲染，风格与站点一致
+ * - 功能按钮统一使用 Iconify，经全局 `VPIcon` 渲染，风格与站点一致
  * - 联系作者：双二维码（复用 `@142vip/vue/constants` 的共享数据源）与平台品牌图标，对齐 142vip.cn 的联系面板
  * - 专栏外链：点击后在按钮左侧呈扇形横向展开
  * - 回到顶部：固定在 Dock 最底部，滚动超过阈值后淡入，不绘制进度环
@@ -28,6 +27,8 @@ import { renderVipIcon } from './icon'
  * 配色存储键 `vuepress-theme-hope-scheme`、根元素 `data-theme` 属性、上游外观入口类名。
  */
 
+declare const __VIP_DOCK_CONTACTS__: VipVuepressDockPresetItem[]
+declare const __VIP_DOCK_COLUMNS__: VipVuepressDockPresetItem[]
 declare const __VIP_VUEPRESS_FLOATING_DOCK__: ResolvedVipDockOptions | null | undefined
 
 /** theme-hope 配色存储键，与上游 `useDarkMode` 的 `useStorage` 保持一致 */
@@ -199,8 +200,8 @@ function renderCloseIcon(): VNode | null {
 const unavailableLogos = ref(new Set<VipVuepressDockGraphic>())
 
 /** 预设条目图形：品牌平台渲染为图片（含微信公众平台 Logo），其余渲染为 Iconify 图标 */
-function renderPresetIcon(graphic: VipVuepressDockGraphic): VNode {
-  const brandSource = getDockBrandIconSource(graphic)
+function renderPresetIcon({ graphic, logo }: VipVuepressDockPresetItem): VNode {
+  const brandSource = logo ?? getDockBrandIconSource(graphic)
   if (brandSource != null && !unavailableLogos.value.has(graphic)) {
     return h('img', {
       class: 'vip-floating-dock-brand-icon',
@@ -219,12 +220,6 @@ function renderLinkItemIcon(icon: string | undefined): VNode | null {
     return renderVipIcon(icon)
   }
   return renderLinkIcon()
-}
-
-/** 联系作者条目中无链接或 `mailto:` 的项由二维码区块承接，其余归入平台图标 */
-function isContactInfoItem(item: VipVuepressDockPresetItem): boolean {
-  const link = item.link
-  return link == null || link === '' || link.startsWith('mailto:')
 }
 
 /** 计算专栏外链扇形展开的最大宽度，随 `--vip-dock-fab-size` 响应移动端尺寸 */
@@ -429,21 +424,6 @@ export default defineComponent({
       }),
     ])
 
-    const renderContactQrItem = (item: VipContactQrItem, index: number): VNode => h('figure', {
-      key: `contact-qr-${index}-${item.caption}`,
-      class: 'vip-floating-dock-contact-qr-item',
-    }, [
-      h('img', {
-        class: 'vip-floating-dock-contact-qr-img',
-        src: item.src,
-        alt: item.alt,
-        title: item.alt,
-        loading: 'lazy',
-        draggable: false,
-      }),
-      h('figcaption', { class: 'vip-floating-dock-contact-qr-caption' }, item.caption),
-    ])
-
     const renderContactPlatform = (item: VipVuepressDockPresetItem, index: number): VNode => {
       const caption = item.description ?? ''
       const titleText = caption === '' ? item.text : `${item.text} ${caption}`
@@ -456,14 +436,14 @@ export default defineComponent({
         'title': titleText,
         'aria-label': titleText,
         'onClick': closeOpenCluster,
-      }, [renderPresetIcon(item.graphic)])
+      }, [renderPresetIcon(item)])
     }
 
     const renderContactPanel = (): VNode => {
-      const platformItems = VIP_DOCK_CONTACT_ITEMS.filter(item => !isContactInfoItem(item))
+      const platformItems = typeof __VIP_DOCK_CONTACTS__ === 'undefined' ? [] : __VIP_DOCK_CONTACTS__
       const sections: VNode[] = [
         h('section', { class: 'vip-floating-dock-contact-section' }, [
-          h('div', { class: 'vip-floating-dock-contact-qr' }, VIP_CONTACT_QR_ITEMS.map(renderContactQrItem)),
+          h(VipContact),
         ]),
       ]
       if (platformItems.length > 0) {
@@ -541,7 +521,7 @@ export default defineComponent({
         'tabindex': open ? 0 : -1,
         'onClick': closeOpenCluster,
       }, [
-        h('span', { class: 'vip-floating-dock-cluster-fan-fab' }, [renderPresetIcon(item.graphic)]),
+        h('span', { class: 'vip-floating-dock-cluster-fan-fab' }, [renderPresetIcon(item)]),
       ])
     }
 
@@ -617,7 +597,7 @@ export default defineComponent({
         return null
       }
 
-      const columnItems = getVipDockColumnItems(current.columns)
+      const columnItems = typeof __VIP_DOCK_COLUMNS__ === 'undefined' ? [] : __VIP_DOCK_COLUMNS__
       const hasContact = current.contact
       if (!current.appearance && !current.backToTop && !hasContact && columnItems.length === 0 && current.links.length === 0) {
         return null

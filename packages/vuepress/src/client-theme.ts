@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 import { defineEChartsConfig, defineMermaidConfig } from '@vuepress/plugin-markdown-chart/client'
 import { defineClientConfig } from 'vuepress/client'
+import { VIP_BUSINESS_STYLES } from './styles/business'
 import { VIP_CONTENT_STYLES } from './styles/content'
 import { VIP_DOCK_STYLES } from './styles/dock'
 import { VIP_HOME_STYLES } from './styles/home'
@@ -14,6 +15,7 @@ import { VIP_SIDEBAR_STYLES } from './styles/sidebar'
 import { VIP_SURFACE_STYLES } from './styles/surface'
 import { VIP_TOC_STYLES } from './styles/toc'
 import { VIP_TOOLTIP_STYLES } from './styles/tooltip'
+import { VipAd, VipContact, VipOutbound, VipSponsors } from './theme-components/Business'
 import VipFloatingDock, { resolveInjectedDockOptions } from './theme-components/FloatingDock'
 import VipGitChangelog from './theme-components/GitChangelog'
 import VipGitContributors from './theme-components/GitContributors'
@@ -30,6 +32,8 @@ declare const __VIP_VUEPRESS_THEME_ENHANCE__: {
   home: boolean
   tooltip: boolean
 }
+
+declare const __VIP_CONFIRM_EXTERNAL__: boolean
 
 /** 注入样式标签的 id，避免热更新重复插入 `<style>` */
 const THEME_STYLE_ID = 'vip-vuepress-theme-enhance'
@@ -57,7 +61,7 @@ function resolveEnhanceFlags(): typeof DEFAULT_ENHANCE_FLAGS {
 /** 按开关拼接需要注入的样式段，动效变量为所有增强项共用，始终注入 */
 function buildThemeStyles(): string {
   const flags = resolveEnhanceFlags()
-  const styles = [VIP_MOTION_STYLES]
+  const styles = [VIP_MOTION_STYLES, VIP_BUSINESS_STYLES]
   // 表面层提供主题颜色和悬浮操作间距，任一增强项或 Dock 启用时注入
   if (Object.values(flags).some(Boolean) || resolveInjectedDockOptions() != null) {
     styles.push(VIP_SURFACE_STYLES)
@@ -208,6 +212,9 @@ function toggleMobileActionClasses(flags: ReturnType<typeof resolveEnhanceFlags>
 
 function resolveRootComponents(flags: ReturnType<typeof resolveEnhanceFlags>): Component[] {
   const components: Component[] = []
+  if (typeof __VIP_CONFIRM_EXTERNAL__ !== 'undefined' && __VIP_CONFIRM_EXTERNAL__) {
+    components.push(VipOutbound)
+  }
   if (resolveInjectedDockOptions() != null) {
     components.push(VipFloatingDock)
   }
@@ -227,6 +234,9 @@ function closeDiagramPreview(event: KeyboardEvent): void {
 export default defineClientConfig({
   enhance({ app }) {
     injectThemeStyles()
+    app.component('VipContact', VipContact)
+    app.component('VipAd', VipAd)
+    app.component('VipSponsors', VipSponsors)
     const flags = resolveEnhanceFlags()
     toggleMobileActionClasses(flags)
     if (flags.content) {

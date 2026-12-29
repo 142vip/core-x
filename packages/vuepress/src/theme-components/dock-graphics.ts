@@ -1,22 +1,13 @@
-import { getProductionCdnUrl } from '@142vip/cdn'
-import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { VipVuepressDockGraphic } from '../theme/dock'
 import { VIP_THEME_RUNTIME_ICONS, VIP_WECHAT_MP_SVG } from '../theme/icons'
 
 /**
  * Dock 内置图形资源。
  *
- * - 功能按钮统一使用 Iconify（Remix Icon），图标名集中在 `theme/icons.ts`
+ * - 功能按钮统一使用 Iconify，图标名集中在 `theme/icons.ts`
  * - 联系面板的平台入口使用品牌 SVG（官方品牌形态，内联为 data URI 由 `<img>` 渲染），
  *   不依赖外链，离线与弱网环境同样可见；微信公众号使用微信公众平台 Logo 而非微信双气泡
  */
-
-/** 站点标识与官网共用生产资源，加载失败时仍可用下方的离线图标。 */
-const COLUMN_LOGOS: Partial<Record<VipVuepressDockGraphic, string>> = {
-  [VipVuepressDockGraphic.Vip]: getProductionCdnUrl('media/svg/vip-logo.svg'),
-  [VipVuepressDockGraphic.Exam408]: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_408}/logo.png`,
-  [VipVuepressDockGraphic.Code]: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_JSC}/logo.png`,
-}
 
 /** 预设条目图形到 Iconify 图标名的映射（品牌平台由品牌图渲染，不在此表） */
 const DOCK_GRAPHIC_ICONS: Partial<Record<VipVuepressDockGraphic, string>> = {
@@ -50,5 +41,5 @@ function toSvgDataUri(svg: string): string {
 /** 返回预设条目的品牌图标地址；非品牌图形返回 `undefined` */
 export function getDockBrandIconSource(graphic: VipVuepressDockGraphic): string | undefined {
   const svg = DOCK_BRAND_SVG[graphic]
-  return svg == null ? COLUMN_LOGOS[graphic] : toSvgDataUri(svg)
+  return svg == null ? undefined : toSvgDataUri(svg)
 }

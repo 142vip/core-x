@@ -179,11 +179,11 @@ html .vip-floating-dock .vip-floating-dock-fab.is-active {
 html .vip-floating-dock .vp-icon {
   display: block;
   flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
   margin: 0;
   color: currentColor;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
 }
 
 html .vip-floating-dock-brand-icon {
@@ -412,45 +412,6 @@ html .vip-floating-dock-contact-section + .vip-floating-dock-contact-section {
   border-top: 1px solid var(--vip-fab-border);
 }
 
-html .vip-floating-dock-contact-qr {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-html .vip-floating-dock-contact-qr-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.375rem;
-  min-width: 0;
-  margin: 0;
-}
-
-/* 扫码区不跟随页面反色。保留原图边缘的定位点和留白，面板与图注仍用主题色。 */
-html .vip-floating-dock-contact-qr-img {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 1;
-  padding: 0.25rem;
-  border-radius: 0.5rem;
-  object-fit: contain;
-  background: #fff;
-  color-scheme: light;
-  filter: none;
-  opacity: 1;
-  box-shadow: 0 0 0 1px var(--vp-c-divider);
-}
-
-html .vip-floating-dock-contact-qr-caption {
-  color: var(--vp-c-text);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
 html .vip-floating-dock-contact-platforms {
   display: flex;
   flex-wrap: wrap;
@@ -502,8 +463,8 @@ html .vip-floating-dock-contact-platform:focus-visible {
 html .vip-floating-dock-theme-icons {
   position: relative;
   display: block;
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 html .vip-floating-dock-theme-icons .vp-icon {
@@ -675,7 +636,6 @@ html .vip-dock-shortcuts {
     --vip-dock-panel-bottom: calc(var(--vip-fab-bottom) + 2 * var(--vip-fab-size) + 1.25rem);
   }
 
-  html .vip-floating-dock .vp-icon,
   html .vip-floating-dock-brand-icon {
     width: 1.0625rem;
     height: 1.0625rem;

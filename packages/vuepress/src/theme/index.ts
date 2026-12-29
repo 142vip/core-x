@@ -1,6 +1,6 @@
 import type { PluginObject, ThemeObject } from '@vuepress/core'
 import type { ThemeBehaviorOptions, ThemeOptions } from 'vuepress-theme-hope'
-import type { VipVuepressThemeEnhanceFlags } from '../plugins'
+import type { VipBusinessOptions, VipVuepressThemeEnhanceFlags } from '../plugins'
 import type { VipVuepressDockBehaviorOptions } from './dock'
 import type { VipVuepressThemeMergeMode } from './merge'
 import process from 'node:process'
@@ -73,6 +73,8 @@ export interface VipVuepressThemeBehaviorOptions extends ThemeBehaviorOptions {
    * ```
    */
   alias?: VipVuepressThemeAlias
+  /** 联系作者、站外跳转和赞助位。 */
+  business?: VipBusinessOptions
   /**
    * 内置客户端修复开关，默认全部开启。
    *
@@ -185,12 +187,12 @@ export function getVipHopeTheme(
   userConfig: ThemeOptions = {},
   behavior: VipVuepressThemeBehaviorOptions = {},
 ): ThemeObject {
-  const { alias, clientFixes, enhance, dock, closedSource, mergeMode, ...hopeBehavior } = behavior
+  const { alias, business, clientFixes, enhance, dock, closedSource, mergeMode, ...hopeBehavior } = behavior
   const enhanceFlags = resolveEnhanceFlags(enhance)
   const dockOptions = resolveDockOptions(dock, enhance !== false)
   const plugins: PluginObject[] = [
     ...resolveClientFixPlugins(clientFixes),
-    createVipThemeEnhancePlugin(enhanceFlags, dockOptions),
+    createVipThemeEnhancePlugin(enhanceFlags, dockOptions, business),
     ...(enhanceFlags.content ? [createVipGitMarkdownPlugin()] : []),
     ...(closedSource === true && process.env.NODE_ENV === 'production' ? [createVipClosedSourcePlugin()] : []),
   ]

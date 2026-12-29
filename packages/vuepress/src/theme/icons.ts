@@ -1,7 +1,7 @@
 /**
  * 主题内置图标与品牌资源。
  *
- * - 功能图标统一使用 Iconify 的 Remix Icon（`ri:*`，由 `iconify-icon` 渲染，离线打包时
+ * - 功能图标使用 Iconify 的 Lucide 与 Remix Icon（`lucide:*`、`ri:*`，由 `iconify-icon` 渲染，离线打包时
  *   经 `plugins.icon.scan.scanner` 自动内联），回顶按钮单独对齐官网 ArrowUp
  * - 微信公众号使用「微信公众平台」官方形态（三个月牙状图形环抱、中心负形气泡），
  *   Iconify 中没有对应图标，因此由包内提供一份 SVG：
@@ -26,19 +26,19 @@ export const VIP_WECHAT_MP_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBo
  */
 export const VIP_THEME_RUNTIME_ICONS = {
   /** Dock：快捷链接折叠入口 */
-  dockMore: 'ri:more-2-fill',
+  dockMore: 'lucide:ellipsis-vertical',
   /** Dock：专栏外链入口 */
-  dockColumns: 'ri:compass-3-line',
+  dockColumns: 'lucide:compass',
   /** 文章发布时间 */
   calendar: 'lucide:calendar-days',
   /** Dock：联系作者入口 */
-  dockContact: 'ri:message-3-line',
+  dockContact: 'lucide:message-circle-more',
   /** Dock：收起入口 */
-  dockClose: 'ri:close-line',
+  dockClose: 'lucide:x',
   /** Dock：浅色模式下展示的月亮（切换深色） */
-  dockMoon: 'ri:moon-fill',
+  dockMoon: 'lucide:moon',
   /** Dock：深色模式下展示的太阳（切换浅色） */
-  dockSun: 'ri:sun-fill',
+  dockSun: 'lucide:sun',
   /** Dock：未配置图标时的链接默认图标 */
   dockLink: 'ri:links-line',
   /** Dock：邮箱预设 */
