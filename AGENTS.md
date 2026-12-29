@@ -54,7 +54,7 @@
 | 场景 | 本仓要求 |
 |------|----------|
 | 日期 / 时间 | `vipDayjs`（`@142vip/utils`）；TTL 用 `TimeDuration` 枚举 |
-| HTTP 状态码 | `HttpStatus`（`@142vip/nest`） |
+| HTTP 状态码 | NestJS 项目使用 `HttpStatus`（`@nestjs/common`） |
 | HTTP 客户端 | `@142vip/axios` |
 | 更新类 REST | `PATCH`（禁止对外 REST 用 `PUT`） |
 | 有限集合判别 | TypeScript `enum` |
@@ -139,6 +139,9 @@ AGENTS.md → .agents/README.md → workflow skill
 | `impeccable` | 同上（`impeccable`） | 已有界面的打磨、评审和视觉修正 |
 | `sensitive-info` | 同上（`sensitive-info`） | 敏感信息约束：向模型贴数据前脱敏，禁止透露账密、PII、企业与生产数据 |
 | `vuepress` | 同上（`vuepress`） | `@142vip/vuepress` 站点开发、主题 / 主题色 / Dock / 闭源模式与排查 |
+| `vitepress` | 同上（`vitepress`） | `@142vip/vitepress` 博客、导航、本地搜索、图表与构建 |
+| `egg` | 同上（`egg`） | `@142vip/egg` 应用、插件、单实例与多实例、进程挂载 |
+| `nest` | 同上（`nest`） | `@142vip/nest` 与启动器、配置、接口、分页和数据模块 |
 
 运行时读取路径仍是 `.agents/skills/<name>/SKILL.md`。通用包说明见 `packages/agent-skills/README.md`。
 
@@ -148,7 +151,7 @@ AGENTS.md → .agents/README.md → workflow skill
 packages/agent-skills/skills/**   ← 唯一真源（发 npm）
         │  fa ai / pnpm exec vip-agent-skills --target .
         ▼
-.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress}   ← 本仓镜像（供 Agent 加载）
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress,vitepress,egg,nest}   ← 本仓镜像（供 Agent 加载）
         ✗ 禁止只改镜像却不改包
 ```
 

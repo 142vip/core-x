@@ -21,14 +21,14 @@
 └──────┬───────┘    └──────────────────┘    └─────────────────┘
        │ fa ai / vip-agent-skills（包 → 镜像）
        ▼
-.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress}  ← 镜像，非真源
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress,vitepress,egg,nest}  ← 镜像，非真源
 .agents/skills/agent-skills.json                       ← 同步基线（check 比对）
 ```
 
 | 层级 | 路径 | 写什么 |
 |------|------|--------|
 | **L0** | `AGENTS.md` | 边界、编码纪律、栈摘要、自检、Git |
-| **L1a 真源** | `packages/agent-skills/skills/**` | 跨项目：`workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable` |
+| **L1a 真源** | `packages/agent-skills/skills/**` | 跨项目：`workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `vitepress` / `egg` / `nest` / `taste` / `impeccable` |
 | **L1a 镜像** | `.agents/skills/` 下同名目录 | 由 `fa ai` 从包刷出，供加载 |
 | **L2** | `.codex/README.md` · `.workbuddy/README.md` · `.cursor/README.md` | **仅**工具操作差异 |
 | **L3** | `.cursor/rules/**` | Cursor 触发层（内参，不对外） |
@@ -50,6 +50,9 @@
 | `impeccable` | `.../impeccable` | 已有界面的打磨、评审和视觉修正 |
 | `sensitive-info` | `.../sensitive-info` | 敏感信息约束：向模型贴数据前脱敏，禁止透露账密、PII、企业与生产数据 |
 | `vuepress` | `.../vuepress` | `@142vip/vuepress` 站点开发、主题定制、主题色 / Dock / 闭源模式 |
+| `vitepress` | `.../vitepress` | 博客、文章目录、搜索、图表与静态构建 |
+| `egg` | `.../egg` | 路由、插件实例、应用与 Agent 进程、接口测试 |
+| `nest` | `.../nest` | NestJS 启动器、配置、分页、响应封装与数据模块 |
 
 ## 页面技能怎么用
 
@@ -173,7 +176,7 @@ AGENTS.md → .agents/README.md（本节上下文）
 AGENTS.md
 packages/agent-skills/              # @142vip/agent-skills（通用 skill 真源 + CLI）
 .agents/README.md                   # 本文件 · 治理入口 + 本仓上下文
-.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress}/   # 镜像
+.agents/skills/{workflow,code-dev,self-check,commit,taste,impeccable,sensitive-info,vuepress,vitepress,egg,nest}/   # 镜像
 .agents/skills/agent-skills.json    # 同步基线
 .codex/README.md · .workbuddy/README.md · .cursor/README.md
 .cursor/rules/**
