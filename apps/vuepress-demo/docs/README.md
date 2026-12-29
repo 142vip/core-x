@@ -1,55 +1,39 @@
 ---
 home: true
 title: 首页
-heroText: vuepress-demo
-tagline: "@142vip/vuepress包的使用Demo演示"
+heroText: "@142vip/vuepress"
+tagline: 从一份站点配置开始，试用多级导航、全文搜索和 Markdown 排版。
 actions:
-  - text: 示例文档-1
-    link: /example/test-1.md
+  - text: 快速开始
+    link: /guide/getting-started.md
     type: primary
-    icon: ri:file-text-line
-  - text: 示例文档-2
-    link: /example/test-2.md
+    icon: ri:rocket-line
+  - text: 浏览示例
+    link: /example/test-1.md
     type: secondary
-    icon: ri:file-list-2-line
-  - text: 示例文档-3
-    link: /example/test-3.md
-    type: secondary
-    icon: ri:file-list-3-line
-features:
-  - title: VuePress官网
-    details: Vue 驱动的静态网站生成器
-    icon: ri:book-read-line
-    link: https://v2.vuepress.vuejs.org/zh/
-  - title: Hope主题
-    details: vuepress-theme-hope
-    icon: ri:palette-line
-    link: https://theme-hope.vuejs.press/
-  - title: "@142vip/vuepress"
-    details: 基于vuepress框架和vuepress-theme-hope主题封装
-    icon: https://fastly.jsdelivr.net/gh/142vip/cdn_service@main/apps/media/svg/x-logo.svg
-    link: https://www.npmjs.com/package/@142vip/vuepress
+    icon: ri:book-open-line
+highlights:
+  - features:
+      - title: 站点配置
+        icon: lucide:sliders-horizontal
+        details: 配置站点信息、主题色和仓库入口，按需关闭主题增强。
+        link: /guide/configuration.md
+      - title: 多级导航
+        icon: lucide:list-tree
+        details: 用分组组织长目录，设置默认展开状态和当前页高亮。
+        link: /guide/theme/sidebar.md
+      - title: 长文章阅读
+        icon: lucide:book-open-text
+        details: 跳转到指定章节，切换外观，试用小屏目录和回到顶部。
+        link: /example/long-article.md
+      - title: 代码示例
+        icon: lucide:code-xml
+        details: 从项目文件导入代码，切换语言、标注重点行并复制片段。
+        link: /guide/markdown/code.md
 ---
 
-## 下载依赖
+## 页面示例
 
-```bash:no-line-numbers
-# 安装@142vip/vuepress模块
-pnpm i @142vip/vuepress -D
-
-# 安装@142vip/utils模块
-pnpm i @142vip/utils -D
-```
-
-## 基本使用
-
-```bash:no-line-numbers
-# 进入vuepress-demo根目录
-cd apps/vuepress-demo
-
-# 启动项目
-pnpm dev
-
-# 编译
-pnpm build
-```
+- [排版与更新日志](./example/test-1.md)：展开文末记录，查看提交摘要和日期。
+- [贡献者列表](./example/contributors-demo.md)：对比默认折叠和[不显示贡献者](./example/contributors-hidden.md)的页面。
+- [提示容器](./guide/markdown/containers.md)和[公式与图表](./guide/markdown/math-chart.md)：对照 Markdown 源码与渲染效果。

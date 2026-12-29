@@ -1,5 +1,5 @@
 import { getProductionCdnUrl } from '@142vip/cdn'
-import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
+import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { vipDocSite, VipPackageJSON } from '@142vip/utils'
 import {
   createVipViteBuildPlugin,
@@ -10,13 +10,26 @@ import {
   handleImportCodePath,
 } from '@142vip/vuepress'
 
-const pkg = VipPackageJSON.getPackageJSON<{ description: string }>()
+const pkg = VipPackageJSON.getPackageJSON()
 
 /** 品牌与开源项目 Logo（生产 CDN，参考 142vip-oauth vip-main） */
-const VIP_LOGO_URL = getProductionCdnUrl('media/svg/x-logo.svg')
-const VIP_FAVICON_URL = getProductionCdnUrl('media/icons/x-favicon.ico')
-const LOGO_408_URL = getProductionCdnUrl('408/logo-408.png')
-const LOGO_JS_COLLECTION_URL = getProductionCdnUrl('jsc/logo-jsc.png')
+const VIP_LOGO_URL = getProductionCdnUrl('media/svg/vip-logo.svg')
+const VIP_FAVICON_URL = getProductionCdnUrl('media/icons/vip-favicon.ico')
+
+/** 两套导航共用同一组链接，示例标题和路径只维护一次。 */
+const pageExamples = [
+  { text: '排版与更新日志', icon: 'ri:history-line', link: '/example/test-1.md' },
+  { text: '页面元信息', icon: 'ri:file-list-2-line', link: '/example/test-2.md' },
+  { text: '无目录页面', icon: 'ri:file-list-3-line', link: '/example/test-3.md' },
+  { text: '长文章与多级目录', icon: 'ri:article-line', link: '/example/long-article.md' },
+  { text: '贡献者折叠', icon: 'ri:group-line', link: '/example/contributors-demo.md' },
+  { text: '隐藏贡献者', icon: 'ri:user-forbid-line', link: '/example/contributors-hidden.md' },
+]
+const markdownExamples = [
+  { text: '容器与提示', icon: 'ri:notification-3-line', link: '/example/containers.md' },
+  { text: '代码与选项卡', icon: 'ri:code-box-line', link: '/example/code-tabs.md' },
+  { text: '任务列表、脚注与公式', icon: 'ri:checkbox-line', link: '/example/rich-markdown.md' },
+]
 
 /**
  * 导航栏
@@ -24,85 +37,99 @@ const LOGO_JS_COLLECTION_URL = getProductionCdnUrl('jsc/logo-jsc.png')
 export const navbarConfig = defineVipNavbarConfig([
   { text: '首页', icon: 'ri:home-5-line', link: '/' },
   {
-    text: '示例文档',
-    icon: 'ri:file-list-line',
+    text: '指南',
+    icon: 'ri:book-2-line',
     children: [
-      { text: '示例文档-1', icon: 'ri:file-text-line', link: '/example/test-1.md' },
-      { text: '示例文档-2', icon: 'ri:file-list-2-line', link: '/example/test-2.md' },
-      { text: '示例文档-3', icon: 'ri:file-list-3-line', link: '/example/test-3.md' },
+      { text: '指南首页', exact: true, icon: 'ri:compass-3-line', link: '/guide/' },
+      { text: '安装与启动', icon: 'ri:rocket-line', link: '/guide/getting-started.md' },
+      { text: '主题配置', icon: 'ri:settings-3-line', link: '/guide/configuration.md' },
+      {
+        text: '主题功能',
+        icon: 'ri:palette-line',
+        children: [
+          { text: '导航栏', icon: 'ri:menu-line', link: '/guide/theme/navbar.md' },
+          { text: '侧边栏', icon: 'lucide:panel-left', link: '/guide/theme/sidebar.md' },
+          { text: '目录浮层', icon: 'ri:list-unordered', link: '/guide/theme/toc.md' },
+          { text: '右下角 Dock', icon: 'lucide:panels-right-bottom', link: '/guide/theme/dock.md' },
+          { text: '内容增强', icon: 'ri:article-line', link: '/guide/theme/content.md' },
+          { text: '三级分组演示', icon: 'ri:node-tree', link: '/guide/theme/hierarchy.md' },
+        ],
+      },
+      {
+        text: 'Markdown 增强',
+        icon: 'ri:markdown-line',
+        children: [
+          { text: '容器与提示', icon: 'ri:notification-3-line', link: '/guide/markdown/containers.md' },
+          { text: '代码与选项卡', icon: 'ri:code-box-line', link: '/guide/markdown/code.md' },
+          { text: '公式与图表', icon: 'ri:function-line', link: '/guide/markdown/math-chart.md' },
+        ],
+      },
     ],
   },
   {
-    text: '了解更多',
-    icon: 'ri:more-line',
+    text: '交互示例',
+    icon: 'ri:file-list-line',
     children: [
-      { text: '更新日志', icon: 'ri:history-line', link: '/changelog' },
-      {
-        text: '开源博客',
-        icon: 'ri:open-source-line',
-        children: [
-          {
-            text: 'Core-X',
-            icon: VIP_LOGO_URL,
-            link: OPEN_SOURCE_ADDRESS.SITE_DEPLOY_CORE_X_GITHUB,
-          },
-          {
-            text: '408CSFamily',
-            icon: LOGO_408_URL,
-            link: OPEN_SOURCE_ADDRESS.SITE_DEPLOY_408CS_FAMILY_GITHUB,
-          },
-          {
-            text: 'JavaScriptCollection',
-            icon: LOGO_JS_COLLECTION_URL,
-            link: OPEN_SOURCE_ADDRESS.SITE_DEPLOY_JavaScriptCollection_GITHUB,
-          },
-        ],
-      },
-
+      ...pageExamples,
+      { text: 'Markdown 示例', icon: 'ri:markdown-line', children: markdownExamples },
     ],
   },
+  { text: '版本记录', icon: 'ri:history-line', link: '/changelog.html' },
 ])
 
 /**
  * 侧边栏
  */
 export const sidebarConfig = defineVipSidebarConfig({
-  '/example': [
+  '/guide': [
     {
-      text: '示例文档',
+      text: '入门',
+      icon: 'ri:compass-3-line',
       collapsible: false,
       children: [
-        { text: '示例文档-1', link: 'test-1.md' },
-        { text: '示例文档-2', link: 'test-2.md' },
-        { text: '示例文档-3', link: 'test-3.md' },
+        { text: '指南首页', link: '/guide/' },
+        { text: '安装与启动', link: '/guide/getting-started.md' },
+        { text: '主题配置', link: '/guide/configuration.md' },
+      ],
+    },
+    {
+      text: '主题功能',
+      icon: 'ri:palette-line',
+      collapsible: true,
+      expanded: true,
+      children: [
+        { text: '导航栏', link: '/guide/theme/navbar.md' },
+        { text: '侧边栏', link: '/guide/theme/sidebar.md' },
+        { text: '目录浮层', link: '/guide/theme/toc.md' },
+        { text: '右下角 Dock', link: '/guide/theme/dock.md' },
+        { text: '内容增强', link: '/guide/theme/content.md' },
+        {
+          text: '三级分组演示',
+          collapsible: true,
+          expanded: false,
+          children: [
+            { text: '层级样式', link: '/guide/theme/hierarchy.md' },
+          ],
+        },
+      ],
+    },
+    {
+      text: 'Markdown 增强',
+      icon: 'ri:markdown-line',
+      collapsible: true,
+      expanded: true,
+      children: [
+        { text: '容器与提示', link: '/guide/markdown/containers.md' },
+        { text: '代码与选项卡', link: '/guide/markdown/code.md' },
+        { text: '公式与图表', link: '/guide/markdown/math-chart.md' },
       ],
     },
   ],
+  '/example': [
+    { text: '交互示例', collapsible: false, children: pageExamples },
+    { text: 'Markdown 示例', collapsible: true, expanded: true, children: markdownExamples },
+  ],
 })
-
-/**
- * 页脚
- */
-const footerHtmlStr = `
-<div>
-    All Rights Reserved
-    <a href="https://github.com/142vip" target="_blank">@142vip</a> .
-    ${pkg.name}@v${pkg.version} 
-    &nbsp;&nbsp;
-</div>
-<div style="margin-top: 5px">
-  <a href="${OPEN_SOURCE_ADDRESS.BAIDU_STATISTICS_URL}" target="_blank">${OPEN_SOURCE_ADDRESS.BAIDU_STATISTICS_NAME}</a> 
-  <span style="margin: 0 5px;">|</span>
-  <a href="${OPEN_SOURCE_ADDRESS.BEI_AN_URL}" target="_blank">${OPEN_SOURCE_ADDRESS.BEI_AN_NAME} </a>
-</div>
-`
-
-/**
- * 版权信息
- */
-const copyrightHtmlStr = `
-<strong>MIT 协议</strong> | Copyrights © 2015-${new Date().getFullYear()} ${OPEN_SOURCE_AUTHOR.name}
-`
 
 /**
  * 站点配置
@@ -111,19 +138,17 @@ const copyrightHtmlStr = `
  */
 export default defineVipVuepressConfig({
   base: vipDocSite.getBase(''),
-  title: pkg.name,
-  description: pkg.description,
+  title: 'VuePress 指南',
+  description: '使用 @142vip/vuepress 配置文档站，体验导航、搜索与 Markdown 扩展。',
   port: 5200,
   plugins: [
     // theme-hope 默认 chunk 告警阈值较低，大文档站需通过插件 extendsBundlerOptions 合并
     createVipViteBuildPlugin(),
   ],
-  source: '',
   markdown: {
     importCode: {
       handleImportPath: handleImportCodePath([
-        ['@code', 'code/'],
-        ['~', ''],
+        ['@demo', '.'],
       ]),
     },
     headers: {
@@ -139,14 +164,38 @@ export default defineVipVuepressConfig({
     navbar: navbarConfig,
     // 侧边栏
     sidebar: sidebarConfig,
-    // 页脚
-    footer: footerHtmlStr,
-    // 版权
-    copyright: copyrightHtmlStr,
+    // 指南聚焦正文，完整元信息在专门的示例页展示。
+    pageInfo: ['ReadingTime'],
+    footer: `@142vip/vuepress · Demo v${pkg.version}`,
+    copyright: 'MIT',
+    // Markdown 增强：包内默认已开启 tasklist / tabs / codeTabs / math / mermaid 等，这里补充脚注与 GFM
+    markdown: {
+      gfm: true,
+      footnote: true,
+    },
     // 仓库
-    repo: '142vip/core-x/tree/next/packages/vuepress',
-    // `author` / `docsDir` / `docsBranch` / `contributors` / `repoLabel` / `changelog`
+    repo: '142vip/core-x',
+    // 显式指定仓库地址，CI 没有 Git remote 时也能生成可点击的提交链接。
+    plugins: {
+      git: {
+        changelog: {
+          repoUrl: 'https://github.com/142vip/core-x',
+          commitUrlPattern: ':repo/commit/:hash',
+        },
+      },
+    },
+    docsDir: 'apps/vuepress-demo/docs',
+    // `author` / `docsBranch` / `contributors` / `repoLabel` / `changelog`
     // 均由 getVipHopeTheme 默认注入，仅按需覆写
+  }, {
+    // 预设入口使用主题默认值，只补一个可直接跳转的包文档链接。
+    dock: {
+      links: [{
+        text: '主题源码',
+        link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_GITHUB_VIP}/core-x/tree/next/packages/vuepress`,
+        icon: 'ri:code-s-slash-line',
+      }],
+    },
   }),
 }, {
   appBuildLog: { version: pkg.version },
