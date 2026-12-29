@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, reactive } from 'vue'
 import { useVipDocTheme } from './composables/useVipDocTheme'
 
 export interface VipGithubPinItem {
@@ -60,7 +60,14 @@ const pinTheme = computed(() => {
 
 const layoutClass = computed(() => `vip-github-pins--layout-${props.layout}`)
 
-const itemCount = computed(() => props.items.length)
+// 浅色和深色的图片 URL 不同，某一张失败不应影响其余仓库或另一种主题。
+const failed = reactive(new Set<string>())
+const cards = computed(() => props.items.map(item => ({
+  href: resolveHref(item),
+  name: `${item.username ?? '142vip'}/${item.repo}`,
+  alt: item.alt ?? item.repo,
+  src: resolveSrc(item),
+})))
 
 function resolveHref(item: VipGithubPinItem): string {
   if (item.href != null && item.href.length > 0) {
@@ -87,41 +94,38 @@ function resolveSrc(item: VipGithubPinItem): string {
   <section
     :aria-label="title || '开源仓库'"
     class="vip-github-pins"
-    :class="[layoutClass, { 'vip-github-pins--few': itemCount <= 2 }]"
+    :class="layoutClass"
   >
-    <div class="vip-github-pins__inner">
-      <h3
-        v-if="title"
-        class="vip-github-pins__title"
+    <h3 v-if="title" class="vip-github-pins__title">
+      {{ title }}
+    </h3>
+    <div class="vip-github-pins__grid">
+      <a
+        v-for="card in cards"
+        :key="card.name"
+        class="vip-github-pins__card"
+        :href="card.href"
+        :title="card.alt"
+        rel="noopener noreferrer"
+        target="_blank"
       >
-        {{ title }}
-      </h3>
-      <div
-        class="vip-github-pins__grid"
-        role="list"
-      >
-        <a
-          v-for="item in items"
-          :key="`${item.username ?? '142vip'}/${item.repo}`"
-          class="vip-github-pins__card"
-          role="listitem"
-          :href="resolveHref(item)"
-          :title="item.alt ?? item.repo"
-          rel="noopener noreferrer"
-          target="_blank"
+        <span v-if="failed.has(card.src)" class="vip-github-pins__fallback">
+          <span class="vpi-social-github" aria-hidden="true" />
+          {{ card.name }}
+        </span>
+        <img
+          v-else
+          :key="card.src"
+          class="vip-github-pins__img"
+          :src="card.src"
+          :alt="card.alt"
+          loading="lazy"
+          decoding="async"
+          width="400"
+          height="120"
+          @error="failed.add(card.src)"
         >
-          <img
-            class="vip-github-pins__img"
-            :src="resolveSrc(item)"
-            :alt="item.alt ?? item.repo"
-            loading="lazy"
-            decoding="async"
-            width="400"
-            height="120"
-            sizes="(max-width: 640px) 86vw, (max-width: 1024px) 45vw, 320px"
-          >
-        </a>
-      </div>
+      </a>
     </div>
   </section>
 </template>
@@ -136,17 +140,19 @@ function resolveSrc(item: VipGithubPinItem): string {
   container-type: inline-size;
   container-name: vip-github-pins;
   width: 100%;
-  margin: 20px 0 0;
-  padding: 0;
-  background: transparent;
+  max-width: 1152px;
+  margin: 20px auto 0;
 }
 
-.vip-github-pins__inner {
-  width: 100%;
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 0;
-  box-sizing: border-box;
+.vip-github-pins__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 76px;
+  padding: 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .vip-github-pins__title {
@@ -164,28 +170,19 @@ function resolveSrc(item: VipGithubPinItem): string {
   align-items: stretch;
 }
 
-.vip-github-pins--few .vip-github-pins__grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  justify-content: center;
-}
-
 .vip-github-pins__card {
-  display: block;
   width: 100%;
   min-width: 0;
+  display: grid;
+  align-items: center;
   border-radius: var(--vip-github-pins-card-radius);
   overflow: hidden;
   background: var(--vp-c-bg-soft);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-divider) 70%, transparent);
-  transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.2s ease;
+  transition: box-shadow var(--vip-ease);
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent),
-      0 10px 24px color-mix(in srgb, var(--vp-c-text-1) 8%, transparent);
+    box-shadow: 0 0 0 1px var(--vp-c-brand-1);
   }
 
   &:focus-visible {
@@ -194,17 +191,12 @@ function resolveSrc(item: VipGithubPinItem): string {
   }
 }
 
-html.dark .vip-github-pins__card {
-  background: color-mix(in srgb, var(--vp-c-bg-alt, #161618) 88%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-divider) 55%, transparent);
-}
-
 .vip-github-pins__img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 400 / 120;
-  object-fit: cover;
+  object-fit: contain;
   object-position: top left;
   background: transparent;
 }
@@ -224,15 +216,8 @@ html.dark .vip-github-pins__card {
   }
 }
 
-/* `layout: auto` — 宽容器多列，窄容器单列垂直 */
-@container vip-github-pins (max-width: 640px) {
-  .vip-github-pins--layout-auto .vip-github-pins__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* `layout: scroll` — 宽容器横向滑动；窄容器单列垂直 */
-@container vip-github-pins (min-width: 641px) {
+@container vip-github-pins (min-width: 540px) {
   .vip-github-pins--layout-scroll .vip-github-pins__grid {
     display: flex;
     gap: var(--vip-github-pins-gap);
@@ -249,59 +234,6 @@ html.dark .vip-github-pins__card {
   .vip-github-pins--layout-scroll .vip-github-pins__card {
     flex: 0 0 var(--vip-github-pins-scroll-card-width);
     scroll-snap-align: start;
-  }
-}
-
-@container vip-github-pins (max-width: 640px) {
-  .vip-github-pins--layout-scroll .vip-github-pins__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* 视口级兜底：移动端单列垂直 */
-@media (max-width: 640px) {
-  .vip-github-pins {
-    margin-top: 16px;
-  }
-
-  .vip-github-pins__title {
-    margin-bottom: 12px;
-  }
-
-  .vip-github-pins--layout-auto .vip-github-pins__grid,
-  .vip-github-pins--layout-grid .vip-github-pins__grid,
-  .vip-github-pins--layout-scroll .vip-github-pins__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 641px) {
-  .vip-github-pins--layout-scroll .vip-github-pins__grid {
-    display: flex;
-    gap: var(--vip-github-pins-gap);
-    overflow-x: auto;
-    padding-bottom: 6px;
-    padding-inline: max(0px, env(safe-area-inset-left, 0px))
-      max(0px, env(safe-area-inset-right, 0px));
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: max(0px, env(safe-area-inset-left, 0px));
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
-
-  .vip-github-pins--layout-scroll .vip-github-pins__card {
-    flex: 0 0 var(--vip-github-pins-scroll-card-width);
-    scroll-snap-align: start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vip-github-pins__card {
-    transition: none;
-
-    &:hover {
-      transform: none;
-    }
   }
 }
 </style>
