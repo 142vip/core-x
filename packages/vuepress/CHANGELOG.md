@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.34 (2026-12-29)
+
+### ✨ Features
+
+- 支持按需加载图表并统一图片预览与打印样式 &nbsp;-&nbsp; by **chufan** [<samp>(67c7f)</samp>](https://github.com/142vip/core-x/commit/67c7f6c3)
+- 增加外链确认、广告位与赞助商组件 &nbsp;-&nbsp; by **chufan** [<samp>(b633d)</samp>](https://github.com/142vip/core-x/commit/b633de6d)
+
+### 🐛 Bug Fixes
+
+- 限制文章日志条数并阻止闭源页面暴露提交记录 &nbsp;-&nbsp; by **chufan** [<samp>(2560e)</samp>](https://github.com/142vip/core-x/commit/2560eb86)
+
+### 📖 Documentation
+
+- 补充主题业务组件和闭源构建说明 &nbsp;-&nbsp; by **chufan** [<samp>(c3f82)</samp>](https://github.com/142vip/core-x/commit/c3f8271f)
+
+**Release New Version v0.0.1-alpha.34 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.33 (2026-12-29)
 
 ### ✨ Features
