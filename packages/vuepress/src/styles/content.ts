@@ -113,7 +113,7 @@ html [vp-content] .hint-container:not(.details) {
   padding: 0.875rem 1rem;
   border: none;
   border-radius: 0.625rem;
-  background: color-mix(in srgb, var(--hint-c-title, var(--vp-c-accent)) 7%, var(--vp-c-bg));
+  background: color-mix(in srgb, var(--hint-c-title, var(--vp-c-accent)) 5%, var(--vp-c-bg));
   color: var(--vp-c-text);
   font-size: 0.9375rem;
 }
@@ -155,8 +155,203 @@ html [vp-content] hr {
   background: var(--vp-c-divider);
 }
 
-html [vp-content] img:not(.vp-icon) {
+/* 仅处理独立插图，行内表情、徽章和公式保持原始尺寸。 */
+html [vp-content] :is(p, figure) > img:only-child:not(.vp-icon, [no-view]) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 0;
+  cursor: zoom-in;
+}
+
+/* 长算式保留数学排版，只允许公式本身横向滚动。 */
+html [vp-content] .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-block: 0.375rem;
+}
+
+html [vp-content] .katex-display > .katex {
+  width: max-content;
+  margin-inline: auto;
+}
+
+html [vp-content] mark {
+  color: inherit;
+  background: color-mix(in srgb, #f5b83d 27%, transparent);
+  border-radius: 0.1875rem;
+  padding: 0.06em 0.18em;
+}
+
+html [vp-content] .katex { font-size: 1.06em; }
+
+html [vp-content] .echarts-wrapper {
+  margin: 1rem 0 1.5rem;
+  transition: none;
+}
+
+html [vp-content] .echarts-title {
+  font: 600 1rem/1.5 var(--vp-font-heading);
+  color: var(--vp-c-text);
+}
+
+html [vp-content] .echarts-container {
+  min-height: clamp(16rem, 42vw, 24rem);
+}
+
+html [vp-content] .mermaid-wrapper {
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  transition: none;
+}
+
+html [vp-content] .mermaid-content > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 复杂导图按内容宽度局部滚动，避免整张图缩成难以辨认的小字。 */
+@media screen {
+  html [vp-content] .mermaid-content > svg[aria-roledescription="mindmap"]:has(.mindmap-node:nth-child(n+10)) {
+    /* Mermaid 内联的 max-width 保留原图上限，短标题的小图不会被拉伸。 */
+    width: 58rem;
+    flex: none;
+  }
+}
+
+html :is(.mermaid-content, .mermaid-preview) svg[aria-roledescription="mindmap"] {
+  --vip-branch: color-mix(in srgb, var(--vp-c-accent) 38%, var(--vp-c-divider));
+}
+
+html svg[aria-roledescription="mindmap"] .edgePaths .edge {
+  stroke: var(--vip-branch) !important;
+  stroke-width: 2px !important;
+  stroke-linecap: round;
+}
+
+html svg[aria-roledescription="mindmap"] .mindmap-node :is(.node-bkg, .label-container) {
+  fill: color-mix(in srgb, var(--vp-c-accent) 8%, var(--vp-c-bg)) !important;
+  stroke: var(--vip-branch) !important;
+  stroke-width: 1px !important;
+}
+
+html svg[aria-roledescription="mindmap"] .mindmap-node.section-root .label-container {
+  fill: color-mix(in srgb, var(--vp-c-accent) 21%, var(--vp-c-bg)) !important;
+  stroke: var(--vp-c-accent) !important;
+}
+
+html svg[aria-roledescription="mindmap"] .mindmap-node :is(.nodeLabel, text, p, span) {
+  fill: var(--vp-c-text) !important;
+  color: var(--vp-c-text) !important;
+}
+
+html svg[aria-roledescription="mindmap"] .mindmap-node line {
+  stroke: none !important;
+}
+
+html [vp-content] .mermaid-actions {
+  margin-top: 1rem;
+  line-height: 1;
+}
+
+html [vp-content] .mermaid-actions button {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0.75rem;
+  background: transparent;
+  transition: color var(--vip-motion-fast) var(--vip-motion-ease),
+    background-color var(--vip-motion-fast) var(--vip-motion-ease);
+}
+
+html [vp-content] .mermaid-actions button:is(:hover, :focus-visible) {
+  background: var(--vp-c-control);
+  color: var(--vp-c-accent);
+}
+
+/* 图表和照片共用遮罩色。透明 SVG 仍需主题底色，避免深浅主题切换后文字失去对比。 */
+html .pswp {
+  --pswp-bg: #080f1e;
+  --pswp-transition-duration: var(--vip-motion-normal);
+  --pswp-icon-stroke-width: 0;
+  --pswp-icon-color: #fff;
+}
+
+html .pswp .pswp__button {
+  border-radius: 50%;
+  background: rgb(15 23 36 / 56%);
+  color: white;
+  opacity: 1;
+  transition: background-color var(--vip-motion-fast) var(--vip-motion-ease);
+}
+
+html .pswp .pswp__top-bar .pswp__button {
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+}
+
+html .pswp .pswp__top-bar .pswp__icn {
+  inset: 0;
+  margin: auto;
+}
+
+html .pswp .pswp__counter {
+  min-width: 0;
+  margin: 0 auto 0 0;
+  line-height: 2.75rem;
+  white-space: nowrap;
+}
+
+html .pswp .pswp__bg { backdrop-filter: blur(8px); }
+html .pswp .pswp__button:hover { background: rgb(15 23 36 / 85%); }
+html .pswp .pswp__button:focus-visible { outline: 2px solid white; }
+html .pswp .pswp__top-bar {
+  box-sizing: border-box;
+  padding: max(0.625rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right));
+  gap: 0.375rem;
+}
+
+html .pswp .pswp__button--arrow {
+  width: 3.125rem;
+  height: 3.125rem;
+  margin: -1.5625rem 0.875rem 0;
+}
+
+html .pswp .pswp__button--arrow .pswp__icn {
+  inset: 0;
+  margin: auto;
+}
+
+html .pswp .pswp__counter { font-variant-numeric: tabular-nums; }
+
+/* 占位图的圆角会随缩放放大。与正文、原图保持直角，切换时边缘不跳动。 */
+html .pswp .pswp__img { border-radius: 0; }
+
+body > .mermaid-preview {
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: rgb(16 20 28 / 88%);
+  cursor: zoom-out;
+  animation: vip-preview-in var(--vip-motion-normal) var(--vip-motion-ease);
+}
+
+body > .mermaid-preview svg {
+  height: auto;
+  box-sizing: border-box;
+  padding: 0.75rem;
   border-radius: 0.5rem;
+  background: var(--vp-c-bg);
+}
+
+@keyframes vip-preview-in {
+  from { opacity: 0; }
 }
 
 /* 小屏也保留正文边距。代码、标题栏和选项卡只在最外层画一次轮廓。 */
@@ -519,14 +714,13 @@ html [vp-content] table :is(th, td) {
   padding: 0.7rem 1rem;
   border: 0;
   border-bottom: 1px solid var(--vp-c-divider);
-  text-align: start;
   vertical-align: top;
   overflow-wrap: normal;
   word-break: normal;
 }
 
 html [vp-content] table thead th {
-  background: var(--vp-c-bg-alt);
+  background: color-mix(in srgb, var(--vp-c-text) 4%, var(--vp-c-bg));
   color: var(--vp-c-text);
   font-weight: 600;
   white-space: nowrap;

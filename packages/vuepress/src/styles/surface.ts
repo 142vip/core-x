@@ -85,7 +85,7 @@ body {
 }
 
 /* 搜索、导航全屏或移动端侧栏打开时，操作组让出浮层及其遮罩。 */
-html:has(.vp-toggle-navbar-button.is-active, .vp-search-modal, .sidebar-open) :is(.vip-mobile-actions, .vip-floating-dock) {
+html:has(.vp-toggle-navbar-button.is-active, .vp-search-modal, .mermaid-preview, .pswp--open, .sidebar-open) :is(.vip-mobile-actions, .vip-floating-dock) {
   display: none;
 }
 
@@ -136,7 +136,7 @@ html:has(.vp-toggle-navbar-button.is-active, .vp-search-modal, .sidebar-open) :i
     padding-bottom: var(--vip-toolbar-height);
   }
 
-  body:has(.vip-mobile-actions, .vip-floating-dock-fab:not(.vip-dock-more)):not(:has(.sidebar-open, .vp-toggle-navbar-button.is-active, .vp-search-modal))::after {
+  body:has(.vip-mobile-actions, .vip-floating-dock-fab:not(.vip-dock-more)):not(:has(.sidebar-open, .vp-toggle-navbar-button.is-active, .vp-search-modal, .mermaid-preview, .pswp--open))::after {
     content: "";
     position: fixed;
     inset: auto 0 0;
@@ -162,6 +162,13 @@ html:has(.vp-toggle-navbar-button.is-active, .vp-search-modal, .sidebar-open) :i
 @media (min-width: 720px) and (max-width: 1279.98px) {
   html:has(.theme-container:not(.no-sidebar):not(.sidebar-collapsed)) {
     --vip-fab-start: calc(var(--sidebar-width) + 1.25rem);
+  }
+}
+
+/* 纸张宽度也可能匹配移动端断点，固定工具栏不能随每页重复输出。 */
+@media print {
+  html body :is(.vip-mobile-actions, .vip-floating-dock, .mermaid-actions) {
+    display: none !important;
   }
 }
 `

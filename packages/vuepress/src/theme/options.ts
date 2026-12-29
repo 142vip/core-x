@@ -119,8 +119,10 @@ const baseThemeOptions: ThemeOptions = {
     math: {
       type: 'katex',
     },
-    // Mermaid 图表
+    // 图表由 Markdown 插件按需加载，ECharts 默认使用 JSON 配置。
     mermaid: true,
+    echarts: true,
+    mark: true,
     // 自定义对齐
     align: true,
     tabs: true,

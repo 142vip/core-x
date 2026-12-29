@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import { defineEChartsConfig, defineMermaidConfig } from '@vuepress/plugin-markdown-chart/client'
 import { defineClientConfig } from 'vuepress/client'
 import { VIP_CONTENT_STYLES } from './styles/content'
 import { VIP_DOCK_STYLES } from './styles/dock'
@@ -216,12 +217,65 @@ function resolveRootComponents(flags: ReturnType<typeof resolveEnhanceFlags>): C
   return components
 }
 
+// 图表预览由 Mermaid 插件挂到 body，复用其点击关闭逻辑，避免残留遮罩。
+function closeDiagramPreview(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    document.querySelector<HTMLElement>('body > .mermaid-preview')?.click()
+  }
+}
+
 export default defineClientConfig({
   enhance({ app }) {
     injectThemeStyles()
     const flags = resolveEnhanceFlags()
     toggleMobileActionClasses(flags)
     if (flags.content) {
+      if (typeof document !== 'undefined') {
+        document.addEventListener('keydown', closeDiagramPreview)
+        app.onUnmount(() => document.removeEventListener('keydown', closeDiagramPreview))
+      }
+      // 只有页面实际渲染 ECharts 时才加载图表库。复用插件实例，不重复初始化画布。
+      defineEChartsConfig({
+        option: {
+          backgroundColor: 'transparent',
+          animation: typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          animationDuration: 200,
+          animationDurationUpdate: 160,
+        },
+        async setup() {
+          const { getInstanceByDom, registerPostInit } = await import('echarts')
+          const html = document.documentElement
+          const theme = () => html.dataset.theme === 'dark' ? 'dark' : 'light'
+          registerPostInit((chart) => {
+            if (chart.getDom()?.classList.contains('echarts-container')) {
+              chart.setTheme(theme())
+            }
+          })
+          const observer = new MutationObserver(() => {
+            document.querySelectorAll<HTMLElement>('.echarts-container').forEach((el) => {
+              getInstanceByDom(el)?.setTheme(theme())
+            })
+          })
+          observer.observe(html, { attributes: true, attributeFilter: ['data-theme'] })
+          app.onUnmount(() => observer.disconnect())
+        },
+      })
+      // 布局计算和实际绘制使用同一套字体，避免切换主题后标签被截断。
+      defineMermaidConfig({
+        theme: 'base',
+        fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif',
+        themeVariables: dark => ({
+          darkMode: dark,
+          fontSize: '15px',
+          primaryColor: dark ? '#20344b' : '#edf4fe',
+          primaryTextColor: dark ? '#e1ebfa' : '#20364f',
+          primaryBorderColor: dark ? '#6890ba' : '#8fafd6',
+          lineColor: dark ? '#99aec7' : '#647890',
+          secondaryColor: dark ? '#153c3d' : '#e3f5ef',
+          tertiaryColor: dark ? '#34334a' : '#f1f3f8',
+          background: dark ? '#191b20' : '#ffffff',
+        }),
+      })
       app.component('GitChangelog', VipGitChangelog)
       // 覆盖 plugin-git 全局注册的 GitContributors：改为无序列表且不提供跳转
       app.component('GitContributors', VipGitContributors)
