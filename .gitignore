@@ -8,6 +8,8 @@ typings/
 **/.DS_Store
 /.vscode
 dist/
+# 根目录的 ESLint 只读取本层忽略规则，不检查 unbuild 生成的双格式产物。
+/apps/data-source-demo/lib/
 */jsconfig.json
 .husky
 /**/jsconfig.json
