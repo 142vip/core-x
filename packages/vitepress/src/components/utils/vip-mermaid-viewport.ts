@@ -10,10 +10,10 @@ const MAX_SCALE = 4
 /** 内容与视口边缘留白（px），与 VipMermaid.vue 静态模式 padding 一致 */
 export const VIP_MERMAID_FIT_PADDING = 16
 
-/** 桌面端交互视口最大高度（px），与 CSS `min(70vh, 560px)` 一致 */
+/** 桌面端交互视口最大高度（px），横向长图可按内容缩短 */
 export const VIP_MERMAID_INTERACTIVE_MAX_HEIGHT = 560
 
-/** 移动端交互视口最大高度（px），与 CSS `min(62vh, 480px)` 一致 */
+/** 移动端交互视口最大高度（px），不含操作栏高度 */
 export const VIP_MERMAID_INTERACTIVE_MAX_HEIGHT_MOBILE = 480
 
 /** SVG 内容在自身坐标系下的包围盒 */
@@ -58,52 +58,18 @@ function getTouchCenter(touches: TouchList, rect: DOMRect): Point {
 }
 
 /**
- * 读取 SVG 实际绘制区域。
- * 优先 `getBBox`（真实内容），再回退 viewBox、width/height、`getBoundingClientRect`。
+ * 按 SVG 画布而非图元的 getBBox 居中。时序图可能有负的 viewBox 原点，
+ * 但外层 CSS 变换的原点始终是画布左上角，不能再减一次偏移量。
  */
 export function getVipMermaidSvgMetrics(content: HTMLElement): VipMermaidSvgMetrics | null {
   const svg = content.querySelector('svg')
-  if (svg == null) {
+  if (!svg)
     return null
-  }
 
-  try {
-    const bbox = svg.getBBox()
-    if (bbox.width > 0 && bbox.height > 0) {
-      return {
-        x: bbox.x,
-        y: bbox.y,
-        width: bbox.width,
-        height: bbox.height,
-      }
-    }
-  }
-  catch {
-    // SVG 尚未挂载到 DOM 时 getBBox 可能不可用，继续尝试其他测量方式
-  }
-
-  const viewBox = svg.viewBox?.baseVal
-  if (viewBox != null && viewBox.width > 0 && viewBox.height > 0) {
-    return {
-      x: viewBox.x,
-      y: viewBox.y,
-      width: viewBox.width,
-      height: viewBox.height,
-    }
-  }
-
-  const width = Number.parseFloat(svg.getAttribute('width') ?? '')
-  const height = Number.parseFloat(svg.getAttribute('height') ?? '')
-  if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) {
-    return { x: 0, y: 0, width, height }
-  }
-
-  const rect = svg.getBoundingClientRect()
-  if (rect.width > 0 && rect.height > 0) {
-    return { x: 0, y: 0, width: rect.width, height: rect.height }
-  }
-
-  return null
+  const box = svg.viewBox.baseVal
+  const width = box.width || svg.clientWidth
+  const height = box.height || svg.clientHeight
+  return width > 0 && height > 0 ? { x: 0, y: 0, width, height } : null
 }
 
 /**
@@ -173,6 +139,7 @@ export function useVipMermaidViewport(
   const translateX = ref(0)
   const translateY = ref(0)
 
+  let minScale = MIN_SCALE
   let panning = false
   let panStart: Point & { tx: number, ty: number } = { x: 0, y: 0, tx: 0, ty: 0 }
   let pinching = false
@@ -197,7 +164,7 @@ export function useVipMermaidViewport(
     const oy = origin?.y ?? rect.height / 2
     const localX = (ox - translateX.value) / scale.value
     const localY = (oy - translateY.value) / scale.value
-    const nextScale = clamp(scale.value * factor, MIN_SCALE, MAX_SCALE)
+    const nextScale = clamp(scale.value * factor, minScale, MAX_SCALE)
 
     translateX.value = ox - localX * nextScale
     translateY.value = oy - localY * nextScale
@@ -238,7 +205,9 @@ export function useVipMermaidViewport(
     }
 
     const { metrics, fitScale } = measure
-    scale.value = clamp(fitScale, MIN_SCALE, MAX_SCALE)
+    // 窄屏上的长图可能要缩到 25% 以下才能看到完整内容。
+    minScale = Math.min(MIN_SCALE, fitScale)
+    scale.value = fitScale
     const centerX = metrics.x + metrics.width / 2
     const centerY = metrics.y + metrics.height / 2
     translateX.value = vpWidth / 2 - centerX * scale.value
@@ -324,7 +293,7 @@ export function useVipMermaidViewport(
 
     event.preventDefault()
     const distance = getTouchDistance(event.touches)
-    const nextScale = clamp(pinchStartScale * (distance / pinchStartDistance), MIN_SCALE, MAX_SCALE)
+    const nextScale = clamp(pinchStartScale * (distance / pinchStartDistance), minScale, MAX_SCALE)
     const localX = (pinchCenter.x - translateX.value) / scale.value
     const localY = (pinchCenter.y - translateY.value) / scale.value
 
@@ -392,6 +361,7 @@ export function useVipMermaidViewport(
   return {
     scale,
     stageStyle,
+    zoomBy,
     fitToView,
     resetTransform,
     resetView: fitToView,

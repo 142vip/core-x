@@ -34,6 +34,9 @@ const fullscreenOpen = ref(false)
 const fullscreenContent = ref('')
 /** 内容超出展示区域时为 true，此时启用缩放、平移与全屏 */
 const needsInteraction = ref(false)
+const panelHeight = ref(0)
+const fullscreenTrigger = ref<HTMLButtonElement | null>(null)
+const closeButton = ref<HTMLButtonElement | null>(null)
 /** 用户点击图表后为 true，才挂载滚轮/拖拽，避免与页面滚动冲突 */
 const panZoomArmed = ref(false)
 /** 已成功渲染 SVG 时为 true，用于显示复制等通用操作 */
@@ -74,11 +77,10 @@ function normalizeMermaidSvg(container: HTMLElement): void {
   svg.style.width = 'auto'
   svg.style.height = 'auto'
 
-  if (!svg.getAttribute('width') && svg.viewBox?.baseVal.width) {
-    svg.setAttribute('width', String(svg.viewBox.baseVal.width))
-  }
-  if (!svg.getAttribute('height') && svg.viewBox?.baseVal.height) {
-    svg.setAttribute('height', String(svg.viewBox.baseVal.height))
+  const box = svg.viewBox.baseVal
+  if (box.width && box.height) {
+    svg.style.width = `${box.width}px`
+    svg.style.height = `${box.height}px`
   }
 }
 
@@ -125,13 +127,15 @@ function updateDisplayMode(): void {
   needsInteraction.value = !measure.fitsNaturally
 
   if (needsInteraction.value) {
+    // 长横图只保留必要的操作空间，避免手机上出现大段空白。
+    panelHeight.value = Math.min(interactiveHeight, Math.max(186, Math.ceil(measure.metrics.height * measure.fitScale) + 80))
     if (panZoomArmed.value) {
       inlineViewport.mountViewport()
     }
     else {
       inlineViewport.unmountViewport()
     }
-    inlineViewport.fitToView()
+    void nextTick(() => inlineViewport.fitToView())
     return
   }
 
@@ -199,13 +203,17 @@ async function openFullscreen(): Promise<void> {
   fullscreenOpen.value = true
   document.body.classList.add('vip-mermaid-fs-open')
   await nextTick()
+  closeButton.value?.focus({ preventScroll: true })
   fullscreenViewport.mountViewport()
   await syncViewportLayout()
 }
 
 /** 关闭全屏预览并恢复页面滚动 */
 function closeFullscreen(): void {
+  if (!fullscreenOpen.value)
+    return
   fullscreenOpen.value = false
+  fullscreenTrigger.value?.focus({ preventScroll: true })
   document.body.classList.remove('vip-mermaid-fs-open')
   fullscreenViewport.unmountViewport()
 }
@@ -219,15 +227,6 @@ function activatePanZoomArm(): void {
   panZoomArmed.value = true
   inlineViewport.mountViewport()
   inlineViewport.fitToView()
-}
-
-/** 点击图表区域启用交互；操作栏内其它按钮不触发 */
-function onViewportClick(event: MouseEvent): void {
-  const target = event.target as HTMLElement | null
-  if (target?.closest('.vip-mermaid__actions') != null) {
-    return
-  }
-  activatePanZoomArm()
 }
 
 /** 监听 Esc 键关闭全屏 */
@@ -346,164 +345,166 @@ watch(
       class="vip-mermaid__panel"
     >
       <div
+        v-if="hasContent"
+        class="vip-mermaid__actions"
+        @click.stop
+      >
+        <button
+          v-if="needsInteraction && !panZoomArmed"
+          aria-label="点击启用缩放与拖拽"
+          class="vip-mermaid__btn"
+          title="点击启用缩放与拖拽"
+          type="button"
+          @click="activatePanZoomArm"
+        >
+          <svg
+            aria-hidden="true"
+            class="vip-mermaid__icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M9 11V6a2 2 0 1 1 4 0v5M9 11H7a2 2 0 0 0-2 2v1a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-1a2 2 0 0 0-2-2h-2"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+        <button
+          :aria-label="getCopyLabel(copyState)"
+          :class="{
+            'vip-mermaid__btn--success': copyState === 'copied',
+            'vip-mermaid__btn--danger': copyState === 'failed',
+          }"
+          :title="getCopyLabel(copyState)"
+          class="vip-mermaid__btn"
+          type="button"
+          @click="copySource"
+        >
+          <svg
+            v-if="copyState === 'copied'"
+            aria-hidden="true"
+            class="vip-mermaid__icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M20 6 9 17l-5-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          <svg
+            v-else-if="copyState === 'failed'"
+            aria-hidden="true"
+            class="vip-mermaid__icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M18 6 6 18M6 6l12 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          <svg
+            v-else
+            aria-hidden="true"
+            class="vip-mermaid__icon"
+            viewBox="0 0 24 24"
+          >
+            <rect
+              fill="none"
+              height="13"
+              rx="2"
+              ry="2"
+              stroke="currentColor"
+              stroke-width="2"
+              width="13"
+              x="9"
+              y="9"
+            />
+            <path
+              d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+        <button
+          v-if="needsInteraction"
+          aria-label="还原视图"
+          class="vip-mermaid__btn"
+          title="还原视图"
+          type="button"
+          @click="inlineViewport.resetView()"
+        >
+          <svg
+            aria-hidden="true"
+            class="vip-mermaid__icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M3 12a9 9 0 0 1 15-6.7L21 8"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+            <path
+              d="M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+        <button
+          v-if="needsInteraction"
+          ref="fullscreenTrigger"
+          aria-label="全屏查看 Mermaid 图"
+          class="vip-mermaid__btn"
+          title="全屏查看"
+          type="button"
+          @click="openFullscreen"
+        >
+          <svg
+            aria-hidden="true"
+            class="vip-mermaid__icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div
         ref="inlineViewportRef"
+        :style="needsInteraction ? { height: `${panelHeight}px` } : undefined"
         :class="{
           'vip-mermaid__viewport--interactive': needsInteraction,
           'vip-mermaid__viewport--armed': panZoomArmed,
         }"
         class="vip-mermaid__viewport"
-        @click="onViewportClick"
+        @click="activatePanZoomArm"
       >
-        <div
-          v-if="hasContent"
-          class="vip-mermaid__actions"
-          @click.stop
-        >
-          <button
-            v-if="needsInteraction && !panZoomArmed"
-            aria-label="点击启用缩放与拖拽"
-            class="vip-mermaid__btn"
-            title="点击启用缩放与拖拽"
-            type="button"
-            @click="activatePanZoomArm"
-          >
-            <svg
-              aria-hidden="true"
-              class="vip-mermaid__icon"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M9 11V6a2 2 0 1 1 4 0v5M9 11H7a2 2 0 0 0-2 2v1a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-1a2 2 0 0 0-2-2h-2"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-          </button>
-          <button
-            :aria-label="getCopyLabel(copyState)"
-            :class="{
-              'vip-mermaid__btn--success': copyState === 'copied',
-              'vip-mermaid__btn--danger': copyState === 'failed',
-            }"
-            :title="getCopyLabel(copyState)"
-            class="vip-mermaid__btn"
-            type="button"
-            @click="copySource"
-          >
-            <svg
-              v-if="copyState === 'copied'"
-              aria-hidden="true"
-              class="vip-mermaid__icon"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M20 6 9 17l-5-5"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-            <svg
-              v-else-if="copyState === 'failed'"
-              aria-hidden="true"
-              class="vip-mermaid__icon"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M18 6 6 18M6 6l12 12"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-            <svg
-              v-else
-              aria-hidden="true"
-              class="vip-mermaid__icon"
-              viewBox="0 0 24 24"
-            >
-              <rect
-                fill="none"
-                height="13"
-                rx="2"
-                ry="2"
-                stroke="currentColor"
-                stroke-width="2"
-                width="13"
-                x="9"
-                y="9"
-              />
-              <path
-                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-            </svg>
-          </button>
-          <button
-            v-if="needsInteraction"
-            aria-label="还原视图"
-            class="vip-mermaid__btn"
-            title="还原视图"
-            type="button"
-            @click="inlineViewport.resetView()"
-          >
-            <svg
-              aria-hidden="true"
-              class="vip-mermaid__icon"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M3 12a9 9 0 0 1 15-6.7L21 8"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-              <path
-                d="M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-          </button>
-          <button
-            v-if="needsInteraction"
-            aria-label="全屏查看 Mermaid 图"
-            class="vip-mermaid__btn"
-            title="全屏查看"
-            type="button"
-            @click="openFullscreen"
-          >
-            <svg
-              aria-hidden="true"
-              class="vip-mermaid__icon"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-          </button>
-        </div>
-
         <div
           :class="{ 'vip-mermaid__stage--interactive': needsInteraction }"
           :style="needsInteraction ? inlineStageStyle : undefined"
@@ -533,6 +534,12 @@ watch(
         <div class="vip-mermaid-fs__toolbar">
           <span class="vip-mermaid-fs__hint">拖拽移动 · 双指缩放 · ESC 关闭</span>
           <div class="vip-mermaid-fs__actions">
+            <button type="button" class="vip-mermaid__btn" aria-label="缩小" @click="fullscreenViewport.zoomBy(0.8)">
+              −
+            </button>
+            <button type="button" class="vip-mermaid__btn" aria-label="放大" @click="fullscreenViewport.zoomBy(1.25)">
+              +
+            </button>
             <button
               :aria-label="getCopyLabel(copyState)"
               :class="{
@@ -630,6 +637,7 @@ watch(
               </svg>
             </button>
             <button
+              ref="closeButton"
               class="vip-mermaid__btn vip-mermaid__btn--text"
               type="button"
               @click="closeFullscreen"
@@ -673,6 +681,7 @@ watch(
 
 .vip-mermaid__panel--interactive {
   overflow: hidden;
+  padding-top: 44px;
 }
 
 .vip-mermaid__viewport {
@@ -687,7 +696,6 @@ watch(
 
 /* 交互模式：固定高度视口；默认不抢滚轮，点击后进入 armed 状态 */
 .vip-mermaid__viewport--interactive {
-  height: min(70vh, 560px);
   padding: 0;
   overflow: hidden;
   touch-action: auto;
@@ -711,11 +719,12 @@ watch(
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  opacity: 0;
+  opacity: 0; /* 聚焦时与悬停时同样显示 */
   pointer-events: none;
   transition: opacity 0.2s;
 }
 
+.vip-mermaid__panel--interactive .vip-mermaid__actions,
 .vip-mermaid__panel:hover .vip-mermaid__actions,
 .vip-mermaid__panel:focus-within .vip-mermaid__actions {
   opacity: 1;
@@ -838,8 +847,7 @@ watch(
 .vip-mermaid-fs__content :deep(svg) {
   display: block;
   max-width: none !important;
-  width: auto !important;
-  height: auto !important;
+  overflow: visible;
 }
 
 .vip-mermaid__error {
@@ -853,17 +861,22 @@ watch(
 }
 
 @media (max-width: 640px) {
-  .vip-mermaid__viewport--interactive {
-    height: min(62vh, 480px);
+  .vip-mermaid-fs__toolbar {
+    justify-content: center;
   }
 
   .vip-mermaid-fs__hint {
     width: 100%;
     font-size: 0.75rem;
+    text-align: center;
   }
 }
 
 @media (hover: none) {
+  .vip-mermaid__panel {
+    padding-top: 44px;
+  }
+
   .vip-mermaid__actions {
     opacity: 0.88;
     pointer-events: auto;
