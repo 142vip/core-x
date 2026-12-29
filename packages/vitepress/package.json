@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1-alpha.35",
   "private": false,
-  "description": "基于vitepress框架搭建静态站点的常用工具包，提供ElementPlus相关组件和主题",
+  "description": "VitePress 中文文档主题与站点配置，提供本地搜索、Mermaid、项目目录和可选的 142VIP 品牌组件",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://github.com/142vip/core-x/tree/main/packages/vitepress",
@@ -29,22 +29,22 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "require": "./dist/index.mjs"
     },
     "./components": {
       "types": "./dist/components/index.d.ts",
       "import": "./dist/components/index.mjs",
-      "require": "./dist/components/index.js"
+      "require": "./dist/components/index.cjs"
     },
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.mjs",
-      "require": "./dist/theme/index.js"
+      "require": "./dist/theme/index.cjs"
     },
     "./workspace": {
       "types": "./dist/workspace/index.d.ts",
       "import": "./dist/workspace/index.mjs",
-      "require": "./dist/workspace/index.js"
+      "require": "./dist/workspace/index.cjs"
     }
   },
   "main": "./dist/index.mjs",
@@ -62,7 +62,12 @@
   ],
   "scripts": {
     "build": "unbuild",
+    "test": "jest --runInBand",
     "typecheck": "tsc --noEmit"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node"
   },
   "publishConfig": {
     "access": "public",

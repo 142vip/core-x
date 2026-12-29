@@ -1,13 +1,97 @@
-import { resolveVipRollupManualChunk } from '../src/core/vite-build'
+import { describe, expect, it, jest } from '@jest/globals'
+import { defineVipTypedocConfig, defineVipVitepressConfig, enableVipFooter, getVipBrandCdnUrl, getVipThemeConfig, getVipTypedocDefaultConfig, resolveVipSocialLinks, toVipFooterComponentProps, zhLocalSearch } from '../src'
+import { getStarHistorySvgUrl } from '../src/components/utils/star-history'
+import { parseVipMermaidFenceInfo, resolveVipMermaidTheme } from '../src/core/mermaid-theme'
+import { resolveWorkspacePackageMaps } from '../src/workspace'
 
-describe('resolveVipRollupManualChunk', () => {
-  it('拆分 element-plus', () => {
-    expect(resolveVipRollupManualChunk('/app/node_modules/element-plus/es/index.mjs'))
-      .toBe('vendor-element-plus')
+// Jest 在 CommonJS 环境运行，构建时间插件依赖的 import.meta 由 demo 的实际构建验证。
+jest.mock('@142vip/vue/vite', () => ({}))
+
+describe('站点默认值', () => {
+  it('普通站点不添加品牌资源，保留原生页脚与本地搜索', () => {
+    const themeConfig = { footer: { message: 'Notes' }, search: zhLocalSearch }
+    const config = defineVipVitepressConfig({ themeConfig }, { brand: false })
+    expect(config.head).toBeUndefined()
+    expect(config.themeConfig).toMatchObject({ ...themeConfig, vipFooter: false })
+    expect(config.themeConfig?.socialLinks).toBeUndefined()
+    expect(config.themeConfig?.logo).toBeUndefined()
+    expect(themeConfig).not.toHaveProperty('vipFooter')
   })
 
-  it('源码路径返回 undefined', () => {
-    expect(resolveVipRollupManualChunk('/app/packages/vitepress/src/theme/index.ts'))
-      .toBeUndefined()
+  it('保留用户图标、社交链接及品牌页脚选项', () => {
+    const config = defineVipVitepressConfig({
+      head: [['link', { rel: 'icon', href: '/mark.svg' }]],
+      themeConfig: getVipThemeConfig({ socialLinks: [], ...enableVipFooter({ showBackTop: true }) }),
+    })
+    expect(config.head).toEqual([['link', { rel: 'icon', href: '/mark.svg' }]])
+    expect(config.themeConfig).toMatchObject({ socialLinks: [], footer: false, vipFooter: { showBackTop: true } })
+    expect(getVipThemeConfig({ footer: { message: 'Notes' } }).vipFooter).toBe(false)
+    expect(getVipThemeConfig().logo).toBeTruthy()
+  })
+
+  it('不覆盖用户的代码主题、分包、SSR 和预构建配置', () => {
+    const manualChunks = () => 'custom'
+    const build = { rollupOptions: { output: { manualChunks } } }
+    const config = defineVipVitepressConfig({
+      markdown: { theme: 'github-light' },
+      vite: { build, ssr: { noExternal: ['custom', 'mark.js'] }, optimizeDeps: { include: ['mermaid'] } },
+    }, { mermaid: true })
+    expect(config.markdown?.theme).toBe('github-light')
+    expect(config.vite?.build).toEqual(build)
+    expect(config.vite?.ssr?.noExternal).toEqual(['custom', 'mark.js', '@142vip/vue', '@142vip/cdn'])
+    expect(config.vite?.optimizeDeps?.include?.filter(name => name === 'mermaid')).toHaveLength(1)
+    expect(defineVipVitepressConfig().vite?.build).toBeUndefined()
+    expect(defineVipVitepressConfig({ vite: { ssr: { noExternal: true } } }).vite?.ssr?.noExternal).toBe(true)
+  })
+})
+
+describe('品牌资源和文档工具', () => {
+  it('统一资源前缀，指定社交账号不覆盖其他平台', () => {
+    const logo = getVipBrandCdnUrl('svg/vip-logo.svg')
+    expect(getVipBrandCdnUrl('/media/svg/vip-logo.svg')).toBe(logo)
+    const github = 'https://github.com/example'
+    const links = resolveVipSocialLinks({ github })
+    expect(links).toContainEqual({ icon: 'github', link: github })
+    expect(links.filter(item => item.icon !== 'github')).toEqual(resolveVipSocialLinks().filter(item => item.icon !== 'github'))
+    expect(resolveVipSocialLinks([])).toEqual([])
+  })
+
+  it('不把回顶按钮参数传给品牌页脚', () => {
+    expect(toVipFooterComponentProps({
+      showBackTop: true,
+      labels: { backTop: '顶部' },
+      pkgName: 'docs',
+    })).toEqual({ variant: 'admin', pkgName: 'docs' })
+  })
+
+  it('趋势图只传公开仓库名、坐标轴和深色主题', () => {
+    const url = new URL(getStarHistorySvgUrl(['Org/Repo'], true))
+    expect(Object.fromEntries(url.searchParams)).toEqual({ repos: 'org/repo', type: 'Date', theme: 'dark' })
+  })
+
+  it('TypeDoc 覆盖输出路径而不修改默认配置', () => {
+    const config = defineVipTypedocConfig({ out: 'docs/api', lang: 'en' })
+    expect(config).toMatchObject({ out: 'docs/api', lang: 'en', readme: 'none' })
+    expect(getVipTypedocDefaultConfig().lang).toBe('zh')
+  })
+})
+
+describe('Mermaid 与工作区', () => {
+  it('识别围栏别名，忽略无效主题，深色优先', () => {
+    expect(parseVipMermaidFenceInfo('mmd theme=forest')).toEqual({ isMermaid: true, theme: 'forest' })
+    expect(parseVipMermaidFenceInfo('mermaid theme=invalid')).toEqual({ isMermaid: true })
+    expect(parseVipMermaidFenceInfo('ts')).toEqual({ isMermaid: false })
+    expect(resolveVipMermaidTheme(true, 'forest')).toBe('dark')
+    expect(resolveVipMermaidTheme(false, 'forest')).toBe('forest')
+  })
+
+  it('按子目录索引两个工作区，兼容默认导出和裸清单', () => {
+    const pkg = { name: '@site/docs', version: '1', description: 'Docs' }
+    const result = resolveWorkspacePackageMaps(
+      { '../packages/docs/package.json': { default: pkg }, '../other/package.json': pkg },
+      { '../apps/docs/package.json': { name: 'demo' } },
+    )
+    expect(result.packagesByDir).toEqual({ docs: pkg })
+    expect(result.appsByDir.docs.name).toBe('demo')
   })
 })

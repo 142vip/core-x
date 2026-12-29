@@ -1,22 +1,25 @@
 import type { MarkdownOptions, UserConfig } from 'vitepress'
-import type { DefaultTheme } from 'vitepress/types/default-theme'
+import type { VipThemeConfig } from './config'
 import type { VipMermaidOptions } from './mermaid-theme'
 import type { NavbarConfig, SidebarConfig } from './types'
 import type { VipAppBuildLogOptions } from './vite'
-import { defaultVipMarkdown, defaultVipThemeConfig, mergeVipDefaultHead } from './config'
+import { createVipAppBuildTime } from '@142vip/vue/vite'
+import { defaultVipMarkdown, defaultVipThemeConfig, getDocsThemeConfig, mergeVipDefaultHead } from './config'
 import { mergeVipMermaidViteConfig, vipMermaidMarkdown } from './mermaid'
-import { configureVipMermaid } from './mermaid-theme'
+import { getVipMermaidOptions } from './mermaid-theme'
 import { mergeVipViteConfig } from './vite'
 
 /**
  * defineVipVitepressConfig 可选拓展
  */
 export interface DefineVipVitepressConfigOptions {
+  /** 普通文档站设为 false，不注入品牌图标及页脚，保留用户显式传入的配置。 */
+  brand?: boolean
   /**
    * Mermaid 支持
    * - `true` / 对象：启用（对象可设默认主题）
    * - `false`：显式关闭
-   * - 不传第二参数时：保持原行为，不改动 userConfig
+   * - 不传时不注册图表解析规则
    */
   mermaid?: boolean | VipMermaidOptions
   /**
@@ -25,14 +28,12 @@ export interface DefineVipVitepressConfigOptions {
   appBuildLog?: VipAppBuildLogOptions
 }
 
-function mergeVipMarkdownConfig(markdown?: MarkdownOptions): MarkdownOptions {
+function mergeVipMarkdownConfig(markdown: MarkdownOptions = {}, mermaid?: VipMermaidOptions): MarkdownOptions {
   const defaultTheme = defaultVipMarkdown.theme
-  const userTheme = markdown?.theme
+  const userTheme = markdown.theme
 
-  const mergedTheme = typeof defaultTheme === 'object' && defaultTheme != null
-    ? typeof userTheme === 'object' && userTheme != null
-      ? { ...defaultTheme, ...userTheme }
-      : defaultTheme
+  const mergedTheme = typeof defaultTheme === 'object' && typeof userTheme === 'object'
+    ? { ...defaultTheme, ...userTheme }
     : userTheme ?? defaultTheme
 
   return {
@@ -41,7 +42,20 @@ function mergeVipMarkdownConfig(markdown?: MarkdownOptions): MarkdownOptions {
     theme: mergedTheme,
     attrs: {
       ...defaultVipMarkdown.attrs,
-      ...markdown?.attrs,
+      ...markdown.attrs,
+    },
+    config(md) {
+      // 让外层承担键盘滚动，表格本身保留原生列宽、对齐和表头语义。
+      // 只处理 Markdown 生成的表格，不改 HTML、Vue 或 Element Plus 组件。
+      md.renderer.rules.table_open = (tokens, index, options, _env, renderer) => {
+        const table = renderer.renderToken(tokens, index, options)
+        return `<div class="vip-table-scroll" tabindex="0">${table}`
+      }
+      md.renderer.rules.table_close = () => '</table></div>\n'
+      if (mermaid)
+        vipMermaidMarkdown(md, mermaid)
+      // 站点插件最后执行，允许覆盖内置渲染规则。
+      markdown.config?.(md)
     },
   }
 }
@@ -60,53 +74,40 @@ function mergeVipMarkdownConfig(markdown?: MarkdownOptions): MarkdownOptions {
  * ```
  */
 export function defineVipVitepressConfig(
-  userConfig: UserConfig<DefaultTheme.Config>,
-  options?: DefineVipVitepressConfigOptions,
-): UserConfig<DefaultTheme.Config> {
-  const configWithDefaults = {
-    ...defaultVipThemeConfig,
-    ...userConfig,
-    head: mergeVipDefaultHead(userConfig.head),
-    markdown: mergeVipMarkdownConfig(userConfig.markdown),
-    vite: mergeVipViteConfig(userConfig.vite, {
-      appBuildLog: options?.appBuildLog,
-    }),
-  }
+  userConfig: UserConfig<VipThemeConfig> = {},
+  options: DefineVipVitepressConfigOptions = {},
+): UserConfig<VipThemeConfig> {
+  const { brand = true, mermaid, appBuildLog } = options
+  const vite = mergeVipViteConfig(userConfig.vite, { sass: true })
+  let head = brand ? mergeVipDefaultHead(userConfig.head) : userConfig.head
 
-  if (options == null || options.mermaid == null || options.mermaid === false) {
-    return configWithDefaults
-  }
-
-  if (options.mermaid !== true) {
-    configureVipMermaid(options.mermaid)
-  }
-  else {
-    configureVipMermaid()
+  if (appBuildLog) {
+    // VitePress 自行渲染 HTML，不走 Vite 的 transformIndexHtml。
+    // 让版本日志和静态页面共享同一次构建的时间戳。
+    const build = createVipAppBuildTime(appBuildLog)
+    vite.define = { ...build.define, ...vite.define }
+    if (!head?.some(([tag, attrs]) => tag === 'meta' && attrs.name === 'buildTime'))
+      head = [...head ?? [], ['meta', { name: 'buildTime', content: build.buildTime }]]
   }
 
   return {
-    ...configWithDefaults,
-    markdown: defineVipMarkdownConfig(userConfig.markdown),
-    vite: mergeVipMermaidViteConfig(mergeVipViteConfig(userConfig.vite, {
-      sass: true,
-      appBuildLog: options?.appBuildLog,
-    })),
+    ...defaultVipThemeConfig,
+    ...userConfig,
+    head,
+    themeConfig: brand ? userConfig.themeConfig : getDocsThemeConfig(userConfig.themeConfig),
+    markdown: mergeVipMarkdownConfig(userConfig.markdown, mermaid === true ? {} : mermaid || undefined),
+    vite: mermaid ? mergeVipMermaidViteConfig(vite) : vite,
   }
 }
 
 /**
- * 合并 Markdown 配置并启用 Mermaid fence
+ * 独立使用 Markdown 增强时默认启用图表；站点入口则由第二参数决定。
  */
-export function defineVipMarkdownConfig(markdown: MarkdownOptions = {}): MarkdownOptions {
-  const userConfig = markdown.config
-
-  return {
-    ...mergeVipMarkdownConfig(markdown),
-    config(md) {
-      vipMermaidMarkdown(md)
-      userConfig?.(md)
-    },
-  }
+export function defineVipMarkdownConfig(
+  markdown: MarkdownOptions = {},
+  mermaid: VipMermaidOptions = getVipMermaidOptions(),
+): MarkdownOptions {
+  return mergeVipMarkdownConfig(markdown, mermaid)
 }
 
 /**

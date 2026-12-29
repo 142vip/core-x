@@ -14,6 +14,7 @@ export default defineBuildConfig({
       input: './src',
       pattern: ['**/*.ts'],
       format: 'cjs',
+      ext: 'cjs',
       loaders: ['js'],
     },
     {

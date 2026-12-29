@@ -39,7 +39,7 @@ export function getVipFooter(params: FooterParams): VipFooter {
     copyright: `
 Release ${params.pkgName}@${params.pkgVersion} 😏<br> Copyright © 2019-${params.copyrightYear ?? 'present'}.&nbsp;
 Repo <a href="${params.orgLink}" style="margin-right:5px;">${params.orgName ?? '@142vip'}</a>&nbsp;
-Author <a href=${params.ownerLink}>👉${params.owner ?? '储凡'}</a>
+Author <a href="${params.ownerLink}">👉${params.owner ?? '储凡'}</a>
 `,
   }
 }
@@ -112,7 +112,7 @@ export const vipTeamMembers = [
     name: '142vip',
     title: '开源组织',
     links: [
-      { icon: 'github', link: 'https://github.com/mmdapl' },
+      { icon: 'github', link: 'https://github.com/142vip' },
     ],
   },
   {
@@ -149,9 +149,17 @@ export interface VipProject extends VipPackageJSON {
   sourceCode: string
 }
 
-/** `VipHomePage` 中单个 `VipProjectTable` 配置 */
-export interface VipHomeTableConfig {
-  title: string
+/** 首页、独立正文共用。默认不显示工具栏，避免给小型目录增加操作负担。 */
+export interface VipProjectTableProps {
+  title?: string
   data: VipProject[]
+  searchable?: boolean
+  compact?: boolean
+  emptyText?: string
+}
+
+/** id 用于首页多表锚点，不用项目分组名作为 DOM id。 */
+export interface VipHomeTableConfig extends VipProjectTableProps {
+  title: string
   id?: string
 }

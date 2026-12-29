@@ -1,37 +1,33 @@
-import type { EnhanceAppContext } from 'vitepress/dist/client'
-import type { Awaitable } from 'vitepress/types/shared'
-import type { Component, VNode } from 'vue'
+import type { Theme } from 'vitepress'
+import type { VNode } from 'vue'
 import type { VipHomeTableConfig } from '../core'
-import { VipBackTop, VipFooter } from '@142vip/vue/components'
 import { setupVipAppBuildLog } from '@142vip/vue/utils'
+import ElIcon from 'element-plus/es/components/icon/index.mjs'
+import ElImage from 'element-plus/es/components/image/index.mjs'
+import ElLink from 'element-plus/es/components/link/index.mjs'
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { defineAsyncComponent, defineComponent, h } from 'vue'
 import { useVipFooter } from './composables/use-vip-footer'
 // VitePress 在 html 上切换 .dark；需一并加载 EP 暗黑变量，表格/链接等才会跟随主题
+import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
+import 'element-plus/theme-chalk/el-icon.css'
+import 'element-plus/theme-chalk/el-image.css'
+import 'element-plus/theme-chalk/el-link.css'
 import '../vip-theme.css'
 
 const VipHomePage = defineAsyncComponent(() => import('../components/VipHomePage.vue'))
 const VipMermaid = defineAsyncComponent(() => import('../components/VipMermaid.vue'))
 
-/**
- * vitepress默认主题
- * - 参考：https://vitepress.dev/zh/guide/custom-theme
- */
-interface Theme {
-  Layout?: Component
-  enhanceApp?: (ctx: EnhanceAppContext) => Awaitable<void>
-  extends?: Theme
-  /**
-   * @deprecated can be replaced by wrapping layout component
-   */
-  setup?: () => void
-  /**
-   * @deprecated Render not found page by checking `useData().page.value.isNotFound` in Layout instead.
-   */
-  NotFound?: Component
-}
+const VipFooter = defineAsyncComponent(async () => {
+  const components = await import('@142vip/vue/components')
+  return components.VipFooter
+})
+const VipBackTop = defineAsyncComponent(async () => {
+  const components = await import('@142vip/vue/components')
+  return components.VipBackTop
+})
 
 /** `defineVipExtendsTheme` 注入 `VipHomePage` 的配置（不含组件 props 以外的插槽） */
 export interface VipHomePageThemeOptions {
@@ -87,7 +83,7 @@ function flattenSlotNodes(nodes: VNode | VNode[] | null | undefined): VNode[] {
 
 /**
  * 集成 vitepress 的默认主题，自定义拓展
- * - Element Plus：内置 Vue 组件内按需 import；主题仅全局引入 EP 暗黑 CSS 变量
+ * - 为共享页脚和回顶按钮注册 Element Plus 组件，服务端和客户端保持一致
  * - `VipHomePage` / `VipMermaid` 异步加载，减轻普通文档页首包
  * - 全局页脚（`enableVipFooter` + `@142vip/vue` `VipFooter`；`showBackTop` 挂载 `VipBackTop`）
  * - Mermaid（需在 defineVipVitepressConfig 第二参数启用）
@@ -96,7 +92,7 @@ function flattenSlotNodes(nodes: VNode | VNode[] | null | undefined): VNode[] {
 export default function defineVipExtendsTheme(
   theme?: Theme,
   options?: VipExtendsThemeOptions,
-) {
+): Theme {
   const LayoutHomePage = defineComponent({
     name: 'LayoutHomePage',
     setup() {
@@ -116,7 +112,7 @@ export default function defineVipExtendsTheme(
       const { backTopLabel, footerProps, isVisible, showBackTop } = useVipFooter()
 
       return () => {
-        if (!isVisible.value) {
+        if (!isVisible.value && !showBackTop.value) {
           return null
         }
 
@@ -134,13 +130,15 @@ export default function defineVipExtendsTheme(
           )
         }
 
-        nodes.push(
-          h('footer', { class: 'global-footer vip-footer-host--dark' }, [
-            h('div', { class: 'global-footer__surface' }, [
-              h(VipFooter, footerProps.value),
+        if (isVisible.value) {
+          nodes.push(
+            h('footer', { class: 'global-footer vip-footer-host--dark' }, [
+              h('div', { class: 'global-footer__surface' }, [
+                h(VipFooter, footerProps.value),
+              ]),
             ]),
-          ]),
-        )
+          )
+        }
 
         return h('div', { class: 'vip-footer-host vip-element-plus-vp-theme' }, nodes)
       }
@@ -164,13 +162,15 @@ export default function defineVipExtendsTheme(
         ],
       })
     },
-    enhanceApp: ({ app }: EnhanceAppContext) => {
+    ...theme,
+    async enhanceApp(ctx) {
       setupVipAppBuildLog()
-
-      // Mermaid 组件（配合 defineVipVitepressConfig(..., { mermaid: true })）
-      app.component('VipMermaid', VipMermaid)
+      const { app } = ctx
+      for (const [name, component] of Object.entries({ VipMermaid, ElLink, ElImage, ElIcon })) {
+        if (!app.component(name))
+          app.component(name, component)
+      }
+      await theme?.enhanceApp?.(ctx)
     },
-    // 自定义拓展，配置覆盖
-    ...theme != null ? theme : {},
   }
 }

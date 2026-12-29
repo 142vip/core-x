@@ -24,7 +24,7 @@ const THEME_SET = new Set<string>(VIP_MERMAID_THEMES)
 
 let siteTheme: VipMermaidTheme = 'default'
 
-/** 站点级主题（在 defineVipVitepressConfig 里调用一次） */
+/** 独立调用 Markdown 插件时的默认主题；站点配置使用各自的闭包。 */
 export function configureVipMermaid(options: VipMermaidOptions = {}): void {
   siteTheme = options.theme != null && isVipMermaidTheme(options.theme)
     ? options.theme
@@ -64,7 +64,7 @@ export function resolveVipMermaidTheme(
 export function createVipMermaidConfig(theme?: VipMermaidTheme): MermaidConfig {
   return {
     startOnLoad: false,
-    securityLevel: 'loose',
+    securityLevel: 'strict',
     fontFamily: 'inherit',
     ...(theme != null ? { theme } : {}),
   }
