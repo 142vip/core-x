@@ -4,37 +4,70 @@
 
 ## 定位
 
-在 [vuepress-theme-hope](https://theme-hope.vuejs.press/) 之上做主题继承与站点配置封装：`getVipHopeTheme` 通过 `ThemeObject.extends` 继承 `hopeTheme(...)`（默认 `custom: true`，启用 `@theme-hope` 别名 / `hope-custom` 条件导出），在继承结果上叠加包内默认配置与客户端修复，并透传 theme-hope 的助手与类型。供 `apps/vuepress-demo` 与历史 VuePress 站点使用。
+`@142vip/vuepress` 统一提供站点配置、阅读布局和交互。`getVipHopeTheme` 用 `ThemeObject.extends` 复用底层主题，站点只需声明差异项。
 
 ## 模块结构
 
 ```text
 src/
-├── index.ts            # 主入口：导出 config / helpers / plugins / sidebar / theme 与 theme-hope 透传
+├── index.ts            # 主入口：导出 config / helpers / plugins / sidebar / theme 与底层主题透传
 ├── constants.ts        # 默认文档目录、默认分支
 ├── config.ts           # defineVipVuepressConfig / resolveVipVuepressLocales
 ├── helpers.ts          # handleImportCodePath
-├── sidebar.ts          # 侧栏类型导出（theme-hope 类型 + DocsSidebar* 兼容别名）
+├── sidebar.ts          # 侧栏类型导出（底层主题类型 + DocsSidebar* 兼容别名）
 ├── theme/
 │   ├── index.ts        # getVipHopeTheme：继承主题、扩展参数、注册内置客户端插件
 │   ├── compat.ts       # 上游主题适配层：行为默认值 + hopeTheme 调用
-│   ├── options.ts      # baseThemeOptions / baseThemePluginOptions / resolveVipHopeThemeOptions
+│   ├── options.ts      # baseThemeOptions / baseThemePluginOptions / resolveVipHopeThemeOptions（含闭源生产剪除）
+│   ├── dock.ts         # 右下角 Dock 配置类型与解析（VIP 联系作者 / 专栏外链预设、内置图形枚举 VipVuepressDockGraphic，resolveDockOptions / collectDockIconNames）
 │   └── merge.ts        # mergeThemeOptions：主题配置递归合并
-├── client*.ts          # 客户端修复入口（由 plugins 引用）
-└── plugins/            # 插件与 bundler 封装
+├── client*.ts          # 客户端修复 / 增强入口（由 plugins 引用）
+├── styles/             # 主题视觉增强样式原文（模板字符串，由 client-theme.ts 注入）
+│   ├── motion.ts       # 统一动效时长与缓动变量（含 prefers-reduced-motion 降级）
+│   ├── surface.ts      # 深浅配色、浮层阴影与悬浮按钮安全区
+│   ├── navbar.ts       # 导航栏多级下拉、胶囊选中态、移动端多级菜单与菜单按钮 / 品牌名重绘
+│   ├── search.ts       # 搜索触发按钮、搜索弹窗与命中高亮
+│   ├── scrollbar.ts    # 页面 / 侧栏细滚动条（WebKit 4px + @supports 分支）
+│   ├── toc.ts          # 窄屏左下目录浮层与宽屏右侧常驻目录
+│   ├── sidebar.ts      # 自建侧栏组件样式（分组展开动效、移动端直角抽屉与层级缩进）
+│   ├── mobile-actions.ts # 窄屏左下悬浮操作组（侧边栏展开 / 收起、目录切换）
+│   ├── pagenav.ts      # 上一页 / 下一页双列卡片
+│   ├── home.ts         # 全尺寸首页 Hero 实心标题覆盖与移动端 / 平板首页 Hero 布局
+│   ├── content.ts      # 更新日志时间线（Markdown 排版）与贡献者无序列表（超过 5 位折叠）
+│   ├── dock.ts         # 右下角悬浮 Dock（联系面板、快捷链接、专栏、明暗切换和回顶）与隐藏上游重复外观入口
+│   └── tooltip.ts      # 全局悬浮提示（balloon-css）样式
+├── theme-components/   # 覆盖底层主题的组件（覆盖后上游 scss 不再加载，样式由 styles/ 自包含）
+│   ├── NavbarDropdown.ts   # 递归多级下拉（替代 @theme-hope/components/navbar/NavbarDropdown）
+│   ├── NavScreenMenu.ts    # 移动端多级折叠菜单（替代 @theme-hope/components/navbar/NavScreenMenu）
+│   ├── SidebarLinks.ts     # 自建侧栏列表与分组（替代 @theme-hope/components/sidebar/SidebarLinks）
+│   ├── SidebarGroup.ts     # 分组组件独立入口（替代 @theme-hope/components/sidebar/SidebarGroup）
+│   ├── sidebar-utils.ts    # 侧栏激活态判定与叶子项渲染
+│   ├── DateInfo.ts         # 文章日期与日志共用的日期格式
+│   ├── GitChangelog.ts     # 日志摘要和提交明细
+│   ├── GitContributors.ts  # 贡献者上下排列无序列表（超过 5 位折叠，支持 frontmatter.contributors，覆盖 plugin-git 全局 GitContributors）
+│   ├── FloatingDock.ts     # 右下角悬浮 Dock（快捷链接 / 专栏外链 / 联系作者 / 外观切换 / 回到顶部）
+│   ├── dock-graphics.ts    # Dock 功能按钮内置图形路径与平台品牌 SVG 图标数据
+│   └── MobileActions.ts    # 窄屏左下悬浮操作组（侧边栏展开 / 收起与目录切换）
+└── plugins/            # 插件与 bundler 封装（含 plugin-closed-source.ts 闭源正文脱敏）
 ```
 
 ## 继承与扩展维护
 
-在 theme-hope 基础上新增 / 拓展的能力统一归口如下，后续改动按此维护：
+按功能定位维护入口：
 
 | 扩展项 | 维护位置 | 说明 |
 | --- | --- | --- |
-| 主题默认配置 | `src/theme/options.ts` | 只写与上游默认不同的项；上游默认关闭的插件如需保持关闭可显式写 `false`（如 `watermark`） |
+| 主题默认配置 | `src/theme/options.ts` | 只写与上游默认不同的项；上游默认关闭的插件如需保持关闭可显式写 `false`（如 `watermark`）；图标默认 `icon.offline: true` 离线打包 |
 | 主题配置合并 | `src/theme/merge.ts` | 普通对象递归合并、用户优先；`markdown.highlighter` 整体替换 |
 | 上游主题适配 | `src/theme/compat.ts` | 上游行为默认值与 `hopeTheme` 调用统一入口；升级上游时优先检查此文件 |
-| 主题继承与扩展参数 | `src/theme/index.ts` | 本包扩展 `alias` / `clientFixes` / `mergeMode`；其余行为选项原样透传 |
+| 主题继承与扩展参数 | `src/theme/index.ts` | 本包扩展 `alias` / `clientFixes` / `enhance` / `dock` / `closedSource` / `mergeMode`；其余行为选项原样透传 |
 | 内置客户端修复 | `src/plugins/plugin-color-mode-transition.ts`、`src/plugins/plugin-slim-search.ts` | 随 `getVipHopeTheme()` 注册，不依赖站点配置 |
+| 主题视觉增强 | `src/plugins/plugin-theme-enhance.ts`、`src/client-theme.ts`、`src/styles/*` | 随 `getVipHopeTheme()` 注册，`enhance` 开关按 `navbar` / `search` / `scrollbar` / `toc` / `sidebar` / `content` / `home` / `tooltip` 分组注入（`pagenav` 随 `content`、左下操作组随 `sidebar` 或 `toc`）；样式原文在 `src/styles/`，改动后需重新 `pnpm build` |
+| 右下角 Dock | `src/theme/dock.ts`、`src/theme-components/FloatingDock.ts`、`src/theme-components/dock-graphics.ts`、`src/styles/dock.ts` | 由 `client-theme.ts` 注册为 `rootComponents`；`define` 注入 `__VIP_VUEPRESS_FLOATING_DOCK__`；`options.ts` 在启用时关闭上游 `backToTop` 并合并 Dock 图标扫描（仅 `dock.links`）；`contact` / `columns` 为 VIP 预设（默认全开） |
+| 左下悬浮操作组 | `src/theme-components/MobileActions.ts`、`src/styles/mobile-actions.ts`、`src/client-theme.ts` | 窄屏侧边栏与目录入口；`client-theme.ts` 按 `sidebar` / `toc` 注册 `rootComponents` 并给 `html` 切换 `vip-mobile-actions-sidebar` / `vip-mobile-actions-toc` class |
+| 导航栏组件覆盖 | `src/theme-components/NavbarDropdown.ts`、`src/theme-components/NavScreenMenu.ts`、`src/theme/index.ts` | `enhance.navbar` 开启时通过精确 alias 替换 `@theme-hope/components/navbar/*`；用户传入的 `alias` 优先 |
+| 侧栏组件覆盖 | `src/theme-components/SidebarLinks.ts`、`src/theme-components/SidebarGroup.ts`、`src/theme-components/sidebar-utils.ts`、`src/theme/index.ts` | `enhance.sidebar` 开启时通过精确 alias 替换 `@theme-hope/components/sidebar/*`；样式自包含在 `styles/sidebar.ts` |
+| 更新日志与贡献者 | `src/plugins/plugin-git-markdown.ts`、`src/theme-components/{DateInfo,GitChangelog,GitContributors}.ts`、`src/styles/content.ts` | `enhance.content` 开启时注册更新日志 Markdown 渲染插件，并覆盖全局 `GitContributors` 为上下排列的无序列表（默认 5 位，超出折叠） |
 | 站点配置补全 | `src/config.ts` | `locales` / `lang` / 默认主题 / Vite bundler / `markdown.assets` |
 | 构建与 SSR 适配 | `src/plugins/plugin-vite-bundler.ts`、`src/plugins/plugin-vite-build.ts`、`src/plugins/plugin-app-build-log.ts` | `@vueuse/*` 版本锁定、`ssr.noExternal`、chunk 阈值、构建日志 |
 | 上游助手与类型适配 | `src/config.ts`、`src/index.ts`、`src/sidebar.ts` | 提供 `defineVipNavbarConfig` / `defineVipSidebarConfig`，再导出 `navbar` / `sidebar` 与类型，下游只需依赖本包 |
@@ -93,13 +126,17 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 
 - `theme/index.ts`：返回 `ThemeObject`（`name: '@142vip/vuepress'`、`extends: createUpstreamTheme(...)`，`plugins` 注册内置客户端修复，可选 `alias`）
 - `theme/compat.ts`：`VIP_THEME_BEHAVIOR_DEFAULTS` 行为默认（`custom: true`、`compact: false`、`check: true`、`debug: false`、`checkVuePress: false`），`createUpstreamTheme` 负责与上游 `hopeTheme` 交互；用户行为选项逐项透传，上游新增字段自动生效
-- 扩展参数 `VipVuepressThemeBehaviorOptions`：在 `ThemeBehaviorOptions` 基础上增加 `alias`、`clientFixes`（`boolean | { colorModeTransition?: boolean; searchStyle?: boolean }`，默认全部开启）、`mergeMode`（`'deep' | 'shallow'`，默认 `'deep'`）
-- `VIP_THEME_BEHAVIOR_DEFAULTS`、`VipVuepressClientFixOptions`、`VipVuepressThemeBehaviorOptions`、`VipVuepressThemeMergeMode` 均由主入口导出
-- `theme/options.ts` 默认补全：`author` → `OPEN_SOURCE_AUTHOR`；`docsDir` → `VUEPRESS_DEFAULT_DOCS_DIR`；`docsBranch` → `VIP_VUEPRESS_DEFAULT_DOCS_BRANCH`；`contributors` → `true`；`hostname` → `OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP`；`favicon` / `logo` → `/favicon.ico`
+- 扩展参数 `VipVuepressThemeBehaviorOptions`：在 `ThemeBehaviorOptions` 基础上增加 `alias`、`clientFixes`（`boolean | { colorModeTransition?: boolean; searchStyle?: boolean }`，默认全部开启）、`enhance`（`boolean | { navbar?: boolean; search?: boolean; scrollbar?: boolean; toc?: boolean; sidebar?: boolean; content?: boolean; home?: boolean; tooltip?: boolean }`，默认全部开启）、`dock`（`boolean | VipVuepressDockOptions`，默认随 `enhance` 开启）、`closedSource`（`boolean`，默认关闭，生产构建剪除仓库 / 编辑此页 / 贡献者 / 更新日志 / 作者外链并注册闭源正文脱敏插件）、`mergeMode`（`'deep' | 'shallow'`，默认 `'deep'`）
+- `VIP_THEME_BEHAVIOR_DEFAULTS`、`VipVuepressClientFixOptions`、`VipVuepressThemeEnhanceOptions`、`VipVuepressThemeBehaviorOptions`、`VipVuepressThemeMergeMode`、`VipVuepressDockOptions`、`VipVuepressDockLink`、`VipVuepressDockBehaviorOptions`、`VipVuepressDockColumn`、`VipVuepressDockGraphic`、`VipVuepressDockColumnsOptions`、`VipVuepressDockColumnsBehavior`、`VipVuepressDockPresetItem` 均由主入口导出
+- 主题视觉增强：`enhance: false` 整体关闭，或按项关闭（如 `enhance: { search: false }`）；`navbar` 关闭时同时不覆盖导航栏组件，`sidebar` 关闭时不覆盖侧栏组件，`sidebar` / `toc` 任一开启即注册左下悬浮操作组，`content` 关闭时不再增强表格、日期、日志、贡献者和翻页链接
+- Dock（`src/theme/dock.ts`）：`false` 关闭；`true` / 对象开启；`enhance: false` 且未传 `dock` 时默认关闭；`resolveDockOptions` 归一化 `links` / `contact` / `columns` / `appearance` / `backToTop` / `backToTopThreshold`（默认 320）；`contact` 默认开启（`VIP_DOCK_CONTACT_ITEMS` 内置微信公众号与邮箱信息行，作者名由 `resolveDockAuthorName()` 从 `AUTHOR_NAME` 提取，平台项使用品牌图标），`columns` 支持 `boolean | { vip?: boolean; exam408?: boolean; code?: boolean }`（未指定项默认开启，仅显式 `false` 隐藏；`VipVuepressDockColumn` 枚举标识 `vip` / `exam408` / `code`）；`VipVuepressDockGraphic` 枚举标识预设项的内置图形（`wechat` / `mail` / `vip` / `exam408` / `code` / `github` / `gitee` / `juejin` / `bilibili` / `csdn`）
+- `theme/options.ts` 默认补全：`author` → `OPEN_SOURCE_AUTHOR`；`docsDir` → `VUEPRESS_DEFAULT_DOCS_DIR`；`docsBranch` → `VIP_VUEPRESS_DEFAULT_DOCS_BRANCH`；`contributors` → `'content'`（正文末尾二级标题区块，不在页脚元信息重复；`resolveVipHopeThemeOptions` 将用户显式 `contributors: true` 归一化为 `'content'`，`false` / `'meta'` 保持原语义）；`git.locales['/'].viewChangelog` → `'查看日志'`（局部覆盖，保留用户其它 `git` 配置）；`hostname` → `OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP`；`favicon` / `logo` → `/favicon.ico`
 - 默认 `markdown.math.type: 'katex'`、`markdown.highlighter: { type: 'shiki', langs }`、`plugins.activeHeaderLinks: false`（避免滚动到底部时页面跳回顶部）
+- 图标默认离线打包：`baseThemePluginOptions.icon = { offline: true }`，把导航栏 / 侧栏 / 首页 features / frontmatter 与 markdown 中实际使用的 Iconify 图标内联进构建产物，不依赖运行时 CDN / Iconify API；依赖包内声明的 `iconify-icon` 与 `@iconify-json/ri`、`@iconify-json/lucide`，站点若使用其它前缀需自行安装 `@iconify-json/<prefix>`（缺失时构建报错）；可传 `plugins: { icon: { offline: false } }` 恢复上游运行时加载
+- Dock 接管与图标合并：`resolveVipHopeThemeOptions` 在 `dockOptions != null` 且用户未显式配置 `plugins.backToTop` 时关闭上游 `backToTop`（上游运行时支持但插件检查清单漏登记该键，这里用不可枚举属性避免构建告警）；同时把 `collectDockIconNames` 收集的图标（仅自定义 `dock.links` 中带前缀的 `icon`；VIP 预设改用内置图形与品牌 SVG，不再经过 Iconify 扫描）追加到 `plugins.icon.scan.scanner`，保证离线打包时被内联；两者都先克隆 `plugins`，避免污染共享默认配置
 - 水印默认关闭：`baseThemePluginOptions.watermark = false`，使用方可通过 `getVipHopeTheme({ plugins: { watermark: { enabled: true, watermarkOptions: {...} } } })` 开启或自定义
 - `blog` / `copyright` 等上游默认关闭的插件不在默认配置中开启
-- `theme/merge.ts`：`resolveVipHopeThemeOptions` 递归合并普通对象（用户值优先；数组、基本值、`false` 整体替换）；`markdown.highlighter` 为判别联合，用户显式配置时整体替换
+- `theme/merge.ts`：`mergeThemeOptions` 递归合并普通对象（用户值优先；数组、基本值、`false` 整体替换）；`markdown.highlighter` 为判别联合，用户显式配置时整体替换
 
 ### 辅助函数（`src/helpers.ts`）
 
@@ -107,8 +144,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 
 ### 侧栏类型（`src/sidebar.ts`）
 
-- 再导出 theme-hope 的 `SidebarArrayOptions` / `SidebarGroupOptions` / `SidebarItemOptions` / `SidebarLinkOptions` / `SidebarObjectOptions` / `SidebarOptions` / `SidebarStructureOptions`
-- 兼容别名：`DocsSidebarLink` / `DocsSidebarGroup` / `DocsSidebarItem` / `DocsSidebarConfig`（等价于 theme-hope 对应类型）
+- 再导出底层主题的 `SidebarArrayOptions` / `SidebarGroupOptions` / `SidebarItemOptions` / `SidebarLinkOptions` / `SidebarObjectOptions` / `SidebarOptions` / `SidebarStructureOptions`
+- 兼容别名：`DocsSidebarLink` / `DocsSidebarGroup` / `DocsSidebarItem` / `DocsSidebarConfig`（等价于底层主题对应类型）
 
 ### 插件（`src/plugins/`）
 
@@ -116,15 +153,34 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 
 - `createVipAppBuildLogPlugin()` → `plugin-app-build-log.ts`；`clientConfigFile` 指向 `dist/client.mjs`；由 `defineVipVuepressConfig` 的 `appBuildLog` 启用
 - `createVipColorModeTransitionPlugin()` → `plugin-color-mode-transition.ts`；`clientConfigFile` 指向 `dist/client-color-mode.mjs`；由 `getVipHopeTheme()` 随主题注册
-  - theme-hope 的深色模式切换使用 View Transitions API，其 `animate()` 未设 `fill`，动画结束到伪元素树销毁之间旧主题快照会完整闪现一帧（浅色→深色表现为整页闪一下）
+  - 底层主题的深色模式切换使用 View Transitions API，其 `animate()` 未设 `fill`，动画结束到伪元素树销毁之间旧主题快照会完整闪现一帧（浅色→深色表现为整页闪一下）
   - 补充 `fill: 'both'` 的客户端补丁 `src/client-color-mode.ts` 带标记防止热更新重复包装；同时收集本批次带 `pseudoElement` 的动画，在 `transition.finished` 时 `cancel()`，避免残留终态 `clip-path`（如 `::view-transition-old(root)` 停在 `circle(0px)`）作用到下一次切换导致旧快照整页不可见、页面发白
-  - 深色→浅色时 theme-hope 在 `await transition.ready` 后才给 `::view-transition-new(root)` 挂 `clip-path` 扩散动画，而新快照处于顶层且未裁剪，等待挂载的空窗期会先整帧显示浅色页面、再播扩散动画；补丁包装 `document.startViewTransition`，仅在 `data-theme` 实际变化时给根元素挂 `.vip-vuepress-color-mode-view-transition`（`finished` 后移除），样式据此在动画挂载前把浅色新快照预裁剪为 `circle(0px)`，扩散由 WAAPI 动画接管，且不影响路由切换等其它 View Transition
+  - 深色→浅色时底层主题在 `await transition.ready` 后才给 `::view-transition-new(root)` 挂 `clip-path` 扩散动画，而新快照处于顶层且未裁剪，等待挂载的空窗期会先整帧显示浅色页面、再播扩散动画；补丁包装 `document.startViewTransition`，仅在 `data-theme` 实际变化时给根元素挂 `.vip-vuepress-color-mode-view-transition`（`finished` 后移除），样式据此在动画挂载前把浅色新快照预裁剪为 `circle(0px)`，扩散由 WAAPI 动画接管，且不影响路由切换等其它 View Transition
   - 页面存在垂直滚动条时，根元素快照不包含原生滚动条，`data-theme` 切换瞬间滚动条会跳色；补丁在支持 View Transitions 时注入样式，在 `html:active-view-transition` 期间对根元素 `scrollbar-color` 做 400ms 线性过渡（与圆形扩散同步），并将后代重置为 `auto` 以避免影响嵌套滚动容器
   - View Transition 不会停止实时 DOM 的 CSS 过渡：`@vuepress/helper` normalize.css 的 `html, body` 背景过渡会让画布在快照透明区域下持续渐变（整页发灰/闪一下），组件 0.15s~0.3s 的颜色过渡会让新快照停在旧色、与导航栏等无过渡元素的切换时机错位；补丁在 `html:active-view-transition` 期间冻结 `body` 及后代的 `transition`（仅保留根元素滚动条过渡），让页面与导航栏在一帧内同步翻转
   - 不支持 View Transition（含 `prefers-reduced-motion: reduce`、主题 `pure` 模式）的直切降级路径，由 `MutationObserver` 监听 `data-theme` 并临时给根元素挂 `.vip-vuepress-color-mode-switching` 两帧禁用过渡，保证所有颜色同帧切换
   - 不拆分 `.vp-navbar` 独立快照组，导航栏与页面主体一起参与根快照的圆形扩散，保持整页切换动效一致
+- `createVipClosedSourcePlugin()` → `plugin-closed-source.ts`；仅 `closedSource: true` 且 `NODE_ENV=production` 时随主题注册；在 markdown-it core ruler 的 `inline` 之后剥离 GitHub 链接的 `<a>` 外壳（保留文本），并清理 `text` / `code_inline` 中裸露的 GitHub URL；非全局判定正则与全局替换正则分开使用，避免 `lastIndex` 状态问题
 - `createVipSearchStylePlugin()` → `plugin-slim-search.ts`；`clientConfigFile` 指向 `dist/client-search.mjs`；由 `getVipHopeTheme()` 随主题注册
-  - `@vuepress/search-helper` 的 `.vp-search-input` 已有 2px 强调色边框，theme-hope 全局 `:focus-visible` 又叠加 2px 外描边，输入时呈现双层边框；客户端注入样式仅对输入框取消 `outline`，保留组件自身边框
+  - `@vuepress/search-helper` 的 `.vp-search-input` 已有 2px 强调色边框，底层主题全局 `:focus-visible` 又叠加 2px 外描边，输入时呈现双层边框；客户端注入样式仅对输入框取消 `outline`，保留组件自身边框
+- `createVipGitMarkdownPlugin()` → `plugin-git-markdown.ts`；在主题插件链中注册于 `@vuepress/plugin-git` 之后，`extendsPage` 读取 `git log --max-count=-1 --format=%H%x1f%s%x1e` 并取提交首行 subject（按 `sourceDir` 模块级缓存），使用 `markdown-it`（`html: false`、`linkify: true`）的 `renderInline` 渲染行内 Markdown 后替换 `page.data.git.changelog[].message`，更新日志只保留单行 commit，不带入列表、段落等块级结构
+- `createVipThemeEnhancePlugin(flags, dockOptions?)` → `plugin-theme-enhance.ts`；`clientConfigFile` 指向 `dist/client-theme.mjs`；由 `getVipHopeTheme()` 随主题注册
+  - 通过 `define` 把 `flags` 注入客户端常量 `__VIP_VUEPRESS_THEME_ENHANCE__`、把 Dock 解析结果注入 `__VIP_VUEPRESS_FLOATING_DOCK__`，`client-theme.ts` 在 `enhance()` 中按开关拼装样式并注入 `<style id="vip-vuepress-theme-enhance">`，同时给根元素切换 `vip-mobile-actions-sidebar` / `vip-mobile-actions-toc` class；`rootComponents` 按开关动态挂载 `VipFloatingDock` 与 `VipMobileActions`，`content` 开启时覆盖 `GitChangelog` 与 `GitContributors`
+  - 样式来源：`src/styles/` 按功能拆分。`motion.ts` 处理时长、缓动和减少动态效果偏好，`surface.ts` 管理主题色、悬浮位置与底部安全区。
+  - 悬浮提示文案清理：底层主题页面元信息会在 `aria-label` 末尾拼装饰 emoji（如 `写作日期📅`、`作者🖊`）；`client-theme.ts` 在 `enhance.tooltip` 开启时用 `MutationObserver` 持续清理 `[data-balloon-pos]` 元素的末尾 emoji（正则 `[\uFE0F\u200D\p{Extended_Pictographic}]+$`），仅在文案变化时写回避免循环；补充 `.page-info` 提示目标为默认光标而非手型
+  - 组件覆盖：`enhance.navbar` 开启时，`getVipHopeTheme()` 在主题 `alias` 中精确替换 `@theme-hope/components/navbar/NavbarDropdown` 与 `NavScreenMenu`；`enhance.sidebar` 开启时精确替换 `@theme-hope/components/sidebar/SidebarLinks` 与 `SidebarGroup`（用户 `alias` 优先）；产物位于 `dist/theme-components/`，`build.config.ts` 的 entries 需包含对应入口文件
+  - 导航栏多级配置：`defineVipNavbarConfig([{ text, children: [{ text, link }, { text, children: [...] }] }])`，桌面任意层级以飞出式子菜单呈现（按视口自动左/右翻转），移动端初始只显示一级，点击后逐级展开；选中态用浅底和字重，不用底部下划线
+  - 滚动条：`--vip-scrollbar-size: 4px`，透明轨道 + 圆角滑块（hover / active 逐级加深，暗色单独取值）；按 `@supports selector(::-webkit-scrollbar)` 分支：支持 WebKit 伪元素时把 `html:root` / 容器标准属性重置为 `auto`（Chromium 121+ 非 auto 会禁用 `::-webkit-scrollbar`），仅 Firefox 走 `thin` + `scrollbar-color`；容器选择器用 `html :is(.vp-sidebar, .vp-toc-wrapper, .vp-search-result-wrapper, ...)` 提高权重覆盖上游自带滚动条规则；`client-color-mode.ts` 中视口过渡变量 `--vip-vuepress-scrollbar-*` 仍回退到 `--vip-scrollbar-*`
+  - 目录：`metaLocales.toc` 默认「目录」。`toc.ts` 在 1280px 以下使用左下角浮层，宽屏在正文右侧常驻。
+  - 更新日志与贡献者：`GitChangelog.ts` 复用 `useChangelog`、`useLastUpdated` 与 `VPHeader`，与 `DateInfo.ts` 共用北京时间 `YYYY-MM-DD` 格式。手机上摘要单独占一行。贡献者由 `GitContributors.ts` 渲染为上下排列的 `ul.vp-contributors > li.vp-contributor` 无序列表且不带链接（`display: block` 覆盖上游 flex 横向布局），默认最多展示 5 位，超出时在列表下方追加「展开全部（N 位）」/「收起」按钮并在路由切换后重置折叠状态；支持 frontmatter `contributors: [{ name, email?, avatar? }]` 显式指定（无提交历史的页面与演示页可用），`contributors: false` 隐藏区块；依赖 plugin-git 的 DOM 类名（`.vp-latest-updated`、`.vp-changelog-icon`、`.vp-changelog-menu-icon`、`.vp-changelog-list`、`.vp-changelog-item-commit`、`.vp-changelog-message`、`.vp-changelog-hash`、`.vp-changelog-tag`、`.vp-contributors`、`.vp-contributor-avatar`、`.vp-contributor-name`）与全局组件名 `GitContributors`，升级 `@vuepress/plugin-git` 时需核对
+  - 正文：`content.ts` 区分行内代码、代码块与代码组。引用只留左边线，表格使用浅色表头和行分隔；宽表格与代码块独立滚动。链接悬停不用下划线，键盘焦点可见。
+  - 侧栏：`SidebarLinks.ts` 在挂载后监听 `max-width: 719px`。桌面隐藏整栏折叠按钮，直接渲染所有分组，手机按 `collapsible` / `expanded` 控制开合，进入子页时展开当前组。
+  - 配色：`.vuepress/styles/config.scss` 中的 `$theme-color` 为单个色值时不生成调色盘，为列表时提供选色菜单。JSC 与 408 用单色，演示站保留多色。二维码使用原图和白底，面板、图注与按钮跟随明暗模式。
+  - Dock：`FloatingDock.ts` 按 `links`、`columns`、`contact`、外观、回顶排序。宽度 < 960px 或高度 ≤ 520px 时横排，多个快捷入口合并，单入口直达。JSC、408 传 `{ dock: { columns: false } }`，demo 保留专栏以验证站点 Logo 和链接。
+  - 首页 Hero：`home.ts` 顶部以全局规则将 `#main-title.vp-hero-title` 覆盖为实心文字（覆盖上游渐变裁剪）；`max-width: 959px` 调整 `.vp-hero-info-wrapper` / `.vp-hero-infos` / `#main-title` / `#main-description` / `.vp-hero-actions` 间距与排版；`719px` 以下操作按钮纵向铺满、`419px` 以下进一步收敛字号
+  - 导航栏与移动端：`navbar.ts` 桌面高度 `3.5rem`、移动端 `3.25rem`，收窄 `.vp-navbar-start` / `.vp-nav-center` / `.vp-nav-end` 间距与侧栏按钮外边距；`max-width: 959px` 调整三段式弹性布局并在 Logo 右侧展示 `.vp-site-name`（覆盖上游 `hide-in-pad`），左上角仅保留 Logo 与站点名；`719px` 以下重绘 `.vp-toggle-navbar-button`（右侧三横线 ↔ X），旧 `.vp-toggle-sidebar-button` 在启用操作组（`html.vip-mobile-actions-sidebar`）时由 `styles/mobile-actions.ts` 隐藏，由左下悬浮操作组接管
+  - `MobileActions.ts` 通过现有侧栏和目录按钮同步状态。手机两组工具共用底栏，打开抽屉、导航或搜索时隐藏。
+  - 上一页 / 下一页（`styles/pagenav.ts`）：`nav.vp-page-nav > a.auto-link.prev/.next` 改为等宽双列卡片，悬停轻浮并切换强调色描边、箭头统一重绘为线条 chevron 并随方向滑动，`focus-visible` 显示外描边，仅剩一项时占满整行且左对齐；`<= 959.98px` 与 `<= 419.98px` 收敛间距与内边距
 - `getVuepressDefaultViteBundler({ appBuild? })` → `plugin-vite-bundler.ts`；`ssr.noExternal` 含 `VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES`
 - `VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES`：`(string | RegExp)[]`，覆盖 `@142vip/vue`、`@142vip/cdn`、`/^@vuepress\//`、`/^vuepress(?:-|$)/`、`vue-router`、`@vue/devtools-api`、`@vue/devtools-kit`
   - 原因：VuePress 生态辅助包常含 CSS / `@internal/*` 虚拟模块；`@vuepress/client` 依赖的 `vue-router`（5.x）与 devtools（8.x）若被 Node 外置，会从产物目录解析到工作区被 hoist 的旧版本导致启动报错
@@ -134,8 +190,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 
 ### 导航栏与侧栏助手（`src/config.ts`）
 
-- `defineVipNavbarConfig(options: NavbarOptions): NavbarOptions` → 调用 theme-hope `navbar`，作为导航栏配置的统一入口
-- `defineVipSidebarConfig(options: SidebarOptions): SidebarOptions` → 调用 theme-hope `sidebar`，作为侧边栏配置的统一入口
+- `defineVipNavbarConfig(options: NavbarOptions): NavbarOptions` → 调用底层主题 `navbar`，作为导航栏配置的统一入口
+- `defineVipSidebarConfig(options: SidebarOptions): SidebarOptions` → 调用底层主题 `sidebar`，作为侧边栏配置的统一入口
 - 设计目的：`@142vip/vuepress` 作为下游与 `vuepress-theme-hope` 之间的中间层，下游在配置与处理类型（`NavbarOptions`、`SidebarOptions` 等）时只需从本包导入，不过度依赖上游包；内部固定入口也便于日后统一拓展或替换上游实现
 
 ### 透传（`src/index.ts`）
@@ -147,13 +203,13 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 
 无独立运行时配置文件。自定义 / 多语言直接传 `locales`；包内不整表替换，也不覆盖用户已写字段。
 
-依赖：`@142vip/open-source`、`@142vip/vue` `>=0.1.6-alpha.32`（需带 `./utils` 子路径）。
+依赖：`@142vip/open-source`、`@142vip/vue` `>=0.1.6-alpha.38`（需带 `./utils`、`./constants` 子路径）；更新日志 Markdown 渲染使用 `markdown-it`；图标离线打包使用 `iconify-icon`、`@iconify-json/ri`、`@iconify-json/lucide`（均声明在 `dependencies`，依赖工作区 / 下游 `.npmrc` 的 hoist 解析；离线扫描从插件路径向上查找 icon set 模块）。
 
 当前基线版本：`vuepress` `2.0.0-rc.33`、`vuepress-theme-hope` `2.0.0-rc.112`、`@vuepress/bundler-vite` `2.0.0-rc.33`、`@vuepress/*` 插件 `2.0.0-rc.144`。
 
-> 已知上游提示：升级到 rc.33 后，浏览器控制台可能出现 `[plugin-active-header-links] The scrollBehavior router option is deprecated...`，来源于 theme-hope 生成配置对 `router.options.scrollBehavior` 的写入，属上游行为，不影响功能。
+> 已知上游提示：升级到 rc.33 后，浏览器控制台可能出现 `[plugin-active-header-links] The scrollBehavior router option is deprecated...`，来源于底层主题生成配置对 `router.options.scrollBehavior` 的写入，属上游行为，不影响功能。
 >
-> 注意：`markdown` 存在两套作用域——VuePress 核心项（`importCode`、`headers`、`assets` 等）写在 `defineVipVuepressConfig({ markdown })`；theme-hope 增强项（`math`、`mermaid`、`tabs`、`highlighter` 等）写在 `getVipHopeTheme({ markdown })`。写错作用域时 theme-hope `check` 会给出提示。
+> 注意：`markdown` 存在两套作用域——VuePress 核心项（`importCode`、`headers`、`assets` 等）写在 `defineVipVuepressConfig({ markdown })`；底层主题增强项（`math`、`mermaid`、`tabs`、`highlighter` 等）写在 `getVipHopeTheme({ markdown })`。写错作用域时底层主题 `check` 会给出提示。
 
 ## 破坏性变更与升级
 
@@ -168,7 +224,7 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 
 ### 上游配置迁移表
 
-升级到 V2 标准配置后（`compact: false`），以下 theme-hope 旧配置不再生效：
+升级到 V2 标准配置后（`compact: false`），以下底层主题旧配置不再生效：
 
 | 旧配置 | 替代方案 |
 | --- | --- |
@@ -211,7 +267,16 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 3. 检查 `src/theme/compat.ts`：行为默认值、`hopeTheme` 签名与返回类型
 4. 检查 `src/theme/merge.ts`：`markdown.highlighter` 判别联合是否仍成立
 5. 检查 `src/plugins/*` 客户端插件 API，以及 `src/index.ts` / `src/sidebar.ts` 中再导出的助手与类型名称
-6. `cd apps/vuepress-demo && pnpm build`，并检查构建日志是否有 `check` 提示或废弃配置告警
+6. 核对主题视觉增强（升级改动面最大的一处）：
+   - 组件覆盖：`src/theme-components/NavbarDropdown.ts` / `NavScreenMenu.ts` 依赖上游 navbar 配置结构（`children`）、`AutoLinkConfig` 字段（`exact` / `activeMatch` / `rel` / `target` / `ariaLabel`）、全局 `VPIcon` 组件与 `useRoute` / `onContentUpdated`；上游组件 props / DOM 类名变化时需同步调整
+   - 样式自包含：覆盖 `NavbarDropdown` / `NavScreenMenu` 后上游 `navbar-dropdown.scss` / `nav-screen-menu.scss` 不再加载，`src/styles/navbar.ts` 必须继续自包含基础样式；重点核对上游类名 `.vp-navbar`、`.vp-nav-item`、`.vp-nav-links`、`.vp-dropdown*`、`.vp-nav-screen*`、`.nav-screen-links`、`.navbar-links-item`
+   - 搜索与移动端断点：`src/styles/search.ts` 依赖 `@vuepress/search-helper` 的 `.vp-search-*` 类名与底层主题的 `719px` / `959px` 断点
+   - 悬浮提示：`src/styles/tooltip.ts` 依赖 `balloon-css@1.2` 的 `[aria-label][data-balloon-pos]`、`:before` / `:after` 伪元素与 `--balloon-*` 变量；`client-theme.ts` 的 emoji 清理依赖底层主题页面元信息把装饰 emoji 拼在 `aria-label` 末尾的约定，升级时需核对（主题 `pure: true` 时本就不输出 balloon 属性，清理逻辑自动无副作用）；若 `balloon-css` 规则权重变化导致覆盖失效，可改用 `html body ...` 提升特异性
+   - 图标离线打包：`options.ts` 依赖底层主题 `getIconPlugin` 透传的 `plugins.icon.offline` 与 `getThemeIcons` 递归扫描 locale 中所有 `icon` 字段；升级时核对 `offline` 选项类型、扫描范围以及 iconify 依赖名称（`iconify-icon`、`@iconify-json/<prefix>`）是否变化；站点新增图标集前缀时要同步补依赖，否则构建会报缺少 icon set；Dock 通过包装 `plugins.icon.scan.scanner` 追加 `collectDockIconNames` 收集的 `dock.links` 自定义链接图标，升级时核对 `IconScanner` 返回类型仍为图标名数组
+   - Dock、左下操作组与侧栏：`FloatingDock.ts` 依赖底层主题配色存储键 `vuepress-theme-hope-scheme`、根元素 `data-theme`、上游外观入口选择器（`button.vp-color-mode-switch`、`.vp-appearance-dropdown`、`.vp-nav-screen .vp-appearance-wrapper`）与 `backToTop` 插件开关；`MobileActions.ts` 与 `styles/toc.ts` / `styles/mobile-actions.ts` 依赖 `.vp-toggle-sidebar-button`、`#sidebar`、`#toc`、`#toc-content`、`.vp-toc-wrapper.open`、`.vp-toc-toggle`、`.theme-container.sidebar-open` / `.no-sidebar` / `.sidebar-collapsed`、`.toggle-sidebar-wrapper`；`SidebarLinks.ts` 依赖 `@theme-hope/components/sidebar/SidebarLinks` / `SidebarGroup` 别名与 `AutoLink` / `VPIcon`；升级时核对别名 key、外观 DOM 结构、TOC 与侧栏类名以及 `plugins.backToTop` 是否已纳入上游插件检查清单（若已登记可改回普通赋值）
+   - 构建产物：`dist/theme-components/` 目录层级由 unbuild 嵌套入口输出决定；调整 `build.config.ts` entries 后需确认 alias 路径仍指向正确文件（`SidebarLinks` / `SidebarGroup` 有独立入口）
+   - 滚动条优先级：核对 color-mode 补丁是否仍有 `html * { scrollbar-color: auto }`；若移除或改写，`src/styles/scrollbar.ts` 的 `html` 前缀与 `client-color-mode.ts` 中的滚动条变量仍应保持生效
+7. `cd apps/vuepress-demo && pnpm build`，并检查构建日志是否有 `check` 提示或废弃配置告警；必要时在浏览器实测导航栏多级下拉、搜索弹窗、滚动条、移动端菜单、移动端直角侧栏抽屉与上下级层级、左下悬浮操作组与目录浮层、更新日志折叠展开、贡献者上下排列与 5 位折叠 / 展开、上一页 / 下一页、Dock 联系作者二维码面板 / 专栏外链扇形与置底的回到顶部（`getVipHopeTheme(options, { enhance: false })` 可用于对比上游原始表现）
 
 ## 最佳实践
 
@@ -219,9 +284,40 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - 导航栏 / 侧栏配置用 `defineVipNavbarConfig` / `defineVipSidebarConfig`，类型从 `@142vip/vuepress` 导入，不直接依赖 `vuepress-theme-hope`
 - 需要控制台版本日志时传 `appBuildLog`
 - Markdown 源码引入用 `handleImportCodePath`
-- 主题配置只写差异项，包内会递归补全默认；不要手写 favicon `head`
+- 主题配置只写差异项，包内会递归补全默认项；不要手写 favicon `head`
 - 需要水印时在 `plugins.watermark` 开启，不要改包内默认项
-- 需要覆盖主题组件时，在 `getVipHopeTheme` 第二参数传 `alias`（或 `custom: true` 下使用 `@theme-hope/...` 别名）
+- 需要覆盖主题组件时，在 `getVipHopeTheme` 第二参数传 `alias`（或 `custom: true` 下使用 `@theme-hope/...` 别名）；包内增强的导航栏覆盖同样走 `alias`，用户传入的 `alias` 优先
+- 导航栏多级菜单直接使用 `children` 嵌套，无需额外配置；不需要包内增强样式时传 `enhance: false` 或按项关闭
+- 右下角快捷入口（如主题源码）放到 `getVipHopeTheme(theme, { dock: { links: [...] } })`，不要占首页 Hero 操作按钮；移动端首页按钮会纵向铺满展示
+- 联系作者与专栏外链（142vip 官网 / 408 / JSC）为 Dock 默认预设，下游零配置即可使用；按需用 `dock.contact` 与 `dock.columns` 关闭或逐项开关，不必自写链接
+- 更新日志由提交首行自动渲染，无需额外配置；点击日志头部展开或收起；贡献者默认按上下排列的无序列表展示在正文末尾，超过 5 位时折叠，可在页面 frontmatter 用 `contributors: [{ name, email?, avatar? }]` 指定列表、用 `contributors: false` 隐藏区块
+
+## 本地联调（下游项目使用源码）
+
+`408CSFamily`、`JavaScriptCollection` 等下游站点的 `package.json` 与锁文件始终声明 npm 版本（生产构建、Docker、CI 仍从 npm 安装对应发布包），本地开发通过 pnpm 全局软链把 `@142vip/vuepress` 指向本仓源码构建产物：
+
+```shell
+# 1. 本仓：构建一次并注册全局软链，然后监听源码重建 dist
+cd packages/vuepress
+pnpm build
+pnpm link --global
+pnpm dev
+
+# 2. 下游项目（各自目录执行一次）：node_modules 指向本仓源码，不改 package.json / 锁文件
+cd ../408CSFamily            # 或 ../JavaScriptCollection
+pnpm link --global @142vip/vuepress
+pnpm dev                     # 需重启已运行的 dev server 才会加载新软链
+
+# 3. 恢复 npm 发布包（执行后即回到 npm 版本，软链失效）
+pnpm install --frozen-lockfile
+```
+
+说明：
+
+- `pnpm link` 不改写下游 `package.json` 与 `pnpm-lock.yaml`，`git status` 不会出现本地路径；提交与生产发布始终走 npm 版本
+- 下游 `pnpm install` 会按锁文件重建 `node_modules` 并移除软链，需要本地联调时重新执行步骤 2 的 `pnpm link --global`
+- `pnpm dev`（`unbuild --watch`）重建 `dist` 后，下游 Vite dev server 会自动热更新客户端模块（样式、组件脚本）；改动 Node 侧主题逻辑（如 `src/theme/options.ts`、插件注册）需重启下游 dev server
+- watch 模式不重新生成类型声明（`d.ts`），首次联调或改动导出类型时先执行 `pnpm build`；下游实际使用本仓 `dist/` 产物
 
 ## 构建
 

@@ -1,15 +1,27 @@
 import type { PluginObject, ThemeObject } from '@vuepress/core'
 import type { ThemeBehaviorOptions, ThemeOptions } from 'vuepress-theme-hope'
+import type { VipVuepressThemeEnhanceFlags } from '../plugins'
+import type { VipVuepressDockBehaviorOptions } from './dock'
 import type { VipVuepressThemeMergeMode } from './merge'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import { applyVipMarkdownEnhance } from '../markdown'
 import {
+  createVipClosedSourcePlugin,
   createVipColorModeTransitionPlugin,
+  createVipGitMarkdownPlugin,
   createVipSearchStylePlugin,
+  createVipThemeEnhancePlugin,
 } from '../plugins'
 import { createUpstreamTheme } from './compat'
+import { resolveDockOptions } from './dock'
 import { resolveVipHopeThemeOptions } from './options'
 
 export { VIP_VUEPRESS_DEFAULT_DOCS_BRANCH, VUEPRESS_DEFAULT_DOCS_DIR } from '../constants'
 export { VIP_THEME_BEHAVIOR_DEFAULTS } from './compat'
+export type { VipVuepressDockBehaviorOptions, VipVuepressDockColumnsBehavior, VipVuepressDockColumnsOptions, VipVuepressDockLink, VipVuepressDockOptions, VipVuepressDockPresetItem } from './dock'
+export { VipVuepressDockColumn, VipVuepressDockGraphic } from './dock'
+export { VIP_ICON_WECHAT_MP, VIP_WECHAT_MP_SVG } from './icons'
 export type { VipVuepressThemeMergeMode } from './merge'
 export { baseThemePluginOptions } from './options'
 
@@ -22,6 +34,26 @@ export interface VipVuepressClientFixOptions {
   colorModeTransition?: boolean
   /** 搜索框聚焦外描边修复，默认开启 */
   searchStyle?: boolean
+}
+
+/** 主题视觉增强的开关项 */
+export interface VipVuepressThemeEnhanceOptions {
+  /** 导航栏多级下拉、胶囊式选中态、移动端多级菜单与重绘的菜单按钮，默认开启 */
+  navbar?: boolean
+  /** 搜索触发按钮与搜索弹窗样式，默认开启 */
+  search?: boolean
+  /** 页面与侧边栏细滚动条，默认开启 */
+  scrollbar?: boolean
+  /** 目录卡片与宽屏右侧目录，默认开启 */
+  toc?: boolean
+  /** 侧边栏自建组件与抽屉样式，默认开启 */
+  sidebar?: boolean
+  /** 更新日志与贡献者区块样式，默认开启 */
+  content?: boolean
+  /** 移动端首页 Hero 布局，默认开启 */
+  home?: boolean
+  /** 全局悬浮提示 tooltip 样式与文案清理，默认开启 */
+  tooltip?: boolean
 }
 
 /**
@@ -48,6 +80,27 @@ export interface VipVuepressThemeBehaviorOptions extends ThemeBehaviorOptions {
    */
   clientFixes?: boolean | VipVuepressClientFixOptions
   /**
+   * 主题视觉增强开关，默认全部开启。
+   *
+   * 设为 `false` 关闭全部增强；也可按项关闭。增强依赖上游主题的组件与类名，
+   * 升级 `vuepress-theme-hope` 后需按 FEATURES.md 中的清单核对兼容性。
+   */
+  enhance?: boolean | VipVuepressThemeEnhanceOptions
+  /**
+   * 右下角悬浮 Dock（外观主题切换 / 回到顶部 / 快捷链接 / VIP 联系作者与专栏外链），默认随主题增强开启。
+   *
+   * 设为 `false` 关闭并还原上游外观入口与 `backToTop` 插件；
+   * 传入对象可配置快捷链接、VIP 联系作者与专栏外链开关、回到顶部阈值以及外观切换 / 回到顶部按钮的开关。
+   */
+  dock?: VipVuepressDockBehaviorOptions
+  /**
+   * 闭源站点开关，默认关闭。
+   *
+   * 开启后仅在生产构建（`NODE_ENV=production`）中移除仓库链接、编辑此页、贡献者、
+   * 更新日志与作者对外链接等开源信息；开发模式仍保留编辑此页，便于本地维护。
+   */
+  closedSource?: boolean
+  /**
    * 包内默认项与用户配置的合并方式，默认 `'deep'`。
    *
    * - `'deep'`：普通对象递归合并，只写差异项
@@ -56,15 +109,58 @@ export interface VipVuepressThemeBehaviorOptions extends ThemeBehaviorOptions {
   mergeMode?: VipVuepressThemeMergeMode
 }
 
+/** 按 enhance 开关生成主题增强 flags，未指定项默认开启 */
+function resolveEnhanceFlags(
+  enhance: VipVuepressThemeBehaviorOptions['enhance'],
+): VipVuepressThemeEnhanceFlags {
+  if (enhance === false) {
+    return { navbar: false, search: false, scrollbar: false, toc: false, sidebar: false, content: false, home: false, tooltip: false }
+  }
+  if (enhance === true || enhance == null) {
+    return { navbar: true, search: true, scrollbar: true, toc: true, sidebar: true, content: true, home: true, tooltip: true }
+  }
+  return {
+    navbar: enhance.navbar !== false,
+    search: enhance.search !== false,
+    scrollbar: enhance.scrollbar !== false,
+    toc: enhance.toc !== false,
+    sidebar: enhance.sidebar !== false,
+    content: enhance.content !== false,
+    home: enhance.home !== false,
+    tooltip: enhance.tooltip !== false,
+  }
+}
+
+/**
+ * 导航栏组件覆盖别名：精确替换为包内的多级实现。
+ *
+ * `custom: true` 时上游提供 `@theme-hope` 别名；VuePress 按 key 长度排序 alias，
+ * 因此这里的精确路径优先于 `@theme-hope`。产物位于 `dist/theme-components/`。
+ */
+const VIP_NAVBAR_COMPONENT_ALIASES: VipVuepressThemeAlias = {
+  '@theme-hope/components/navbar/NavbarDropdown': fileURLToPath(new URL('./theme-components/NavbarDropdown.mjs', import.meta.url)),
+  '@theme-hope/components/navbar/NavScreenMenu': fileURLToPath(new URL('./theme-components/NavScreenMenu.mjs', import.meta.url)),
+}
+
+/** 侧边栏组件覆盖别名：替换为包内自包含实现，样式见 `src/styles/sidebar.ts` */
+const VIP_SIDEBAR_COMPONENT_ALIASES: VipVuepressThemeAlias = {
+  '@theme-hope/components/sidebar/SidebarLinks': fileURLToPath(new URL('./theme-components/SidebarLinks.mjs', import.meta.url)),
+  '@theme-hope/components/sidebar/SidebarGroup': fileURLToPath(new URL('./theme-components/SidebarGroup.mjs', import.meta.url)),
+}
+
+/** 保留 Hope 的文章元信息布局，只替换日期显示。 */
+const VIP_CONTENT_COMPONENT_ALIASES: VipVuepressThemeAlias = {
+  '@theme-hope/components/info/DateInfo': fileURLToPath(new URL('./theme-components/DateInfo.mjs', import.meta.url)),
+}
+
 /** 按 clientFixes 开关生成内置客户端修复插件列表 */
 function resolveClientFixPlugins(
   clientFixes: VipVuepressThemeBehaviorOptions['clientFixes'],
 ): PluginObject[] {
-  const fixes = clientFixes === false
-    ? {}
-    : clientFixes === true || clientFixes == null
-      ? { colorModeTransition: true, searchStyle: true }
-      : clientFixes
+  if (clientFixes === false) {
+    return []
+  }
+  const fixes = typeof clientFixes === 'object' ? clientFixes : {}
 
   const plugins: PluginObject[] = []
   if (fixes.colorModeTransition !== false) {
@@ -89,12 +185,29 @@ export function getVipHopeTheme(
   userConfig: ThemeOptions = {},
   behavior: VipVuepressThemeBehaviorOptions = {},
 ): ThemeObject {
-  const { alias, clientFixes, mergeMode, ...hopeBehavior } = behavior
+  const { alias, clientFixes, enhance, dock, closedSource, mergeMode, ...hopeBehavior } = behavior
+  const enhanceFlags = resolveEnhanceFlags(enhance)
+  const dockOptions = resolveDockOptions(dock, enhance !== false)
+  const plugins: PluginObject[] = [
+    ...resolveClientFixPlugins(clientFixes),
+    createVipThemeEnhancePlugin(enhanceFlags, dockOptions),
+    ...(enhanceFlags.content ? [createVipGitMarkdownPlugin()] : []),
+    ...(closedSource === true && process.env.NODE_ENV === 'production' ? [createVipClosedSourcePlugin()] : []),
+  ]
+  const resolvedAliases: VipVuepressThemeAlias = {
+    ...(enhanceFlags.navbar ? VIP_NAVBAR_COMPONENT_ALIASES : {}),
+    ...(enhanceFlags.sidebar ? VIP_SIDEBAR_COMPONENT_ALIASES : {}),
+    ...(enhanceFlags.content ? VIP_CONTENT_COMPONENT_ALIASES : {}),
+    ...alias,
+  }
+  const resolvedAlias = Object.keys(resolvedAliases).length > 0 ? resolvedAliases : undefined
 
   return {
     name: '@142vip/vuepress',
-    extends: createUpstreamTheme(resolveVipHopeThemeOptions(userConfig, mergeMode), hopeBehavior),
-    plugins: resolveClientFixPlugins(clientFixes),
-    ...(alias != null ? { alias } : {}),
+    extends: createUpstreamTheme(resolveVipHopeThemeOptions(userConfig, mergeMode, dockOptions, closedSource), hopeBehavior),
+    plugins,
+    // 正文表格包裹层：窄屏横向滚动不裁切，样式与 enhance.content 开关同步启用
+    ...(enhanceFlags.content ? { extendsMarkdown: applyVipMarkdownEnhance } : {}),
+    ...(resolvedAlias != null ? { alias: resolvedAlias } : {}),
   }
 }

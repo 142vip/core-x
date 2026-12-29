@@ -53,7 +53,7 @@ export default defineVipVuepressConfig({
 })
 ```
 
-导航栏与侧栏统一使用 `defineVipNavbarConfig` / `defineVipSidebarConfig`；`NavbarOptions`、`SidebarOptions` 等类型也由 `@142vip/vuepress` 统一导出，下游无需直接依赖 `vuepress-theme-hope`。透传的 `navbar` / `sidebar` 仍保留可用。
+导航栏与侧栏统一使用 `defineVipNavbarConfig` / `defineVipSidebarConfig`；`NavbarOptions`、`SidebarOptions` 等类型也由 `@142vip/vuepress` 统一导出，下游无需另装主题依赖。透传的 `navbar` / `sidebar` 仍保留可用。
 
 ## 默认配置
 
@@ -66,13 +66,19 @@ export default defineVipVuepressConfig({
 - `markdown.assets.aliasSupport: '@-prefix'`：`images/a.png` 按相对路径解析，`@` 开头仍按别名解析
 - 不注入 favicon `head`，站点图标统一由主题的 `favicon` 处理
 
-`getVipHopeTheme(options?, behavior?)` 继承上游主题并叠加以下默认项：
+`getVipHopeTheme(options?, behavior?)` 的默认配置如下：
 
 - 主题行为默认 `custom: true`、`compact: false`、`check: true`、`debug: false`、`checkVuePress: false`
 - 默认注册两个客户端修复：深色切换闪屏（含滚动条同步）与搜索框聚焦外描边；可用 `clientFixes` 全部或按项关闭
-- 默认 `author`、`docsDir`、`docsBranch`、`contributors`、`hostname`、`favicon`、`logo`、`navbarLayout`、`pageInfo`、`changelog`、`repoLabel`
+- 默认增强导航、侧栏、搜索、滚动条、目录、首页、内容区和悬浮提示；可用 `enhance` 全部或按项关闭（`false` / `{ navbar?: boolean; search?: boolean; scrollbar?: boolean; toc?: boolean; sidebar?: boolean; content?: boolean; home?: boolean; tooltip?: boolean }`）
+- 默认开启 Dock，提供快捷链接、专栏、联系作者、明暗切换和回到顶部。`behavior.dock` 可按项配置；`dock: false` 关闭整组工具。
+- 闭源站点开关：`behavior.closedSource: true` 时仅生产构建移除仓库链接、编辑此页、贡献者、更新日志与作者外链，并剥离正文 GitHub 链接；如开发环境也不允许编辑，在第一个参数设置 `editLink: false`
+- 主题色动态化：包内视觉令牌（导航、侧栏、搜索、表格、目录、Dock、悬浮按钮等）统一由 `--vp-c-accent*` 经 `color-mix` 派生，配合站点 `$theme-color` 多色列表即可跟随主题色切换器动态变色
+- 默认 `author`、`docsDir`、`docsBranch`、`contributors`（默认 `'content'`，贡献者以二级标题区块展示在正文末尾，不再重复出现在页脚元信息；显式传 `true` 时同样按 `'content'` 处理；页面 frontmatter 支持 `contributors: [{ name, email?, avatar? }]` 显式指定列表，`contributors: false` 隐藏区块）、`hostname`、`favicon`、`logo`、`navbarLayout`、`pageInfo`、`changelog`、`repoLabel`
+- 更新日志沿用 Git 插件的提交、标签与仓库链接，点击「查看日志」展开。文章日期与提交日期统一使用北京时间 `YYYY-MM-DD`，例如 `2026-01-04`。
 - Markdown 默认开启任务列表、KaTeX、Mermaid、代码块选项卡、行内代码对齐、`<sub>`/`<sup>`、代码演示等，代码高亮使用 Shiki 并内置常用语言
 - 插件默认启用阅读时间、移动端复制代码按钮、SlimSearch 中文文案、进度条、Git 信息；默认关闭 `activeHeaderLinks`，避免页面触底时跳回顶部
+- 图标默认离线打包（`plugins.icon.offline: true`）：将导航栏、侧栏、页面与 Dock 快捷链接实际使用的 Iconify 图标内联进构建产物，不依赖运行时 CDN / Iconify API，弱网或受限网络下也能稳定显示图标；包内已声明 `iconify-icon` 与 `@iconify-json/ri`、`@iconify-json/lucide`，站点若使用其它前缀需自行安装 `@iconify-json/<prefix>`，也可在 `plugins.icon` 中传入 `offline: false` 恢复上游运行时加载
 - 水印默认关闭，需要时在 `plugins.watermark` 中自行开启
 
 ## 常用配置
@@ -86,6 +92,140 @@ export default defineVipVuepressConfig({
 - `markdown.highlighter` 显式配置时整体替换，避免默认 Shiki 的 `langs` 混入 PrismJS 配置
 - 需要临时恢复旧的顶层覆盖行为时，可传 `getVipHopeTheme(options, { mergeMode: 'shallow' })`
 - 站点配置里的 `markdown` 是 VuePress 核心配置（如 `importCode`、`headers`、`assets`）；主题增强项（如 `math`、`mermaid`、`tabs`、`highlighter`）写在 `getVipHopeTheme({ markdown })`
+
+### 主题视觉增强
+
+`getVipHopeTheme` 根据阅读区宽度调整导航和浮层，不需要站点另写移动端模板。
+
+- 导航栏：桌面端支持 `children` 多级下拉，子菜单按视口自动翻转；移动端打开菜单时只显示一级，点分组查看子项。顶栏仅保留细分隔线，当前栏目以浅底和字重标记
+- 搜索：顶栏只显示放大镜，不绘制圆底或键帽。保留搜索快捷键和键盘焦点，弹窗内突出命中片段
+- 悬浮提示：统一 balloon 气泡的圆角、留白、投影与亮暗自适应底色，缩短出现 / 消失动效并延迟出现避免误触闪烁，清理页面元信息提示文案末尾的装饰 emoji（如「写作日期📅」→「写作日期」），触屏设备不显示气泡
+- 滚动条：页面、侧边栏、目录、下拉面板、搜索结果等滚动区统一为细滚动条（WebKit 4px 透明轨道 + 圆角滑块，Firefox `thin` 降级），亮 / 暗色与 hover / active 状态自适应
+- 目录：标题默认为「目录」，可用 `metaLocales.toc` 改名。1280px 以下从左下角打开，宽屏在正文右侧常驻。
+- 更新日志与贡献者：日志按日期对齐，手机上摘要另起一行，保留行内 Markdown。贡献者按二级标题区块上下排列为无序列表，不提供点击跳转，默认最多展示 5 位，超过后折叠并提供「展开全部（N 位）」/「收起」按钮
+- Markdown：行内代码用等宽字和浅底，引用仅保留左边线。链接悬停变色，不加下划线；键盘聚焦有轮廓。宽表格、长代码在各自区域横向滚动，代码组选项卡保留复制入口。
+- 侧边栏：720px 起全部展开，不显示折叠按钮。手机抽屉中分组默认展开，`expanded: false` 让非当前组初始收起，`collapsible: false` 固定展开。打开侧栏、导航菜单或搜索时隐藏底部操作。
+- 上一页 / 下一页：改为等宽双列卡片，悬停轻浮并切换主题色描边、箭头随方向滑动，仅剩一项时占满整行
+- 首页的 `highlights[].features` 按可用宽度排成一至四列；标题、描述与操作按钮重新收敛间距与字号，小屏下按钮纵向铺满排列，避免自然折行导致参差不齐
+- 快捷操作：桌面右下角竖排。宽度不足 960px 或高度不超过 520px 时横排，只有一个快捷入口时直接显示，多个时收进「展开快捷操作」。手机底栏为正文和系统安全区留出空间。
+- 表面层与动效：正文和侧栏使用相同底色，浮层通过 `--vip-fab-bottom` 对齐并避让安全区，首页 Hero 标题改为实心文字；所有浮层、Dock、侧栏与卡片复用同一套 `--vip-panel-bg` / `--vip-motion-*` 变量，减弱动态偏好下自动降级
+
+导航栏多级菜单直接使用 `children` 嵌套，无需额外配置：
+
+```ts
+theme: getVipHopeTheme({
+  navbar: defineVipNavbarConfig([
+    { text: '首页', link: '/' },
+    {
+      text: '了解更多',
+      children: [
+        { text: '更新日志', link: '/changelog' },
+        {
+          text: '开源博客',
+          children: [
+            { text: 'Core-X', link: 'https://github.com/142vip/core-x' },
+          ],
+        },
+      ],
+    },
+  ]),
+})
+```
+
+不需要包内增强样式时，可按项或整体关闭：
+
+```ts
+// 全部关闭，恢复上游主题原始样式与单层导航
+getVipHopeTheme({}, { enhance: false })
+
+// 只关闭某几项
+getVipHopeTheme({}, { enhance: { search: false, scrollbar: false } })
+
+// 仅关闭目录、尾部区块样式与悬浮提示
+getVipHopeTheme({}, { enhance: { toc: false, content: false, tooltip: false } })
+```
+
+### 主题色与多主题色切换
+
+在文档目录的 `.vuepress/styles/config.scss` 中设置 `$theme-color`。单个色值不显示调色盘，明暗模式仍可切换。JSC 使用琥珀色，408 使用学院蓝（`#455fca`）。
+
+```scss
+$theme-color: #b55b0a;
+```
+
+需要调色盘时，改用下面的列表。第一组为默认色，后续选项出现在外观菜单中。不要在 `palette.scss` 重复定义，也不要用固定值覆盖 `--vp-c-accent`。
+
+```scss
+// .vuepress/styles/config.scss
+$theme-color:
+  (light: #455fca, dark: #455fca),
+  (light: #087969, dark: #087969),
+  (light: #b55b0a, dark: #b55b0a);
+```
+
+### 闭源站点
+
+仓库不公开时，可在生产构建中隐藏仓库和编辑入口。这不会限制页面访问，也不能代替发布前的敏感信息检查。
+
+```ts
+import { defineVipVuepressConfig, getVipHopeTheme } from '@142vip/vuepress'
+
+export default defineVipVuepressConfig({
+  theme: getVipHopeTheme({
+    // 开发模式保留仓库信息以显示「编辑此页」；文档不在 docsDir 下时置空
+    repo: '142vip/408CSFamily',
+    docsDir: '',
+  }, {
+    closedSource: true,
+  }),
+})
+```
+
+- 仅在 `NODE_ENV=production` 生效：删除 `repo` / `docsRepo`、关闭 `editLink` / `repoDisplay` / `contributors` / `changelog`、从 `navbarLayout` 过滤 `Repo`、`author` 只保留姓名；同时注册 `createVipClosedSourcePlugin()` 剥离 Markdown 正文中的 GitHub 链接与裸 URL
+- 开发模式不受 `closedSource` 影响，是否显示「编辑此页」由 `editLink` 决定
+- 站点自身内容（footer、首页 / README 的仓库卡片、贡献 / 趋势徽章、GitHub Pages 入口、clone 段落）需同步清理；Dock 联系作者中的平台主页属于联系信息，默认保留
+
+### 右下角 Dock
+
+JSC 和 408 只关闭专栏外链，保留联系作者、外观和回到顶部。恢复专栏把 `columns` 改为 `true` 或移除该项；`dock: false` 则会关闭整组工具。
+
+```ts
+getVipHopeTheme({}, { dock: { columns: false } })
+```
+
+`contact` 和 `columns` 默认开启。联系面板中的公众号、微信好友二维码始终使用白底，图注和平台链接随明暗模式切换。下面的示例保留所有专栏，并添加两个快捷链接：
+
+```ts
+theme: getVipHopeTheme({}, {
+  dock: {
+    // 联系作者：公众号 / 微信好友二维码，GitHub、Gitee、掘金、哔哩哔哩、CSDN 平台图标
+    contact: true,
+    // 专栏外链：142vip 官网 / 408 / JSC，未指定项默认开启，显式 false 隐藏；也可整体传 true / false
+    columns: {
+      vip: true,
+      exam408: true,
+      code: true,
+    },
+    links: [
+      { text: '工作机会', link: 'https://142vip.cn', icon: 'ri:briefcase-line' },
+      { text: 'GitHub', link: 'https://github.com/142vip/core-x', icon: 'ri:github-line' },
+    ],
+    // 以下均为默认值，可按需覆盖
+    appearance: true,
+    backToTop: true,
+    backToTopThreshold: 320,
+  },
+})
+```
+
+- `contact`：是否展示 VIP 联系作者入口（默认 `true`）
+- `columns`：VIP 专栏外链开关，支持 `boolean | { vip?: boolean; exam408?: boolean; code?: boolean }`（默认全部开启）；站点标识枚举由 `VipVuepressDockColumn` 导出，内置图形枚举由 `VipVuepressDockGraphic` 导出
+- `links`：快捷链接，`icon` 支持 Iconify 图标名（已自动合并进离线图标扫描）或图片 URL；不传图标时使用内置链接图标
+- `appearance`：是否展示外观主题切换（切换时复用 View Transition 圆形扩散动效）
+- `backToTop` / `backToTopThreshold`：是否展示回到顶部按钮（仅按钮，无进度环）及出现阈值（像素）
+- `dock: false`：关闭 Dock，同时还原上游导航栏 / 导航屏中的外观入口与 `backToTop` 插件；`enhance: false` 且未显式传 `dock` 时 Dock 也默认关闭
+
+上游升级时需核对的兼容点（导航栏组件覆盖、样式自包含、搜索类名与断点、滚动条优先级等）见 [FEATURES.md](./FEATURES.md) 的“上游升级适配”。
 
 ### 覆盖主题组件
 
@@ -206,7 +346,7 @@ export default defineVipVuepressConfig({
 5. 主题默认从 `compact: true`、`custom: false` 调整为 `compact: false`、`custom: true`。使用旧版废弃配置时请按迁移表调整，短期过渡可传 `getVipHopeTheme(options, { compact: true })`
 6. 主题配置改为递归合并。若之前依赖「传 `plugins` 或 `markdown` 整体覆盖默认」，现在请显式关闭不需要的项（如 `plugins: { slimsearch: false }`），或临时传 `{ mergeMode: 'shallow' }`
 7. `DocsSidebar*` 类型现在等价于上游侧栏类型，字段按最新类型调整
-8. 上游主题升级若带来个别默认项变化，可通过 `clientFixes`、`mergeMode`、`check: false` 等参数临时规避，或直接使用透传的 `hopeTheme`；升级检查清单见 [FEATURES.md](./FEATURES.md)
+8. 上游主题升级若带来个别默认项变化，可通过 `clientFixes`、`enhance`、`mergeMode`、`check: false` 等参数临时规避，或直接使用透传的 `hopeTheme`；升级检查清单见 [FEATURES.md](./FEATURES.md)
 
 上游主题已移除或废弃配置的逐项迁移表、模块结构说明见 [FEATURES.md](./FEATURES.md)。
 
