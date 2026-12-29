@@ -11,7 +11,8 @@
 | 站点配置 | `defineVipVuepressConfig`、`resolveVipVuepressLocales`、`VipVuepressUserConfig`、`DefineVipVuepressConfigOptions`、`VipVuepressAppBuildLogOptions` |
 | 导航 / 侧栏助手 | `defineVipNavbarConfig`、`defineVipSidebarConfig`、`handleImportCodePath` |
 | 主题 | `getVipHopeTheme`、`VIP_THEME_BEHAVIOR_DEFAULTS`、`baseThemePluginOptions`、`VipVuepressThemeBehaviorOptions`、`VipVuepressClientFixOptions`、`VipVuepressThemeEnhanceOptions`、`VipVuepressThemeMergeMode`、`VipVuepressThemeAlias` |
-| Dock | `VipVuepressDockOptions`、`VipVuepressDockLink`、`VipVuepressDockBehaviorOptions`、`VipVuepressDockColumnsOptions`、`VipVuepressDockColumnsBehavior`、`VipVuepressDockColumn`、`VipVuepressDockGraphic`、`VipVuepressDockPresetItem`、`VIP_DOCK_CONTACT_ITEMS`（经 `theme/dock` 导出，主入口 re-export） |
+| Dock | `VipVuepressDockOptions`、`VipVuepressDockLink`、`VipVuepressDockBehaviorOptions`、`VipVuepressDockColumnsOptions`、`VipVuepressDockColumnsBehavior`、`VipVuepressDockColumn`、`VipVuepressDockGraphic`、`VipVuepressDockPresetItem` |
+| 业务组件配置 | `VipBusinessOptions`、`VipSponsor`。平台入口预设 `VIP_DOCK_CONTACT_ITEMS` 仅供构建时注入，不从包入口导出。 |
 | 常量 | `VUEPRESS_DEFAULT_DOCS_DIR`（`'docs'`）、`VIP_VUEPRESS_DEFAULT_DOCS_BRANCH`（`'next'`） |
 | 插件工厂 | `createVipAppBuildLogPlugin`、`createVipColorModeTransitionPlugin`、`createVipSearchStylePlugin`、`createVipGitMarkdownPlugin`、`createVipThemeEnhancePlugin`、`createVipClosedSourcePlugin`、`getVuepressDefaultViteBundler`、`VuepressViteBundlerOptions`、`createVipViteBuildPlugin`、`VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES`、`slimSearchCNLocals` |
 | 侧栏类型 | theme-hope 侧栏类型 + `DocsSidebarLink` / `DocsSidebarGroup` / `DocsSidebarItem` / `DocsSidebarConfig` 兼容别名 |
@@ -89,7 +90,7 @@ const theme = {
 - `catalog: false`
 - `slimsearch: { locales: { '/': slimSearchCNLocals } }`
 - `nprogress: true`
-- `git: { locales: { '/': { viewChangelog: '查看日志' } } }`
+- `git: { locales: { '/': { viewChangelog: '最近 10 条提交' } } }`
 - `icon: { offline: true }`（依赖 `iconify-icon`、`@iconify-json/ri`、`@iconify-json/lucide`；其它前缀需自装）
 - `activeHeaderLinks: false`
 - `watermark: false`
@@ -101,6 +102,13 @@ const theme = {
 - `markdown.highlighter` 为判别联合，用户显式配置时整体替换（避免 Shiki `langs` 混入 PrismJS 配置）
 - `resolveVipHopeThemeOptions` 处理 Dock 时先克隆 `plugins`，再定义不可枚举的 `backToTop: false` 并包装 `plugins.icon.scan.scanner` 追加 `dock.links` 图标
 
+## 业务组件
+
+- 第二个参数 `business: { confirmExternal: true, sponsors: [{ name, link, logo?, description? }] }`。`business.ads` 按位置名映射到相同字段，`<VipAd placement="reading" />` 对应 `ads.reading`。广告和赞助链接要求 HTTPS；只放公开字段，构建后客户端可读。未配置时不显示。
+- `<VipContact />` 与 Dock 共用本地图片，首页避免重复引入合图。`<VipSponsors />` 是响应式网格，`compact` 为横排。
+- 外链确认检查同源、142vip 主域和子域、普通外站、带查询和片段的 URL、下载和邮件；检查取消、继续、焦点恢复。对话框只处理网页链接点击，不能当作访问控制。
+- `markdown.echarts` 采用 JSON 围栏。检查明暗切换后坐标轴、窄屏重排、预览层和下载。两站联调前先确认依赖解析到本地构建产物，不能只看版本号或构建退出码。
+
 ## Dock（`src/theme/dock.ts`）
 
 - `resolveDockOptions(dock, enabledByDefault)` → `ResolvedVipDockOptions | null`
@@ -108,7 +116,7 @@ const theme = {
 - `columns` 解析：`false` 全隐藏；`true` / 未传全开；对象按项启用，未指定项默认开启（仅显式 `false` 隐藏）
 - `links` 归一化：过滤缺 `text` / `link` 的项，trim 字符串
 - 预设：
-  - 专栏外链 `DOCK_COLUMN_PRESETS`：`142vip 官网 (142vip.cn)`、`408 考试 (408.142vip.cn)`、`工作编程 (code.142vip.cn)`，链接来自 `@142vip/open-source`
+  - 专栏外链 `DOCK_COLUMN_PRESETS`（在 `plugin-theme-enhance.ts` 按启用项注入，不在客户端引入完整地址表）：`142vip 官网 (142vip.cn)`、`408 考试 (408.142vip.cn)`、`工作编程 (code.142vip.cn)`，链接来自 `@142vip/open-source`
   - 联系作者 `VIP_DOCK_CONTACT_ITEMS`：公众号和微信好友二维码取自 `VIP_CONTACT_QR_ITEMS`，平台入口包括 GitHub `github.com/142vip`、Gitee `gitee.com/chufan443`、掘金、哔哩哔哩、CSDN
 - 组件行为（`FloatingDock.ts`）：
   - 顺序：快捷链接 → 专栏外链 → 联系作者 → 外观切换 → 回到顶部
@@ -125,9 +133,9 @@ const theme = {
 | `createVipAppBuildLogPlugin` | 浏览器控制台打印站点版本与构建时间 | 由 `defineVipVuepressConfig` 的 `appBuildLog` 启用；`clientConfigFile` 指向 `dist/client.mjs` |
 | `createVipColorModeTransitionPlugin` | 深色模式切换 View Transition 修复 | 补 `fill: 'both'`、清理残留 clip-path、深色→浅色预裁剪、滚动条颜色 400ms 过渡、冻结 `html:active-view-transition` 期间 DOM 过渡；不支持时 `MutationObserver` 两帧禁用过渡；不拆分导航栏快照 |
 | `createVipSearchStylePlugin` | 修正搜索框双层边框 | 仅取消 `.vp-search-input` 的 outline |
-| `createVipGitMarkdownPlugin` | 更新日志只取提交首行 subject 并渲染行内 Markdown | `extendsPage` 在 `@vuepress/plugin-git` 之后；按 `sourceDir` 缓存 `git log --max-count=-1 --format=%H%x1f%s%x1e` |
+| `createVipGitMarkdownPlugin` | 每页最多保留 10 条提交，沿用 Git 插件生成的行内 Markdown | `extendsPage` 在 Git 插件之后截断，摘要保持单行，页脚时间靠右 |
 | `createVipThemeEnhancePlugin(flags, dockOptions?)` | 注入增强样式与客户端组件 | `define` 注入 `__VIP_VUEPRESS_THEME_ENHANCE__`、`__VIP_VUEPRESS_FLOATING_DOCK__`；`clientConfigFile` → `dist/client-theme.mjs` |
-| `createVipClosedSourcePlugin` | 闭源生产构建正文脱敏 | markdown-it core ruler 在 `inline` 后处理：剥离 `<a>` 外壳（GitHub 链接），清理 `text` / `code_inline` 中的裸 GitHub URL；正则区分非全局判定与全局替换，避免 `lastIndex` 状态问题 |
+| `createVipClosedSourcePlugin` | 闭源生产构建正文脱敏 | markdown-it core ruler 在 `inline` 后处理：剥离 `<a>` 外壳（GitHub 链接，142vip 与 mmdapl 的 HTTPS 主页除外），清理 `text` / `code_inline` 中的裸 GitHub URL；正则区分非全局判定与全局替换，避免 `lastIndex` 状态问题 |
 
 其他 `bundle` 插件：
 
@@ -148,7 +156,7 @@ const theme = {
 | `toc.ts` | `< 1280px` 左下浮层目录（`metaLocales.toc` 默认「目录」）；`>= 1280px` 右侧常驻 14rem | `enhance.toc` |
 | `sidebar.ts` | 720px 起固定展开，手机抽屉按配置折叠 | `enhance.sidebar` |
 | `home.ts` | Hero 实心标题覆盖、移动端 Hero 布局 | `enhance.home` |
-| `content.ts` | 行内代码、引用、提示容器、局部横滚表格与代码组、日志和贡献者 | `enhance.content` |
+| `content.ts` | 正文插图、Mermaid 预览与下载、行内代码、引用、提示容器、表格、代码组、日志和贡献者 | `enhance.content` |
 | `pagenav.ts` | 上一页 / 下一页双列卡片 | `enhance.content` |
 | `mobile-actions.ts` | 左下悬浮操作组（目录切换、侧栏开关），隐藏上游重复侧栏按钮 | `enhance.sidebar \|\| enhance.toc` |
 | `dock.ts` | 右下 Dock 按钮、联系作者双二维码面板、专栏外链扇形、隐藏上游重复外观入口 | Dock 启用 |

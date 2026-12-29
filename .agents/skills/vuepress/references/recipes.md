@@ -87,7 +87,7 @@ getVipHopeTheme({}, {
 | 链接出现 `docs/docs/...` 或 404 | `docsDir` 默认 `'docs'` 与 `filePathRelative` 叠加 | 主题配置 `docsDir: ''` |
 | 不显示「编辑此页」 | 未设 `repo` / `docsRepo`，或 `editLink: false`，或生产环境 `closedSource: true` | 开发模式确认传了 `repo`；生产隐藏是预期 |
 | 分支名错误 | `docsBranch` 默认 `'next'` | 需要时显式覆盖 |
-| 贡献者 / 查看日志不显示 | `closedSource` 生产构建、或 `contributors: false` / `plugins.git: false` | 属闭源预期；否则检查配置 |
+| 贡献者或提交记录不显示 | `closedSource` 生产构建、或 `contributors: false` / `plugins.git: false` | 属闭源预期；否则检查配置 |
 
 ## 6. 样式不生效 / 移动端排查
 

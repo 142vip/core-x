@@ -48,14 +48,16 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 | `clientFixes` | `boolean \| { colorModeTransition?, searchStyle? }` | 默认全开；深色切换闪屏 / 搜索外描边修复 |
 | `enhance` | `boolean \| { navbar?, search?, scrollbar?, toc?, sidebar?, content?, home?, tooltip? }` | 默认全开；`false` 全部关闭并还原上游样式与组件 |
 | `dock` | `false \| true \| VipVuepressDockOptions` | 默认随 `enhance` 开启；`false` 关闭并还原上游外观入口与 `backToTop` 插件；`enhance: false` 且未传 `dock` 时默认关闭 |
-| `closedSource` | `boolean`，默认 `false` | 仅生产构建（`NODE_ENV=production`）剥离仓库、编辑此页、贡献者、更新日志、作者外链，并剥离正文 GitHub 链接；开发期由 `editLink` 控制 |
+| `closedSource` | `boolean`，默认 `false` | 仅生产构建（`NODE_ENV=production`）剥离仓库、编辑此页、贡献者、更新日志、作者外链，并剥离正文 GitHub 仓库链接；开发期由 `editLink` 控制 |
 | `mergeMode` | `'deep'`（默认）\| `'shallow'` | `'deep'` 普通对象递归合并、用户值优先；`markdown.highlighter` 显式配置时整体替换 |
 
 ### 默认配置摘要（包内已给，无需重复写）
 
 - 主题：`darkmode: 'toggle'`、`print: false`、`hostname: 'https://142vip.cn'`、`favicon` / `logo: '/favicon.ico'`、`author: OPEN_SOURCE_AUTHOR`、`docsDir: 'docs'`、`docsBranch: 'next'`、`contributors: 'content'`（页脚不重复）、`navbarLayout.end: ['Links','Language','Search','Outlook','Repo']`、`pageInfo`、`repoLabel: 'GitHub'`、`repoDisplay: true`、`changelog: true`、`externalLinkIcon: false`、`displayFooter: true`
 - Markdown 增强（写在 `getVipHopeTheme({ markdown })`）：`tasklist`、`playground`（ts/vue）、`sub`、`sup`、`vPre`、`vuePlayground`、`include`、`math: { type: 'katex' }`、`mermaid`、`align`、`tabs`、`codeTabs`、Shiki 高亮（内置常用 `langs`）
-- 插件：`readingTime(100 字/分)`、`copyCode(showInMobile: true)`、`catalog: false`、SlimSearch 中文文案、`nprogress`、`git`（`viewChangelog: '查看日志'`）、`icon.offline: true`（离线打包）、`activeHeaderLinks: false`、`watermark: false`
+- 业务配置用第二个参数 `business`：`confirmExternal` 开启站外确认，`ads` 按版位名供 `<VipAd placement="reading" />` 使用，`sponsors` 供 `<VipSponsors />` 使用；`<VipContact />` 在首页复用本地二维码。默认支持 ECharts JSON 和 `==标记==`，详见主题参考。
+- 图表在 `mermaid` 代码块里写 `mindmap`、`sequenceDiagram` 或 `flowchart TD`。验证深浅两种外观、移动端预览与下载、`Esc` 退出、预览时隐藏悬浮按钮。公开文章最多显示 10 条提交；只要更新时间时，关闭 `contributors` 和 `changelog`，不要禁用整个 Git 插件。
+- 插件：`readingTime(100 字/分)`、`copyCode(showInMobile: true)`、`catalog: false`、SlimSearch 中文文案、`nprogress`、`git`（`viewChangelog: '最近 10 条提交'`）、`icon.offline: true`（离线打包）、`activeHeaderLinks: false`、`watermark: false`
 - 注意 `markdown` 两套作用域：VuePress 核心项（`importCode`、`headers`、`assets`）写在 `defineVipVuepressConfig({ markdown })`；主题增强项写在 `getVipHopeTheme({ markdown })`，写错会触发主题 `check` 提示。
 
 ### 主题色动态化（重点约束）
@@ -72,8 +74,8 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 - 未配置 `repo` / `docsRepo` 或 `editLink: false` 时不显示编辑此页。`docsBranch` 默认 `'next'`。
 - 闭源站点（如 408、JSC）：
   1. 主题配置保留 `repo: '<owner>/<repo>'` 与 `docsDir: ''`，第二个参数传 `{ closedSource: true }`。两端都不显示编辑入口时显式传 `editLink: false`（JSC、408）；生产构建 `stripOpenSourceInfo` 删除 `repo` / `docsRepo`、置 `editLink: false`、`repoDisplay: false`、`contributors: false`、`changelog: false`，从 `navbarLayout` 过滤 `'Repo'`，`author` 仅保留 `name`。
-  2. 生产构建同时注册 `createVipClosedSourcePlugin()`：markdown-it 在 `inline` 规则后剥离 GitHub 链接外壳与 text / `code_inline` 中的裸 GitHub URL（更新日志里的提交链接不会泄露仓库地址）。
-  3. 主题只处理主题配置与正文链接；站点侧的 `footer`、首页 README、changelog、README 中的仓库卡片、贡献 / 趋势徽章、GitHub Pages 入口、本地 clone 段落仍需人工清理。生产构建后按文件统计，确认无仓库地址、无「编辑此页」、无 Contributors / Changelog 区块。
+  2. 生产构建同时注册 `createVipClosedSourcePlugin()`：清理 Markdown 行内的 GitHub 链接和裸地址，保留 142vip 和 mmdapl 的 HTTPS 主页。覆盖单页的编辑、日志和贡献者设置，清理页面数据中的提交与贡献者，保留时间。
+  3. 从 `pagePatterns` 和导航移除独立日志页。检查页脚、首页、徽章、原始 HTML 和代码示例。生产构建后检查页面、搜索索引和站点地图，确认无仓库地址、编辑入口、贡献者与提交记录。
   4. Dock 联系作者中的平台主页（如 `github.com/142vip`）属于联系信息，默认保留；如站点要求彻底隐藏再单独关闭 `dock.contact`。
 
 ### 样式与组件结构
