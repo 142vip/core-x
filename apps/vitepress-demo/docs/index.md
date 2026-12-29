@@ -1,32 +1,33 @@
 ---
 layout: home
-
+footer: false
 hero:
-  name: "@142vip/core-x"
-  text: "X代表一切都有可能"
-  tagline: "易学易用、功能丰富、适用工程化的通用型工具包"
+  name: '@142vip/vitepress'
+  tagline: 给文档站加上中文搜索、可缩放的图表和项目目录。已有站点可以沿用原来的导航和文章。
+  image:
+    src: /sheets.svg
+    alt: Markdown 文稿与文档页面
   actions:
     - theme: brand
       text: 快速开始
-      link: /docs/example/test-1.md
+      link: /guide/start
     - theme: alt
-      text: 408CSFamily
-      link: https://github.com/142vip/408CSFamily
-    - theme: alt
-      text: JavaScriptCollection
-      link: https://github.com/142vip/JavaScriptCollection
-# 功能页
+      text: 配置参考
+      link: /reference
 features:
-  - title: 易学易用
-    details: 文档丰富、提供完整、丰富的入门方案
-    icon: >-
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-  - title: 功能丰富
-    details: 类型安全、基于TS编码、功能丰富的工具包
-    icon: >-
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
-  - title: 适用工程化
-    details: 适用工程化，可复用性极高，支持Monorepo模式
-    icon: >-
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg>
+  - title: 导航与搜索
+    icon: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/></svg>'
+    details: 用同一份文章列表生成导航和侧栏，打开中文本地搜索。
+    link: /guide/navigation
+    linkText: 查看站点配置
+  - title: Mermaid 图表
+    icon: '<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></svg>'
+    details: 把 Markdown 里的流程图和时序图放大看，随时复制图表源码。
+    link: /example/mermaid
+    linkText: 查看图表和源码
+  - title: 项目目录
+    icon: '<svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>'
+    details: 把版本、源码和更新日志放在同一张表里，按包名或说明筛选。
+    link: /example/projects
+    linkText: 查看组件用法
 ---
