@@ -55,11 +55,11 @@ pnpm i @142vip/vuepress -D
 
 ## 嵌套与组合
 
-::: warning 组合示例
+:::: warning 组合示例
 ::: details 内部折叠
 容器可以包含代码块、列表甚至其他内容块。
 :::
-:::
+::::
 
 ::: tip {no-title}
 无标题容器只保留底色。

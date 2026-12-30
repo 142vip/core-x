@@ -1,39 +1,44 @@
 ---
 home: true
-title: 首页
+title: 使用手册
 heroText: "@142vip/vuepress"
-tagline: 从一份站点配置开始，试用多级导航、全文搜索和 Markdown 排版。
+heroImage: /handbook.svg
+heroAlt: 文档页、代码示例与阅读书签
+tagline: 用 Markdown 搭建文档站和博客。内置中文搜索、文章目录、代码示例和交互图表。
 actions:
   - text: 快速开始
     link: /guide/getting-started.md
     type: primary
-    icon: ri:rocket-line
-  - text: 浏览示例
+  - text: 查看示例
     link: /example/test-1.md
     type: secondary
-    icon: ri:book-open-line
 highlights:
   - features:
-      - title: 站点配置
-        icon: lucide:sliders-horizontal
-        details: 配置站点信息、主题色和仓库入口，按需关闭主题增强。
-        link: /guide/configuration.md
-      - title: 多级导航
-        icon: lucide:list-tree
-        details: 用分组组织长目录，设置默认展开状态和当前页高亮。
-        link: /guide/theme/sidebar.md
-      - title: 长文章阅读
+      - title: 导航与搜索
+        icon: lucide:search
+        details: 用多级目录组织文章，按关键词定位段落。
+        link: /guide/search.md
+      - title: 表格与代码
+        icon: lucide:table-2
+        details: 对齐字段和数值，横向查看完整的配置项。
+        link: /guide/markdown/tables.md
+      - title: Mermaid 图表
+        icon: lucide:workflow
+        details: 从审稿流程到发文统计，查看源码或下载 SVG。
+        link: /example/mermaid-examples.md
+      - title: 博客与专栏
         icon: lucide:book-open-text
-        details: 跳转到指定章节，切换外观，试用小屏目录和回到顶部。
-        link: /example/long-article.md
-      - title: 代码示例
-        icon: lucide:code-xml
-        details: 从项目文件导入代码，切换语言、标注重点行并复制片段。
-        link: /guide/markdown/code.md
+        details: 按日期归档，用分类和标签串起相关笔记。
+        link: /guide/blog.md
 ---
 
-## 页面示例
+## 常用配置
 
-- [排版与更新日志](./example/test-1.md)：展开文末记录，查看提交摘要和日期。
-- [贡献者列表](./example/contributors-demo.md)：对比默认折叠和[不显示贡献者](./example/contributors-hidden.md)的页面。
-- [提示容器](./guide/markdown/containers.md)和[公式与图表](./guide/markdown/math-chart.md)：对照 Markdown 源码与渲染效果。
+| 使用场景 | 配置项 | 示例 |
+| --- | --- | --- |
+| 给现有站点换主题 | [`getVipHopeTheme`](./guide/configuration.md) | [主题色与布局](./guide/configuration.md#主题色) |
+| 给长文加目录 | [`markdown.headers`](./guide/theme/toc.md) | [多级目录](./example/long-article.md) |
+| 同时给出几种安装命令 | [`markdown.codeTabs`](./guide/markdown/code.md) | [切换代码](./example/code-tabs.md) |
+| 展示作者与更新记录 | [`pageInfo`](./guide/theme/content.md) | [文章信息](./example/test-2.md) |
+
+需要专栏互链、联系作者或配置赞助位？查看 [142VIP 专区](./vip/README.md)。

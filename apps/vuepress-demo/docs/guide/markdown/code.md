@@ -83,7 +83,7 @@ export const navbar = defineVipNavbarConfig([
 ```
 
 ::: tip 复制按钮
-移动端也显示代码复制按钮（`plugins.copyCode.showInMobile: true`），可点击右上角按钮复制代码。
+普通代码块右上角默认显示语言名。鼠标移入代码块或用 Tab 聚焦时，同一位置显示复制按钮；触屏上直接显示按钮。点击后图标变为对勾，即可粘贴。代码组只复制当前标签的内容，不会带上行号。手机上默认开启 `plugins.copyCode.showInMobile`。
 :::
 
 ## 从文件导入代码
@@ -98,6 +98,6 @@ export const navbar = defineVipNavbarConfig([
 
 ## 验证步骤
 
-1. 点击代码选项卡，确认标题下划线与内容切换正常。
+1. 点击代码选项卡，确认当前标签的文字颜色与代码内容同步切换。
 2. 点击代码块复制按钮，确认复制成功提示。
 3. 手机宽度检查代码块标题栏与复制按钮不被遮挡。

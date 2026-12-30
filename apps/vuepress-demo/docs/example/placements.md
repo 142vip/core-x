@@ -29,26 +29,8 @@ description: 在 Markdown 中安排单条广告、赞助商网格或紧凑横排
 
 ## 站点配置
 
-把 `business` 放进 `getVipHopeTheme` 的第二个参数。示例标志位于站点的 `.vuepress/public/network.svg`，部署到子目录时无需手动拼接前缀。
+把 `business` 放进 `getVipHopeTheme` 的第二个参数。下面直接引用本站的 `vip.ts`。示例标志位于 `docs/.vuepress/public/network.svg`，部署到子目录时无需手动拼接前缀。
 
-```ts
-getVipHopeTheme({}, {
-  business: {
-    confirmExternal: true,
-    ads: {
-      reading: {
-        name: '图解计算机网络',
-        description: '从一次网页请求读懂分层与封装',
-        logo: '/network.svg',
-        link: 'https://example.org/network',
-      },
-    },
-    sponsors: [
-      { name: '示例工作室', logo: '/network.svg', link: 'https://example.org/', description: '技术图解与排版示例' },
-      { name: '示例书店', link: 'https://example.com/', description: '计算机读物与课程示例' },
-    ],
-  },
-})
-```
+@[code ts](@demo/vip.ts)
 
 名称和 HTTPS 链接必填。标志和说明可以省略。配置会发到浏览器，别放密钥、内部地址或统计脚本。外链确认是独立开关，关闭它不影响广告与赞助商展示。
