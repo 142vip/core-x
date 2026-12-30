@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.35 (2026-12-31)
+
+### ✨ Features
+
+- 统一桌面与移动端导航的分组和选中规则 &nbsp;-&nbsp; by **chufan** [<samp>(c3137)</samp>](https://github.com/142vip/core-x/commit/c313700c)
+- 统一首页布局与移动端目录和快捷操作 &nbsp;-&nbsp; by **chufan** [<samp>(8102c)</samp>](https://github.com/142vip/core-x/commit/8102c0b1)
+- 重排博客索引、时间轴与页脚更新信息 &nbsp;-&nbsp; by **chufan** [<samp>(094b4)</samp>](https://github.com/142vip/core-x/commit/094b4ba2)
+- 按配置装配主题样式、正文组件和品牌入口 &nbsp;-&nbsp; by **chufan** [<samp>(2c4d7)</samp>](https://github.com/142vip/core-x/commit/2c4d7695)
+
+### 📖 Documentation
+
+- 更新站点预设、导航与正文增强指南 &nbsp;-&nbsp; by **chufan** [<samp>(ef100)</samp>](https://github.com/142vip/core-x/commit/ef100245)
+
+**Release New Version v0.0.1-alpha.35 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.34 (2026-12-29)
 
 ### ✨ Features
