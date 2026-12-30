@@ -1,7 +1,7 @@
 import type { GitChangelogItem } from '@vuepress/plugin-git/client'
-import { useChangelog, useGitLocale, useLastUpdated, VPHeader } from '@vuepress/plugin-git/client'
+import { useChangelog, useGitLocale, VPHeader } from '@vuepress/plugin-git/client'
 import { defineComponent, h, ref, useId } from 'vue'
-import { renderDate } from './DateInfo'
+import { renderDate } from './date'
 
 function renderEntry(item: GitChangelogItem) {
   const url = item.tag ? item.tagUrl : item.commitUrl
@@ -20,7 +20,7 @@ function renderEntry(item: GitChangelogItem) {
 }
 
 /** 复用 plugin-git 的页面开关、仓库链接和本地化标题，只调整日期和折叠布局。 */
-export default defineComponent({
+export const GitChangelog = defineComponent({
   name: 'VipGitChangelog',
   props: {
     title: String,
@@ -28,15 +28,12 @@ export default defineComponent({
   },
   setup(props) {
     const entries = useChangelog()
-    const updated = useLastUpdated()
     const locale = useGitLocale()
     const open = ref(false)
     const id = `changelog-${useId()}`
 
     return () => {
-      const latest = entries.value[0]
-      const time = updated.value
-      if (!latest) {
+      if (!entries.value.length) {
         return null
       }
       return [
@@ -49,14 +46,8 @@ export default defineComponent({
             'aria-expanded': open.value,
             'onClick': () => { open.value = !open.value },
           }, [
-            h('span', { class: 'vp-latest-updated' }, [
-              h('span', { class: 'vp-changelog-icon' }),
-              time && h('span', { class: 'vip-updated-label' }, `${time.locale}: `),
-              time
-                ? h('time', { 'datetime': time.iso, 'data-allow-mismatch': 'text' }, time.text)
-                : renderDate(latest.time),
-            ]),
-            h('span', [locale.value.viewChangelog, h('span', { class: 'vp-changelog-menu-icon' })]),
+            locale.value.viewChangelog,
+            h('span', { 'class': 'vp-changelog-menu-icon', 'aria-hidden': true }),
           ]),
           h('ul', { class: 'vp-changelog-list', id, hidden: !open.value }, entries.value.map(renderEntry)),
         ]),

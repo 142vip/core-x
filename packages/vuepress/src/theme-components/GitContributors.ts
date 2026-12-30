@@ -62,7 +62,7 @@ function normalizeContributors(value: unknown): GitContributor[] {
   return result
 }
 
-export default defineComponent({
+export const GitContributors = defineComponent({
   name: 'VipGitContributors',
   props: {
     /** 区块标题，默认按页面语言取「贡献者」/「Contributors」 */

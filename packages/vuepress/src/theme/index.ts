@@ -1,10 +1,14 @@
 import type { PluginObject, ThemeObject } from '@vuepress/core'
 import type { ThemeBehaviorOptions, ThemeOptions } from 'vuepress-theme-hope'
+import type { VipTableOptions } from '../../../../shared/docs-theme/markdown-table'
 import type { VipBusinessOptions, VipVuepressThemeEnhanceFlags } from '../plugins'
 import type { VipVuepressDockBehaviorOptions } from './dock'
 import type { VipVuepressThemeMergeMode } from './merge'
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
+import { addViteOptimizeDepsInclude } from '@vuepress/helper'
 import { applyVipMarkdownEnhance } from '../markdown'
 import {
   createVipClosedSourcePlugin,
@@ -17,6 +21,7 @@ import { createUpstreamTheme } from './compat'
 import { resolveDockOptions } from './dock'
 import { resolveVipHopeThemeOptions } from './options'
 
+export type { VipTableColumn, VipTableOptions, VipTableRow } from '../../../../shared/docs-theme/markdown-table'
 export { VIP_VUEPRESS_DEFAULT_DOCS_BRANCH, VUEPRESS_DEFAULT_DOCS_DIR } from '../constants'
 export { VIP_THEME_BEHAVIOR_DEFAULTS } from './compat'
 export type { VipVuepressDockBehaviorOptions, VipVuepressDockColumnsBehavior, VipVuepressDockColumnsOptions, VipVuepressDockLink, VipVuepressDockOptions, VipVuepressDockPresetItem } from './dock'
@@ -38,7 +43,7 @@ export interface VipVuepressClientFixOptions {
 
 /** 主题视觉增强的开关项 */
 export interface VipVuepressThemeEnhanceOptions {
-  /** 导航栏多级下拉、胶囊式选中态、移动端多级菜单与重绘的菜单按钮，默认开启 */
+  /** 导航栏多级下拉、文字高亮、移动端多级菜单与重绘的菜单按钮，默认开启 */
   navbar?: boolean
   /** 搜索触发按钮与搜索弹窗样式，默认开启 */
   search?: boolean
@@ -50,7 +55,7 @@ export interface VipVuepressThemeEnhanceOptions {
   sidebar?: boolean
   /** 更新日志与贡献者区块样式，默认开启 */
   content?: boolean
-  /** 移动端首页 Hero 布局，默认开启 */
+  /** 首页图文与功能入口布局，默认开启 */
   home?: boolean
   /** 全局悬浮提示 tooltip 样式与文案清理，默认开启 */
   tooltip?: boolean
@@ -73,6 +78,10 @@ export interface VipVuepressThemeBehaviorOptions extends ThemeBehaviorOptions {
    * ```
    */
   alias?: VipVuepressThemeAlias
+  /** 关闭 142VIP 站点预设，保留通用主题和显式配置的业务入口。默认开启以兼容已有站点。 */
+  brand?: boolean
+  /** 正文表格的默认外观，随 enhance.content 启用。 */
+  table?: VipTableOptions
   /** 联系作者、站外跳转和赞助位。 */
   business?: VipBusinessOptions
   /**
@@ -141,7 +150,9 @@ function resolveEnhanceFlags(
  */
 const VIP_NAVBAR_COMPONENT_ALIASES: VipVuepressThemeAlias = {
   '@theme-hope/components/navbar/NavbarDropdown': fileURLToPath(new URL('./theme-components/NavbarDropdown.mjs', import.meta.url)),
+  '@theme-hope/components/navbar/NavbarLinks': fileURLToPath(new URL('./theme-components/NavbarLinks.mjs', import.meta.url)),
   '@theme-hope/components/navbar/NavScreenMenu': fileURLToPath(new URL('./theme-components/NavScreenMenu.mjs', import.meta.url)),
+  '@theme-hope/components/navbar/NavScreenLinks': fileURLToPath(new URL('./theme-components/NavScreenLinks.mjs', import.meta.url)),
 }
 
 /** 侧边栏组件覆盖别名：替换为包内自包含实现，样式见 `src/styles/sidebar.ts` */
@@ -150,9 +161,17 @@ const VIP_SIDEBAR_COMPONENT_ALIASES: VipVuepressThemeAlias = {
   '@theme-hope/components/sidebar/SidebarGroup': fileURLToPath(new URL('./theme-components/SidebarGroup.mjs', import.meta.url)),
 }
 
-/** 保留 Hope 的文章元信息布局，只替换日期显示。 */
+// 图表和 Git 插件都按绝对路径导入客户端组件，替换入口而不重复注册全局组件。
+const gitClientDir = dirname(createRequire(import.meta.url).resolve('@vuepress/plugin-git/client')).replaceAll('\\', '/')
+const mermaidClient = createRequire(import.meta.url).resolve('@vuepress/plugin-markdown-chart/client/components/Mermaid.js').replaceAll('\\', '/')
 const VIP_CONTENT_COMPONENT_ALIASES: VipVuepressThemeAlias = {
+  [mermaidClient]: fileURLToPath(new URL('./components/Mermaid.vue', import.meta.url)),
+  '@theme-hope/components/blog/InfoList': fileURLToPath(new URL('./theme-components/BlogInfoList.mjs', import.meta.url)),
+  '@theme-hope/components/blog/TimelineItems': fileURLToPath(new URL('./theme-components/BlogTimeline.mjs', import.meta.url)),
+  '@theme-hope/components/info/PageMeta': fileURLToPath(new URL('./theme-components/PageMeta.mjs', import.meta.url)),
   '@theme-hope/components/info/DateInfo': fileURLToPath(new URL('./theme-components/DateInfo.mjs', import.meta.url)),
+  [`${gitClientDir}/components/GitChangelog.js`]: fileURLToPath(new URL('./theme-components/GitChangelog.mjs', import.meta.url)),
+  [`${gitClientDir}/components/GitContributors.js`]: fileURLToPath(new URL('./theme-components/GitContributors.mjs', import.meta.url)),
 }
 
 /** 按 clientFixes 开关生成内置客户端修复插件列表 */
@@ -187,12 +206,13 @@ export function getVipHopeTheme(
   userConfig: ThemeOptions = {},
   behavior: VipVuepressThemeBehaviorOptions = {},
 ): ThemeObject {
-  const { alias, business, clientFixes, enhance, dock, closedSource, mergeMode, ...hopeBehavior } = behavior
+  const { alias, business, clientFixes, enhance, dock, closedSource, mergeMode, table, brand = true, ...hopeBehavior } = behavior
   const enhanceFlags = resolveEnhanceFlags(enhance)
-  const dockOptions = resolveDockOptions(dock, enhance !== false)
+  const dockOptions = resolveDockOptions(dock, enhance !== false, brand)
+  const options = resolveVipHopeThemeOptions(userConfig, mergeMode, dockOptions, closedSource, brand)
   const plugins: PluginObject[] = [
     ...resolveClientFixPlugins(clientFixes),
-    createVipThemeEnhancePlugin(enhanceFlags, dockOptions, business),
+    createVipThemeEnhancePlugin(enhanceFlags, dockOptions, business, brand),
     ...(enhanceFlags.content ? [createVipGitMarkdownPlugin()] : []),
     ...(closedSource === true && process.env.NODE_ENV === 'production' ? [createVipClosedSourcePlugin()] : []),
   ]
@@ -206,10 +226,16 @@ export function getVipHopeTheme(
 
   return {
     name: '@142vip/vuepress',
-    extends: createUpstreamTheme(resolveVipHopeThemeOptions(userConfig, mergeMode, dockOptions, closedSource), hopeBehavior),
+    extends: createUpstreamTheme(options, hopeBehavior),
+    extendsBundlerOptions(bundlerOptions, app) {
+      // pnpm 工作区可能有多版 Mermaid。按本包的依赖路径预构建，避免浏览器直接加载 CommonJS 的 dayjs。
+      if (app.env.isDev && options.markdown?.mermaid) {
+        addViteOptimizeDepsInclude(bundlerOptions, app, '@142vip/vuepress > mermaid')
+      }
+    },
     plugins,
-    // 正文表格包裹层：窄屏横向滚动不裁切，样式与 enhance.content 开关同步启用
-    ...(enhanceFlags.content ? { extendsMarkdown: applyVipMarkdownEnhance } : {}),
+    // 宽表格滚动和图表简写随正文增强一起启用。
+    ...(enhanceFlags.content ? { extendsMarkdown: md => applyVipMarkdownEnhance(md, table) } : {}),
     ...(resolvedAlias != null ? { alias: resolvedAlias } : {}),
   }
 }

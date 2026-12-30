@@ -4,7 +4,7 @@ import type { ResolvedVipDockOptions } from './dock'
 import type { VipVuepressThemeMergeMode } from './merge'
 import process from 'node:process'
 import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
-import { VIP_CHANGELOG_LIMIT, VIP_VUEPRESS_DEFAULT_DOCS_BRANCH, VUEPRESS_DEFAULT_DOCS_DIR } from '../constants'
+import { VIP_VUEPRESS_DEFAULT_DOCS_BRANCH, VUEPRESS_DEFAULT_DOCS_DIR } from '../constants'
 import { slimSearchCNLocals } from '../plugins'
 import { collectDockIconNames } from './dock'
 import { VIP_THEME_RUNTIME_ICON_NAMES } from './icons'
@@ -38,7 +38,7 @@ export const baseThemePluginOptions: ThemePluginsOptions = {
   git: {
     locales: {
       '/': {
-        viewChangelog: `最近 ${VIP_CHANGELOG_LIMIT} 条提交`,
+        viewChangelog: '查看日志',
       },
     },
   },
@@ -57,11 +57,14 @@ export const baseThemePluginOptions: ThemePluginsOptions = {
   watermark: false,
 }
 
-/**
- * 包内约定的默认主题配置。
- *
- * 用户配置会在此基础上递归合并，用户值优先。
- */
+/** 单独合并站点身份，避免普通站点的自定义作者继承 142VIP 主页。 */
+const vipSiteDefaults: ThemeOptions = {
+  hostname: OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP,
+  favicon: '/favicon.ico',
+  logo: '/favicon.ico',
+  author: OPEN_SOURCE_AUTHOR,
+}
+
 const baseThemeOptions: ThemeOptions = {
   // 站点 locales 由 defineVipVuepressConfig 默认注入（'/' → zh-CN）
   // 在浅色和深色模式之间手动切换
@@ -69,12 +72,6 @@ const baseThemeOptions: ThemeOptions = {
   metaLocales: { toc: '目录' },
   // 关闭桌面端打印按钮
   print: false,
-  // 默认部署域名；非 142vip 站点请在主题配置中显式覆盖
-  hostname: OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP,
-  // 站点图标由主题注入页头，不要在站点 head 中重复写 link
-  favicon: '/favicon.ico',
-  logo: '/favicon.ico',
-  author: OPEN_SOURCE_AUTHOR,
   docsDir: VUEPRESS_DEFAULT_DOCS_DIR,
   docsBranch: VIP_VUEPRESS_DEFAULT_DOCS_BRANCH,
   // 贡献者作为页面正文末尾的二级标题区块展示（与更新日志一致），而非页脚元信息
@@ -241,8 +238,10 @@ export function resolveVipHopeThemeOptions(
   mergeMode: VipVuepressThemeMergeMode = 'deep',
   dockOptions: ResolvedVipDockOptions | null = null,
   closedSource = false,
+  brand = true,
 ): ThemeOptions {
-  const resolved = mergeThemeOptions(baseThemeOptions, userConfig, mergeMode)
+  const defaults = brand ? { ...baseThemeOptions, ...vipSiteDefaults } : baseThemeOptions
+  const resolved = mergeThemeOptions(defaults, userConfig, mergeMode)
   // 上游 `contributors: true` 默认落在页脚元信息，这里统一归一化为正文末尾区块；
   // `false` 与显式 `'meta'` 保持原语义不变
   if (resolved.contributors === true) {

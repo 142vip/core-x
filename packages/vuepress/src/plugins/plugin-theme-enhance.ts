@@ -3,6 +3,7 @@ import type { ResolvedVipDockOptions, VipVuepressDockPresetItem } from '../theme
 import { fileURLToPath } from 'node:url'
 import { getProductionCdnUrl } from '@142vip/cdn'
 import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
+import { buildThemeStyles } from '../styles'
 import { VipVuepressDockColumn, VipVuepressDockGraphic } from '../theme/dock'
 
 /** 专栏外链预设文案与图形，链接统一取自 `@142vip/open-source` */
@@ -89,7 +90,7 @@ export interface VipBusinessOptions {
 
 /** 主题增强开关：控制客户端注入哪几组增强样式 */
 export interface VipVuepressThemeEnhanceFlags {
-  /** 导航栏多级下拉、胶囊式选中态与移动端多级菜单 */
+  /** 导航栏多级下拉、文字高亮与移动端多级菜单 */
   navbar: boolean
   /** 搜索触发按钮与搜索弹窗样式 */
   search: boolean
@@ -101,7 +102,7 @@ export interface VipVuepressThemeEnhanceFlags {
   sidebar: boolean
   /** 正文排版、日期、更新日志、贡献者与翻页链接 */
   content: boolean
-  /** 移动端首页 Hero 布局 */
+  /** 首页图文与功能入口布局 */
   home: boolean
   /** 全局悬浮提示 tooltip 样式与文案清理 */
   tooltip: boolean
@@ -113,7 +114,7 @@ const VIP_THEME_CLIENT = fileURLToPath(new URL('./client-theme.mjs', import.meta
 /**
  * 注册主题视觉增强的客户端配置。
  *
- * 通过 `define` 把开关注入客户端模块，客户端据此拼接需要注入的样式段；
+ * 样式随入口 CSS 加载，客户端只按开关注册交互组件，避免水合前后布局跳变。
  * `dockOptions` 为 `null` 时表示关闭右下角 Dock。
  * 由 {@link getVipHopeTheme} 随主题对象注册，无需使用方手动配置。
  */
@@ -121,6 +122,7 @@ export function createVipThemeEnhancePlugin(
   flags: VipVuepressThemeEnhanceFlags,
   dockOptions: ResolvedVipDockOptions | null = null,
   business: VipBusinessOptions = {},
+  brand = true,
 ): PluginObject {
   const sponsors = business.sponsors ?? []
   const ads = business.ads ?? {}
@@ -134,13 +136,21 @@ export function createVipThemeEnhancePlugin(
   }
   return {
     name: '@142vip/vuepress/theme-enhance',
-    clientConfigFile: VIP_THEME_CLIENT,
+    async clientConfigFile(app) {
+      // 临时入口与主题配置同生命周期，切换开关后不会沿用上一次构建的样式。
+      await app.writeTemp('vip-theme/theme.css', buildThemeStyles(flags, dockOptions != null))
+      const client = JSON.stringify(VIP_THEME_CLIENT.replaceAll('\\', '/'))
+      const entry = await app.writeTemp('vip-theme/config.js', `import './theme.css'\nexport { default } from ${client}\n`)
+      return entry
+    },
     define: {
       __VIP_VUEPRESS_THEME_ENHANCE__: { ...flags },
       __VIP_VUEPRESS_FLOATING_DOCK__: dockOptions,
       // 只序列化当前需要的入口，客户端不引入包含仓库地址的完整常量表。
       __VIP_DOCK_CONTACTS__: dockOptions?.contact ? VIP_DOCK_CONTACT_ITEMS : [],
       __VIP_DOCK_COLUMNS__: dockOptions?.columns.map(column => DOCK_COLUMN_PRESETS[column]) ?? [],
+      // 品牌站即使关闭 Dock，也允许在正文中使用联系组件。
+      __VIP_CONTACT__: brand || dockOptions?.contact === true,
       __VIP_CONFIRM_EXTERNAL__: business.confirmExternal === true,
       __VIP_SPONSORS__: sponsors,
       __VIP_ADS__: ads,

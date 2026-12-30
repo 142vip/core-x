@@ -194,29 +194,25 @@ function resolveDockColumns(columns: VipVuepressDockColumnsBehavior | undefined)
  *
  * @param dock 用户传入的 `dock` 行为参数
  * @param enabledByDefault 未显式配置时是否默认开启（`enhance: false` 时为 `false`）
+ * @param brand 未显式指定时是否展示品牌联系与专栏入口
  * @returns 归一化配置；关闭时返回 `null`
  */
 export function resolveDockOptions(
   dock: VipVuepressDockBehaviorOptions | null | undefined,
   enabledByDefault = true,
+  brand = true,
 ): ResolvedVipDockOptions | null {
-  if (dock === false) {
+  if (dock === false || (dock == null && !enabledByDefault)) {
     return null
   }
-  if (dock === true || dock == null) {
-    if (!enabledByDefault && dock == null) {
-      return null
-    }
-    return { ...VIP_DOCK_DEFAULTS, links: [], columns: [...DEFAULT_DOCK_COLUMNS] }
-  }
-
-  const threshold = dock.backToTopThreshold
+  const options = typeof dock === 'object' && dock != null ? dock : {}
+  const threshold = options.backToTopThreshold
   return {
-    links: normalizeDockLinks(dock.links),
-    contact: dock.contact ?? true,
-    columns: resolveDockColumns(dock.columns),
-    appearance: dock.appearance ?? true,
-    backToTop: dock.backToTop ?? true,
+    links: normalizeDockLinks(options.links),
+    contact: options.contact ?? brand,
+    columns: resolveDockColumns(options.columns ?? brand),
+    appearance: options.appearance ?? true,
+    backToTop: options.backToTop ?? true,
     backToTopThreshold: typeof threshold === 'number' && Number.isFinite(threshold) && threshold >= 0
       ? threshold
       : DEFAULT_BACK_TO_TOP_THRESHOLD,

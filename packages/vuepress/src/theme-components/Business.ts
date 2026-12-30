@@ -1,33 +1,38 @@
 import type { VipSponsor } from '../plugins/plugin-theme-enhance'
-import { VIP_CONTACT_QR_ITEMS } from '@142vip/vue/constants'
-import { defineComponent, h, onBeforeUnmount, onMounted, ref } from 'vue'
+import { defineAsyncComponent, defineComponent, h, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useSiteData, withBase } from 'vuepress/client'
 
+declare const __VIP_CONTACT__: boolean
 declare const __VIP_ADS__: Record<string, VipSponsor>
 declare const __VIP_SPONSORS__: VipSponsor[]
 
-/** 正文和 Dock 使用同一份本地图片，避免 CDN 失效或浏览器的暗色滤镜影响扫码。 */
-export const VipContact = defineComponent({
-  name: 'VipContact',
-  setup() {
-    return () => h(
-      'div',
-      { 'class': 'vip-contact', 'aria-label': '联系作者' },
-      VIP_CONTACT_QR_ITEMS.map(item => h('figure', { key: item.caption }, [
-        h('img', {
-          'src': item.src,
-          'alt': item.alt,
-          'width': 450,
-          'height': 450,
-          'no-view': '',
-          'loading': 'lazy',
-          'draggable': false,
-        }),
-        h('figcaption', item.caption),
-      ])),
-    )
-  },
-})
+/** 正文和 Dock 共享本地图片。关闭品牌入口时移除动态导入，避免普通站点产出二维码。 */
+export const VipContact = __VIP_CONTACT__
+  ? defineAsyncComponent(async () => {
+      const { VIP_CONTACT_QR_ITEMS } = await import('@142vip/vue/constants')
+      return defineComponent({
+        name: 'VipContact',
+        render() {
+          return h(
+            'div',
+            { 'class': 'vip-contact', 'aria-label': '联系作者' },
+            VIP_CONTACT_QR_ITEMS.map(item => h('figure', { key: item.caption }, [
+              h('img', {
+                'src': item.src,
+                'alt': item.alt,
+                'width': 450,
+                'height': 450,
+                'no-view': '',
+                'loading': 'lazy',
+                'draggable': false,
+              }),
+              h('figcaption', item.caption),
+            ])),
+          )
+        },
+      })
+    })
+  : () => null
 
 /** 广告和赞助链接共用展示规则；投放位置由 Markdown 指定，不自动插入正文。 */
 function renderPlacement(item: VipSponsor, compact = false) {
