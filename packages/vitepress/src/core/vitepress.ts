@@ -1,13 +1,18 @@
 import type { MarkdownOptions, UserConfig } from 'vitepress'
+import type { VipTableOptions } from '#markdown-table'
 import type { VipThemeConfig } from './config'
 import type { VipMermaidOptions } from './mermaid-theme'
 import type { NavbarConfig, SidebarConfig } from './types'
 import type { VipAppBuildLogOptions } from './vite'
 import { createVipAppBuildTime } from '@142vip/vue/vite'
+import { tableAttributes } from '#markdown-table'
 import { defaultVipMarkdown, defaultVipThemeConfig, getDocsThemeConfig, mergeVipDefaultHead } from './config'
 import { mergeVipMermaidViteConfig, vipMermaidMarkdown } from './mermaid'
 import { getVipMermaidOptions } from './mermaid-theme'
+import { themeColorKey, themeColors } from './theme-color'
 import { mergeVipViteConfig } from './vite'
+
+export type { VipTableColumn, VipTableOptions, VipTableRow } from '#markdown-table'
 
 /**
  * defineVipVitepressConfig 可选拓展
@@ -15,6 +20,8 @@ import { mergeVipViteConfig } from './vite'
 export interface DefineVipVitepressConfigOptions {
   /** 普通文档站设为 false，不注入品牌图标及页脚，保留用户显式传入的配置。 */
   brand?: boolean
+  /** Markdown 表格默认外观，不影响原生 HTML 和组件。 */
+  table?: VipTableOptions
   /**
    * Mermaid 支持
    * - `true` / 对象：启用（对象可设默认主题）
@@ -28,7 +35,7 @@ export interface DefineVipVitepressConfigOptions {
   appBuildLog?: VipAppBuildLogOptions
 }
 
-function mergeVipMarkdownConfig(markdown: MarkdownOptions = {}, mermaid?: VipMermaidOptions): MarkdownOptions {
+function mergeVipMarkdownConfig(markdown: MarkdownOptions = {}, mermaid?: VipMermaidOptions, tableOptions?: VipTableOptions): MarkdownOptions {
   const defaultTheme = defaultVipMarkdown.theme
   const userTheme = markdown.theme
 
@@ -48,8 +55,10 @@ function mergeVipMarkdownConfig(markdown: MarkdownOptions = {}, mermaid?: VipMer
       // 让外层承担键盘滚动，表格本身保留原生列宽、对齐和表头语义。
       // 只处理 Markdown 生成的表格，不改 HTML、Vue 或 Element Plus 组件。
       md.renderer.rules.table_open = (tokens, index, options, _env, renderer) => {
-        const table = renderer.renderToken(tokens, index, options)
-        return `<div class="vip-table-scroll" tabindex="0">${table}`
+        const previous = tokens[index - 1]
+        const flags = tableAttributes(tableOptions, previous?.type === 'html_block' ? previous.content : '')
+        const attrs = flags ? ` data-vip-table="${flags}"` : ''
+        return `<div class="vip-table-scroll" tabindex="0"${attrs}>${renderer.renderToken(tokens, index, options)}`
       }
       md.renderer.rules.table_close = () => '</table></div>\n'
       if (mermaid)
@@ -81,6 +90,13 @@ export function defineVipVitepressConfig(
   const vite = mergeVipViteConfig(userConfig.vite, { sass: true })
   let head = brand ? mergeVipDefaultHead(userConfig.head) : userConfig.head
 
+  // 在加载样式前还原色盘，避免刷新后先出现默认蓝色。仅启用色盘的站点需要此脚本。
+  if (userConfig.themeConfig?.themeColor) {
+    const ids = JSON.stringify(themeColors.map(color => color.id))
+    const restoreColor = `try{const c=localStorage.getItem('${themeColorKey}');if(${ids}.includes(c))document.documentElement.dataset.vipColor=c}catch{}`
+    head = [...head ?? [], ['script', {}, restoreColor]]
+  }
+
   if (appBuildLog) {
     // VitePress 自行渲染 HTML，不走 Vite 的 transformIndexHtml。
     // 让版本日志和静态页面共享同一次构建的时间戳。
@@ -90,12 +106,21 @@ export function defineVipVitepressConfig(
       head = [...head ?? [], ['meta', { name: 'buildTime', content: build.buildTime }]]
   }
 
+  // 开启更新时间不应改变品牌站已有的页脚、导航或侧栏配置。
+  let themeConfig = userConfig.themeConfig
+  if (!brand) {
+    themeConfig = getDocsThemeConfig(themeConfig)
+  }
+  else if (userConfig.lastUpdated && !themeConfig?.lastUpdated && !themeConfig?.lastUpdatedText) {
+    themeConfig = { ...themeConfig, lastUpdated: getDocsThemeConfig().lastUpdated }
+  }
+
   return {
     ...defaultVipThemeConfig,
     ...userConfig,
     head,
-    themeConfig: brand ? userConfig.themeConfig : getDocsThemeConfig(userConfig.themeConfig),
-    markdown: mergeVipMarkdownConfig(userConfig.markdown, mermaid === true ? {} : mermaid || undefined),
+    themeConfig,
+    markdown: mergeVipMarkdownConfig(userConfig.markdown, mermaid === true ? {} : mermaid || undefined, options.table),
     vite: mermaid ? mergeVipMermaidViteConfig(vite) : vite,
   }
 }
@@ -106,8 +131,9 @@ export function defineVipVitepressConfig(
 export function defineVipMarkdownConfig(
   markdown: MarkdownOptions = {},
   mermaid: VipMermaidOptions = getVipMermaidOptions(),
+  table?: VipTableOptions,
 ): MarkdownOptions {
-  return mergeVipMarkdownConfig(markdown, mermaid)
+  return mergeVipMarkdownConfig(markdown, mermaid, table)
 }
 
 /**

@@ -119,8 +119,8 @@ withDefaults(
   width: 100%;
   aspect-ratio: 1;
   padding: clamp(6px, 2vw, 10px);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: clamp(12px, 3.5vw, 16px);
+  border-radius: 8px;
+  color-scheme: light;
   background: #fff;
   overflow: hidden;
   box-sizing: border-box;
@@ -130,7 +130,7 @@ withDefaults(
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: clamp(6px, 2vw, 10px);
+  object-fit: contain;
 }
 
 .vip-contact-author__wechat-caption {

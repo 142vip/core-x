@@ -212,6 +212,8 @@ export type VipThemeConfig = Omit<DefaultTheme.Config, 'footer'> & {
   vipFooter?: false | VipFooterConfig
   /** 独立于品牌页脚，带侧栏的文章也能返回顶部。 */
   backTop?: boolean
+  /** 在导航栏显示预设配色。关闭时不读写颜色偏好，保留站点自己的 CSS 变量。 */
+  themeColor?: boolean
 }
 
 /** `getVipThemeConfig` 入参；`socialLinks` 支持数组或按 icon 名覆盖 */
@@ -221,9 +223,11 @@ export type VipThemeConfigInput = Omit<Partial<VipThemeConfig>, 'socialLinks'> &
 
 /** 默认 Markdown 配置（代码高亮主题、属性定界符） */
 export const defaultVipMarkdown: MarkdownOptions = {
+  codeCopyButtonTitle: '复制代码',
+  lineNumbers: true,
   theme: {
-    dark: 'dracula-soft',
-    light: 'vitesse-light',
+    dark: 'one-dark-pro',
+    light: 'one-light',
   },
   attrs: {
     leftDelimiter: '%{',
@@ -253,7 +257,16 @@ export function getDocsThemeConfig(theme: VipThemeConfig = {}): VipThemeConfig {
     aside: true,
     vipFooter: false,
     lastUpdated: {
-      text: '最后更新于',
+      text: theme.lastUpdatedText ?? '最近更新',
+      formatOptions: {
+        forceLocale: true,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      },
     },
     notFound: {
       title: '找不到这个页面',

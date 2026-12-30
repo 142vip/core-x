@@ -1,14 +1,16 @@
 import type { Theme } from 'vitepress'
 import type { VNode } from 'vue'
-import type { VipHomeTableConfig } from '../core'
+import type { VipHomeTableConfig, VipThemeConfig } from '../core'
 import { setupVipAppBuildLog } from '@142vip/vue/utils'
 import ElIcon from 'element-plus/es/components/icon/index.mjs'
 import ElImage from 'element-plus/es/components/image/index.mjs'
 import ElLink from 'element-plus/es/components/link/index.mjs'
-import { useData } from 'vitepress'
+import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import { defineAsyncComponent, defineComponent, h } from 'vue'
+import { computed, defineAsyncComponent, defineComponent, h, provide } from 'vue'
+import VipNavGroup from '../components/VipNavGroup.vue'
 import { useVipFooter } from './composables/use-vip-footer'
+import VipThemeColor from './VipThemeColor.vue'
 // VitePress 在 html 上切换 .dark；需一并加载 EP 暗黑变量，表格/链接等才会跟随主题
 import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
@@ -147,26 +149,45 @@ export default function defineVipExtendsTheme(
 
   return {
     extends: DefaultTheme,
-    Layout: () => {
-      const userSlots = { ...(options?.layoutSlots ?? {}) }
-      const userLayoutBottom = userSlots['layout-bottom']
-      delete userSlots['layout-bottom']
+    Layout: defineComponent({
+      setup() {
+        // 只在扩展布局内替换导航分组；保留站点原始配置、语言切换和自定义导航组件。
+        const data = useData<VipThemeConfig>()
+        const siteTheme = data.theme
+        const theme = computed(() => ({
+          ...siteTheme.value,
+          nav: siteTheme.value.nav?.map(item => 'items' in item && item.items
+            ? { component: 'VipNavGroup', props: { item } }
+            : item),
+        }))
+        provide(dataSymbol, { ...data, theme })
+        return () => {
+          const userSlots = { ...(options?.layoutSlots ?? {}) }
+          const userNavAfter = userSlots['nav-bar-content-after']
+          const userLayoutBottom = userSlots['layout-bottom']
+          delete userSlots['layout-bottom']
 
-      return h(DefaultTheme.Layout, null, {
-        ...userSlots,
-        // 顺序：首页扩展块（正文后）→ 用户 layout-bottom → 全局页脚
-        'layout-bottom': () => [
-          h(LayoutHomePage),
-          ...flattenSlotNodes(userLayoutBottom?.() ?? null),
-          h(LayoutFooter),
-        ],
-      })
-    },
+          return h(DefaultTheme.Layout, null, {
+            ...userSlots,
+            'nav-bar-content-after': () => [
+              ...flattenSlotNodes(userNavAfter?.()),
+              siteTheme.value.themeColor ? h(VipThemeColor) : null,
+            ],
+            // 顺序：首页扩展块（正文后）→ 用户 layout-bottom → 全局页脚
+            'layout-bottom': () => [
+              h(LayoutHomePage),
+              ...flattenSlotNodes(userLayoutBottom?.() ?? null),
+              h(LayoutFooter),
+            ],
+          })
+        }
+      },
+    }),
     ...theme,
     async enhanceApp(ctx) {
       setupVipAppBuildLog()
       const { app } = ctx
-      for (const [name, component] of Object.entries({ VipMermaid, ElLink, ElImage, ElIcon })) {
+      for (const [name, component] of Object.entries({ VipMermaid, VipNavGroup, ElLink, ElImage, ElIcon })) {
         if (!app.component(name))
           app.component(name, component)
       }

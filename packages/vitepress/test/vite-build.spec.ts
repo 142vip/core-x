@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals'
 import { defineVipTypedocConfig, defineVipVitepressConfig, enableVipFooter, getVipBrandCdnUrl, getVipThemeConfig, getVipTypedocDefaultConfig, resolveVipSocialLinks, toVipFooterComponentProps, zhLocalSearch } from '../src'
 import { getStarHistorySvgUrl } from '../src/components/utils/star-history'
-import { parseVipMermaidFenceInfo, resolveVipMermaidTheme } from '../src/core/mermaid-theme'
+import { createVipMermaidConfig, parseVipMermaidFenceInfo, resolveVipMermaidTheme } from '../src/core/mermaid-theme'
 import { resolveWorkspacePackageMaps } from '../src/workspace'
 
 // Jest 在 CommonJS 环境运行，构建时间插件依赖的 import.meta 由 demo 的实际构建验证。
@@ -16,6 +16,30 @@ describe('站点默认值', () => {
     expect(config.themeConfig?.socialLinks).toBeUndefined()
     expect(config.themeConfig?.logo).toBeUndefined()
     expect(themeConfig).not.toHaveProperty('vipFooter')
+  })
+
+  it('页脚时间沿用页面提交时间，允许站点覆盖默认文案', () => {
+    for (const brand of [true, false]) {
+      const config = defineVipVitepressConfig({ lastUpdated: true }, { brand })
+      expect(config.themeConfig?.lastUpdated).toMatchObject({
+        text: '最近更新',
+        formatOptions: { forceLocale: true, hourCycle: 'h23', minute: '2-digit' },
+      })
+    }
+    const custom = { text: '修订时间', formatOptions: { timeZone: 'UTC' } }
+    expect(getVipThemeConfig({ lastUpdated: custom }).lastUpdated).toEqual(custom)
+  })
+
+  it('普通站点可单独启用色盘，保留已有 head、行号开关和复制文案', () => {
+    const config = defineVipVitepressConfig({
+      head: [['meta', { name: 'author', content: '编辑部' }]],
+      themeConfig: { themeColor: true },
+      markdown: { lineNumbers: false, codeCopyButtonTitle: '复制示例' },
+    }, { brand: false })
+    expect(config.themeConfig).toMatchObject({ themeColor: true, vipFooter: false })
+    expect(config.head?.[0]?.[0]).toBe('meta')
+    expect(config.head?.[1]?.[2]).toContain('VITEPRESS_THEME_COLOR')
+    expect(config.markdown).toMatchObject({ lineNumbers: false, codeCopyButtonTitle: '复制示例' })
   })
 
   it('保留用户图标、社交链接及品牌页脚选项', () => {
@@ -77,6 +101,17 @@ describe('品牌资源和文档工具', () => {
 })
 
 describe('Mermaid 与工作区', () => {
+  it('明暗切换不改变布局，象限图的标签与数据点留有间距', () => {
+    const light = createVipMermaidConfig()
+    const dark = createVipMermaidConfig('dark')
+    expect(light.layout).toBe('dagre')
+    expect(dark.layout).toBe(light.layout)
+    expect(dark.flowchart).toEqual(light.flowchart)
+    expect(dark.quadrantChart).toEqual(light.quadrantChart)
+    const { pointRadius = 0, pointTextPadding = 0 } = light.quadrantChart ?? {}
+    expect(pointTextPadding).toBeGreaterThan(pointRadius)
+  })
+
   it('识别围栏别名，忽略无效主题，深色优先', () => {
     expect(parseVipMermaidFenceInfo('mmd theme=forest')).toEqual({ isMermaid: true, theme: 'forest' })
     expect(parseVipMermaidFenceInfo('mermaid theme=invalid')).toEqual({ isMermaid: true })
