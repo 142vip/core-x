@@ -44,6 +44,7 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 | 字段 | 取值 | 说明 |
 |------|------|------|
 | `custom` / `compact` / `check` / `debug` / `checkVuePress` | 默认 `true` / `false` / `true` / `false` / `false` | 行为默认值见 `VIP_THEME_BEHAVIOR_DEFAULTS`，其余字段原样透传上游 |
+| `brand` | `boolean`，默认 `true` | 普通站点设为 `false`，不附带 142VIP 作者、域名、图标、联系与专栏。仍可显式开启单项 |
 | `alias` | 组件别名映射 | 覆盖 `@theme-hope/...` 组件，用户传入优先于包内覆盖 |
 | `clientFixes` | `boolean \| { colorModeTransition?, searchStyle? }` | 默认全开；深色切换闪屏 / 搜索外描边修复 |
 | `enhance` | `boolean \| { navbar?, search?, scrollbar?, toc?, sidebar?, content?, home?, tooltip? }` | 默认全开；`false` 全部关闭并还原上游样式与组件 |
@@ -56,8 +57,8 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 - 主题：`darkmode: 'toggle'`、`print: false`、`hostname: 'https://142vip.cn'`、`favicon` / `logo: '/favicon.ico'`、`author: OPEN_SOURCE_AUTHOR`、`docsDir: 'docs'`、`docsBranch: 'next'`、`contributors: 'content'`（页脚不重复）、`navbarLayout.end: ['Links','Language','Search','Outlook','Repo']`、`pageInfo`、`repoLabel: 'GitHub'`、`repoDisplay: true`、`changelog: true`、`externalLinkIcon: false`、`displayFooter: true`
 - Markdown 增强（写在 `getVipHopeTheme({ markdown })`）：`tasklist`、`playground`（ts/vue）、`sub`、`sup`、`vPre`、`vuePlayground`、`include`、`math: { type: 'katex' }`、`mermaid`、`align`、`tabs`、`codeTabs`、Shiki 高亮（内置常用 `langs`）
 - 业务配置用第二个参数 `business`：`confirmExternal` 开启站外确认，`ads` 按版位名供 `<VipAd placement="reading" />` 使用，`sponsors` 供 `<VipSponsors />` 使用；`<VipContact />` 在首页复用本地二维码。默认支持 ECharts JSON 和 `==标记==`，详见主题参考。
-- 图表在 `mermaid` 代码块里写 `mindmap`、`sequenceDiagram` 或 `flowchart TD`。验证深浅两种外观、移动端预览与下载、`Esc` 退出、预览时隐藏悬浮按钮。公开文章最多显示 10 条提交；只要更新时间时，关闭 `contributors` 和 `changelog`，不要禁用整个 Git 插件。
-- 插件：`readingTime(100 字/分)`、`copyCode(showInMobile: true)`、`catalog: false`、SlimSearch 中文文案、`nprogress`、`git`（`viewChangelog: '最近 10 条提交'`）、`icon.offline: true`（离线打包）、`activeHeaderLinks: false`、`watermark: false`
+- 图表在 `mermaid` 代码块里写 `mindmap`、`sequenceDiagram` 或 `flowchart TD`。正文增强开启时也识别 `mmd`，动态图用 `<VipMermaid :source="source" />`，传入不带围栏的原文，不要自行压缩或 URL 编码；关闭图表用 `getVipHopeTheme({ markdown: { mermaid: false } })`。验证深浅两种外观、移动端预览与下载、`Esc` 退出、预览时隐藏悬浮按钮。有历史的文章点击「查看日志」可展开最近 10 条提交，入口不重复显示时间；只要更新时间时，关闭 `contributors` 和 `changelog`，不要禁用整个 Git 插件。
+- 插件：`readingTime(100 字/分)`、`copyCode(showInMobile: true)`、`catalog: false`、SlimSearch 中文文案、`nprogress`、`git`（`viewChangelog: '查看日志'`）、`icon.offline: true`（离线打包）、`activeHeaderLinks: false`、`watermark: false`
 - 注意 `markdown` 两套作用域：VuePress 核心项（`importCode`、`headers`、`assets`）写在 `defineVipVuepressConfig({ markdown })`；主题增强项写在 `getVipHopeTheme({ markdown })`，写错会触发主题 `check` 提示。
 
 ### 主题色动态化（重点约束）
@@ -80,8 +81,8 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 
 ### 样式与组件结构
 
-- 视觉增强为 TS 模板字符串（`src/styles/*.ts`），由 `client-theme.ts` 幂等注入 `<style id="vip-vuepress-theme-enhance">`，按 `enhance` 开关拼接：`motion` 恒注入；`surface`（表面层、accent 派生令牌、字体抗锯齿、移动端侧栏打开时隐藏悬浮按钮）任一增强或 Dock 启用即注入；`navbar`、`search`、`scrollbar`、`toc`、`sidebar`、`home`、`content`（含 `pagenav`）、`tooltip` 按项注入；`mobile-actions` 随 `sidebar || toc`；`dock` 随 Dock 启用。
-- 组件覆盖位于 `src/theme-components/`：`NavbarDropdown`、`NavScreenMenu`（`enhance.navbar`）、`SidebarLinks`、`SidebarGroup`、`sidebar-utils`（`enhance.sidebar`）、`DateInfo`、`GitChangelog`、`GitContributors`（`enhance.content`）、`FloatingDock`、`dock-graphics`、`MobileActions`。覆盖后上游 SCSS 不再加载，样式必须自包含；新增组件入口需同步 `build.config.ts` 的 entries。
+- `src/styles/index.ts` 按 `enhance` 和 Dock 开关合并样式，由插件生成 `vip-theme/theme.css`，随首屏 CSS 加载。`client-theme.ts` 注册组件和交互，不再拼接样式标签。博客列表、表格和翻页跟随 `enhance.content`，移动操作组随 `sidebar || toc`。
+- 组件覆盖位于 `src/theme-components/`：`NavbarDropdown`、`NavScreenMenu`（`enhance.navbar`）、`SidebarLinks`、`SidebarGroup`、`sidebar-utils`（`enhance.sidebar`）、`BlogInfoList`、`BlogTimeline`、`DateInfo`、`GitChangelog`、`GitContributors`（`enhance.content`）、`FloatingDock`、`dock-graphics`、`MobileActions`。覆盖后上游 SCSS 不再加载，样式必须自包含；新增组件入口需同步 `build.config.ts` 的 entries。
 - 改包内样式或组件后**必须**重新 `pnpm build`（产出 `dist/`），下游 dev / build 才会生效；改动 `theme/index.ts`、`options.ts` 等 Node 侧逻辑需重启下游 dev server。
 - 移动端交互：侧栏打开（`.sidebar-open`）、移动端导航菜单激活（`.vp-toggle-navbar-button.is-active`）或搜索弹窗打开（`.vp-search-modal`）时，`surface.ts` 用 `html:has(...)` 隐藏左下 `.vip-mobile-actions` 与右下 `.vip-floating-dock`；`MobileActions.ts` 监听 `pointerdown`，点击侧栏与操作按钮之外区域关闭侧栏（排除 `#sidebar`、`.vip-mobile-actions`、`.vp-toggle-sidebar-button`、`.vp-sidebar-mask`）。
 
@@ -95,7 +96,7 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 ### Dock
 
 - JSC、408 只设置 `{ dock: { columns: false } }`。demo 保留专栏用于验证，官网 Logo 对照 vip-main 的品牌资源，408 和 JSC 分别使用站点 Logo。
-- 宽度不足 960px 或高度不超过 520px 时横排。快捷项只有一个时直接显示，多个时折叠到「展开快捷操作」，外观、回顶独立。
+- 宽度不足 1280px 或高度不超过 520px 时横排。快捷项只有一个时直接显示，多个时折叠到「展开快捷操作」，外观、回顶独立。
 - 顺序固定：快捷链接（`links`）→ 专栏外链（`columns`）→ 联系作者（`contact`）→ 外观主题切换（`appearance`）→ 回到顶部（`backToTop`，位于末端）。
 - `VipVuepressDockOptions`：`links`、`contact`（默认 `true`）、`columns`（`boolean | { vip?, exam408?, code? }`，默认全开，仅显式 `false` 隐藏）、`appearance`、`backToTop`、`backToTopThreshold`（默认 `320`）。
 - 枚举：`VipVuepressDockColumn`（`vip` / `exam408` / `code`）、`VipVuepressDockGraphic`（`wechat` / `mail` / `vip` / `exam408` / `code` / `github` / `gitee` / `juejin` / `bilibili` / `csdn`）；`VIP_DOCK_CONTACT_ITEMS` 为联系作者预设。
@@ -136,7 +137,11 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 | 关闭全部包内视觉增强 | `getVipHopeTheme({}, { enhance: false })` 或按项关闭（如 `{ enhance: { search: false, scrollbar: false } }`） |
 | 自定义 favicon / logo | `getVipHopeTheme({ favicon, logo })`，不要在站点 `head` 写 icon link |
 | 覆盖主题组件 | 在 behavior 传 `alias`（`@theme-hope/components/...`）或 `custom: true` 下使用 `@theme-hope` 别名 |
+| 图表只在开发预览空白 | 先看浏览器是否报 dayjs 缺少默认导出。pnpm 工作区核对 Vite 缓存中的 `@142vip/vuepress > mermaid` 是否来自本包，别把根目录的另一版强制设为全局别名。 |
 | 构建后没有新样式 | 先在 `packages/vuepress` 执行 `pnpm build`；Node 侧主题逻辑改动重启下游 dev server |
+| 交互示例 | 直接用 `VipSelect`，`v-model` 保存字符串，`options` 是键与显示名的映射，`label` 为必填。检查键盘确认和 Esc 取消，窄屏核对菜单是否超出视口。 |
+| 公开仓库卡片 | Markdown 可直接用 `<VipGithubPins :items="[{ username: 'vuejs', repo: 'core' }]" />`。只填公开仓库。切换深浅主题、检查第三方图片失败后的链接。 |
+| 两站共用样式 | 在 core-x 中修改 `shared/docs-theme/` 后重建两个包，再检查 VuePress（3090）与 VitePress（3080）的导航选中、本地搜索与补全、代码块右上角的语言与复制按钮切换、表格滚动及图表配色。两个站点启用色盘的配置不同。 |
 | 检查调色盘 | 单色站点桌面和手机菜单都没有 `.vp-theme-color-picker`；多色站点切换第二色，检查 `--vp-c-accent` 是否变化 |
 
 ## 验证清单
@@ -144,7 +149,7 @@ description: "@142vip/vuepress 文档站开发与主题定制规范（vuepress�
 改 `packages/vuepress` 后：
 
 1. `cd packages/vuepress && pnpm build && pnpm typecheck`
-2. `cd apps/vuepress-demo && pnpm build`
+2. 在仓库根执行 `pnpm --dir apps/vuepress-demo typecheck` 与 `pnpm --dir apps/vuepress-demo test`，分别构建示例站和 `starter.ts` 普通站点，检查主题 CSS、静态链接、图表和品牌隔离。
 3. 下游站点生产构建后按文件统计校验，不输出 HTML 原文：闭源站点无仓库地址、无「编辑此页」、无 Contributors / Changelog 区块；有主题色切换的站点产物含多组 `--vp-c-accent`
 4. 浏览器检查：浅色 / 深色模式、导航栏、移动端侧栏打开隐藏悬浮按钮、点击外部关闭侧栏、Dock 展开收起与动效。按 `references/recipes.md` 第 7 节复查断点、键盘和深浅色
 

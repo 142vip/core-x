@@ -59,6 +59,7 @@ const theme = {
 
 ### 扩展行为字段
 
+- `brand` 默认 `true`。普通站点设 `false`，不合并预设的 `hostname`、`author`、`favicon`、`logo`，`dock.contact` 和 `dock.columns` 默认关闭。显式配置优先。
 - `alias`：`ThemeObject['alias']`，覆盖 `@theme-hope/...` 组件
 - `clientFixes`：`false` 关闭全部；对象 `{ colorModeTransition?: boolean; searchStyle?: boolean }` 逐项开关；默认全开
 - `enhance`：`false` 全关；对象逐项开关 `navbar` / `search` / `scrollbar` / `toc` / `sidebar` / `content` / `home` / `tooltip`；默认全开
@@ -90,7 +91,7 @@ const theme = {
 - `catalog: false`
 - `slimsearch: { locales: { '/': slimSearchCNLocals } }`
 - `nprogress: true`
-- `git: { locales: { '/': { viewChangelog: '最近 10 条提交' } } }`
+- `git: { locales: { '/': { viewChangelog: '查看日志' } } }`
 - `icon: { offline: true }`（依赖 `iconify-icon`、`@iconify-json/ri`、`@iconify-json/lucide`；其它前缀需自装）
 - `activeHeaderLinks: false`
 - `watermark: false`
@@ -123,7 +124,7 @@ const theme = {
   - 外观切换写 `localStorage['vuepress-theme-hope-scheme']` 并派发合成 `StorageEvent`，复用 View Transition 圆形扩散（不支持或减少动效时直切）
   - 回顶滚动监听 rAF 节流，仅按钮无进度环
   - 外部点击 / Escape / 路由切换自动关闭展开面板
-  - 窄屏（`< 960px`）或低高度（`<= 520px`）横排，多个快捷入口收进「展开快捷操作」，单项直接显示，外观与回顶始终可用
+  - 窄屏（`< 1280px`）或低高度（`<= 520px`）横排，多个快捷入口收进「展开快捷操作」，单项直接显示，外观与回顶始终可用
   - `VIP_DOCK_CONTACT_ITEMS` 之外的自定义链接图标：`icon` 为 Iconify 名（含 `:`）会被 `collectDockIconNames` 收集；否则视为图片 URL
 
 ## 插件详解
@@ -134,7 +135,7 @@ const theme = {
 | `createVipColorModeTransitionPlugin` | 深色模式切换 View Transition 修复 | 补 `fill: 'both'`、清理残留 clip-path、深色→浅色预裁剪、滚动条颜色 400ms 过渡、冻结 `html:active-view-transition` 期间 DOM 过渡；不支持时 `MutationObserver` 两帧禁用过渡；不拆分导航栏快照 |
 | `createVipSearchStylePlugin` | 修正搜索框双层边框 | 仅取消 `.vp-search-input` 的 outline |
 | `createVipGitMarkdownPlugin` | 每页最多保留 10 条提交，沿用 Git 插件生成的行内 Markdown | `extendsPage` 在 Git 插件之后截断，摘要保持单行，页脚时间靠右 |
-| `createVipThemeEnhancePlugin(flags, dockOptions?)` | 注入增强样式与客户端组件 | `define` 注入 `__VIP_VUEPRESS_THEME_ENHANCE__`、`__VIP_VUEPRESS_FLOATING_DOCK__`；`clientConfigFile` → `dist/client-theme.mjs` |
+| `createVipThemeEnhancePlugin(flags, dockOptions?, business?, brand?)` | 注入增强样式与客户端组件 | `define` 注入 `__VIP_VUEPRESS_THEME_ENHANCE__`、`__VIP_VUEPRESS_FLOATING_DOCK__`；`clientConfigFile` 生成 `vip-theme/config.js`，导入 CSS 并转出 `dist/client-theme.mjs` 的默认配置 |
 | `createVipClosedSourcePlugin` | 闭源生产构建正文脱敏 | markdown-it core ruler 在 `inline` 后处理：剥离 `<a>` 外壳（GitHub 链接，142vip 与 mmdapl 的 HTTPS 主页除外），清理 `text` / `code_inline` 中的裸 GitHub URL；正则区分非全局判定与全局替换，避免 `lastIndex` 状态问题 |
 
 其他 `bundle` 插件：
@@ -142,21 +143,22 @@ const theme = {
 - `getVuepressDefaultViteBundler({ appBuild? })`：锁定 `@vueuse/*` 版本、`ssr.noExternal` 含 `VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES`（`@142vip/vue`、`@142vip/cdn`、`/^@vuepress\//`、`/^vuepress(?:-|$)/`、`vue-router`、`@vue/devtools-api`、`@vue/devtools-kit`）
 - `createVipViteBuildPlugin({ chunkSizeWarningLimit? })`：默认 8192，合并 `ssr.noExternal`
 
-## 样式模块与注入开关（`client-theme.ts`）
+## 样式模块与开关（`styles/index.ts`）
 
-样式原文为 TS 模板字符串，注入 `<style id="vip-vuepress-theme-enhance">`：
+在构建阶段写入临时目录的 `vip-theme/theme.css`。检查发布产物时，从首页的样式表链接定位 CSS：
 
 | 模块 | 内容 | 注入条件 |
 |------|------|----------|
 | `motion.ts` | `--vip-motion-*` 动效变量 + `prefers-reduced-motion` 降级 | 始终 |
 | `surface.ts` | 深浅配色、accent `color-mix` 派生令牌（`--vip-menu-active` / `--vip-accent-soft` / `--vip-accent-border` / `--vip-accent-ring`）、字体抗锯齿与 `::selection`、浮层阴影、悬浮按钮安全区变量、`html:has(...)` 隐藏悬浮操作组 | 任一增强或 Dock 启用 |
-| `scrollbar.ts` | 4px 细滚动条（WebKit + `@supports` 分支，Firefox `thin` 降级） | `enhance.scrollbar` |
-| `navbar.ts` | 桌面 3.5rem / 移动端 3.25rem 导航栏、多级下拉、移动端初始一级菜单与重绘菜单按钮 | `enhance.navbar` |
-| `search.ts` | 搜索触发按钮、弹窗与命中高亮 | `enhance.search` |
+| `shared/docs-theme/scrollbar.css` | 纵向 4px、横向 3px（WebKit + `@supports` 分支，Firefox `thin` 降级） | `enhance.scrollbar` |
+| `navbar.ts` | 桌面 3.875rem / 移动端 3.25rem 导航栏、多级下拉、移动端初始一级菜单与重绘菜单按钮 | `enhance.navbar` |
+| `search.ts` / `search.css` | 搜索触发按钮、补全建议、分组标题及共用的弹窗与命中高亮 | `enhance.search` |
 | `toc.ts` | `< 1280px` 左下浮层目录（`metaLocales.toc` 默认「目录」）；`>= 1280px` 右侧常驻 14rem | `enhance.toc` |
 | `sidebar.ts` | 720px 起固定展开，手机抽屉按配置折叠 | `enhance.sidebar` |
 | `home.ts` | Hero 实心标题覆盖、移动端 Hero 布局 | `enhance.home` |
-| `content.ts` | 正文插图、Mermaid 预览与下载、行内代码、引用、提示容器、表格、代码组、日志和贡献者 | `enhance.content` |
+| `content.ts` / `mermaid.css` | 正文插图、Mermaid 节点配色、预览与下载、行内代码、引用、提示容器、表格、代码组、日志和贡献者 | `enhance.content` |
+| `blog.ts` | 文章、分类、标签和时间轴文字切换，归档入口不重复显示计数 | `enhance.content` |
 | `pagenav.ts` | 上一页 / 下一页双列卡片 | `enhance.content` |
 | `mobile-actions.ts` | 左下悬浮操作组（目录切换、侧栏开关），隐藏上游重复侧栏按钮 | `enhance.sidebar \|\| enhance.toc` |
 | `dock.ts` | 右下 Dock 按钮、联系作者双二维码面板、专栏外链扇形、隐藏上游重复外观入口 | Dock 启用 |
@@ -164,8 +166,8 @@ const theme = {
 
 客户端行为：
 
-- `enhance()` 注入样式；给 `html` 切换 `vip-mobile-actions-sidebar` / `vip-mobile-actions-toc`
-- `content` 开启时注册 `VipGitChangelog`、`VipGitContributors`，覆盖同名 Git 组件
+- `enhance()` 给 `html` 切换 `vip-mobile-actions-sidebar` / `vip-mobile-actions-toc`
+- `content` 开启时通过别名替换日志和贡献者组件，客户端只补齐未注册的入口。升级插件后对照临时目录 `git/config.js` 核对两个导入路径，检查开发环境无重复注册或循环依赖报错。
 - `tooltip` 开启时 `MutationObserver` 清理 `[data-balloon-pos]` 的 `aria-label` 末尾装饰 emoji，仅在内容变化时写回
 - `rootComponents`：Dock 启用挂载 `VipFloatingDock`；`sidebar || toc` 挂载 `VipMobileActions`
 - `MobileActions.ts`：监听 `pointerdown`，点击侧栏外部（排除 `#sidebar`、`.vip-mobile-actions`、`.vp-toggle-sidebar-button`、`.vp-sidebar-mask`）关闭侧栏
