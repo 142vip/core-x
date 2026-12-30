@@ -125,6 +125,7 @@ export default defineVipVitepressConfig({
     // 两个独立站点各有自己的 public 目录和路由，根站只收录应用 README 和更新日志。
     'apps/vuepress-demo/docs',
     'apps/vitepress-demo/docs',
+    'shared/docs-examples',
   ],
   head: seoHead,
   themeConfig: getVipThemeConfig({

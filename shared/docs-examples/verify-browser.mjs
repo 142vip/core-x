@@ -1,0 +1,322 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { basename, resolve, sep } from 'node:path'
+import process from 'node:process'
+import { after, before, test } from 'node:test'
+
+// 浏览器测试独立于构建。复用本机 Chrome 和测试环境的 playwright-core，不下载浏览器。
+const { chromium } = createRequire(resolve('package.json'))('playwright-core')
+const vite = basename(process.cwd()) === 'vitepress-demo'
+const dist = resolve(vite ? 'dist' : 'docs/.vuepress/dist')
+const origin = 'https://demo.test'
+const examples = '/example/mermaid-examples.html'
+const figures = '.vip-mermaid__content > svg'
+const errors = []
+let browser
+
+before(async () => {
+  assert.ok(existsSync(resolve(dist, 'index.html')), '请先构建 Demo')
+  browser = await chromium.launch({ channel: 'chrome' })
+})
+
+after(async () => {
+  await browser?.close()
+  assert.deepEqual(errors, [])
+})
+
+async function visit(t, path, mobile = false) {
+  const page = await browser.newPage({
+    viewport: mobile ? { width: 320, height: 640 } : { width: 1280, height: 800 },
+    hasTouch: mobile,
+    colorScheme: mobile ? 'dark' : 'light',
+    reducedMotion: 'reduce',
+  })
+  t.after(async () => {
+    await page.close()
+  })
+  page.setDefaultTimeout(10000)
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error')
+      errors.push(message.text())
+  })
+  // 只允许读取当前 Demo 产物。兼容部署在 /core-x/ 子路径下的站点。
+  await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url())
+    if (url.origin !== origin) {
+      await route.fulfill({ body: '' })
+      return
+    }
+    const file = resolve(dist, `.${decodeURIComponent(url.pathname).replace(/^\/core-x\//, '/')}`)
+    assert.ok(file.startsWith(dist + sep))
+    await route.fulfill({ path: existsSync(file) ? file : `${file}.html` })
+  })
+  await page.goto(origin + path)
+  return page
+}
+
+function button(root, name) {
+  return root.getByRole('button', { name, exact: true })
+}
+
+test('首页 Logo：悬停时加大倾角，减少动态效果时保持静止', async (t) => {
+  const page = await visit(t, '/index.html')
+  const logo = page.locator(vite ? '.VPNavBarTitle .logo' : '.vp-navbar .vp-nav-logo').first()
+  await logo.hover()
+  const still = await logo.evaluate(el => getComputedStyle(el).transform)
+  assert.equal(still, 'none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.waitForFunction((selector) => {
+    const matrix = new DOMMatrix(getComputedStyle(document.querySelector(selector)).transform)
+    return Math.abs(Math.atan2(matrix.b, matrix.a) * 180 / Math.PI + 8) < 0.1
+  }, vite ? '.VPNavBarTitle .logo' : '.vp-navbar .vp-nav-logo')
+})
+
+const tablePage = vite ? '/example/markdown.html' : '/guide/markdown/tables.html'
+
+test('表格：按数字排序、恢复原顺序，修改密度和对齐，切换空数据', async (t) => {
+  const page = await visit(t, tablePage)
+  const table = page.getByRole('table', { name: '文档发布记录' })
+  const sort = button(table, '按文章数排序')
+  const articles = table.locator('tbody td:nth-child(2)')
+  const original = await articles.allTextContents()
+  for (const expected of [['3', '7', '9', '10', '12', '16', '28', '待统计'], ['28', '16', '12', '10', '9', '7', '3', '待统计'], original]) {
+    await sort.press('Enter')
+    const values = await articles.allTextContents()
+    assert.deepEqual(values, expected)
+  }
+  for (const [label, value] of [['行距', '紧凑'], ['对齐', '居中']]) {
+    await page.getByRole('combobox', { name: label }).click()
+    await page.getByRole('option', { name: value }).click()
+  }
+  await page.getByRole('checkbox', { name: '边框' }).check()
+  const styles = await table.locator('tbody tr').first().evaluate((row) => {
+    const [first, second] = Array.from(row.cells, el => getComputedStyle(el))
+    return [first.textAlign, second.textAlign, second.borderLeftWidth, first.paddingTop]
+  })
+  assert.deepEqual(styles, ['center', 'right', '1px', '7px'])
+  await page.getByRole('checkbox', { name: '空数据' }).check()
+  await table.getByText('本期没有发布记录').waitFor()
+})
+
+test('窄屏表格：同时滚动两轴，表头和首列不动，打印时展开全部数据', async (t) => {
+  const page = await visit(t, tablePage, true)
+  const table = page.getByRole('table', { name: '文档发布记录' })
+  const box = table.locator('..')
+  const result = await box.evaluate((el) => {
+    el.scrollTo(120, 60)
+    const corner = el.getBoundingClientRect()
+    const header = el.querySelector('thead th').getBoundingClientRect()
+    const first = el.querySelector('tbody td').getBoundingClientRect()
+    return el.scrollTop > 0 && el.scrollLeft > 0 && document.documentElement.scrollWidth === window.innerWidth
+      && Math.abs(header.top - corner.top) <= 1 && Math.abs(header.left - corner.left) <= 1
+      && Math.abs(first.left - corner.left) <= 1
+  })
+  assert.ok(result)
+  await page.emulateMedia({ media: 'print' })
+  const expanded = await box.evaluate(el => el.clientHeight >= el.scrollHeight && getComputedStyle(el.querySelector('th')).position !== 'sticky')
+  assert.ok(expanded)
+})
+
+async function preview(page, chart, escape) {
+  const view = chart.locator('.vip-diagram-view')
+  const open = button(chart, '全屏查看')
+  await open.scrollIntoViewIfNeeded()
+  const before = await view.evaluate(el => [window.scrollY, el.firstElementChild.style.transform])
+  await open.click()
+  const dialog = chart.locator('dialog[open]')
+  await dialog.locator(figures).waitFor()
+  const bounds = await dialog.boundingBox()
+  assert.deepEqual(bounds, { x: 0, y: 0, ...page.viewportSize() })
+  const fits = await dialog.evaluate((el) => {
+    const tools = el.querySelector('.vip-diagram-tools').getBoundingClientRect()
+    const canvas = el.querySelector('.vip-diagram-view').getBoundingClientRect()
+    const svg = el.querySelector('.vip-mermaid__content > svg').getBoundingClientRect()
+    return tools.bottom <= canvas.top + 1 && svg.width > 0 && svg.height > 0
+      && svg.left >= canvas.left && svg.right <= canvas.right && svg.top >= canvas.top && svg.bottom <= canvas.bottom
+  })
+  assert.ok(fits, '全屏图表应完整显示在工具栏下方')
+  await button(dialog, '放大').click()
+  await page.keyboard.press('ArrowDown')
+  if (escape)
+    await page.keyboard.press('Escape')
+  else
+    await button(dialog, '退出全屏').click()
+  await open.waitFor()
+  const after = await view.evaluate(el => [window.scrollY, el.firstElementChild.style.transform])
+  assert.deepEqual(after, before)
+  const focused = await open.evaluate(el => el === document.activeElement)
+  assert.ok(focused)
+}
+
+test('从菜单进入图表页：保留同一份文档，反复预览不同图表', async (t) => {
+  const page = await visit(t, vite ? '/example/markdown.html' : '/guide/configuration.html')
+  const menu = page.locator('.vip-nav-dropdown').nth(vite ? 0 : 1)
+  await menu.locator('button').first().click()
+  if (vite)
+    await button(menu, '正文排版').click()
+  const documentHandle = await page.evaluateHandle(() => document)
+  await menu.getByRole('link', { name: 'Mermaid 图表示例' }).click()
+  await page.locator(figures).nth(16).waitFor()
+  const sameDocument = await documentHandle.evaluate(el => el === document)
+  assert.ok(sameDocument, '只验证站内跳转，不允许整页刷新掩盖挂载错误')
+  const charts = page.locator('.vip-mermaid')
+  await button(charts.nth(3), '放大').click()
+  for (const index of [3, 0, 3, 16])
+    await preview(page, charts.nth(index), index === 3)
+})
+
+test('多级导航：键盘回退、同级互斥、短屏原地展开', async (t) => {
+  const page = await visit(t, examples)
+  await page.locator(figures).first().waitFor()
+  const menu = page.locator('.vip-nav-dropdown').first()
+  const trigger = menu.locator('button').first()
+  const branches = menu.locator('.vip-branch-toggle')
+  await trigger.click()
+  await branches.first().press('ArrowRight')
+  const sub = menu.locator('.vip-submenu:visible')
+  const entered = await sub.evaluate(el => el.contains(document.activeElement))
+  assert.ok(entered)
+  await page.keyboard.press('Escape')
+  const closedCount = await sub.count()
+  assert.equal(closedCount, 0)
+  await branches.first().click()
+  await branches.last().click()
+  const openCount = await sub.count()
+  const expanded = await branches.first().getAttribute('aria-expanded')
+  assert.equal(openCount, 1)
+  assert.equal(expanded, 'false')
+  await page.setViewportSize({ width: 800, height: 430 })
+  await menu.locator('.vip-menu-panel.is-inline').waitFor()
+  const box = await menu.locator('.vip-menu-panel').boundingBox()
+  assert.ok(box.x >= 0 && box.x + box.width <= 800 && box.y + box.height <= 430)
+  await page.mouse.click(10, 400)
+  const active = await trigger.getAttribute('aria-expanded')
+  assert.equal(active, 'false')
+})
+
+test('色盘和明暗模式：切换后图形换色，正文比例不变', async (t) => {
+  const page = await visit(t, examples)
+  await page.locator(figures).nth(16).waitFor()
+  const chart = page.locator('.vip-mermaid').nth(3)
+  await button(chart, '放大').click()
+  const scale = await button(chart, '还原').textContent()
+  const root = chart.locator('.section-root .label-container')
+  const fill = await root.evaluate(el => getComputedStyle(el).fill)
+  if (vite)
+    await page.locator('.vip-palette-trigger').click()
+  else
+    await page.locator('.vp-appearance-button').first().hover()
+  await page.locator(vite ? 'button[data-vip-color]' : '.vp-theme-color-picker .theme-color').nth(1).click()
+  await page.waitForFunction(color => getComputedStyle(document.querySelector('.vip-mindmap .section-root .label-container')).fill !== color, fill)
+  await page.mouse.click(10, 400)
+  const svgId = await chart.locator(figures).getAttribute('id')
+  await page.locator(vite ? '.VPNavBarAppearance .VPSwitchAppearance' : '.vip-floating-dock-theme').first().click()
+  await page.waitForFunction(id => document.querySelector('.vip-mindmap')?.id !== id, svgId)
+  const theme = await chart.getAttribute('data-diagram-theme')
+  const current = await button(chart, '还原').textContent()
+  assert.equal(theme, 'dark')
+  assert.equal(current, scale)
+  await preview(page, chart, true)
+})
+
+test('直接访问：17 张图逐一全屏，检查右上角工具栏和打印稿', async (t) => {
+  const page = await visit(t, examples)
+  await page.locator(figures).nth(16).waitFor()
+  const charts = page.locator('.vip-mermaid')
+  const count = await charts.count()
+  assert.equal(count, 17)
+  for (const [index, dimension] of [[13, 'width'], [15, 'height']]) {
+    const bars = charts.nth(index).locator('[class^="bar-plot-"] rect')
+    const sizes = await bars.evaluateAll((items, dimension) => items.map(el => el[dimension].baseVal.value), dimension)
+    assert.ok(sizes.length > 0 && sizes.every(size => size > 0 && size <= 32))
+  }
+  for (const chart of await charts.all()) {
+    const aligned = await chart.evaluate((el) => {
+      const button = el.querySelector('.vip-diagram-tools button:last-child').getBoundingClientRect()
+      const view = el.querySelector('.vip-diagram-view').getBoundingClientRect()
+      return Math.abs(view.right - button.right) < 2 && button.bottom <= view.top
+    })
+    assert.ok(aligned, '工具栏应位于图表右上角')
+    await preview(page, chart, true)
+  }
+  await page.emulateMedia({ media: 'print' })
+  const tools = await page.locator('.vip-diagram-tools:visible').count()
+  const printed = await page.locator(`${figures}:visible`).count()
+  assert.equal(tools, 0)
+  assert.equal(printed, count)
+})
+
+test('窄屏深色：旋转设备、触摸缩放、还原并导出完整思维导图', async (t) => {
+  const page = await visit(t, examples, true)
+  await page.locator(figures).nth(16).waitFor()
+  const fits = await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth)
+  assert.ok(fits)
+  const chart = page.locator('.vip-mermaid').nth(3)
+  await button(chart, '全屏查看').tap()
+  const ratio = button(chart, '还原')
+  const start = await ratio.textContent()
+  // Playwright 的 tap 只产生单点事件。由 Chrome 分发双指手势，同时检验指针捕获和松手后的平移。
+  const client = await page.context().newCDPSession(page)
+  async function touch(type, points = []) {
+    const touchPoints = points.map(([x, y], id) => ({ x, y, id }))
+    await client.send('Input.dispatchTouchEvent', { type, touchPoints })
+  }
+  await touch('touchStart', [[120, 260], [200, 300]])
+  for (let i = 1; i <= 8; i++)
+    await touch('touchMove', [[120 - i * 10, 260 - i * 9], [200 + i * 10, 300 + i * 9]])
+  await touch('touchEnd')
+  const enlarged = await ratio.textContent()
+  assert.ok(Number.parseInt(enlarged) > Number.parseInt(start))
+  const content = chart.locator('.vip-mermaid__content')
+  const before = await content.evaluate(el => el.style.transform)
+  await touch('touchStart', [[160, 310]])
+  await touch('touchMove', [[125, 168]])
+  await touch('touchEnd')
+  const after = await content.evaluate(el => el.style.transform)
+  assert.notEqual(after, before)
+  await ratio.tap()
+  const reset = await ratio.textContent()
+  assert.equal(reset, start)
+  await page.setViewportSize({ width: 640, height: 320 })
+  await page.waitForFunction(() => {
+    const el = document.querySelector('dialog[open] .vip-mindmap')
+    return el && el.getBoundingClientRect().bottom <= window.innerHeight
+  })
+  const pending = page.waitForEvent('download')
+  await button(chart, '下载 SVG').tap()
+  const download = await pending
+  const file = await download.path()
+  const svg = readFileSync(file, 'utf8')
+  assert.match(svg, /文档站上线/)
+  assert.match(svg, /核对首页版本/)
+  await button(chart, '退出全屏').tap()
+  await button(chart, '全屏查看').waitFor()
+})
+
+test('折叠区内更换图源：错误只影响当前图，修正后可再次全屏', async (t) => {
+  const page = await visit(t, vite ? '/example/mermaid.html' : '/guide/markdown/math-chart.html')
+  const details = page.locator('details').filter({ hasText: '试一下' }).last()
+  await details.locator('summary').click()
+  const chart = details.locator('.vip-mermaid')
+  await chart.locator(figures).waitFor()
+  const count = await page.locator(figures).count()
+  for (const name of ['纵向', '缺少右括号', '横向']) {
+    await details.getByRole('combobox').click()
+    await details.getByRole('option', { name }).click()
+    if (name === '缺少右括号') {
+      await chart.getByText('图表未能显示，请检查源码').waitFor()
+      const remaining = await page.locator(figures).count()
+      assert.equal(remaining, count - 1)
+    }
+    else {
+      const vertical = name === '纵向'
+      await page.waitForFunction((vertical) => {
+        const svg = document.querySelector('details[open] .vip-mermaid__content > svg')
+        return svg && (svg.viewBox.baseVal.height > svg.viewBox.baseVal.width) === vertical
+      }, vertical)
+      await preview(page, chart, false)
+    }
+  }
+})
