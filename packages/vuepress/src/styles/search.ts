@@ -1,14 +1,4 @@
-/**
- * 搜索框样式与交互增强：导航栏触发按钮、命令面板、输入框、建议列表与结果列表。
- *
- * 依赖 `@vuepress/search-helper` 的类名（升级插件时需核对）：
- * `.vp-search-button`、`.vp-search-placeholder`、`.vp-search-key-hints`、
- * `.vp-search-modal-wrapper`、`.vp-search-mask`、`.vp-search-modal`、`.vp-search-box`、
- * `.vp-search-input`、`.vp-search-clear-button`、`.vp-search-close-button`、
- * `.vp-search-suggestions`、`.vp-search-suggestion`、`.vp-search-auto-complete`、
- * `.vp-search-result-wrapper`、`.vp-search-record-title`、`.vp-search-record-matches`、
- * `.vp-search-record-matches mark`、`.vp-search-hints`、`.vp-search-hint`。
- */
+/** 顶栏入口和 SlimSearch 的建议、分组；弹窗外观与本地搜索共用 search.css。 */
 export const VIP_SEARCH_STYLES = `
 /* 搜索按钮沿用插件的 aria-label 和快捷键。只改变图标颜色，触屏点击后也不残留圆底。 */
 #navbar .vp-search-button {
@@ -58,151 +48,24 @@ export const VIP_SEARCH_STYLES = `
   }
 }
 
-/* ---------- 搜索弹窗 ---------- */
-@keyframes vip-search-fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes vip-search-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-0.5rem) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-body .vp-search-mask {
-  background: rgb(0 0 0 / 18%);
-  animation: vip-search-fade-in var(--vip-motion-normal) var(--vip-motion-ease);
-}
-
-[data-theme="dark"] body .vp-search-mask {
-  background: rgb(0 0 0 / 46%);
-}
-
-body .vp-search-modal {
-  overflow: hidden;
-
-  width: calc(100% - 2rem);
-  max-width: 44em;
-
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 1rem;
-
-  background: var(--vp-c-bg-elv);
-  box-shadow:
-    0 24px 64px -16px rgb(0 0 0 / 28%),
-    0 8px 20px -10px rgb(0 0 0 / 14%);
-
-  animation: vip-search-pop-in var(--vip-motion-normal) var(--vip-motion-ease);
-}
-
-body .vp-search-box {
-  align-items: center;
-  margin: 0;
-  padding: 0.75rem 0.875rem;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: transparent;
-}
-
 body .vp-search-box form {
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: 0.5rem;
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding-block: 0.625rem;
 }
 
 body .vp-search-box label {
-  position: absolute;
-  inset-inline-start: 0.75rem;
-  top: 50%;
-
-  display: inline-flex;
-
-  color: var(--vp-c-text-mute);
-  pointer-events: none;
-  transform: translateY(-50%);
-}
-
-body .vp-search-box label .search-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-body .vp-search-input {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 2.75rem;
-  margin: 0;
-  padding: 0.5rem 2.5rem;
-
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.75rem;
-
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text);
-
-  font-size: 1rem;
-  line-height: 1.5;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    border-color var(--vip-motion-fast) var(--vip-motion-ease),
-    box-shadow var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-body .vp-search-input::placeholder {
-  color: var(--vp-c-text-subtle);
-}
-
-body .vp-search-input:focus,
-body .vp-search-input:focus-visible {
-  border-color: var(--vp-c-accent-bg);
-  outline: none;
-  background: var(--vp-c-bg);
-  box-shadow: 0 0 0 3px var(--vp-c-accent-soft);
+  position: static;
+  display: flex;
 }
 
 body .vp-search-clear-button {
-  position: absolute;
-  inset-inline-end: 0.625rem;
-  top: 50%;
-
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-
-  background: transparent;
-  color: var(--vp-c-text-mute);
-
-  cursor: pointer;
-  transform: translateY(-50%);
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-body .vp-search-clear-button:hover {
-  background: var(--vp-c-control);
-  color: var(--vp-c-text);
 }
 
 body .vp-search-clear-button svg {
@@ -210,252 +73,107 @@ body .vp-search-clear-button svg {
   height: 1rem;
 }
 
-body .vp-search-close-button {
-  margin-inline: 0.25rem -0.25rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: 0.5rem;
-  color: var(--vp-c-text-mute);
-  font-size: 0.875rem;
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
+/* 补全建议留在表单内，不盖住第一条搜索结果。取消按钮始终和输入框对齐。 */
+body .vp-search-box:has(.vp-search-suggestions) .vp-search-close-button {
+  align-self: flex-start;
+  margin-top: 0.625rem;
 }
 
-body .vp-search-close-button:hover {
-  background: var(--vp-c-control);
-  color: var(--vp-c-text);
-}
-
-/* 输入建议 */
 body .vp-search-suggestions {
-  max-height: 40vh;
-  margin: 0;
-  padding: 0.25rem;
-  overflow: auto;
-
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.75rem;
-
-  background: var(--vp-c-bg-elv);
-  box-shadow: 0 16px 36px -14px rgb(0 0 0 / 26%);
-}
-
-body .vp-search-suggestion {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin: 0.125rem 0;
-  padding: 0.5rem 0.625rem;
-  border-top: 0;
-  border-radius: 0.5rem;
-
-  color: var(--vp-c-text);
-
-  font-size: 0.875rem;
-  line-height: 1.5;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-body .vp-search-suggestion.active,
-body .vp-search-suggestion:hover {
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
-}
-
-body .vp-search-auto-complete {
-  display: none;
-  flex: none;
-  float: none;
-  order: 2;
-
-  margin: 0 0 0 0.5rem;
-  padding: 0.125rem 0.375rem;
-
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.375rem;
-
-  background: var(--vp-c-bg);
-  box-shadow: none;
-  color: var(--vp-c-text-mute);
-
-  font-family: var(--vp-font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.2;
-}
-
-body .vp-search-suggestion.active .vp-search-auto-complete {
-  display: inline-flex;
-}
-
-/* 搜索结果 */
-body .vp-search-result-wrapper {
-  min-height: 30vh;
-  max-height: calc(72vh - 8rem);
-  padding: 0 1rem 0.75rem;
-}
-
-body .vp-search-result-wrapper.loading,
-body .vp-search-result-wrapper.empty {
-  color: var(--vp-c-text-mute);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-body .vp-search-results {
-  padding: 0.25rem 0;
-}
-
-body .vp-search-record-title {
-  top: -2px;
-
-  margin: 0 0 0.25rem;
-  padding: 0.5rem 0.25rem 0.375rem;
-
-  background: var(--vp-c-bg-elv);
-  color: var(--vp-c-accent);
-
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  text-indent: 0;
-}
-
-body .vp-search-record-matches {
-  margin: 0.375rem 0;
-  padding: 0.5rem 0.625rem;
-
-  border: 1px solid transparent;
-  border-radius: 0.625rem;
-
-  background: var(--vp-c-bg-soft);
-  box-shadow: none;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    border-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-body .vp-search-record-matches strong {
-  color: var(--vp-c-accent);
-}
-
-/* 模糊搜索命中片段与主题色一致 */
-body .vp-search-result-wrapper mark {
-  padding: 0.0625em 0.25em;
-  border-radius: 0.375em;
-
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
-
-  font-weight: 600;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-body .vp-search-record-matches:hover,
-body .vp-search-record-matches.active {
-  border-color: var(--vp-c-accent-soft);
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-text);
-}
-
-body .vp-search-record-matches:hover .vp-search-record-type,
-body .vp-search-record-matches:hover .vp-search-remove-icon,
-body .vp-search-record-matches:hover strong,
-body .vp-search-record-matches.active .vp-search-record-type,
-body .vp-search-record-matches.active .vp-search-remove-icon,
-body .vp-search-record-matches.active strong {
-  color: var(--vp-c-accent);
-}
-
-/* 选中/悬浮条目时，命中片段改为实心主题色高亮 */
-body .vp-search-record-matches:hover mark,
-body .vp-search-record-matches.active mark {
-  background: var(--vp-c-accent-bg);
-  color: var(--vp-c-accent-text);
-}
-
-body .vp-search-hints {
+  position: static;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
-
-  margin-top: 0;
-  padding: 0.625rem 0.875rem;
-
-  border-top: 1px solid var(--vp-c-divider);
-
-  background: var(--vp-c-bg-soft);
+  gap: 0.25rem;
+  flex-basis: 100%;
+  min-width: 0;
+  max-height: min(22dvh, 7rem);
+  margin: 0;
+  padding-top: 0.25rem;
+  border-radius: 0;
   box-shadow: none;
-  color: var(--vp-c-text-mute);
-
-  font-size: 0.75rem;
-  line-height: 1;
+  overscroll-behavior: contain;
 }
 
-body .vp-search-hint {
-  gap: 0.375rem;
-  margin: 0;
-}
-
-body .vp-search-hint kbd {
-  display: inline-flex;
+html body .vp-search-box .vp-search-suggestion {
+  display: flex;
   align-items: center;
-  justify-content: center;
-
-  min-width: 1.25rem;
-  margin: 0;
-  padding: 0.1875rem 0.375rem;
-
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.375rem;
-
-  background: var(--vp-c-bg);
-  box-shadow: 0 1px 0 var(--vp-c-border);
-  color: var(--vp-c-text-mute);
-
-  font-family: var(--vp-font-mono);
-  font-size: 0.6875rem;
-  line-height: 1;
+  min-width: 0;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
 }
 
-body .vp-search-hint kbd + kbd {
-  margin-inline-start: -0.125rem;
+body .vp-search-suggestion .vp-search-auto-complete {
+  display: inline-flex;
+  visibility: hidden;
+  flex: none;
+  order: 2;
+  margin-inline: 0.5rem 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  color: var(--vip-muted);
 }
 
-@media (max-width: 719px) {
-  body .vp-search-modal {
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    border: 0;
-    border-radius: 0;
-    animation: vip-search-fade-in var(--vip-motion-normal) var(--vip-motion-ease);
-  }
+body .vp-search-suggestion.active .vp-search-auto-complete {
+  visibility: visible;
+}
 
-  body .vp-search-box {
-    padding: 0.75rem 1rem;
-  }
-
-  /* 全屏布局下解除结果区高度上限，让结果列表铺满剩余空间 */
-  body .vp-search-result-wrapper {
-    min-height: 0;
-    max-height: none;
-    padding: 0 1rem 1rem;
-  }
-
-  /* 键盘快捷键提示触屏设备无意义，隐藏后由顶部“取消”按钮承担关闭入口 */
-  body .vp-search-hints {
+@media (hover: none) {
+  body .vp-search-box .vp-search-suggestion .vp-search-auto-complete {
     display: none;
   }
+}
+
+/* 标题吸顶时保持不透明，正文片段不再逐条加底色。 */
+body .vp-search-record-title {
+  top: -0.5rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem 0.375rem;
+  background: var(--vp-c-bg);
+  color: var(--vip-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-indent: 0;
+}
+
+body .vp-search-record + .vp-search-record {
+  margin-top: 0.375rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+body .vp-search-record-matches > a {
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+body .vp-search-record-matches .vp-search-record-type {
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
+
+body .vp-search-record-matches :is(.vp-search-record-type, .vp-search-remove-icon, strong),
+body .vp-search-record-matches:is(:hover, .active) :is(.vp-search-record-type, .vp-search-remove-icon, strong) {
+  color: var(--vip-link);
+}
+
+body .vp-search-record-content {
+  min-width: 0;
+  line-height: 1.6;
+  font-size: 0.875rem;
+}
+
+/* 无类型图标的是正文片段；标题和标签保持更高的对比度。 */
+body .vp-search-record-matches:not(.active) a > .vp-search-record-content:only-child {
+  color: var(--vip-muted);
+}
+
+body .vp-search-record-content-header {
+  margin-bottom: 0.125rem;
+  border: 0;
+  color: var(--vip-muted);
 }
 `

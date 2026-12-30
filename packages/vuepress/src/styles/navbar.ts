@@ -1,17 +1,17 @@
 /**
- * 导航栏增强样式：多级下拉、胶囊式选中态、移动端多级菜单。
+ * 导航栏增强样式：多级下拉、文字高亮、移动端多级菜单。
  *
  * 注意：`NavbarDropdown` / `NavScreenMenu` 通过 `@theme-hope` 别名替换为包内组件后，
  * 上游组件携带的 `navbar-dropdown.scss` / `nav-screen-menu.scss` 不会随组件加载；
- * 因此本文件必须自包含这两块基础样式，而不能只写增量覆盖。
+ * 桌面分组面板由共享 navigation.css 提供，导航屏和顶栏按钮样式在此维护。
  * 依赖的上游类名（升级 theme-hope 时需核对）：
  * `.vp-navbar`、`.vp-nav-item`、`.vp-nav-links`、`.vp-dropdown-title`、`.vp-dropdown`、
- * `.vp-dropdown-item`、`.nav-screen-links`、`.navbar-links-item`、`.vp-nav-screen-menu*`。
+ * `.vip-menu-panel`、`.nav-screen-links`、`.navbar-links-item`、`.vp-nav-screen-menu*`。
  */
 export const VIP_NAVBAR_STYLES = `
 /* ---------- 导航栏高度与内边距：更紧凑的一体化顶栏 ---------- */
 html:root {
-  --navbar-height: 3.5rem;
+  --navbar-height: 3.875rem;
   --navbar-padding-x: 1.25rem;
   --navbar-padding-y: 0.5rem;
   --navbar-mobile-height: 3.25rem;
@@ -21,7 +21,7 @@ html:root {
 
 /* 顶栏与页面同底色，仅用细发丝线与滚动投影做分隔，避免色块突兀。 */
 #navbar.vp-navbar {
-  border-bottom: 1px solid color-mix(in srgb, var(--vp-c-accent) 8%, var(--vp-c-divider));
+  border-bottom: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   box-shadow: none;
   -webkit-backdrop-filter: none;
@@ -41,7 +41,39 @@ html[data-theme="dark"] #navbar.vp-navbar.vip-navbar-scrolled {
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -18px rgb(0 0 0 / 70%);
 }
 
-/* ---------- 一级导航：胶囊式选中态，移除底部下划线 ---------- */
+/* 桌面和移动菜单共用同一份主题色列表，长列表允许折行。 */
+html .vp-appearance-dropdown:has(.vp-theme-color-picker) {
+  width: max-content;
+  max-width: min(18rem, 85vw);
+}
+
+html .vp-appearance-dropdown .vp-theme-color:not(:last-child) {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+html .vp-theme-color-picker {
+  flex-wrap: wrap;
+  max-width: min(16rem, 75vw);
+}
+
+html .vp-theme-color-picker li .theme-color {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 6px solid transparent;
+  border-radius: 50%;
+  background-clip: padding-box !important;
+  transition: transform var(--vip-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html .vp-theme-color-picker .theme-color:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* ---------- 一级导航：文字高亮，移除底部下划线 ---------- */
 .vp-navbar .vp-nav-links {
   gap: 0.25rem;
 }
@@ -59,105 +91,51 @@ html[data-theme="dark"] #navbar.vp-navbar.vip-navbar-scrolled {
   margin-inline: 0 !important;
 }
 
-.vp-navbar .vp-nav-logo {
-  margin-inline-end: 0.5rem;
-  border-radius: 0.625rem;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 10%);
-  transition: transform var(--vip-motion-normal) var(--vip-motion-ease), box-shadow var(--vip-motion-normal) var(--vip-motion-ease);
+.vp-navbar .vp-brand {
+  display: inline-flex;
+  align-items: center;
 }
 
-.vp-navbar .vp-brand:hover .vp-nav-logo {
-  transform: rotate(-4deg) scale(1.04);
-  box-shadow: 0 3px 8px -2px rgb(15 23 42 / 18%);
+.vp-navbar .vp-nav-logo {
+  height: 1.75rem;
+  margin-inline-end: 0.5rem;
 }
 
 .vp-navbar .vp-site-name {
   color: var(--vp-c-text-strong, var(--vp-c-text));
   font-family: var(--vp-font-heading);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  transition: color var(--vip-motion-fast) var(--vip-motion-ease);
+  transition: color var(--vip-ease);
 }
 
-.vp-navbar .vp-brand:hover .vp-site-name {
-  color: var(--vp-c-accent);
+.vp-navbar .vp-brand:is(:hover, :focus-visible) .vp-site-name {
+  color: var(--vip-link);
 }
 
 .vp-navbar .vp-nav-item {
   margin: 0;
 }
 
-.vp-navbar .vp-dropdown-wrapper {
-  cursor: pointer;
-}
-
-.vp-navbar .vp-nav-item > .auto-link,
-.vp-navbar .vp-dropdown-wrapper > .vp-dropdown-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-
-  padding: 0.3125rem 0.625rem;
-  border-radius: 999px;
-
-  color: var(--vp-c-text);
-
-  font-family: inherit;
-  font-weight: 500;
-  font-size: 0.875rem;
-  line-height: 1.375rem;
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition:
-    color var(--vip-motion-fast) var(--vip-motion-ease),
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    box-shadow var(--vip-motion-fast) var(--vip-motion-ease),
-    transform var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
 .vp-navbar .vp-nav-item > .auto-link .vp-icon,
 .vp-navbar .vp-dropdown-wrapper > .vp-dropdown-title .vp-icon {
   font-size: 1rem;
-  color: color-mix(in srgb, var(--vp-c-accent) 64%, var(--vp-c-text));
+  color: currentColor;
   transition: color var(--vip-motion-fast) var(--vip-motion-ease), transform var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
 .vp-navbar .vp-nav-item > .auto-link:hover .vp-icon,
 .vp-navbar .vp-dropdown-wrapper:hover > .vp-dropdown-title .vp-icon {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
   transform: scale(1.08);
 }
 
-/* 上游 hover / active 使用底部下划线，这里统一隐藏，改用胶囊背景表示选中 */
+/* 上游 hover / active 使用底部下划线，这里统一隐藏，只用强调色和字重标记当前页 */
 .vp-navbar .vp-nav-item > .auto-link::before,
 .vp-navbar .vp-nav-item > .auto-link::after {
   content: none !important;
   display: none !important;
-}
-
-.vp-navbar .vp-nav-item > .auto-link:hover,
-.vp-navbar .vp-dropdown-wrapper > .vp-dropdown-title:hover {
-  background: var(--vip-menu-hover);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vp-c-accent) 18%, transparent);
-  color: var(--vp-c-accent);
-  transform: translateY(-1px);
-}
-
-.vp-navbar .vp-nav-item > .auto-link:active,
-.vp-navbar .vp-dropdown-wrapper > .vp-dropdown-title:active {
-  transform: scale(0.97);
-}
-
-/* 选中态使用强调色淡底 + 强调色文字，亮暗主题都保持清晰对比 */
-.vp-navbar .vp-nav-item > .auto-link.route-link-active,
-.vp-navbar .vp-dropdown-wrapper.is-active > .vp-dropdown-title,
-.vp-navbar .vp-dropdown-wrapper.open > .vp-dropdown-title {
-  background: var(--vip-menu-active);
-  color: var(--vp-c-accent);
-  font-weight: 600;
-  transform: none;
 }
 
 .vp-navbar .vp-nav-item > .auto-link.route-link-active .vp-icon,
@@ -176,12 +154,6 @@ html[data-theme="dark"] #navbar.vp-navbar.vip-navbar-scrolled {
 }
 
 .vp-navbar .vp-dropdown-title {
-  padding: 0.3125rem 0.625rem;
-  border: 0;
-  background: transparent;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.375rem;
   cursor: pointer;
 }
 
@@ -204,345 +176,9 @@ html[data-theme="dark"] #navbar.vp-navbar.vip-navbar-scrolled {
     opacity var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
-.vp-navbar .vp-dropdown-wrapper.open > .vp-dropdown-title .arrow,
-.vp-navbar .vp-dropdown-wrapper:hover > .vp-dropdown-title .arrow {
+.vp-navbar .vp-dropdown-wrapper.open > .vp-dropdown-title .arrow {
   opacity: 1;
   transform: rotate(180deg);
-}
-
-/* ---------- 下拉面板 ---------- */
-.vp-navbar .vp-dropdown {
-  position: absolute;
-  inset-inline-end: 0;
-  top: calc(100% + 0.375rem);
-
-  box-sizing: border-box;
-  min-width: 11rem;
-  max-width: min(20rem, calc(100vw - 1.5rem));
-  max-height: calc(100dvh - var(--navbar-height) - 1rem);
-  overscroll-behavior: contain;
-  margin: 0;
-  padding: 0.375rem;
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  border: 1px solid var(--vip-color-border);
-  border-radius: 0.875rem;
-
-  background: var(--vip-panel-bg);
-  box-shadow: var(--vip-shadow-float-md);
-
-  list-style: none;
-  text-align: start;
-  white-space: nowrap;
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-0.375rem) scale(0.96);
-  transform-origin: top right;
-
-  transition:
-    opacity var(--vip-motion-normal) var(--vip-motion-ease),
-    transform var(--vip-motion-normal) var(--vip-motion-ease),
-    visibility 0s linear var(--vip-motion-normal);
-}
-
-/* 顶栏首项靠近左边缘时，向右展开，避免长标题在视口外被截断。 */
-.vp-navbar .vp-navbar-center .vp-nav-item:nth-child(-n+2) .vip-dropdown-panel {
-  inset-inline: 0 auto;
-  transform-origin: top left;
-}
-
-/* 触发器与面板之间的悬停桥接，避免鼠标经过间隙时收起 */
-.vp-navbar .vp-dropdown::before {
-  content: "";
-  position: absolute;
-  inset: -0.5rem 0 auto;
-  height: 0.5rem;
-  pointer-events: auto;
-}
-
-.vp-navbar .vp-dropdown-wrapper.open > .vp-dropdown {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-  transition-delay: 0s;
-}
-
-/* 仅桌面短菜单允许子级飞出，其余保留面板本身的高度限制和滚动。 */
-@media (min-height: 32.01rem) and (hover: hover) {
-  .vp-navbar .vp-dropdown.vip-dropdown-panel-has-groups:not(:has(> :nth-child(10))) {
-    overflow: visible;
-    max-height: none;
-  }
-}
-
-.vp-navbar .vp-dropdown-item {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  color: inherit;
-  line-height: 1.5rem;
-}
-
-.vp-navbar .vp-dropdown .auto-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0.5rem 0.625rem;
-  border-radius: 0.625rem;
-
-  color: var(--vp-c-text);
-
-  font-weight: 400;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-decoration: none;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease),
-    transform var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-navbar .vp-dropdown .auto-link:hover {
-  background: var(--vip-menu-hover);
-  color: var(--vp-c-accent);
-  transform: translateX(2px);
-}
-
-.vp-navbar .vp-dropdown .auto-link.route-link-active {
-  color: var(--vp-c-accent);
-  font-weight: 600;
-}
-
-.vp-navbar .vp-dropdown .auto-link .vp-icon {
-  flex: none;
-  color: color-mix(in srgb, var(--vp-c-accent) 68%, var(--vp-c-text));
-  opacity: 1;
-  transition: color var(--vip-motion-fast) var(--vip-motion-ease), transform var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-navbar .vp-dropdown .auto-link:hover .vp-icon {
-  color: var(--vp-c-accent);
-  transform: scale(1.08);
-}
-
-/* ---------- 二级及更深分组：整行一体，箭头内嵌 ---------- */
-.vp-navbar .vp-dropdown .vip-dropdown-group-row {
-  display: flex;
-  align-items: center;
-  gap: 0.125rem;
-
-  border-radius: 0.625rem;
-
-  transition: background-color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group:hover > .vip-dropdown-group-row,
-.vp-navbar .vp-dropdown .vip-dropdown-group:focus-within > .vip-dropdown-group-row {
-  background: var(--vip-menu-hover);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group.open > .vip-dropdown-group-row {
-  background: var(--vip-menu-active);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group-row > .auto-link,
-.vp-navbar .vp-dropdown .vip-dropdown-group-label {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: 0.5rem;
-
-  min-width: 0;
-  padding: 0.5rem 0.25rem 0.5rem 0.625rem;
-  border-radius: 0.625rem;
-
-  background: transparent;
-  color: var(--vp-c-text);
-
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.4;
-
-  transition: color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-/* 覆盖叶子链接的独立 hover / 选中背景，背景统一由整行承担 */
-.vp-navbar .vp-dropdown .vip-dropdown-group-row > .auto-link:hover,
-.vp-navbar .vp-dropdown .vip-dropdown-group-row > .auto-link.route-link-active {
-  background: transparent;
-  color: var(--vp-c-accent);
-  font-weight: 500;
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group.open > .vip-dropdown-group-row > .auto-link,
-.vp-navbar .vp-dropdown .vip-dropdown-group.open > .vip-dropdown-group-row > .vip-dropdown-group-label {
-  color: var(--vp-c-accent);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group-row .vp-icon {
-  flex: none;
-  color: color-mix(in srgb, var(--vp-c-accent) 68%, var(--vp-c-text));
-  opacity: 1;
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group.open > .vip-dropdown-group-row .vp-icon,
-.vp-navbar .vp-dropdown .vip-dropdown-group:hover > .vip-dropdown-group-row .vp-icon {
-  color: var(--vp-c-accent);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group-text {
-  overflow: hidden;
-  min-width: 0;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-inline-end: 0.1875rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0.5rem;
-
-  background: transparent;
-  color: var(--vp-c-text-mute);
-
-  cursor: pointer;
-
-  transition: color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group-toggle:hover,
-.vp-navbar .vp-dropdown .vip-dropdown-group.open > .vip-dropdown-group-row > .vip-dropdown-group-toggle {
-  color: var(--vp-c-accent);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group-toggle .arrow {
-  display: block;
-
-  width: 0.8125rem;
-  height: 0.8125rem;
-
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-
-  opacity: 0.6;
-  transform: rotate(0deg);
-  transition:
-    transform var(--vip-motion-normal) var(--vip-motion-ease),
-    opacity var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group:hover > .vip-dropdown-group-row .vip-dropdown-group-toggle .arrow {
-  opacity: 0.85;
-}
-
-.vp-navbar .vp-dropdown .vip-dropdown-group.open > .vip-dropdown-group-row > .vip-dropdown-group-toggle .arrow {
-  opacity: 1;
-  transform: rotate(90deg);
-}
-
-.vp-navbar .vip-dropdown-submenu {
-  position: absolute;
-  inset-inline-start: calc(100% + 0.375rem);
-  inset-inline-end: auto;
-  top: calc(-0.375rem - var(--vip-submenu-shift, 0px));
-
-  min-width: 10rem;
-  transform-origin: top left;
-  transform: translateX(-0.25rem) scale(0.96);
-}
-
-.vp-navbar .vip-dropdown-submenu::before {
-  inset: 0 auto 0 -0.5rem;
-  width: 0.5rem;
-  height: auto;
-}
-
-.vp-navbar .vip-dropdown-submenu[data-direction="left"] {
-  inset-inline-start: auto;
-  inset-inline-end: calc(100% + 0.375rem);
-  transform-origin: top right;
-  transform: translateX(0.25rem) scale(0.96);
-}
-
-.vp-navbar .vip-dropdown-submenu[data-direction="left"]::before {
-  inset: 0 -0.5rem 0 auto;
-}
-
-.vp-navbar .vip-dropdown-group.open > .vip-dropdown-submenu {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-  transition-delay: 0s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .vp-navbar .vip-dropdown-group:hover > .vip-dropdown-submenu,
-  .vp-navbar .vip-dropdown-group:focus-within > .vip-dropdown-submenu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-    transition-delay: 0s;
-  }
-}
-
-/* 短屏、触屏和超长菜单改用面板内展开，避免滚动容器裁掉飞出层。 */
-.vp-navbar button.vip-dropdown-group-row {
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font-family: inherit;
-  text-align: start;
-}
-
-.vp-navbar .vp-dropdown:has(> :nth-child(10)) {
-  --vip-menu-layout: inline;
-}
-
-@media (max-height: 32rem), (hover: none) {
-  .vp-navbar .vip-dropdown-panel {
-    --vip-menu-layout: inline;
-  }
-}
-
-@container style(--vip-menu-layout: inline) {
-  .vp-navbar .vip-dropdown-group > .vp-dropdown.vip-dropdown-submenu {
-    position: static;
-    min-width: 0;
-    max-height: none;
-    overflow: visible;
-    margin-inline-start: 0.75rem;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    transform: none;
-  }
-
-  .vp-navbar .vip-dropdown-group:not(.open) > .vip-dropdown-submenu {
-    display: none;
-  }
 }
 
 /* ---------- 移动端导航屏 ---------- */
@@ -577,6 +213,7 @@ html .vp-nav-screen {
   border-bottom: 0;
 }
 
+.vp-nav-screen .vip-nav-screen-menu-group > .auto-link,
 .vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link,
 .vp-nav-screen .vip-nav-screen-menu-group > .vp-nav-screen-menu-title {
   display: flex;
@@ -604,13 +241,17 @@ html .vp-nav-screen {
     color var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
-.vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link:hover,
-.vp-nav-screen .vip-nav-screen-menu-group > .vp-nav-screen-menu-title:hover {
-  color: var(--vp-c-accent);
+@media (hover: hover) {
+  .vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link:hover,
+  .vp-nav-screen .vip-nav-screen-menu-group > .vp-nav-screen-menu-title:hover {
+    color: var(--vip-link);
+  }
 }
 
+.vp-nav-screen .vip-nav-screen-menu-group > .auto-link.route-link-active,
 .vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link.route-link-active {
-  color: var(--vp-c-accent);
+  background: transparent;
+  color: var(--vip-link);
   font-weight: 600;
 }
 
@@ -621,9 +262,8 @@ html .vp-nav-screen {
   color: color-mix(in srgb, var(--vp-c-accent) 72%, var(--vp-c-text));
 }
 
-.vp-nav-screen .nav-screen-links .auto-link.route-link-active .vp-icon,
-.vp-nav-screen .vp-nav-screen-menu-title.active .vp-icon {
-  color: var(--vp-c-accent);
+.vp-nav-screen .nav-screen-links .auto-link.route-link-active .vp-icon {
+  color: var(--vip-link);
 }
 
 .vp-nav-screen .vp-nav-screen-menu-title .text {
@@ -652,7 +292,6 @@ html .vp-nav-screen {
     opacity var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
-.vp-nav-screen .vp-nav-screen-menu-title.active .arrow,
 .vp-nav-screen .vp-nav-screen-menu-title .arrow.down {
   opacity: 1;
   transform: rotate(0deg);
@@ -709,12 +348,12 @@ html .vp-nav-screen {
 
 .vp-nav-screen .vp-nav-screen-menu .auto-link:hover {
   background: var(--vip-menu-hover);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 .vp-nav-screen .vp-nav-screen-menu .auto-link.route-link-active {
-  background: var(--vip-menu-active);
-  color: var(--vp-c-accent);
+  background: transparent;
+  color: var(--vip-link);
   font-weight: 500;
 }
 
@@ -731,6 +370,21 @@ html .vp-nav-screen {
   line-height: 1.5;
 }
 
+.vip-nav-screen-menu-group:has(> .auto-link) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  align-items: center;
+}
+
+.vp-nav-screen .vip-nav-screen-menu-group > .auto-link + button {
+  min-height: 2.75rem;
+  justify-content: center;
+}
+
+.vip-nav-screen-menu-group > .vip-nav-screen-menu-collapse {
+  grid-column: 1 / -1;
+}
+
 /* Hope 在 720px 以上显示整行导航。长菜单优先保留标题、下拉箭头和搜索。 */
 @media (min-width: 720px) and (max-width: 1119px) {
   .vp-navbar .vp-nav-links:has(> :nth-child(6)) :is(.vp-nav-item > .auto-link, .vp-dropdown-title) {
@@ -744,7 +398,7 @@ html .vp-nav-screen {
 }
 
 @media (min-width: 720px) and (max-width: 959px) {
-  .vp-navbar .vp-nav-links:has(> :nth-child(6)) :is(.vp-nav-item > .auto-link, .vp-dropdown-title) {
+  .vp-navbar .vp-nav-links:has(> :nth-child(5)) :is(.vp-nav-item > .auto-link, .vp-dropdown-title) {
     font-size: 0.8125rem;
     padding-inline: 0.25rem;
   }
@@ -753,7 +407,7 @@ html .vp-nav-screen {
     gap: 0;
   }
 
-  .vp-navbar .vp-nav-links:has(> :nth-child(6)) :is(.vp-nav-item > .auto-link, .vp-dropdown-title) .vp-icon {
+  .vp-navbar .vp-nav-links:has(> :nth-child(4)) :is(.vp-nav-item > .auto-link, .vp-dropdown-title) .vp-icon {
     display: none;
   }
 }
@@ -782,8 +436,6 @@ html .vp-nav-screen {
   }
 
   .vp-navbar .vp-brand {
-    display: inline-flex;
-    align-items: center;
     gap: 0.5rem;
 
     min-width: 0;
@@ -818,7 +470,13 @@ html .vp-nav-screen {
   }
 
   .vp-navbar .vp-brand:hover .vp-site-name {
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
+  }
+}
+
+@media (max-width: 359px) {
+  .vp-navbar .vp-brand .vp-site-name.hide-in-pad {
+    font-size: 0.8125rem;
   }
 }
 
@@ -864,7 +522,7 @@ html .vp-nav-screen {
 
   html .vp-navbar .vp-toggle-sidebar-button:hover {
     background: var(--vip-menu-hover);
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
   }
 
   html .vp-navbar .vp-toggle-sidebar-button:active {
@@ -951,7 +609,7 @@ html .vp-nav-screen {
   }
 
   html .vp-navbar .vp-toggle-navbar-button:hover {
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
   }
 
   html .vp-navbar .vp-toggle-navbar-button:active {

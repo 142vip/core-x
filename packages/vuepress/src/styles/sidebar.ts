@@ -82,7 +82,7 @@ html .vp-sidebar :is(.vp-sidebar-link, .vp-sidebar-header) {
   margin: 0;
   padding: 0.375rem 0.5rem;
   border: 0;
-  border-radius: 0.625rem;
+  border-radius: 0.4375rem;
   background: transparent;
   color: var(--vip-menu-text);
   font-family: inherit;
@@ -91,15 +91,11 @@ html .vp-sidebar :is(.vp-sidebar-link, .vp-sidebar-header) {
   text-align: start;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition:
-    color var(--vip-motion-fast) var(--vip-motion-ease),
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    box-shadow var(--vip-motion-fast) var(--vip-motion-ease),
-    transform var(--vip-motion-fast) var(--vip-motion-ease);
+  transition: color var(--vip-ease), background-color var(--vip-ease);
 }
 
 html .vp-sidebar .vp-sidebar-header {
-  color: color-mix(in srgb, var(--vp-c-accent) 18%, var(--vp-c-text));
+  color: var(--vp-c-text-strong);
   font-weight: 600;
   user-select: none;
 }
@@ -119,28 +115,29 @@ html .vp-sidebar :is(.vp-sidebar-header, .vp-sidebar-link) .vp-icon {
 }
 
 html .vp-sidebar .vp-sidebar-header.clickable:hover,
-html .vp-sidebar .vp-sidebar-link:not(.vp-sidebar-text):hover {
-  color: var(--vp-c-accent);
-  transform: translateX(1px);
+html .vp-sidebar .vp-sidebar-link:not(.vp-sidebar-text, .active):hover {
+  color: var(--vip-link);
+  background: transparent;
 }
 
 html .vp-sidebar .vp-sidebar-header.clickable:hover .vp-icon,
 html .vp-sidebar .vp-sidebar-link:not(.vp-sidebar-text):hover .vp-icon {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
   transform: scale(1.06);
 }
 
 html .vp-sidebar .vp-sidebar-header.exact {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vp-sidebar .vp-sidebar-link.active {
-  color: var(--vp-c-accent);
+  background: transparent;
+  color: var(--vip-link);
   font-weight: 600;
 }
 
 html .vp-sidebar .vp-sidebar-link.active .vp-icon {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vp-sidebar .vp-sidebar-header .vp-sidebar-title {
@@ -175,14 +172,14 @@ html .vp-sidebar .vp-sidebar-toggle {
 }
 
 html .vp-sidebar .vp-sidebar-toggle:hover {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vp-sidebar .vp-sidebar-toggle:focus-visible,
 html .vp-sidebar .vp-sidebar-header.clickable:focus-visible,
 html .vp-sidebar .vp-sidebar-link:focus-visible {
   outline: 2px solid var(--vp-c-accent);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
 html .vp-sidebar .vp-arrow {
@@ -231,7 +228,7 @@ html .vp-sidebar .vp-sidebar-group-content-inner {
 /* 层级只靠缩进区分，不在每一级叠加竖线或色块。 */
 html .vp-sidebar .vp-sidebar-links .vp-sidebar-links {
   margin: 0.125rem 0 0.375rem;
-  margin-inline-start: 1rem;
+  margin-inline-start: 0.75rem;
 }
 
 /* 抽屉底部为悬浮操作预留可滚动空间。 */

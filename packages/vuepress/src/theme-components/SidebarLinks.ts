@@ -112,7 +112,7 @@ export const SidebarGroup: Component = defineComponent({
       const title = hasLink
         ? h(AutoLink, {
             class: 'vp-sidebar-title no-external-link-icon',
-            config: { text: text ?? '', link },
+            config: { text: text ?? '', link, exact: true },
           })
         : h('span', { class: 'vp-sidebar-title' }, text)
 
