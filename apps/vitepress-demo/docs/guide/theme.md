@@ -2,6 +2,22 @@
 
 `defineVipExtendsTheme` 接收两个参数。第一个参数放 Vue 组件注册等应用逻辑，第二个参数放布局插槽和首页内容。只改配色时，这两个参数都可以省略。
 
+## 导航栏色盘
+
+点击本站导航栏的色盘，选一种颜色，再切到深色模式。链接、选中菜单和表格悬停色会一起变化，代码高亮保留原来的语义色。按 Esc 可以收起色盘。
+
+在 `.vitepress/config.ts` 开启 `themeConfig.themeColor`。以下示例不启用 142VIP 品牌配置：
+
+```ts
+import { defineVipVitepressConfig } from '@142vip/vitepress'
+
+export default defineVipVitepressConfig({
+  themeConfig: { themeColor: true },
+}, { brand: false })
+```
+
+主题入口仍需调用 `defineVipExtendsTheme()`。默认选中蓝色，也可以选择青绿、琥珀或玫红。浏览器允许本地存储时会记住选择。要固定站点配色，删去 `themeColor` 或设为 `false`，再按下一节修改变量。
+
 ## 修改主题色
 
 先加载主题，再在 `.vitepress/theme/index.ts` 里导入自己的样式。下面两份文件放在同一个目录。
@@ -37,7 +53,9 @@ html.dark {
 
 ## 调整表格和动效
 
-正文表格和项目表共用以下变量。只改表头背景或悬停色，不必分别给两个组件写样式。
+给正文表格加外框、列线或斑马纹，用 [`table` 选项](../example/markdown.md#全站设置和单表覆盖)。`--vip-table-border`、`--vip-table-radius`、`--vip-table-stripe` 分别控制线条颜色、外框圆角和隔行底色。
+
+正文表格和项目表共用以下变量。默认只用横线分隔各行。想给表头加底色，或调整鼠标悬停时的行背景，可以这样写：
 
 ```css
 :root {

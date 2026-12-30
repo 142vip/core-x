@@ -18,12 +18,15 @@
 | 第二个参数 | 默认值 | 配置效果 |
 | --- | --- | --- |
 | `brand` | `true` | 通用站点传 `false`，不补品牌图标，使用中文菜单、翻页和错误页 |
+| `table` | 仅开启行高亮 | 配置 [Markdown 表格的边框、行距、对齐、固定表头和首列](./example/markdown.md#全站设置和单表覆盖) |
 | `mermaid` | 关闭 | `true` 使用默认主题，也可传 `{ theme: 'neutral' }`，见[图表配色](./example/mermaid.md#单图配色) |
 | `appBuildLog` | 关闭 | 传 `{ version }`，在浏览器控制台显示[版本和构建时间](./guide/build.md#确认发布版本) |
 
 `defaultVipThemeConfig` 的语言是 `zh-CN`。源码、缓存、输出和静态资源目录依次为 `./`、`./.vitepress/.vite`、`./dist` 和 `static`。本站把源码目录改成了 `docs`。
 
 ### 导航和搜索
+
+`themeConfig.themeColor` 默认关闭。设为 `true` 后，读者可以在[导航栏色盘](./guide/theme.md#导航栏色盘)里选择配色。
 
 | 导出 | 作用 |
 | --- | --- |
@@ -37,7 +40,7 @@
 
 ### Markdown 解析
 
-使用 `defineVipVitepressConfig` 时，在 `markdown` 里覆盖[代码主题和渲染规则](./example/markdown.md#代码高亮)。`defaultVipMarkdown` 的属性定界符是 `%{` 和 `}%`。
+使用 `defineVipVitepressConfig` 时，在 `markdown` 里覆盖[代码主题和渲染规则](./example/markdown.md#代码高亮)。代码块默认显示行号。`markdown.lineNumbers: false` 可关闭行号，`markdown.codeCopyButtonTitle` 设置复制按钮的提示文字。`defaultVipMarkdown` 的属性定界符是 `%{` 和 `}%`。
 
 如果已有自己的站点配置，只想复用 Markdown 解析，可以单独调用 `defineVipMarkdownConfig`。这个函数**默认开启图表解析**，与站点入口的默认值不同。渲染图表仍需加载主题入口。
 
@@ -62,8 +65,10 @@ export default defineConfig({
 | 组件 | 配置示例 |
 | --- | --- |
 | `VipHomePage` | [首页项目表](./example/projects.md#传给首页)，可以传多张表或在 `defaultSlot` 中追加内容 |
-| `VipProjectTable` | [按包名和版本筛选](./example/projects.md#表格选项)，支持紧凑行距和空目录提示 |
-| `VipMermaid` | [直接传入图表源码](./example/mermaid.md#在-vue-中使用)，或使用 Markdown 围栏 |
+| `VipTable` | [列排序、固定表头与首列、单元格插槽和空状态](./example/markdown.md#排序和固定列) |
+| `VipProjectTable` | [按包名和版本筛选](./example/projects.md#表格选项)，支持边框、斑马纹、紧凑行距和空目录提示 |
+| `VipMermaid` | [直接传入图表源码](./example/mermaid.md#在-vue-中使用)，或复制 [Mermaid 图表示例](./example/mermaid-examples.md)中的 Markdown 围栏 |
+| `VipSelect` | [用下拉框切换布局和配色](./example/open-source.md#选择布局)，`v-model` 绑定选项的字符串键 |
 | `VipGithubPins` | [自定义仓库、排列方式和配色](./example/open-source.md) |
 
 `homePage` 传对象时，`showTeam` 和 `showOpenSource` 默认都是 `true`。只展示自己的项目时，将这两项显式设为 `false`。不传 `homePage` 就不会追加首页区块。

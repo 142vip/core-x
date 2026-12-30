@@ -41,9 +41,31 @@ export default defineVipVitepressConfig({
 
 分组默认展开且没有折叠按钮。需要折叠按钮时，加上 `collapsed: false` 表示默认展开，`collapsed: true` 表示默认收起。
 
+## 下拉菜单分组
+
+本站的「通用功能」按用途分组。桌面端点「通用功能 → 正文排版」，再点「Mermaid 图表示例」。同一级只展开一组，短屏和触屏设备在列表内展开。手机上点「通用功能」可看到两组链接。把上例的 `nav` 换成下面的配置，就可以把两篇文章分开放：
+
+```ts
+const nav = defineVipNavbarConfig([
+  {
+    text: '发布手册',
+    items: [
+      { text: '上线', items: [posts[0]] },
+      { text: '故障处理', items: [posts[1]] },
+    ],
+  },
+])
+```
+
+桌面端按 `Tab` 聚焦栏目，按向下键进入第一项。用上下键选择条目，向右键进入子菜单，向左键或 `Esc` 返回上一级。再次点击栏目或点击面板外部会关闭整个菜单。
+
+已经列出所有子页时，不必再给父级写 `activeMatch`。如果目录里另有不在菜单中的文章，可以给对应栏目设 `activeMatch: '^/posts/'`。不要把同一路径分给两个栏目。
+
 ## 中文本地搜索
 
 `zhLocalSearch` 已包含 `provider: 'local'` 和搜索框、结果页的中文文案。打开本站搜索框，输入 `VipProjectTable`，用方向键选中「项目目录」，按回车即可进入示例。
+
+点输入框右侧的列表图标，切换标题和摘要视图。标题左侧是所属文章或上级小节，命中词用主题色标出。
 
 需要默认显示搜索摘要时，保留 `options` 里的中文翻译，只改 `detailedView`：
 

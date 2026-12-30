@@ -22,8 +22,8 @@ features:
     linkText: 查看站点配置
   - title: Mermaid 图表
     icon: '<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></svg>'
-    details: 把 Markdown 里的流程图和时序图放大看，随时复制图表源码。
-    link: /example/mermaid
+    details: 从审稿流程到发文统计，全屏查看图表，复制 Markdown 源码。
+    link: /example/mermaid-examples
     linkText: 查看图表和源码
   - title: 项目目录
     icon: '<svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>'

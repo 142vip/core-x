@@ -34,10 +34,13 @@ npm install -D @142vip/vitepress vitepress@1.6.4 vue@3.5.40 sass
 | --- | --- | --- |
 | 保留自己的站名和页脚，使用中文菜单 | 第二个参数 | `brand: false` |
 | 在浏览器里搜索文章 | `themeConfig` | `search: zhLocalSearch` |
+| 在页脚右侧显示最近更新时间 | 站点配置的第一层 | `lastUpdated: true` |
 | 长文章可以回到顶部 | `themeConfig` | `backTop: true` |
 | 把代码块渲染成图表 | 第二个参数 | `mermaid: true` 或指定主题 |
 
 `brand: false` 不会清空你主动配置的 Logo、社交链接和页脚。个人博客和团队手册用上面的配置就够了。
+
+`lastUpdated` 读取文章的 Git 提交时间。页面底部显示的 `最近更新: 2026/12/29 13:50` 不是部署时间。要换文案，设置 `themeConfig.lastUpdated.text`。
 
 ## 写第一篇笔记
 
