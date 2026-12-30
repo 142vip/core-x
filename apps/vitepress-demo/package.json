@@ -6,6 +6,7 @@
   "packageManager": "pnpm@9.6.0",
   "description": "@142vip/vitepress 接入指南、组件示例与构建验证",
   "scripts": {
+    "test:browser": "node --test ../../shared/docs-examples/verify-browser.mjs",
     "dev": "vitepress dev --port 3080 --strictPort",
     "build": "vitepress build",
     "preview": "vitepress preview --port 3080",

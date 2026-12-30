@@ -1,4 +1,7 @@
-import { defineVipVitepressConfig, zhLocalSearch } from '@142vip/vitepress'
+import {
+  defineVipVitepressConfig,
+  zhLocalSearch,
+} from '@142vip/vitepress'
 
 export default defineVipVitepressConfig({
   title: '开发笔记',

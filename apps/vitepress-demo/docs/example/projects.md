@@ -3,6 +3,8 @@ import { VipProjectTable } from '@142vip/vitepress/components'
 import { ref } from 'vue'
 import { data as projects } from '../../.vitepress/theme/data/projects.data'
 
+const border = ref(true)
+const stripe = ref(true)
 const compact = ref(false)
 const empty = ref(false)
 </script>
@@ -11,10 +13,12 @@ const empty = ref(false)
 
 `VipProjectTable` 把项目名称、版本、说明和常用链接放在一张表里。试着搜索 `@142vip/vuepress`，再按 Esc 清空。也可以输入 `alpha` 或「主题」，看看哪些行会留下来。
 
+<label><input v-model="border" type="checkbox"> 边框</label>
+<label><input v-model="stripe" type="checkbox"> 斑马纹</label>
 <label><input v-model="compact" type="checkbox"> 紧凑行距</label>　
 <label><input v-model="empty" type="checkbox"> 模拟空目录</label>
 
-<VipProjectTable title="文档工具" :data="empty ? [] : projects" :compact="compact" empty-text="当前工作区还没有文档项目" searchable />
+<VipProjectTable title="文档工具" :data="empty ? [] : projects" :compact="compact" :border="border" :stripe="stripe" header empty-text="当前工作区还没有文档项目" searchable />
 
 ## 手写项目数据
 
@@ -38,7 +42,7 @@ const projects: VipProject[] = [{
 </script>
 
 <template>
-  <VipProjectTable title="文档工具" :data="projects" searchable />
+  <VipProjectTable title="文档工具" :data="projects" border stripe header searchable />
 </template>
 ```
 
@@ -59,7 +63,12 @@ import ProjectList from './ProjectList.vue'
 | `data` | 必填 | 类型为 `VipProject[]`，按传入顺序展示 |
 | `title` | 项目目录 | 已有 Markdown 标题时传空字符串 |
 | `searchable` | `false` | 按名称、说明和版本筛选，忽略大小写 |
-| `compact` | `false` | 减小行距 |
+| `border` | `false` | 显示外框，四列布局下同时显示列线 |
+| `stripe` | `false` | 给偶数行加底色 |
+| `header` | `false` | 给表头加底色，不改变手机端的分行布局 |
+| `hover` | `true` | 鼠标经过或键盘聚焦行内链接时高亮整行 |
+| `size` | `default` | `small` 紧凑、`default` 标准、`large` 宽松 |
+| `compact` | `false` | 等同于 `size="small"`，已指定 `size` 时忽略 |
 | `emptyText` | 暂无项目 | 数据为空时显示的文案，不影响筛选无结果的提示 |
 
 同一张表在[首页](../index.md#project-table)通常分四列，放进带侧栏的正文时，说明移到名称下方。手机上操作链接另起一行，无需横向拖动。

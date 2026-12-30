@@ -9,6 +9,7 @@ import {
   zhLocalSearch,
 } from '@142vip/vitepress'
 import { name, version } from '../../../packages/vitepress/package.json'
+import { includeDocExamples } from '../../../shared/docs-examples/markdown'
 
 const base = vipDocSite.getBase('core-x')
 const guide = [
@@ -17,9 +18,12 @@ const guide = [
   { text: '主题与插槽', link: '/guide/theme' },
   { text: '构建与部署', link: '/guide/build' },
 ]
-const examples = [
+const writing = [
   { text: '表格与代码块', link: '/example/markdown' },
-  { text: 'Mermaid 图表', link: '/example/mermaid' },
+  { text: 'Mermaid 接入', link: '/example/mermaid' },
+  { text: 'Mermaid 图表示例', link: '/example/mermaid-examples' },
+]
+const projects = [
   { text: '项目目录', link: '/example/projects' },
   { text: 'GitHub 仓库卡片', link: '/example/open-source' },
 ]
@@ -32,15 +36,22 @@ const brand = [
 // 保留原有示例地址。品牌配置虽在 /example/ 下，只归入 142VIP 专区。
 const sidebar = defineVipSidebarConfig([
   { text: '接入指南', items: guide },
-  { text: '通用功能', items: examples },
+  { text: '通用功能', items: [...writing, ...projects] },
   { text: '配置参考', link: '/reference' },
   { text: '142VIP 专区', items: brand },
 ])
 const nav = defineVipNavbarConfig([
   { text: '接入指南', link: guide[0].link, activeMatch: '^/guide/' },
-  { text: '通用功能', items: examples, activeMatch: '^/example/(?!brand)' },
+  {
+    text: '通用功能',
+    // 每个链接只放在一个分组里，当前页由子链接决定，不再重复匹配目录。
+    items: [
+      { text: '正文排版', items: writing },
+      { text: '项目展示', items: projects },
+    ],
+  },
   { text: '配置参考', link: '/reference' },
-  { text: '142VIP 专区', items: brand, activeMatch: '^/(vip/|example/brand)' },
+  { text: '142VIP 专区', items: brand },
 ])
 
 export default defineVipVitepressConfig({
@@ -48,10 +59,16 @@ export default defineVipVitepressConfig({
   title: name,
   description: '@142vip/vitepress 使用手册：接入中文搜索、Mermaid 图表、项目目录和 GitHub 仓库卡片。',
   srcDir: 'docs',
+  markdown: {
+    config(md) {
+      md.core.ruler.before('block', 'demo-doc-examples', includeDocExamples)
+    },
+  },
   lastUpdated: true,
   head: [['link', { rel: 'icon', href: `${base}mark.svg` }]],
   themeConfig: getVipThemeConfig({
     logo: '/mark.svg',
+    themeColor: true,
     nav,
     sidebar,
     search: zhLocalSearch,
@@ -63,5 +80,5 @@ export default defineVipVitepressConfig({
   }),
 }, {
   appBuildLog: { version },
-  mermaid: { theme: 'neutral' },
+  mermaid: true,
 })
