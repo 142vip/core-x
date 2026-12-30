@@ -38,10 +38,10 @@ html .vp-page-nav .auto-link {
   margin: 0;
   padding: 0.875rem 1rem;
 
-  border: 1px solid var(--vp-c-border);
+  border: 1px solid var(--vp-c-divider);
   border-radius: 0.75rem;
 
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg);
   color: var(--vp-c-text);
   text-decoration: none;
 
@@ -140,7 +140,7 @@ html .vp-page-nav .auto-link .link .vp-icon {
 
 html .vp-page-nav .auto-link:hover .hint,
 html .vp-page-nav .auto-link:hover .link {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 /* ---------- 方向箭头：统一替换为线条 chevron ---------- */

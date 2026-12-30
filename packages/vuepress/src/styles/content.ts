@@ -5,10 +5,10 @@
  * - 正文沿用站点文字颜色，强调色用于链接与交互反馈
  * - 更新日志：摘要保留行内 Markdown，窄屏优先显示提交编号和日期
  * - 贡献者：由包内 `GitContributors` 组件渲染为无序列表（不可点击跳转）
- * - 文档表格：外层 `.vip-table-wrapper` 承担圆角边框与横向滚动，内部 table 保持原生布局撑满容器
+ * - 文档表格：外层 `.vip-table-wrapper` 承担横向滚动，内部 table 保持原生布局撑满容器
  *
  * 依赖的上游结构与类名（升级插件时需核对）：
- * `.vp-changelog-wrapper`、`.vp-changelog-header`、`.vp-latest-updated`、`.vp-changelog-icon`、
+ * `.vp-changelog-wrapper`、`.vp-changelog-header`、
  * `.vp-changelog-menu-icon`、`.vp-changelog-list`、`.vp-changelog-item-commit`、`.vp-changelog-item-tag`、
  * `.vp-changelog-hash`、`.vp-changelog-message`、`.vp-changelog-date`、`.vp-changelog-tag`、
  * `.vp-contributors`、`.vp-contributor`、`.vp-contributor-avatar`、`.vp-contributor-name`、
@@ -26,6 +26,7 @@ html [vp-content] > :is(#doc-changelog, #doc-contributors) {
 html .vp-page-title h1 {
   color: var(--vp-c-text-strong, var(--vp-c-text));
   font-family: var(--vp-font-heading);
+  font-size: clamp(1.75rem, 2.4vw, 2.125rem);
   letter-spacing: -0.02em;
 }
 
@@ -52,37 +53,33 @@ html [vp-content] :is(h2, h3, h4) {
   line-height: 1.45;
 }
 
+html [vp-content] h2 {
+  border-bottom: 0;
+  font-size: 1.45rem;
+}
+
+html [vp-content] h3 {
+  font-size: 1.1875rem;
+}
+
 html [vp-content] :is(p, li) {
   line-height: 1.8;
 }
 
 html [vp-content] a:not(.header-anchor) {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
   text-decoration: none;
   transition: color var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
 html [vp-content] a:not(.header-anchor):hover {
-  color: var(--vp-c-accent-hover);
+  color: color-mix(in srgb, var(--vip-link) 75%, var(--vp-c-text-strong));
   text-decoration: none;
 }
 
 html [vp-content] a:focus-visible {
   outline: 2px solid var(--vp-c-accent);
   outline-offset: 3px;
-}
-
-/* 行内代码可以换行，但不改变 pre 的空格、缩进和语法高亮。 */
-html [vp-content] :not(pre) > code {
-  padding: 0.12em 0.34em;
-  border: 0;
-  border-radius: 0.25rem;
-  background: color-mix(in srgb, var(--vp-c-text) 7%, transparent);
-  color: inherit;
-  font: 0.89em/1.5 var(--vp-font-mono);
-  overflow-wrap: anywhere;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 html [vp-content] blockquote {
@@ -101,52 +98,6 @@ html [vp-content] :is(blockquote, .hint-container:not(.details)) > :first-child 
 
 html [vp-content] :is(blockquote, .hint-container:not(.details)) > :last-child {
   margin-block-end: 0;
-}
-
-/* 语义色保留在标题和图标，正文使用同一阅读色。details 由业务页控制展开与打印。 */
-html [vp-content] .hint-container {
-  margin-inline: 0;
-}
-
-html [vp-content] .hint-container:not(.details) {
-  margin-block: 1.25rem;
-  padding: 0.875rem 1rem;
-  border: none;
-  border-radius: 0.625rem;
-  background: color-mix(in srgb, var(--hint-c-title, var(--vp-c-accent)) 5%, var(--vp-c-bg));
-  color: var(--vp-c-text);
-  font-size: 0.9375rem;
-}
-
-html [vp-content] .hint-container > .hint-container-title {
-  margin-block: 0 0.375rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-html [vp-content] .hint-container-title + p {
-  margin-top: 0;
-}
-
-html [vp-content] details.hint-container {
-  margin-block: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.625rem;
-  background: transparent;
-  color: var(--vp-c-text);
-}
-
-html [vp-content] details.hint-container > summary {
-  margin: -1rem;
-  padding-block: 0.875rem;
-  color: var(--vp-c-text);
-  font-weight: 500;
-}
-
-html [vp-content] details.hint-container[open] > summary {
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 
 html [vp-content] hr {
@@ -170,7 +121,6 @@ html [vp-content] .katex-display {
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
   padding-block: 0.375rem;
 }
 
@@ -199,83 +149,11 @@ html [vp-content] .echarts-title {
 }
 
 html [vp-content] .echarts-container {
+  /* 容器先于画布变窄，重绘前不能让上一帧撑宽整页。 */
+  overflow: clip;
   min-height: clamp(16rem, 42vw, 24rem);
 }
 
-html [vp-content] .mermaid-wrapper {
-  margin: 0 0 1.25rem;
-  padding: 0.5rem 0;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  transition: none;
-}
-
-html [vp-content] .mermaid-content > svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* 复杂导图按内容宽度局部滚动，避免整张图缩成难以辨认的小字。 */
-@media screen {
-  html [vp-content] .mermaid-content > svg[aria-roledescription="mindmap"]:has(.mindmap-node:nth-child(n+10)) {
-    /* Mermaid 内联的 max-width 保留原图上限，短标题的小图不会被拉伸。 */
-    width: 58rem;
-    flex: none;
-  }
-}
-
-html :is(.mermaid-content, .mermaid-preview) svg[aria-roledescription="mindmap"] {
-  --vip-branch: color-mix(in srgb, var(--vp-c-accent) 38%, var(--vp-c-divider));
-}
-
-html svg[aria-roledescription="mindmap"] .edgePaths .edge {
-  stroke: var(--vip-branch) !important;
-  stroke-width: 2px !important;
-  stroke-linecap: round;
-}
-
-html svg[aria-roledescription="mindmap"] .mindmap-node :is(.node-bkg, .label-container) {
-  fill: color-mix(in srgb, var(--vp-c-accent) 8%, var(--vp-c-bg)) !important;
-  stroke: var(--vip-branch) !important;
-  stroke-width: 1px !important;
-}
-
-html svg[aria-roledescription="mindmap"] .mindmap-node.section-root .label-container {
-  fill: color-mix(in srgb, var(--vp-c-accent) 21%, var(--vp-c-bg)) !important;
-  stroke: var(--vp-c-accent) !important;
-}
-
-html svg[aria-roledescription="mindmap"] .mindmap-node :is(.nodeLabel, text, p, span) {
-  fill: var(--vp-c-text) !important;
-  color: var(--vp-c-text) !important;
-}
-
-html svg[aria-roledescription="mindmap"] .mindmap-node line {
-  stroke: none !important;
-}
-
-html [vp-content] .mermaid-actions {
-  margin-top: 1rem;
-  line-height: 1;
-}
-
-html [vp-content] .mermaid-actions button {
-  box-sizing: border-box;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin: 0;
-  padding: 0.75rem;
-  background: transparent;
-  transition: color var(--vip-motion-fast) var(--vip-motion-ease),
-    background-color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-html [vp-content] .mermaid-actions button:is(:hover, :focus-visible) {
-  background: var(--vp-c-control);
-  color: var(--vp-c-accent);
-}
-
-/* 图表和照片共用遮罩色。透明 SVG 仍需主题底色，避免深浅主题切换后文字失去对比。 */
 html .pswp {
   --pswp-bg: #080f1e;
   --pswp-transition-duration: var(--vip-motion-normal);
@@ -335,110 +213,12 @@ html .pswp .pswp__counter { font-variant-numeric: tabular-nums; }
 /* 占位图的圆角会随缩放放大。与正文、原图保持直角，切换时边缘不跳动。 */
 html .pswp .pswp__img { border-radius: 0; }
 
-body > .mermaid-preview {
-  padding: clamp(0.75rem, 3vw, 2rem);
-  background: rgb(16 20 28 / 88%);
-  cursor: zoom-out;
-  animation: vip-preview-in var(--vip-motion-normal) var(--vip-motion-ease);
-}
-
-body > .mermaid-preview svg {
-  height: auto;
-  box-sizing: border-box;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  background: var(--vp-c-bg);
-}
-
-@keyframes vip-preview-in {
-  from { opacity: 0; }
-}
-
-/* 小屏也保留正文边距。代码、标题栏和选项卡只在最外层画一次轮廓。 */
-html [vp-content] :is(div[class*="language-"], .vp-code-tabs, .code-block-with-title) {
-  --code-border-radius: 0.625rem;
-  box-sizing: border-box;
-  max-width: 100%;
-  margin: 1.25rem 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--code-border-radius);
-  box-shadow: none;
-  background: var(--code-c-bg, var(--vp-c-bg-alt));
-}
-
-@media (max-width: 719px) {
-  html [vp-content] div[class*="language-"] {
-    --code-line-number-width: 2.25rem;
-    --code-font-size: 0.8125rem;
-  }
-
-  /* 给触屏复制按钮单独留位，避免覆盖第一行代码。 */
-  html [vp-content] div[class*="language-"]:has(.vp-copy-code-button) {
-    padding-top: 2rem;
-  }
-
-  html [vp-content] div[class*="language-"]:has(.vp-copy-code-button)::before {
-    inset-inline: 0.875rem auto;
-    top: 0.625rem;
-    color: var(--vp-c-text-mute);
-  }
-
-  html [vp-content] div[class*="language-"]:has(.vp-copy-code-button) .line-numbers {
-    top: 2rem;
-  }
-
-  html [vp-content] .vp-copy-code-button {
-    top: 0.125rem;
-    opacity: 1;
-  }
-}
-
-html [vp-content] :is(.vp-code-tabs, .code-block-with-title) {
-  overflow: hidden;
-}
-
-html [vp-content] :is(.vp-code-tab, .code-block-with-title) > div[class*="language-"] {
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-}
-
-html [vp-content] .vp-code-tabs div[class*="language-"]::before {
-  content: none;
-}
-
-@media (max-width: 719px) {
-  /* 代码选项卡已有标题栏，复制入口放在同一行。 */
-  html [vp-content] .vp-code-tabs .vp-code-tabs-nav {
-    margin-inline-end: 2.5rem;
-  }
-
-  html [vp-content] .vp-code-tabs div[class*="language-"]:has(.vp-copy-code-button) {
-    padding-top: 0;
-  }
-
-  html [vp-content] .vp-code-tabs div[class*="language-"]:has(.vp-copy-code-button) .line-numbers {
-    top: 0;
-  }
-
-  html [vp-content] .vp-code-tabs .vp-copy-code-button {
-    top: -2.5rem;
-  }
-}
-
-html [vp-content] div[class*="language-"] pre {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  overflow-wrap: normal;
-}
-
 html [vp-content] .vp-tabs {
   border-color: var(--vp-c-divider);
   border-radius: 0.625rem;
 }
 
-html [vp-content] :is(.vp-tabs-nav, .vp-code-tabs-nav, .code-block-title-bar) {
+html [vp-content] .vp-tabs-nav {
   display: flex;
   margin: 0;
   padding-inline: 0.5rem;
@@ -448,10 +228,9 @@ html [vp-content] :is(.vp-tabs-nav, .vp-code-tabs-nav, .code-block-title-bar) {
   border-radius: 0;
   background: transparent;
   color: var(--vp-c-text-mute);
-  scrollbar-width: thin;
 }
 
-html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav) {
+html [vp-content] .vp-tabs .vp-tab-nav {
   flex: none;
   margin: 0;
   padding: 0.625rem 0.875rem;
@@ -464,38 +243,46 @@ html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav
   transition: color var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
-html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav)::before,
-html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav)::after {
+html [vp-content] .vp-tabs .vp-tab-nav::before,
+html [vp-content] .vp-tabs .vp-tab-nav::after {
   content: none;
 }
 
-html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav):hover {
+html [vp-content] .vp-tabs .vp-tab-nav:hover {
   color: var(--vp-c-text);
 }
 
-html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav).active {
-  box-shadow: inset 0 -2px var(--vp-c-accent);
-  color: var(--vp-c-accent);
+html [vp-content] .vp-tabs .vp-tab-nav.active {
+  box-shadow: none;
+  color: var(--vip-link);
   font-weight: 600;
 }
 
 @media (max-width: 419px) {
-  html [vp-content] :is(.vp-tabs, .vp-code-tabs) :is(.vp-tab-nav, .vp-code-tab-nav) {
+  html [vp-content] .vp-tabs .vp-tab-nav {
     padding-inline: 0.4375rem;
     font-size: 0.8125rem;
   }
 }
 
 /* 编辑链接在左，时间始终靠右；空间不足时允许整组移到下一行。 */
+html .vp-page-meta {
+  display: flex;
+  align-items: center;
+}
+
 html .vp-page-meta .update-time {
+  text-align: end;
   margin-inline-start: auto;
   width: fit-content;
   max-width: 100%;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--vp-c-text-mute);
 }
 
+html .vp-page-meta .update-time :is(.vp-meta-label, .vp-meta-info) { color: inherit; }
 html .vp-page-meta .update-time time { white-space: nowrap; }
 
 html .vp-page-meta .git-info {
@@ -505,60 +292,44 @@ html .vp-page-meta .git-info {
   font-variant-numeric: tabular-nums;
 }
 
-/* 日志与正文共用底色，用字重和等宽日期列区分信息层级。 */
+/* 间距放在正文末尾，避免外边距折叠使右侧按钮比浮动标题低一截。 */
+html [vp-content] > #markdown-content:has(+ #doc-changelog) {
+  margin-block-end: 1.5rem;
+}
+
+/* 标题保留在正文的直接子级，目录仍能定位锚点。标题过长时入口自然另起一行。 */
+html [vp-content] > #doc-changelog {
+  float: inline-start;
+  max-width: 100%;
+  margin: 0;
+  margin-inline-end: 1rem;
+  padding-bottom: 0;
+  line-height: 2.75rem;
+}
+
 html [vp-content] .vp-changelog-wrapper {
   --changelog-bg: transparent;
-  margin-block: 0.25rem 1rem;
+  margin-block: 0 1rem;
   padding: 0;
   background: transparent;
   font-variant-numeric: tabular-nums;
 }
 
 html [vp-content] .vp-changelog-header {
-  white-space: nowrap;
-  flex-wrap: wrap;
-  gap: 0.375rem;
+  width: fit-content;
+  margin-inline-start: auto;
+  border-radius: 0.375rem;
+  gap: 0.25rem;
   min-height: 2.75rem;
   padding: 0.5rem 0;
+  color: var(--vip-muted);
+  font-size: 0.875rem;
   font-weight: 500;
+  transition: color var(--vip-ease);
 }
 
-html [vp-content] .vp-latest-updated {
-  order: 1;
-  margin-inline-start: auto;
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  color: var(--vp-c-text);
-  line-height: 1.5;
-}
-
-html [vp-content] .vip-updated-label {
-  margin-inline-end: 0.375rem;
-}
-
-@media (max-width: 419px) {
-  html [vp-content] .vp-latest-updated {
-    font-size: 0.75rem;
-  }
-
-  html [vp-content] .vp-latest-updated :is(.vip-updated-label, .vp-changelog-icon) {
-    display: none;
-  }
-}
-
-html [vp-content] .vp-changelog-icon {
-  flex: none;
-  margin-inline-end: 0.375rem;
-  color: var(--vp-c-text-mute);
-}
-
-html [vp-content] .vp-changelog-header > span:last-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  color: var(--vp-c-text-mute);
-  font-size: 0.8125rem;
+html [vp-content] .vp-changelog-header:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--vip-link);
 }
 
 html [vp-content] .vp-changelog-menu-icon {
@@ -566,7 +337,7 @@ html [vp-content] .vp-changelog-menu-icon {
   width: 1rem;
   height: 1rem;
   margin-inline-end: 0;
-  color: var(--vp-c-text-subtle);
+  color: inherit;
   transform: translateY(0);
   transition:
     color var(--vip-motion-fast) var(--vip-motion-ease),
@@ -574,16 +345,12 @@ html [vp-content] .vp-changelog-menu-icon {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-html [vp-content] .vp-changelog-header:hover .vp-changelog-menu-icon,
-html [vp-content] .vp-changelog-wrapper.active .vp-changelog-menu-icon {
-  color: var(--vp-c-accent);
-}
-
 html [vp-content] .vp-changelog-wrapper.active .vp-changelog-menu-icon {
   transform: rotate(180deg);
 }
 
 html [vp-content] .vp-changelog-list {
+  clear: both;
   margin-block: 0.25rem 0.75rem;
   padding-inline-start: 0;
 }
@@ -635,7 +402,7 @@ html [vp-content] .vp-changelog-list :is(.vp-changelog-hash, code) {
 }
 
 html [vp-content] .vp-changelog-message a {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html [vp-content] .vp-changelog-message strong {
@@ -671,7 +438,7 @@ html [vp-content] .vp-changelog-tag code {
 }
 
 html [vp-content] a.vp-changelog-hash code {
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html [vp-content] .vp-changelog-date {
@@ -682,79 +449,6 @@ html [vp-content] .vp-changelog-date {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-/* Markdown 表格保留原生列对齐。只有实际过宽时才滚动，不按列数强制最小宽度。 */
-html [vp-content] :is(.vip-table-wrapper, table) {
-  max-width: 100%;
-  box-sizing: border-box;
-  margin-block: 1.25rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.625rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-}
-
-html [vp-content] table {
-  display: block;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-}
-
-html [vp-content] .vip-table-wrapper > table {
-  display: table;
-  width: 100%;
-  margin: 0;
-  border: 0;
-}
-
-html [vp-content] table :is(th, td) {
-  padding: 0.7rem 1rem;
-  border: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-  vertical-align: top;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
-html [vp-content] table thead th {
-  background: color-mix(in srgb, var(--vp-c-text) 4%, var(--vp-c-bg));
-  color: var(--vp-c-text);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-html [vp-content] table tbody tr:nth-child(n) {
-  background: transparent;
-  border: none;
-  transition: background-color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-@media (hover: hover) {
-  html [vp-content] table tbody tr:hover {
-    background: var(--vp-c-bg-alt);
-  }
-}
-
-html [vp-content] table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-@media (max-width: 719px) {
-  html [vp-content] table {
-    font-size: 0.875rem;
-  }
-
-  html [vp-content] table :is(th, td) {
-    padding: 0.5625rem 0.75rem;
-  }
-
-  html [vp-content] td {
-    min-width: 4em;
-    overflow-wrap: anywhere;
-  }
 }
 
 /* ---------- 贡献者：上下排列的无序列表，超过 5 位折叠 ---------- */
@@ -835,7 +529,7 @@ html [vp-content] .vp-contributors-toggle {
 html [vp-content] .vp-contributors-toggle:hover {
   border-color: var(--vip-fab-active-border);
   background: var(--vip-card-bg-hover);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html [vp-content] .vp-contributors-toggle:active {
