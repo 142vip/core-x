@@ -2,6 +2,7 @@ import type { ComponentPublicInstance, PropType, VNode } from 'vue'
 import type { ResolvedVipDockOptions, VipVuepressDockLink, VipVuepressDockPresetItem } from '../theme/dock'
 import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref, Transition } from 'vue'
 import { AutoLink, onContentUpdated } from 'vuepress/client'
+import { VIP_COMPACT_DOCK_QUERY } from '../constants'
 import { VIP_DOCK_DEFAULTS, VipVuepressDockColumn, VipVuepressDockGraphic } from '../theme/dock'
 import { VIP_THEME_RUNTIME_ICONS } from '../theme/icons'
 import { VipContact } from './Business'
@@ -12,7 +13,7 @@ import { renderVipIcon } from './icon'
  * 右下角悬浮 Dock：外观主题切换、回到顶部、站点快捷链接与 VIP 预设入口。
  *
  * 设计对齐 142vip.cn 的右下角工具栏：
- * - 普通按钮只保留圆形悬浮按钮 + 悬停滑出的文字标签，移动端收敛尺寸
+ * - 悬浮按钮在悬停时滑出文字标签，移动端收敛尺寸
  * - 功能按钮统一使用 Iconify，经全局 `VPIcon` 渲染，风格与站点一致
  * - 联系作者：双二维码（复用 `@142vip/vue/constants` 的共享数据源）与平台品牌图标，对齐 142vip.cn 的联系面板
  * - 专栏外链：点击后在按钮左侧呈扇形横向展开
@@ -257,6 +258,7 @@ export default defineComponent({
     const columnsClusterRoot = ref<HTMLElement | null>(null)
     const triggerElements = new Map<DockClusterType, HTMLButtonElement>()
     let frameId = 0
+    let compactLayout: MediaQueryList | undefined
 
     const updateScrollState = (): void => {
       const current = options.value
@@ -368,7 +370,14 @@ export default defineComponent({
       triggerElements.delete(type)
     }
 
+    const resetPanels = (): void => {
+      expanded.value = false
+      openCluster.value = null
+    }
+
     onMounted(() => {
+      compactLayout = window.matchMedia(VIP_COMPACT_DOCK_QUERY)
+      compactLayout.addEventListener('change', resetPanels)
       updateScrollState()
       window.addEventListener('scroll', handleScroll, { passive: true })
       window.addEventListener('resize', handleScroll, { passive: true })
@@ -377,6 +386,7 @@ export default defineComponent({
     })
 
     onBeforeUnmount(() => {
+      compactLayout?.removeEventListener('change', resetPanels)
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
       document.removeEventListener('pointerdown', handleDocumentPointerDown)
@@ -388,10 +398,7 @@ export default defineComponent({
       }
     })
 
-    onContentUpdated(() => {
-      expanded.value = false
-      openCluster.value = null
-    })
+    onContentUpdated(resetPanels)
 
     const scrollToTop = (): void => {
       window.scrollTo({

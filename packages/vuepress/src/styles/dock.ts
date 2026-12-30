@@ -1,7 +1,9 @@
+import { VIP_COMPACT_DOCK_QUERY, VIP_COMPACT_TOC_QUERY } from '../constants'
+
 /**
  * 右下角悬浮 Dock 样式：外观切换、回到顶部、快捷链接、联系作者面板与专栏外链扇形。
  *
- * 视觉对齐 142vip.cn 的右下角工具栏：实色圆钮 + 细描边 + 柔和投影，
+ * 视觉对齐 142vip.cn 的右下角工具栏：实色按钮 + 细描边 + 柔和投影，
  * 悬停时左侧滑出文字标签；预设入口收起后短暂抑制悬停反馈避免闪动。
  * 所有按钮共用 `--vip-fab-*` 令牌与 `--vip-motion-*` 动效变量，跟随亮暗主题；
  * 桌面端纵向排列，小屏和短屏改用横向工具栏，避开底部安全区。
@@ -36,7 +38,7 @@ html .vip-floating-dock .vip-floating-dock-fab.vip-dock-more {
   display: none;
 }
 
-@media (max-width: 1279.98px) {
+@media ${VIP_COMPACT_TOC_QUERY} {
   html:has(.vp-toc-wrapper.open) .vip-floating-dock {
     display: none;
   }
@@ -132,7 +134,7 @@ html .vip-floating-dock .vip-floating-dock-fab {
   margin: 0;
   padding: 0;
   border: 1px solid var(--vip-fab-border);
-  border-radius: 999px;
+  border-radius: var(--vip-radius);
 
   background: var(--vip-fab-bg);
   box-shadow: var(--vip-fab-shadow);
@@ -155,7 +157,7 @@ html .vip-floating-dock .vip-floating-dock-fab {
 html .vip-floating-dock .vip-floating-dock-fab:hover {
   border-color: var(--vip-fab-active-border);
   background: var(--vip-fab-bg-hover);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vip-floating-dock .vip-floating-dock-fab:active {
@@ -173,7 +175,7 @@ html .vip-floating-dock .vip-floating-dock-fab.is-active {
   box-shadow:
     inset 0 0 0 1px var(--vip-fab-active-border),
     var(--vip-fab-shadow);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vip-floating-dock .vp-icon {
@@ -231,7 +233,7 @@ html .vip-floating-dock-cluster-hub-row {
 html .vip-floating-dock-cluster-hub-row:hover .vip-floating-dock-cluster-hub:not(.is-active) {
   border-color: var(--vip-fab-active-border);
   background: var(--vip-fab-bg-hover);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vip-floating-dock-cluster.is-suppress-hub-hover .vip-floating-dock-cluster-hub-row:hover .vip-floating-dock-cluster-hub:not(.is-active) {
@@ -343,7 +345,7 @@ html .vip-floating-dock-cluster-fan-item:hover .vip-floating-dock-cluster-fan-fa
 html .vip-floating-dock-cluster-fan-item:focus-visible .vip-floating-dock-cluster-fan-fab {
   border-color: var(--vip-fab-active-border);
   background: var(--vip-fab-bg-hover);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
 }
 
 html .vip-floating-dock-cluster-fan-item:hover .vip-floating-dock-cluster-fan-fab > :is(.vp-icon, .vip-floating-dock-preset-icon, .vip-floating-dock-brand-icon),
@@ -375,12 +377,11 @@ html .vip-floating-dock-contact-panel {
   width: min(17.25rem, calc(100vw - var(--vip-fab-edge) - var(--vip-dock-fab-size) - 1.25rem));
   max-height: calc(100dvh - var(--navbar-height) - var(--vip-fab-bottom) - 8.5rem);
   overflow-y: auto;
-  padding: 0.75rem;
-  border: 1px solid var(--vip-fab-border);
+  padding: 0.875rem;
   border-radius: 0.875rem;
 
   background: var(--vip-fab-bg);
-  box-shadow: var(--vip-fab-shadow);
+  box-shadow: var(--vip-shadow-float-md);
 
   opacity: 0;
   visibility: hidden;
@@ -407,9 +408,7 @@ html .vip-floating-dock-cluster.is-expanded .vip-floating-dock-contact-panel {
 }
 
 html .vip-floating-dock-contact-section + .vip-floating-dock-contact-section {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--vip-fab-border);
+  margin-top: 0.625rem;
 }
 
 html .vip-floating-dock-contact-platforms {
@@ -428,25 +427,23 @@ html .vip-floating-dock-contact-platform {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border: 1px solid var(--vip-fab-border);
+  border: 0;
   border-radius: 999px;
 
-  background: var(--vip-fab-bg);
+  background: transparent;
   color: var(--vp-c-text);
   text-decoration: none;
 
   transition:
     background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    border-color var(--vip-motion-fast) var(--vip-motion-ease),
     color var(--vip-motion-fast) var(--vip-motion-ease),
     transform var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
 html .vip-floating-dock-contact-platform:hover,
 html .vip-floating-dock-contact-platform:focus-visible {
-  border-color: var(--vip-fab-active-border);
   background: var(--vip-fab-bg-hover);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
   transform: scale(1.04);
 }
 
@@ -517,7 +514,7 @@ html .vip-floating-dock-top .vp-icon {
 
 html .vip-floating-dock .vip-floating-dock-fab.vip-floating-dock-top:hover {
   border-color: var(--vip-fab-active-border);
-  color: var(--vp-c-accent);
+  color: var(--vip-link);
   transform: translateY(-2px);
 }
 
@@ -565,7 +562,7 @@ html .vip-dock-shortcuts {
 }
 
 /* 窄屏只占一行。面板以视口为参照，不因回顶按钮出现而左右跳动。 */
-@media (max-width: 959px), (max-height: 520px) {
+@media ${VIP_COMPACT_DOCK_QUERY} {
   html .vip-floating-dock {
     --vip-dock-fab-gap: 0.375rem;
     gap: 0;

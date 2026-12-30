@@ -1,3 +1,5 @@
+import { VIP_COMPACT_TOC_QUERY } from '../constants'
+
 /**
  * 目录（TOC）增强样式：窄屏左下浮层面板 + 宽屏右侧悬浮目录。
  *
@@ -20,8 +22,13 @@ export const VIP_TOC_STYLES = `
   --vip-toc-offset: 1rem;
 }
 
+/* 目录在断点处直接切换定位，正文也须同步让位，否则过渡期间目录会撑宽页面。 */
+html .theme-container.has-toc .vp-page {
+  transition-property: none;
+}
+
 /* ---------- 窄屏（<1280px）：左下角浮层面板 ---------- */
-@media (max-width: 1279.98px) {
+@media ${VIP_COMPACT_TOC_QUERY} {
   /* 目录脱离文档流，不占正文位置 */
   html .vp-toc-placeholder {
     position: static;
@@ -99,18 +106,7 @@ export const VIP_TOC_STYLES = `
     border: 0;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--vp-c-border) transparent;
     transition: none;
-  }
-
-  html .vp-toc-placeholder .vp-toc-wrapper::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  html .vp-toc-placeholder .vp-toc-wrapper::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: var(--vp-c-border);
   }
 
   html .vp-toc-placeholder .vp-toc-list {
@@ -186,7 +182,7 @@ export const VIP_TOC_STYLES = `
 
   html .vp-toc-placeholder .vp-toc-item.active > .vp-toc-link {
     background: transparent;
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
     font-weight: 600;
   }
 
@@ -307,12 +303,12 @@ export const VIP_TOC_STYLES = `
   }
 
   html .vp-toc-placeholder .vp-toc-item:hover > .vp-toc-link {
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
     transform: translateX(1px);
   }
 
   html .vp-toc-placeholder .vp-toc-item.active > .vp-toc-link {
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
     font-weight: 600;
   }
 }

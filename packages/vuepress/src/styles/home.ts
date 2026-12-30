@@ -1,347 +1,240 @@
-/**
- * 首页 Hero 与功能卡片视觉：顶部留白、实色按钮、实色标题与卡片。
- *
- * - 继承 hope 结构：保留上游 hero 布局，功能区按容器宽度排布，只增强视觉层次
- * - 现代主流平面质感：实色表面 + 细描边 + 柔和投影，强调色用于按钮、图标与交互反馈
- * - 按钮与功能卡片悬停轻微上浮，动效克制，跟随 hope 的过渡节奏
- *
- * 依赖的上游结构（升级 theme-hope 时需核对）：
- * `.vp-page.vp-project-home`、`.vp-hero-info-wrapper`、`.vp-hero-info`、`.vp-hero-infos`、
- * `#main-title.vp-hero-title`、`#main-description`、`.vp-hero-actions`、`.vp-hero-action`、
- * `.vp-feature`、`.vp-features`、`.vp-feature-item`、`.vp-feature-title`、`.vp-feature-details`。
- */
+/** 沿用项目首页的 frontmatter 和插槽。无插图时居中，有图时把首屏的阅读起点留给标题。 */
 export const VIP_HOME_STYLES = `
-/* ---------- Hero：加大顶部留白，保持纯净背景 ---------- */
-html .vp-page.vp-project-home .vp-hero-info-wrapper:not(.hero-fullscreen) {
-  padding-block: clamp(4.75rem, 9vh, 7rem) clamp(2.75rem, 5vh, 4rem);
+html .vp-project-home {
+  --vip-home-gutter: clamp(1.25rem, 5vw, 4rem);
 }
 
-/* ---------- 标题 / 描述：实色标题，描述轻混强调色 ---------- */
-html .vp-page.vp-project-home #main-title.vp-hero-title {
-  margin: 0 0 0.75rem;
+html .vp-project-home .vp-hero-info-wrapper:not(.hero-fullscreen) {
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
 
-  /* 上游默认用渐变背景 + 透明字填充做渐变字，这里整体还原为实色 */
+html .vp-project-home :is(.vp-hero-info, .vp-feature) {
+  padding-inline: var(--vip-home-gutter);
+}
+
+html .vp-project-home .vp-hero-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+}
+
+html .vp-project-home .vp-hero-image {
+  order: 1;
+  max-width: 42%;
+  max-height: 20rem;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+html .vp-project-home .vp-hero-infos {
+  min-width: 0;
+  margin: 0;
+}
+
+html .vp-project-home .vp-hero-infos:only-child {
+  text-align: center;
+}
+
+html .vp-project-home .vp-hero-infos:only-child :is(.vp-hero-actions, #main-description) {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+html .vp-project-home #main-title {
+  margin: 0;
   background: none;
-  -webkit-background-clip: initial;
-  background-clip: initial;
-  color: var(--vp-c-text-strong, var(--vp-c-text));
+  color: var(--vip-primary-bg);
   -webkit-text-fill-color: currentcolor;
-
-  font-family: var(--vp-font-heading);
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font: 750 clamp(2rem, 4.1vw, 3.6rem)/1.16 var(--vp-font-heading);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
-  text-wrap: balance;
 }
 
-html .vp-page.vp-project-home #main-description {
-  color: color-mix(in srgb, var(--vp-c-accent) 24%, var(--vp-c-text-mute));
-  text-wrap: balance;
+html .vp-project-home #main-description {
+  max-width: 28em;
+  margin: 1.25rem 0 0;
+  color: var(--vp-c-text-mute);
+  font: 400 clamp(1.0625rem, 1.55vw, 1.25rem)/1.75 var(--vp-font);
+  text-wrap: pretty;
 }
 
-/* ---------- Hero 按钮：实色胶囊，主按钮强调色实底 ---------- */
-html .vp-page.vp-project-home .vp-hero-actions {
+html .vp-project-home .vp-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  gap: 0.875rem;
+  margin: 2rem 0 0;
 }
 
-html .vp-page.vp-project-home .vp-hero-action {
-  position: relative;
-
+html .vp-project-home .vp-hero-actions .vp-hero-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-
+  gap: 0.5rem;
   box-sizing: border-box;
-  min-width: 0;
   min-height: 2.75rem;
   margin: 0;
-  padding: 0.65rem 1.4rem;
-  overflow: hidden;
-  border: 1px solid var(--vip-color-border);
-  border-radius: 999px;
-
-  background: var(--vip-panel-bg);
-  box-shadow: var(--vip-shadow-float-sm);
-  color: color-mix(in srgb, var(--vp-c-accent) 30%, var(--vp-c-text));
-
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
+  padding: 0.625rem 1.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-strong);
+  font: 600 0.9375rem/1.5 var(--vp-font);
   text-decoration: none;
-
-  transition:
-    color var(--vip-motion-fast) var(--vip-motion-ease),
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    border-color var(--vip-motion-fast) var(--vip-motion-ease),
-    box-shadow var(--vip-motion-normal) var(--vip-motion-ease),
-    transform var(--vip-motion-normal) var(--vip-motion-ease);
+  transition: background-color var(--vip-motion-normal) var(--vip-motion-ease),
+    color var(--vip-motion-normal) var(--vip-motion-ease);
 }
 
-html .vp-page.vp-project-home .vp-hero-action:hover {
-  border-color: var(--vip-accent-border);
-  background: var(--vip-card-bg-hover);
-  color: var(--vp-c-accent);
-  box-shadow: var(--vip-shadow-card-hover);
-  transform: translateY(-2px);
-}
-
-html .vp-page.vp-project-home .vp-hero-action:active {
-  transform: translateY(0) scale(0.97);
-}
-
-html .vp-page.vp-project-home .vp-hero-action.primary {
-  border-color: transparent;
-  background: var(--vp-c-accent);
-  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--vp-c-accent) 60%, transparent);
-  color: var(--vp-c-white);
-  font-weight: 600;
-}
-
-html .vp-page.vp-project-home .vp-hero-action.primary:hover {
-  border-color: transparent;
-  background: var(--vp-c-accent-hover, var(--vp-c-accent));
-  color: var(--vp-c-white);
-  filter: brightness(1.04);
-  transform: translateY(-2px);
-}
-
-html .vp-page.vp-project-home .vp-hero-action .vp-icon {
-  flex: none;
+html .vp-project-home .vp-hero-action .vp-icon {
   margin-inline-end: 0;
   color: currentColor;
 }
 
-/* ---------- 功能卡片：自适应列宽与主题色图标 ---------- */
-html .vp-page.vp-project-home .vp-feature {
+html .vp-project-home .vp-hero-actions .vp-hero-action.primary {
+  background: var(--vip-primary-bg);
+  color: var(--vip-primary-text);
+}
+
+html .vp-project-home .vp-hero-actions .vp-hero-action:hover {
+  background: var(--vip-accent-soft);
+  color: var(--vip-link);
+}
+
+html .vp-project-home .vp-hero-actions .vp-hero-action.primary:hover {
+  background: color-mix(in srgb, var(--vip-primary-bg) 90%, black);
+  color: var(--vip-primary-text);
+}
+
+/* 不按设备猜测列数。侧边留白和站点宽度都可能改变可用空间。 */
+html .vp-project-home .vp-feature {
   container-type: inline-size;
-  padding-block: 1.5rem 2.5rem;
+  padding-block: 0 1.5rem;
 }
 
-/* 依实际可用宽度排版。四科总览和八个专栏优先排成完整的两列或四列。 */
-html .vp-page.vp-project-home .vp-features {
+html .vp-project-home .vp-features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, 25% - 0.75rem)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 25% - 0.75rem)), 1fr));
   gap: 1rem;
-  border: 0;
+  margin: 0;
+  padding-block: 1.75rem;
+  border-block: 1px solid var(--vp-c-divider);
 }
 
-@container (min-width: 33rem) and (max-width: 67rem) {
-  html .vp-page.vp-project-home .vp-features:has(> :last-child:is(:nth-child(4), :nth-child(8))) {
+@container (min-width: 31rem) and (max-width: 62.99rem) {
+  html .vp-project-home .vp-features:has(> :last-child:is(:nth-child(4), :nth-child(8))) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-html .vp-page.vp-project-home .vp-feature-item {
-  position: relative;
-
+html .vp-project-home .vp-feature-item {
   min-width: 0;
   margin: 0;
-  padding: 1.25rem 1.25rem 1.15rem;
-  overflow: hidden;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.875rem;
-
-  background: transparent;
-  box-shadow: none;
-
-  transition:
-    border-color var(--vip-motion-normal) var(--vip-motion-ease),
-    background-color var(--vip-motion-normal) var(--vip-motion-ease),
-    box-shadow var(--vip-motion-normal) var(--vip-motion-ease),
-    transform var(--vip-motion-normal) var(--vip-motion-ease);
+  padding: 0.875rem;
+  border-radius: var(--vip-radius);
+  text-decoration: none;
+  transition: background-color var(--vip-motion-normal) var(--vip-motion-ease);
 }
 
-html .vp-page.vp-project-home .vp-feature-item.link {
-  cursor: pointer;
-}
-
-/* 用轻微上浮替代上游的 ➜ 箭头 */
-html .vp-page.vp-project-home .vp-feature-item.link:hover::before {
+html .vp-project-home .vp-feature-item.link:hover::before {
   content: none;
-  display: none;
 }
 
-html .vp-page.vp-project-home .vp-feature-item.link:hover {
-  border-color: var(--vip-accent-border);
-  background: var(--vip-card-bg-hover);
-  box-shadow: var(--vip-shadow-card-hover);
-  transform: translateY(-3px);
-}
-
-html .vp-page.vp-project-home .vp-feature-item.link:active {
-  transform: translateY(-1px) scale(0.99);
-}
-
-html .vp-page.vp-project-home .vp-feature-title {
-  position: relative;
-  z-index: 1;
-
+html .vp-project-home .vp-feature-title {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-
-  margin: 0 0 0.625rem;
-  color: color-mix(in srgb, var(--vp-c-accent) 26%, var(--vp-c-text-strong, var(--vp-c-text)));
-  font-family: var(--vp-font-heading);
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  color: var(--vp-c-text-strong);
   font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
+  transition: color var(--vip-motion-fast) var(--vip-motion-ease);
 }
 
-html .vp-page.vp-project-home .vp-feature-title .vp-icon {
+html .vp-project-home .vp-feature-title .vp-icon {
   flex: none;
-  box-sizing: content-box;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-inline-end: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--vp-c-accent);
-  font-size: 1.15rem;
-  vertical-align: middle;
-
-  transition:
-    background-color var(--vip-motion-normal) var(--vip-motion-ease),
-    transform var(--vip-motion-normal) var(--vip-motion-ease);
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  color: var(--vip-link);
+  font-size: 1.375rem;
 }
 
-html .vp-page.vp-project-home .vp-feature-item.link:hover .vp-feature-title .vp-icon {
-  transform: scale(1.06);
-}
-
-html .vp-page.vp-project-home .vp-feature-details {
-  position: relative;
-  z-index: 1;
+html .vp-project-home .vp-feature-details {
   margin: 0;
   color: var(--vp-c-text-mute);
-  font-size: 0.875rem;
-  line-height: 1.65;
+  text-wrap: pretty;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+html .vp-project-home .vp-feature-item.link:is(:hover, :focus-visible) {
+  background: var(--vp-c-bg-soft);
+}
+
+html .vp-project-home .vp-feature-item.link:is(:hover, :focus-visible) .vp-feature-title {
+  color: var(--vip-link);
 }
 
 @media (max-width: 959px) {
-  html .vp-page.vp-project-home .vp-hero-info-wrapper:not(.hero-fullscreen) {
-    padding-block: 3.75rem 2.5rem;
-  }
-
-  html .vp-page.vp-project-home .vp-hero-info {
-    padding-inline: 1.5rem;
-  }
-
-  html .vp-page.vp-project-home .vp-hero-infos {
-    width: 100%;
-    max-width: 36rem;
-    margin: 0 auto;
-  }
-
-  html .vp-page.vp-project-home #main-title.vp-hero-title {
-    margin: 0 0 0.75rem;
-    font-size: clamp(2rem, 6vw, 2.5rem);
-    line-height: 1.2;
-  }
-
-  html .vp-page.vp-project-home #main-description {
-    max-width: 30rem;
-    margin: 0 auto;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-  }
-
-  /* 操作区改为弹性布局：平板横向排列、手机纵向铺满，不再因自然折行导致参差不齐 */
-  html .vp-page.vp-project-home .vp-hero-actions {
-    justify-content: center;
-
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 34rem;
-    margin: 1.75rem auto 0;
-    padding: 0;
-
+  html .vp-project-home .vp-hero-info {
+    flex-direction: column;
+    gap: 1.5rem;
     text-align: center;
   }
 
-  html .vp-page.vp-project-home .vp-hero-action {
-    min-height: 2.75rem;
-    padding: 0.65rem 1.25rem;
-    font-size: 0.9375rem;
+  html .vp-project-home .vp-hero-image {
+    order: 0;
+    max-width: 75%;
+    max-height: clamp(8rem, 32vw, 13rem);
   }
 
-  html .vp-page.vp-project-home .vp-feature {
-    padding-block: 1.25rem 2rem;
-  }
-}
-
-@media (max-width: 719px) {
-  html .vp-page.vp-project-home .vp-hero-info-wrapper:not(.hero-fullscreen) {
-    padding-block: 2.875rem 2rem;
+  html .vp-project-home #main-title {
+    font-size: clamp(1.6rem, 8vw, 2.875rem);
   }
 
-  html .vp-page.vp-project-home .vp-hero-info {
-    padding-inline: 1.25rem;
+  html .vp-project-home #main-description {
+    margin: 0.875rem auto 0;
+    font-size: 1rem;
+    text-wrap: balance;
   }
 
-  html .vp-page.vp-project-home #main-title.vp-hero-title {
-    margin-bottom: 0.625rem;
-    font-size: clamp(1.75rem, 8.5vw, 2.125rem);
-    line-height: 1.22;
-  }
-
-  html .vp-page.vp-project-home #main-description {
-    max-width: 24rem;
-    font-size: 0.9688rem;
-    line-height: 1.65;
-  }
-
-  html .vp-page.vp-project-home .vp-hero-actions {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 0.625rem;
-
-    max-width: 19rem;
-    margin-top: 1.75rem;
-  }
-
-  html .vp-page.vp-project-home .vp-hero-action {
-    width: 100%;
-    min-height: 2.875rem;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.9688rem;
-  }
-
-  html .vp-page.vp-project-home .vp-feature-item {
-    padding: 1rem 1rem 0.9375rem;
-    border-radius: 1rem;
+  html .vp-project-home .vp-hero-actions {
+    justify-content: center;
+    margin-top: 1.5rem;
   }
 }
 
-@media (max-width: 419px) {
-  html .vp-page.vp-project-home #main-title.vp-hero-title {
-    font-size: clamp(1.5rem, 7.75vw, 2rem);
+@media (max-width: 539px) {
+  html .vp-project-home .vp-hero-info-wrapper:not(.hero-fullscreen) {
+    padding-block: 1.75rem 2.25rem;
   }
 
-  html .vp-page.vp-project-home #main-description {
-    max-width: 21rem;
-    font-size: 0.9375rem;
+  html .vp-project-home .vp-hero-actions .vp-hero-action {
+    flex: 1 1 7rem;
+    padding-inline: 0.75rem;
   }
 
-  html .vp-page.vp-project-home .vp-hero-actions {
-    max-width: 17.5rem;
+  html .vp-project-home .vp-features {
+    gap: 0.375rem;
+    padding-block: 0.875rem;
+  }
+
+  html .vp-project-home .vp-feature-item {
+    padding-inline: 0.25rem;
+  }
+
+  html .vp-project-home .vp-feature-title {
+    margin-bottom: 0.375rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html .vp-page.vp-project-home .vp-hero-action:hover,
-  html .vp-page.vp-project-home .vp-feature-item.link:hover {
-    transform: none;
+  html .vp-project-home .vp-hero-info * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 `

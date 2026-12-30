@@ -1,7 +1,9 @@
+import { VIP_COMPACT_TOC_QUERY } from '../constants'
+
 /**
  * 左下角移动端悬浮操作组样式：侧边栏展开 / 收起与文章目录切换。
  *
- * 与右下角 Dock 使用同一套实色圆钮视觉与 hover / active 动效，
+ * 与右下角 Dock 使用同一套实色按钮视觉与 hover / active 动效，
  * 窄屏（<1280px）展示目录按钮，手机（<=719px）追加侧边栏按钮。
  *
  * 依赖的上游结构（升级 theme-hope 时需核对）：
@@ -19,7 +21,7 @@ html .vip-mobile-actions {
   }
 }
 
-@media (max-width: 1279.98px) {
+@media ${VIP_COMPACT_TOC_QUERY} {
   html .vip-mobile-actions {
     position: fixed;
     z-index: 126;
@@ -45,7 +47,7 @@ html .vip-mobile-actions {
     margin: 0;
     padding: 0;
     border: 1px solid var(--vip-fab-border);
-    border-radius: 999px;
+    border-radius: var(--vip-radius);
 
     background: var(--vip-fab-bg);
     box-shadow: var(--vip-fab-shadow);
@@ -68,7 +70,7 @@ html .vip-mobile-actions {
   html .vip-mobile-actions .vip-mobile-fab:hover {
     border-color: var(--vip-fab-active-border);
     background: var(--vip-fab-bg-hover);
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
   }
 
   html .vip-mobile-actions .vip-mobile-fab:active {
@@ -86,7 +88,7 @@ html .vip-mobile-actions {
     box-shadow:
       inset 0 0 0 1px var(--vip-fab-active-border),
       var(--vip-fab-shadow);
-    color: var(--vp-c-accent);
+    color: var(--vip-link);
   }
 
   html .vip-mobile-actions .vp-icon {

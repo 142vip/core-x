@@ -1,6 +1,7 @@
 import type { ComponentPublicInstance, VNode } from 'vue'
 import { defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { onContentUpdated } from 'vuepress/client'
+import { VIP_COMPACT_TOC_QUERY } from '../constants'
 import { VIP_THEME_RUNTIME_ICONS } from '../theme/icons'
 import { renderVipIcon } from './icon'
 
@@ -9,7 +10,7 @@ import { renderVipIcon } from './icon'
  *
  * 窄屏下文章目录改为左下角浮层面板（见 `src/styles/toc.ts`），只在滚动到顶部时
  * 展示目录入口会很别扭，这里将目录入口与侧边栏控制收敛到左下角，与右下角 Dock 形成
- * 对角平衡；按钮视觉与动效复用 Dock 的悬浮圆钮语言。
+ * 对角平衡；按钮视觉与动效复用 Dock 的悬浮按钮样式。
  * - 不直接改上游状态：通过点击上游 `ToggleSidebarButton` 与 TOC 的 `.vp-toc-toggle`
  *   驱动 MainLayout / TOC 内部状态，路由切换、点击遮罩等上游行为保持一致
  * - 侧边栏打开时隐藏操作组（见 `src/styles/surface.ts`），点击侧栏与遮罩以外的区域或按 Escape 自动收起
@@ -99,6 +100,7 @@ export default defineComponent({
     const tocTrigger = ref<HTMLButtonElement | null>(null)
     let frameId = 0
     let observer: MutationObserver | null = null
+    let compactToc: MediaQueryList | undefined
 
     const applyState = (): void => {
       const container = getThemeContainer()
@@ -202,7 +204,18 @@ export default defineComponent({
       tocTrigger.value = element instanceof HTMLButtonElement ? element : null
     }
 
+    const closeTocOnResize = (): void => {
+      if (isTocExpanded()) {
+        setTocExpanded(false)
+        scheduleSync()
+      }
+    }
+
     onMounted(() => {
+      if (flags.toc) {
+        compactToc = window.matchMedia(VIP_COMPACT_TOC_QUERY)
+        compactToc.addEventListener('change', closeTocOnResize)
+      }
       applyState()
       if (document.body != null && typeof MutationObserver !== 'undefined') {
         observer = new MutationObserver(scheduleSync)
@@ -218,6 +231,7 @@ export default defineComponent({
     })
 
     onBeforeUnmount(() => {
+      compactToc?.removeEventListener('change', closeTocOnResize)
       observer?.disconnect()
       observer = null
       document.removeEventListener('pointerdown', handleDocumentPointerDown)
