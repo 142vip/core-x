@@ -1,38 +1,4 @@
-/*  此处自定义样式，对主题进行覆盖 */
-
-/* 演示站沿用主站的中英文字体回退。 */
-:root {
-  --vp-font: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-}
-
-/* 本站首页以文档链接为主，让无插图的标题区与正文共用阅读宽度。 */
-.vp-project-home {
-  --home-page-width: 52rem;
-
-  #main-description {
-    text-wrap: balance;
-  }
-
-  @media (min-width: 960px) {
-    .vp-hero-info-wrapper {
-      padding-block: 4rem 2rem;
-    }
-
-    .vp-hero-infos {
-      max-width: none;
-      text-align: center;
-    }
-
-    #main-description {
-      max-width: 34rem;
-      margin: 1.25rem auto;
-      font-size: 1.25rem;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-
-    .vp-hero-actions {
-      justify-content: center;
-    }
-  }
+/* 入口页的示例表与功能区共用左右边界，其他页面沿用主题的正文宽度。 */
+.vp-project-home [vp-content] {
+  padding-inline: var(--vip-home-gutter, 1.25rem);
 }

@@ -3,7 +3,7 @@
   "compilerOptions": {
     "moduleResolution": "bundler"
   },
-  "include": ["vuepress.config.ts"],
+  "include": ["vuepress.config.ts", "starter.ts"],
   "exclude": [
     "dist",
     "node_modules",
