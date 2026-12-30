@@ -2,6 +2,23 @@ import { defineBuildConfig } from 'unbuild'
 
 export default defineBuildConfig({
   entries: [
+    // 将共享组件编译到包内，消费端只需安装当前主题。
+    {
+      builder: 'mkdist',
+      input: '../../shared/docs-theme',
+      pattern: ['VipGithubPins.vue', 'VipSelect.vue', 'VipDiagram.vue', 'VipTable.vue', 'markdown-table.ts', 'nav-menu.ts', 'mermaid-*.ts'],
+      outDir: 'dist/components',
+      loaders: ['vue', 'js'],
+    },
+    {
+      builder: 'mkdist',
+      input: '../../shared/docs-theme',
+      pattern: ['mermaid-engine.ts', 'markdown-table.ts'],
+      outDir: 'dist/components',
+      format: 'cjs',
+      ext: 'cjs',
+      loaders: ['js'],
+    },
     // 参考：https://github.com/wobsoriano/vue-sfc-unbuild/blob/main/build.config.ts
     {
       builder: 'mkdist',

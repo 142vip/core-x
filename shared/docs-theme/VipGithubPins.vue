@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import { computed, reactive } from 'vue'
-import { useVipDocTheme } from './composables/useVipDocTheme'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 
 export interface VipGithubPinItem {
   /** 仓库名（用于 pin API） */
@@ -9,7 +8,7 @@ export interface VipGithubPinItem {
   username?: string
   /** 点击跳转，默认 GitHub 仓库页 */
   href?: string
-  /** 无障碍 / 失败兜底文案 */
+  /** 图片说明，加载失败时改用完整仓库名 */
   alt?: string
 }
 
@@ -28,7 +27,7 @@ const props = withDefaults(
     layout?: 'auto' | 'grid' | 'scroll'
     /**
      * pin 图主题
-     * - `auto`：跟随 VitePress 亮 / 暗（默认）
+     * - `auto`：跟随站点亮 / 暗（默认）
      * - `light` / `dark`：固定浅色 / 深色 pin
      */
     theme?: 'auto' | 'light' | 'dark'
@@ -45,17 +44,23 @@ const props = withDefaults(
   },
 )
 
-const { isDark } = useVipDocTheme()
+// 两套主题分别更新 html.dark 和 data-theme，首屏水合后才读取浏览器状态。
+const dark = ref(false)
+let observer: MutationObserver | undefined
+onMounted(() => {
+  const root = document.documentElement
+  function syncTheme() {
+    dark.value = root.matches('.dark, [data-theme="dark"]')
+  }
+  syncTheme()
+  observer = new MutationObserver(syncTheme)
+  observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] })
+})
+onBeforeUnmount(() => observer?.disconnect())
 
-/** pin API：`default` 浅色卡片，`dark` 深色卡片 */
 const pinTheme = computed(() => {
-  if (props.theme === 'light') {
-    return 'default'
-  }
-  if (props.theme === 'dark') {
-    return 'dark'
-  }
-  return isDark.value ? 'dark' : 'default'
+  const useDark = props.theme === 'auto' ? dark.value : props.theme === 'dark'
+  return useDark ? 'dark' : 'default'
 })
 
 const layoutClass = computed(() => `vip-github-pins--layout-${props.layout}`)
@@ -83,6 +88,7 @@ function resolveSrc(item: VipGithubPinItem): string {
     username: user,
     repo: item.repo,
     theme: pinTheme.value,
+    bg_color: '00000000',
     hide_border: 'true',
     show_owner: 'false',
   })
@@ -94,7 +100,7 @@ function resolveSrc(item: VipGithubPinItem): string {
   <section
     :aria-label="title || '开源仓库'"
     class="vip-github-pins"
-    :class="layoutClass"
+    :class="[layoutClass, { 'is-dark': pinTheme === 'dark' }]"
   >
     <h3 v-if="title" class="vip-github-pins__title">
       {{ title }}
@@ -110,7 +116,6 @@ function resolveSrc(item: VipGithubPinItem): string {
         target="_blank"
       >
         <span v-if="failed.has(card.src)" class="vip-github-pins__fallback">
-          <span class="vpi-social-github" aria-hidden="true" />
           {{ card.name }}
         </span>
         <img
@@ -121,8 +126,7 @@ function resolveSrc(item: VipGithubPinItem): string {
           :alt="card.alt"
           loading="lazy"
           decoding="async"
-          width="400"
-          height="120"
+          no-view
           @error="failed.add(card.src)"
         >
       </a>
@@ -130,8 +134,9 @@ function resolveSrc(item: VipGithubPinItem): string {
   </section>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .vip-github-pins {
+  --vip-pin-bg: #fff;
   --vip-github-pins-col-min: 280px;
   --vip-github-pins-gap: clamp(12px, 2vw, 16px);
   --vip-github-pins-card-radius: 8px;
@@ -144,13 +149,14 @@ function resolveSrc(item: VipGithubPinItem): string {
   margin: 20px auto 0;
 }
 
+.vip-github-pins.is-dark {
+  --vip-pin-bg: #151515;
+}
+
 .vip-github-pins__fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 76px;
-  padding: 16px;
+  padding: 0.875rem 1rem;
+  color: var(--vip-link, var(--vp-c-accent));
+  line-height: 1.5;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -160,7 +166,7 @@ function resolveSrc(item: VipGithubPinItem): string {
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
   font-weight: 600;
   line-height: 1.4;
-  color: var(--vp-c-text-1);
+  color: var(--vip-nav-text, inherit);
 }
 
 .vip-github-pins__grid {
@@ -177,42 +183,45 @@ function resolveSrc(item: VipGithubPinItem): string {
   align-items: center;
   border-radius: var(--vip-github-pins-card-radius);
   overflow: hidden;
-  background: var(--vp-c-bg-soft);
+  /* 同一行简介长短不一时用底色补足高度，不裁切、不拉伸 SVG。 */
+  background: var(--vip-pin-bg);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-divider) 70%, transparent);
-  transition: box-shadow var(--vip-ease);
+  transition: box-shadow var(--vip-ease, 180ms ease);
+}
 
-  &:hover {
-    box-shadow: 0 0 0 1px var(--vp-c-brand-1);
-  }
+/* 图片不可用时回到站点的文字和底色，不保留远端卡片的配色。 */
+.vip-github-pins__card:has(.vip-github-pins__fallback) {
+  background: var(--vp-c-bg);
+}
 
-  &:focus-visible {
-    outline: 2px solid var(--vp-c-brand-1);
-    outline-offset: 2px;
-  }
+.vip-github-pins__card:hover {
+  box-shadow: 0 0 0 1px var(--vip-link, var(--vp-c-accent));
+}
+
+.vip-github-pins__card:focus-visible {
+  outline: 2px solid var(--vip-link, var(--vp-c-accent));
+  outline-offset: 2px;
 }
 
 .vip-github-pins__img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 400 / 120;
-  object-fit: contain;
-  object-position: top left;
+  /* 仅在加载前占位；浏览器取得 SVG 尺寸后按原始比例排版。 */
+  aspect-ratio: auto 3 / 1;
   background: transparent;
 }
 
-/* `layout: grid` — 宽屏三列，中屏两列，窄容器单列垂直 */
-.vip-github-pins--layout-grid .vip-github-pins__grid {
-  @container vip-github-pins (min-width: 900px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @container vip-github-pins (min-width: 560px) and (max-width: 899px) {
+/* 固定网格以正文宽度为准，不能用包含两侧导航的视口宽度。 */
+@container vip-github-pins (min-width: 560px) {
+  .vip-github-pins--layout-grid .vip-github-pins__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  @container vip-github-pins (max-width: 559px) {
-    grid-template-columns: minmax(0, 1fr);
+@container vip-github-pins (min-width: 900px) {
+  .vip-github-pins--layout-grid .vip-github-pins__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -222,13 +231,9 @@ function resolveSrc(item: VipGithubPinItem): string {
     display: flex;
     gap: var(--vip-github-pins-gap);
     overflow-x: auto;
-    padding-bottom: 6px;
-    padding-inline: max(0px, env(safe-area-inset-left, 0px))
-      max(0px, env(safe-area-inset-right, 0px));
+    padding: 4px 4px 8px;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: max(0px, env(safe-area-inset-left, 0px));
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+    scroll-padding-inline: 4px;
   }
 
   .vip-github-pins--layout-scroll .vip-github-pins__card {

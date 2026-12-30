@@ -5,6 +5,7 @@ import type {
   VipFooterSocialLink,
   VipFooterLabels as VueVipFooterLabels,
 } from '@142vip/vue/components'
+import type { VipTableAppearance } from '#markdown-table'
 
 export type { VipFooterBadgeLink, VipFooterLink, VipFooterSocialLink }
 
@@ -150,11 +151,10 @@ export interface VipProject extends VipPackageJSON {
 }
 
 /** 首页、独立正文共用。默认不显示工具栏，避免给小型目录增加操作负担。 */
-export interface VipProjectTableProps {
+export interface VipProjectTableProps extends VipTableAppearance {
   title?: string
   data: VipProject[]
   searchable?: boolean
-  compact?: boolean
   emptyText?: string
 }
 

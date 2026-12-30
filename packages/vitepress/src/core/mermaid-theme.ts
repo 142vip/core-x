@@ -1,14 +1,11 @@
-import type { MermaidConfig } from 'mermaid'
+import type { VipMermaidTheme } from '#mermaid-engine'
 
-/**
- * Mermaid 官方主题（可供选择）
- * @see https://mermaid.js.org/config/theming.html
- */
-export type VipMermaidTheme = 'default' | 'dark' | 'forest' | 'neutral' | 'base'
+export type { VipMermaidTheme } from '#mermaid-engine'
+export { createVipMermaidConfig, renderVipMermaidSvg } from '#mermaid-engine'
 
 /** 站点级配置：选一个主题即可，自动适配亮/暗 */
 export interface VipMermaidOptions {
-  /** 默认 default；暗黑模式下统一用官方 dark，保证可读 */
+  /** 默认跟随站点配色；深色模式优先保证图表对比度 */
   theme?: VipMermaidTheme
 }
 
@@ -40,7 +37,7 @@ export function isVipMermaidTheme(value: string): value is VipMermaidTheme {
 }
 
 /**
- * 解析本次渲染用的官方主题
+ * 解析本次确定图表配色，具体的渲染参数由共享引擎生成
  *
  * 流程：
  * 1. 暗黑 → 固定 `dark`（所有主题都兼容暗黑展示）
@@ -59,70 +56,6 @@ export function resolveVipMermaidTheme(
   }
 
   return siteTheme === 'dark' ? 'default' : siteTheme
-}
-
-export function createVipMermaidConfig(theme?: VipMermaidTheme): MermaidConfig {
-  return {
-    startOnLoad: false,
-    securityLevel: 'strict',
-    fontFamily: 'inherit',
-    ...(theme != null ? { theme } : {}),
-  }
-}
-
-/** ---------- 运行时：单例 + 串行渲染（避免切主题时多图打架） ---------- */
-
-interface MermaidApi {
-  initialize: (config: MermaidConfig) => void
-  render: (id: string, text: string) => Promise<{ svg: string }>
-}
-
-let mermaidApi: MermaidApi | null = null
-let mermaidLoading: Promise<MermaidApi> | null = null
-let renderQueue: Promise<void> = Promise.resolve()
-let renderId = 0
-
-async function loadMermaid(): Promise<MermaidApi> {
-  if (mermaidApi != null) {
-    return mermaidApi
-  }
-  if (mermaidLoading == null) {
-    mermaidLoading = import('mermaid').then((mod) => {
-      const api = mod.default as MermaidApi
-      api.initialize(createVipMermaidConfig())
-      mermaidApi = api
-      return api
-    })
-  }
-  return mermaidLoading
-}
-
-/**
- * 串行渲染 SVG：先 initialize 主题，再 render
- * 同页多图、快速切明暗时也不会互相覆盖
- */
-export function renderVipMermaidSvg(
-  code: string,
-  theme: VipMermaidTheme,
-  isStale?: () => boolean,
-): Promise<string> {
-  const run = renderQueue.then(async () => {
-    if (isStale?.()) {
-      return ''
-    }
-    const mermaid = await loadMermaid()
-    if (isStale?.()) {
-      return ''
-    }
-    mermaid.initialize(createVipMermaidConfig(theme))
-    const id = `vip-mermaid-${++renderId}`
-    const { svg } = await mermaid.render(id, code)
-    return svg
-  })
-
-  // 队列不因单次失败中断
-  renderQueue = run.then(() => undefined, () => undefined)
-  return run
 }
 
 /** 解析 ```mermaid theme=forest */

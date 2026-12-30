@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import type { VipProjectTableProps } from '../core/vip'
 import { computed, ref } from 'vue'
+import { tableAttributes } from '#markdown-table'
 
 const props = withDefaults(defineProps<VipProjectTableProps>(), {
   title: '项目目录',
+  hover: true,
   emptyText: '暂无项目',
 })
 
@@ -31,7 +33,7 @@ const links = [
 </script>
 
 <template>
-  <section class="vip-project-table-block vip-doc-section vp-raw" :class="{ compact }">
+  <section class="vip-project-table-block vip-doc-section vp-raw">
     <header v-if="title || searchable">
       <h2 v-if="title">
         {{ title }}
@@ -51,7 +53,7 @@ const links = [
         </label>
       </template>
     </header>
-    <table class="vip-project-table" :aria-label="title || '项目目录'">
+    <table class="vip-project-table" :data-vip-table="tableAttributes(props) || undefined" :aria-label="title || '项目目录'">
       <thead>
         <tr>
           <th scope="col">
@@ -115,8 +117,12 @@ const links = [
   scroll-margin-top: calc(var(--vp-nav-height) + 24px);
 }
 
-.compact {
+.vip-project-table[data-vip-table~="compact"] {
   --row-pad: 8px;
+}
+
+.vip-project-table[data-vip-table~="large"] {
+  --row-pad: 18px;
 }
 
 header {
@@ -136,11 +142,11 @@ header {
   letter-spacing: -.02em;
 }
 
-[role="status"], label, thead, .description, .version {
+[role="status"], label, td.description, td.version {
   color: var(--vp-c-text-2);
 }
 
-[role="status"], thead {
+[role="status"] {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -174,8 +180,9 @@ label:focus-within {
   display: table;
   margin: 0;
   width: 100%;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--vip-radius, 10px);
+  border: 0;
+  --table-rule: 1px solid var(--vip-table-border, var(--vp-c-divider));
+  border-bottom: var(--table-rule);
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
@@ -184,8 +191,25 @@ label:focus-within {
   overflow-wrap: anywhere;
 }
 
+.vip-project-table[data-vip-table~="border"] {
+  border: var(--table-rule);
+  border-radius: var(--vip-table-radius, 8px);
+}
+
+/* 窄屏会把说明合并到项目名下，只有四列布局才绘制竖线。 */
+@container (min-width: 880px) {
+  .vip-project-table[data-vip-table~="border"] :is(th, td) + :is(th, td) {
+    border-inline-start: var(--table-rule);
+  }
+}
+
+.vip-project-table[data-vip-table~="header"] {
+  --table-header-bg: var(--vp-c-bg-soft);
+}
+
 .vip-project-table thead tr {
-  background: var(--vip-table-head, var(--vp-c-bg-soft));
+  background: var(--vip-table-head, var(--table-header-bg, transparent));
+  color: var(--vip-nav-text, var(--vp-c-text-1));
 }
 
 .vip-project-table tr {
@@ -215,12 +239,22 @@ th {
   transition: background-color var(--vip-ease);
 }
 
-.vip-project-table tbody tr:focus-within {
+.vip-project-table[data-vip-table~="stripe"] tbody tr:where(:nth-child(even)) {
+  background: var(--vip-table-stripe, color-mix(in srgb, var(--vp-c-bg-soft) 75%, var(--vp-c-bg)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-project-table tbody tr {
+    transition: none;
+  }
+}
+
+.vip-project-table:not([data-vip-table~="no-hover"]) tbody tr:focus-within {
   background: var(--vip-table-hover);
 }
 
 .vip-project-table tbody :is(td, th) {
-  border-top: 1px solid var(--vp-c-divider);
+  border-top: var(--table-rule);
 }
 
 .vip-project-table tbody td:not(.links) {
@@ -276,7 +310,7 @@ a, button {
 }
 
 @media (hover: hover) {
-  .vip-project-table tbody tr:hover {
+  .vip-project-table:not([data-vip-table~="no-hover"]) tbody tr:hover {
     background: var(--vip-table-hover);
   }
 
@@ -308,7 +342,7 @@ a, button {
   }
 
   .vip-project-table tbody tr {
-    border-top: 1px solid var(--vp-c-divider);
+    border-top: var(--table-rule);
   }
 
   .vip-project-table :is(th, td):not(.empty) {

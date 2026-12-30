@@ -25,6 +25,18 @@
     "**/*.css",
     "dist/theme/**"
   ],
+  "imports": {
+    "#mermaid-engine": {
+      "types": "./dist/components/mermaid-engine.d.ts",
+      "import": "./dist/components/mermaid-engine.mjs",
+      "require": "./dist/components/mermaid-engine.cjs"
+    },
+    "#markdown-table": {
+      "types": "./dist/components/markdown-table.d.ts",
+      "import": "./dist/components/markdown-table.mjs",
+      "require": "./dist/components/markdown-table.cjs"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -67,7 +79,11 @@
   },
   "jest": {
     "preset": "ts-jest",
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^#mermaid-engine$": "<rootDir>/../../shared/docs-theme/mermaid-engine.ts",
+      "^#markdown-table$": "<rootDir>/../../shared/docs-theme/markdown-table.ts"
+    }
   },
   "publishConfig": {
     "access": "public",
