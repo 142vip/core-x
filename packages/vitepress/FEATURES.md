@@ -21,7 +21,10 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
   - 合并 `defaultVipThemeConfig`、`mergeVipDefaultHead`、`mergeVipMarkdownConfig`、`mergeVipViteConfig`
   - `options.mermaid` 为 `true` 或对象时启用 Mermaid fence + Vite 预构建
   - `options.appBuildLog` 注入构建版本控制台输出
-- `defineVipMarkdownConfig(markdown?, mermaid?): MarkdownOptions`。独立调用时开启图表。两种配置入口都为 Markdown 表格生成可聚焦的滚动区域，最后执行站点的 `markdown.config`。
+- `defineVipMarkdownConfig(markdown?, mermaid?, table?): MarkdownOptions`。独立调用时开启图表。两种配置入口都为 Markdown 表格生成可聚焦的滚动区域，最后执行站点的 `markdown.config`。
+- `defineVipVitepressConfig` 的第二个参数可传 `table`。`border`、`stripe`、`compact`、`header` 默认关闭，`hover` 默认开启。表格前写 `<!-- vip-table border no-hover -->` 可单独覆盖，规则与 VuePress 共用。
+- `table` 可设置 `size`、`align`、`stickyHeader`、`fixedFirst` 和 `nowrap`。单表可写 `<!-- vip-table size=small sticky-header fixed-first -->`；列对齐以 Markdown 冒号为准。打印时取消固定和高度限制。
+- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持三态排序、列宽、单元格插槽及空状态。从 `@142vip/vitepress/components` 按需导入。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
 - `defineVipNavbarConfig(options): NavbarConfig`
 - `defineVipSidebarConfig(options): SidebarConfig`
 - `getDocsThemeConfig(theme?)` 提供通用中文配置；`getVipThemeConfig(themeConfig?)` 叠加品牌预设。
@@ -34,7 +37,10 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ### Mermaid（`src/core/mermaid.ts` / `mermaid-theme.ts`）
 
-- `vipMermaidMarkdown(md)`：注册 mermaid fence
+- `vipMermaidMarkdown(md)`：注册 `mermaid` 和 `mmd` 围栏。`mermaid.css` 统一流程图、时序图、思维导图、排期和统计图的颜色，预览层与正文使用相同的主题变量。宽图按正文宽度等比缩放。
+- 两端共用 `shared/docs-theme/VipDiagram.vue`，`mermaid-engine.ts` 串行初始化和渲染，`mermaid-viewport.ts` 处理缩放、平移与适应画布。右上角的全屏按钮用 `Teleport defer` 移动原 SVG，等当前页面挂载完成再定位弹窗。只刷新页面无法覆盖站内跳转时的挂载时序，回归时必须从导航栏进入图表页。换色使用 CSS 变量；切换明暗模式会重绘，但保留视野。
+- `mermaid-layout.ts` 根据已渲染的节点和边排布从左向右的思维导图，遇到无法识别的结构保留原布局。柱宽上限为 32 个 SVG 单位，横向柱图按高度限宽。流程图只校正矩形和菱形的连线端点。保留 Dagre 的中间路由点；缺少路径数据、节点形状不匹配或自环时沿用原路径。升级 Mermaid 后要复查双分支、回路和多行标签。
+- 两个 Demo 的「Mermaid 图表示例」共用 `shared/docs-examples/mermaid.md`。只写一次围栏，示例站在 Markdown 分块前生成折叠源码，不改变主题包的默认渲染。新增图表后，同步核对 `verify-mermaid.mjs` 和 `verify-browser.mjs` 的图表数量，并在两站检查浅色、深色和窄屏全屏预览。
 - `mergeVipMermaidViteConfig(vite)`
 - `configureVipMermaid(options?)`、`getVipMermaidOptions()`
 - `resolveVipMermaidTheme(isDark, fenceTheme?)`、`createVipMermaidConfig(theme?)`
@@ -77,16 +83,21 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 ### Vue 组件（`@142vip/vitepress/components`）
 
 - `VipContactAuthor`
-- `VipGithubPins`：`items`、`title`、`layout`、`theme`；按容器宽度切换，统计图加载失败时显示链接。
+- `VipGithubPins`：`items`、`title`、`layout`、`theme`；源码在 `shared/docs-theme/VipGithubPins.vue`，构建时输出到 `dist/components/`。卡片按容器宽度排列，图片高度取决于原始比例。统计图加载失败时显示链接。
 - `VipHomePage`
 - `VipMermaid`
 - `VipOpenSource`：`repoNames` 指定趋势图，`showPins` 默认开启；不向浏览器分发访问凭据。
-- `VipProjectTable`：`data`、`title`、`searchable`、`compact`、`emptyText`。按容器宽度重排四列、三列和移动端列表，不监听窗口尺寸。
+- `VipProjectTable`：`data`、`title`、`searchable`、`emptyText`，另可传 `border`、`stripe`、`size`、`compact`、`header`、`hover`。按容器宽度重排四列、三列和移动端列表，不监听窗口尺寸。
+- `VipSelect`：以 `v-model` 绑定字符串选项键，`label` 是控件名称，`options` 是键与显示文字的映射。与 VuePress 共用 `shared/docs-theme/VipSelect.vue`。
 - `VipTeam`
 
 ### 主题（`@142vip/vitepress/theme`）
 
 - `defineVipExtendsTheme(theme?, options?)`（default export）
+- 站点开启 `lastUpdated: true` 后，页脚右侧显示文章提交时间；`themeConfig.lastUpdated` 可替换默认文案和格式。
+- `defineVipExtendsTheme()` 在布局内将 `nav` 分组交给 `VipNavGroup.vue`。桌面点击分类展开下一级，手机沿用原生导航屏；普通链接和自定义组件不变。
+- `themeConfig.themeColor: true` 启用导航色盘，默认关闭。首屏脚本和 `VipThemeColor.vue` 共用 `core/theme-color.ts` 的颜色编号与存储键，站点自定义的 `nav-bar-content-after` 插槽仍保留。
+- `src/theme/vip-theme.scss` 在构建时引入 `shared/docs-theme/` 中的导航、本地搜索、Markdown、Mermaid 和滚动条样式。`search.css` 只匹配本地搜索，路径与摘要样式由 `vip-theme.scss` 补充。普通围栏在右上角切换语言名与复制图标。两套主题各自处理选中状态和剪贴板；公共样式只负责显示。修改后同时构建两个包，检查普通围栏和代码组的复制、行号及移动端滚动。
 - `VipExtendsThemeOptions`：`layoutSlots?`、`homePage?`（`false` | `VipHomePageThemeOptions` | 自定义 VNode 函数）
 - `VipHomePageThemeOptions`：`tables?`、`tableSectionId?`、`showTeam?`、`showOpenSource?`、`defaultSlot?`
 - 行为：extends VitePress DefaultTheme；注册 Element Plus 基础组件 + `VipMermaid`；`layout-bottom` 注入首页块 + 用户插槽 + `VipFooter` / `VipBackTop`；`setupVipAppBuildLog`（`@142vip/vue/utils`）
@@ -123,7 +134,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 - 根站：`defineVipVitepressConfig(config, { mermaid: true })` + `.vitepress/theme/index.ts` 使用 `defineVipExtendsTheme(undefined, { homePage: ... })`
 - 首页表格用 `.vitepress/theme/projects.data.ts` 在构建端读清单，按侧栏链接取目录。demo 的数据加载器只导入示例所需的清单。
-- Mermaid 主题在 fence info 或 `configureVipMermaid` 设置；全屏与视口逻辑在 `VipMermaid.vue`
+- Mermaid 主题在 fence info 或 `configureVipMermaid` 设置；全屏与视口逻辑在 `shared/docs-theme/VipDiagram.vue` 和 `mermaid-viewport.ts`
 - 社交链接只补 `github` / `gitee` 时用 `resolveVipSocialLinks({ github: '...' })`
 - 修改公开 API 时同步 `apps/vitepress-demo` 与根 `.vitepress/`
 - 自定义 Markdown / 主题中直接使用 Element Plus 标签时须在组件或 `enhanceApp` 内自行 `import` 并注册（主题不再全局注册 `ElTable` 等）
