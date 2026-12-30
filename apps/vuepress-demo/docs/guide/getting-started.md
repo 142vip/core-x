@@ -1,21 +1,15 @@
 ---
 title: 安装与启动
-icon: ri:rocket-line
-date: 2026-12-28
-category:
-  - 指南
-tag:
-  - 安装
-  - 启动
+icon: lucide:rocket
 ---
 
 # 安装与启动
 
-本节演示如何在 VuePress 项目中使用 `@142vip/vuepress`，以及如何运行本演示站。
+先准备一个有 `package.json` 的空项目。`@142vip/vuepress` 已提供站点命令、主题和构建工具，安装一个包即可。下面的配置和首页会在本站测试时单独构建。
 
 ## 安装依赖
 
-::: code-tabs#install
+::: code-tabs#package-manager
 
 @tab pnpm
 ```bash
@@ -24,54 +18,44 @@ pnpm add -D @142vip/vuepress
 
 @tab npm
 ```bash
-npm i @142vip/vuepress -D
+npm install -D @142vip/vuepress
 ```
 
-@tab yarn
+:::
+
+## 新建两个文件
+
+把 `vuepress.config.ts` 放在 `package.json` 旁边。`brand: false` 关闭 142VIP 的域名、作者、图标、联系方式和专栏预设，不影响导航、搜索和明暗切换。
+
+@[code ts](@demo/starter.ts)
+
+新建 `docs/README.md`，先写一个标题和一张表。这里第二列右对齐，方便比较进度。
+
+@[code md](@demo/docs/.vuepress/starter/README.md)
+
+## 预览和构建
+
+在项目根目录运行第一条命令，打开终端输出的网址。试试搜索「本周更新」、切换外观。停止预览后运行第二条命令，发布 `docs/.vuepress/dist/` 目录中的静态文件。
+
+::: code-tabs#package-manager
+
+@tab pnpm
 ```bash
-yarn add -D @142vip/vuepress
+pnpm exec vuepress dev docs
+pnpm exec vuepress build docs
+```
+
+@tab npm
+```bash
+npx vuepress dev docs
+npx vuepress build docs
 ```
 
 :::
 
-## 站点配置
+## 接下来做什么
 
-在独立项目的根目录新建 `vuepress.config.ts`，并在 `docs/README.md` 写入首页内容。运行 `pnpm exec vuepress dev docs` 开始预览。
-
-```ts
-import { defineVipVuepressConfig, getVipHopeTheme } from '@142vip/vuepress'
-
-export default defineVipVuepressConfig({
-  title: 'My Docs',
-  description: '基于 @142vip/vuepress 的文档站',
-  theme: getVipHopeTheme({
-    navbar: [
-      { text: '首页', link: '/' },
-    ],
-  }, {
-    // Dock 默认开启；如需关闭可传 false
-    dock: true,
-  }),
-})
-```
-
-::: note 默认注入项
-`defineVipVuepressConfig` 会补全 `lang`、`locales`、默认主题、Vite bundler 与 `shouldPrefetch: false`；`getVipHopeTheme` 默认开启 `enhance` 增强与 Dock。
-:::
-
-## 在 core-x 中验证
-
-在仓库根目录运行 `./scripts/ci` 统一安装依赖。demo 通过 `workspace:*` 引用本地包，不需要单独升级依赖。修改主题源码后重新构建包，再启动或构建站点。
-
-```bash:no-line-numbers
-pnpm --dir packages/vuepress build
-pnpm --dir apps/vuepress-demo dev
-```
-
-默认端口为 5200。生产构建使用 `pnpm --dir apps/vuepress-demo build`，静态文件输出到 `apps/vuepress-demo/docs/.vuepress/dist`。
-
-## 验证入口
-
-- [三级分组](./theme/hierarchy.md)：展开侧栏，确认当前页对应唯一的高亮链接。
-- [长文章](../example/long-article.md)：打开目录跳转到后续章节，再回到顶部。
-- [内容增强](./theme/content.md)：对照有无 Git 记录的页面，检查日志和贡献者。
+- 希望首页有插图和按钮？参考[首页入口](./configuration.md#首页入口)。
+- 需要用分类和标签整理文章？参考[搭建博客](./blog.md)。
+- 发布在域名的子目录？先检查[部署路径](./search.md#发布到子目录)。
+- 维护 142VIP 站点？在[业务专区](../vip/README.md)对照本站配置，选择要显示的入口。

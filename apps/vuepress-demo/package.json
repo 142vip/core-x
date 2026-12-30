@@ -12,8 +12,12 @@
     "homePage": "https://142vip.cn"
   },
   "scripts": {
+    "test:browser": "node --test ../../shared/docs-examples/verify-browser.mjs",
     "dev": "vuepress dev docs --clean-cache",
-    "build": "vuepress build docs --temp docs/.vuepress/.temp/build --cache docs/.vuepress/.cache/build"
+    "build": "vuepress build docs --temp docs/.vuepress/.temp/build --cache docs/.vuepress/.cache/build",
+    "build:starter": "vuepress build docs/.vuepress/starter -c ./starter.ts --dest docs/.vuepress/.temp/starter-dist --temp docs/.vuepress/.temp/starter --cache docs/.vuepress/.cache/starter",
+    "test": "pnpm build && pnpm build:starter && node --test scripts/verify-dist.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@142vip/cdn": "0.0.1-alpha.3",

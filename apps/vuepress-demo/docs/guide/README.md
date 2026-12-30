@@ -1,48 +1,29 @@
 ---
 title: 指南首页
-icon: ri:compass-3-line
-date: 2026-12-28
-category:
-  - 指南
-tag:
-  - "@142vip/vuepress"
-  - VuePress
+icon: lucide:book-open
 ---
 
-# 指南首页
+# 使用指南
 
-新建站点，先看[安装与启动](./getting-started.md)。已有站点可以直接对照[主题配置](./configuration.md)，检查导航、配色和快捷操作。
+第一次用 `@142vip/vuepress`，从[安装与启动](./getting-started.md)开始。已有文章的站点可以先换主题，再逐项核对配置，不需要改目录结构。
 
-## 从哪开始
+## 按任务查配置
 
-- [安装与启动](./getting-started.md)：安装依赖、启动演示站、打包主题。
-- [主题配置](./configuration.md)：`getVipHopeTheme` 选项、Dock 配置与增强开关。
-- [主题功能](./theme/navbar.md)：导航栏、侧边栏、目录、Dock 与内容增强。
-- [Markdown 增强](./markdown/containers.md)：容器、选项卡、公式、Mermaid 与 ECharts 图表。
-
-## 常用配置
-
-| 能力 | 入口 | 说明 |
+| 任务 | 主要配置 | 例子 |
 | --- | --- | --- |
-| 站点配置封装 | `defineVipVuepressConfig` | 补全 `locales` / `lang` / 默认主题 / Vite bundler |
-| 主题继承 | `getVipHopeTheme` | 设置导航、阅读布局和快捷操作 |
-| 导航栏 / 侧栏助手 | `defineVipNavbarConfig` / `defineVipSidebarConfig` | 下游只需依赖本包即可完成配置 |
-| 右下角 Dock | `getVipHopeTheme(theme, { dock })` | 快捷链接、联系作者、专栏外链、外观切换、回到顶部 |
-| 内容增强 | `enhance.content` | 更新日志 Markdown 渲染与贡献者无序列表 |
+| 用自己的站名、作者和配色 | `brand`、`author`、`$theme-color` | [主题配置](./configuration.md) |
+| 按栏目组织文档 | `navbar`、`sidebar` | [导航栏](./theme/navbar.md)、[侧边栏](./theme/sidebar.md) |
+| 在文章中定位章节 | `markdown.headers` | [目录浮层](./theme/toc.md) |
+| 按时间、标签和分类浏览文章 | `plugins.blog`、`blog` | [搭建博客](./blog.md) |
+| 搜索正文、配置部署路径 | `plugins.slimsearch`、`base` | [搜索与发布](./search.md) |
+| 调整文章底部的信息 | `changelog`、`contributors` | [内容增强](./theme/content.md) |
 
-## 直接看效果
+## 对照源码看效果
 
-| 想验证什么 | 试一试 |
-| --- | --- |
-| [广告与赞助商](../example/placements.md) | 对比单条广告、赞助商网格与紧凑横排，点开外链后按 Esc 返回 |
-| [图表与公式](./markdown/math-chart.md) | 放大思维导图，切换深浅模式，再点 ECharts 柱子查看数据 |
-| [代码与选项卡](./markdown/code.md) | 切换语言、复制代码，检查行号和高亮行是否一起变化 |
-| [页面元信息](../example/test-2.md) | 对照页面头部的阅读时间、作者和日期 |
-| [排版与更新日志](../example/test-1.md) | 在页尾展开最近的提交，缩窄窗口查看长标题 |
+[表格与对齐](./markdown/tables.md)演示了数值对齐和横向滚动；[代码与选项卡](./markdown/code.md)展示代码高亮、复制和文件导入。文章中需要说明请求顺序时，打开[公式与图表](./markdown/math-chart.md)，查看时序图并下载。
 
-## 验证建议
+要画表关系、安排工期或比较两组数据，可以直接复制 [Mermaid 图表示例](../example/mermaid-examples.md)中的代码。
 
-1. 缩放窗口到 `390px` / `768px` / `1024px` / `1440px`，检查导航栏、侧边栏抽屉、目录浮层与 Dock 的位置和层级。
-2. 打开 [长文章与多级目录](../example/long-article.md)，滚动页面观察目录高亮与回到顶部按钮。
-3. 打开 [贡献者折叠（7 位）](../example/contributors-demo.md)，确认默认展示 5 位并可展开全部。
-4. 点击右下角 Dock 的联系作者与专栏外链，按 `Escape` 逐层关闭面板。
+## 142VIP 站点
+
+[业务专区](../vip/README.md)单独介绍联系作者、专栏互链、外链确认和赞助位。普通站点不需要复制这部分配置。
