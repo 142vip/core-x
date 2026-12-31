@@ -10,13 +10,13 @@ import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
       <img :src="logo" alt="">142VIP
     </a>
     <a :href="OPEN_SOURCE_ADDRESS.HOME_PAGE_GITHUB_VIP" target="_blank" rel="noopener noreferrer">
-      <img :src="github" alt="" class="github">GITHUB
+      <img :src="github" alt="" class="github">GitHub
     </a>
     <a :href="OPEN_SOURCE_ADDRESS.HOME_PAGE_NPM_MMDAPL" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <rect width="16" height="16" rx="1" fill="#e23434" />
         <path fill="#fff" d="M3 3h10v10h-3V6H6v7H3z" />
-      </svg>NPM
+      </svg>npm
     </a>
   </nav>
 </template>
@@ -59,10 +59,10 @@ html.dark .github {
   filter: brightness(0) invert(1);
 }
 
-/* 窄屏下保留回顶按钮和安全区的位置。 */
+/* 工具栏的安全区由布局统一预留。 */
 @media (max-width: 768px) {
   .vip-footer-links {
-    padding-bottom: calc(var(--footer-clearance) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 20px;
   }
 }
 </style>

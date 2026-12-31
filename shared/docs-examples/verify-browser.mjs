@@ -95,6 +95,65 @@ test('手机导航：逐级展开，收起时跳过隐藏链接，选中页面�
 })
 
 if (vite) {
+  test('手机文档：浮动目录、侧栏与顶部导航互不遮挡，翻页链接并排', async (t) => {
+    const page = await visit(t, '/guide/theme.html', true)
+    const dock = page.locator('.VPLocalNav')
+    const menu = button(dock, '菜单')
+    const outline = button(dock, '目录')
+    const sidebar = page.locator('.VPSidebar.open')
+    const header = page.locator('.VPNav')
+    const topMenu = page.locator('.VPNavBarHamburger')
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    const left = await menu.boundingBox()
+    const right = await outline.boundingBox()
+    assert.ok(left.x < right.x && left.y === right.y && left.y > 480)
+    await page.locator('.vip-back-top').waitFor()
+    const appearance = await page.locator('.vip-appearance').boundingBox()
+    const backTop = await page.locator('.vip-back-top').boundingBox()
+    assert.equal(left.y, appearance.y)
+    assert.equal(left.y, backTop.y)
+    assert.ok(right.x + right.width < appearance.x && appearance.x < backTop.x)
+    const prev = await page.locator('.pager-link.prev').boundingBox()
+    const next = await page.locator('.pager-link.next').boundingBox()
+    assert.ok(prev.y === next.y && prev.x + prev.width < next.x)
+    assert.ok(prev.y + prev.height <= left.y)
+
+    await outline.click()
+    const panel = page.locator('.VPLocalNavOutlineDropdown .items')
+    const bounds = await panel.boundingBox()
+    assert.ok(bounds.y > 0 && bounds.y + bounds.height <= right.y)
+    await panel.getByRole('link', { name: '修改主题色' }).click()
+    await panel.waitFor({ state: 'hidden' })
+    await page.waitForFunction(() => decodeURIComponent(location.hash) === '#修改主题色')
+
+    await menu.click()
+    await sidebar.waitFor()
+    await dock.waitFor({ state: 'hidden' })
+    const bar = await header.boundingBox()
+    const drawer = await sidebar.boundingBox()
+    const radius = await sidebar.evaluate(el => getComputedStyle(el).borderRadius)
+    assert.equal(radius, '0px')
+    assert.ok(bar.y === 0 && drawer.y >= bar.height)
+    await topMenu.click()
+    await sidebar.waitFor({ state: 'hidden' })
+    await page.locator('.VPNavScreen').waitFor()
+    await topMenu.click()
+    await menu.click()
+    await sidebar.waitFor()
+    await page.setViewportSize({ width: 1024, height: 720 })
+    await page.locator('.VPBackdrop').waitFor({ state: 'hidden' })
+    await page.waitForFunction(() => document.body.style.overflow !== 'hidden')
+  })
+
+  test('第一篇文章：手机端只有下一篇时占满整行', async (t) => {
+    const page = await visit(t, '/guide/start.html', true)
+    const pager = page.locator('.VPDocFooter .prev-next')
+    const width = await pager.evaluate(el => el.clientWidth)
+    const next = await pager.locator('.pager-link.next').boundingBox()
+    assert.equal(next.width, width)
+  })
+
   test('品牌页脚：明暗入口只有一个，底色随页面同步，刷新保留选择', async (t) => {
     const page = await visit(t, '/vip/footer.html')
     const count = await page.locator('.VPSwitchAppearance, .vip-appearance').count()
@@ -115,6 +174,23 @@ if (vite) {
     assert.ok(links.y + links.height <= toggle.y, '浮动按钮不能遮挡页脚链接')
   })
 }
+
+test('明暗按钮：连续切换后不残留上一轮快照的裁剪动画', async (t) => {
+  const page = await visit(t, '/index.html')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const toggle = page.locator(vite ? '.vip-appearance' : '.vip-floating-dock-theme').first()
+  for (const mode of ['dark', 'light']) {
+    await toggle.click()
+    await page.waitForFunction(target => document.documentElement.dataset.vipAppearance === target, mode)
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-vip-appearance'))
+    const state = await page.evaluate(() => ({
+      dark: document.documentElement.matches('.dark, [data-theme="dark"]'),
+      snapshots: document.getAnimations().filter(animation => animation.effect?.pseudoElement?.startsWith('::view-transition')).length,
+    }))
+    assert.equal(state.dark, mode === 'dark')
+    assert.equal(state.snapshots, 0)
+  }
+})
 
 const tablePage = vite ? '/example/markdown.html' : '/guide/markdown/tables.html'
 

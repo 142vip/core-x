@@ -1,0 +1,30 @@
+/* 在快照创建的第一帧就裁剪顶层，避免先露出整页浅色再开始扩散。 */
+@keyframes vip-appearance-reveal {
+  from { clip-path: circle(0px at var(--vip-appearance-origin)); }
+  to { clip-path: circle(var(--vip-appearance-radius) at var(--vip-appearance-origin)); }
+}
+
+html[data-vip-appearance]::view-transition-old(root),
+html[data-vip-appearance]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 0;
+}
+
+html[data-vip-appearance="light"]::view-transition-new(root),
+html[data-vip-appearance="dark"]::view-transition-old(root) {
+  z-index: 1;
+  animation: vip-appearance-reveal 400ms linear both;
+}
+
+html[data-vip-appearance="dark"]::view-transition-old(root) {
+  animation-direction: reverse;
+}
+
+/* 新快照应直接使用目标色，不叠加组件自身的背景和文字渐变。 */
+html[data-vip-appearance],
+html[data-vip-appearance] *,
+html[data-vip-appearance] *::before,
+html[data-vip-appearance] *::after {
+  transition: none !important;
+}

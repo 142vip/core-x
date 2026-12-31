@@ -5,6 +5,7 @@ import mermaid from '../../../../shared/docs-theme/mermaid.css'
 import navigation from '../../../../shared/docs-theme/navigation.css'
 import scrollbar from '../../../../shared/docs-theme/scrollbar.css'
 import search from '../../../../shared/docs-theme/search.css'
+import themeTransition from '../../../../shared/docs-theme/theme-transition.css'
 import { VIP_BLOG_STYLES } from './blog'
 import { VIP_BUSINESS_STYLES } from './business'
 import { VIP_CONTENT_STYLES } from './content'
@@ -54,7 +55,7 @@ export function buildThemeStyles(flags: VipVuepressThemeEnhanceFlags, dock: bool
   }
   // Dock 样式包含隐藏上游重复外观入口的规则，仅在 Dock 启用时加载
   if (dock) {
-    styles.push(VIP_DOCK_STYLES)
+    styles.push(themeTransition, VIP_DOCK_STYLES)
   }
   if (flags.tooltip) {
     styles.push(VIP_TOOLTIP_STYLES)
