@@ -73,6 +73,49 @@ test('首页 Logo：悬停时加大倾角，减少动态效果时保持静止', 
   }, vite ? '.VPNavBarTitle .logo' : '.vp-navbar .vp-nav-logo')
 })
 
+test('手机导航：逐级展开，收起时跳过隐藏链接，选中页面后关闭', async (t) => {
+  const page = await visit(t, '/index.html', true)
+  const trigger = page.locator(vite ? '.VPNavBarHamburger' : '.vp-toggle-navbar-button')
+  const screen = page.locator(vite ? '.VPNavScreen' : '.vp-nav-screen')
+  await trigger.click()
+  const group = button(screen, vite ? '通用功能' : '指南')
+  const child = button(screen, vite ? '正文排版' : '主题功能')
+  await group.click()
+  await child.click()
+  const link = screen.getByRole('link', { name: vite ? '表格与代码块' : '侧边栏', exact: true })
+  await link.waitFor()
+  await group.click()
+  const hidden = await screen.locator('.vip-nav-screen-menu-collapse[inert] a').count()
+  assert.ok(hidden > 0)
+  await group.click()
+  await link.click()
+  await screen.waitFor({ state: 'hidden' })
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  assert.equal(overflow, 0)
+})
+
+if (vite) {
+  test('品牌页脚：明暗入口只有一个，底色随页面同步，刷新保留选择', async (t) => {
+    const page = await visit(t, '/vip/footer.html')
+    const count = await page.locator('.VPSwitchAppearance, .vip-appearance').count()
+    assert.equal(count, 1)
+    const surface = page.locator('.global-footer__surface')
+    const light = await surface.evaluate(el => getComputedStyle(el).backgroundColor)
+    await page.locator('.vip-appearance').click()
+    await page.waitForSelector('html.dark')
+    const dark = await surface.evaluate(el => getComputedStyle(el).backgroundColor)
+    assert.notEqual(light, dark)
+    await page.reload()
+    await page.waitForSelector('html.dark')
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await page.locator('.vip-back-top').waitFor()
+    const links = await page.locator('.vip-footer-links a').last().boundingBox()
+    const toggle = await page.locator('.vip-appearance').boundingBox()
+    assert.ok(links.y + links.height <= toggle.y, '浮动按钮不能遮挡页脚链接')
+  })
+}
+
 const tablePage = vite ? '/example/markdown.html' : '/guide/markdown/tables.html'
 
 test('表格：按数字排序、恢复原顺序，修改密度和对齐，切换空数据', async (t) => {
@@ -212,7 +255,7 @@ test('色盘和明暗模式：切换后图形换色，正文比例不变', async
   await page.waitForFunction(color => getComputedStyle(document.querySelector('.vip-mindmap .section-root .label-container')).fill !== color, fill)
   await page.mouse.click(10, 400)
   const svgId = await chart.locator(figures).getAttribute('id')
-  await page.locator(vite ? '.VPNavBarAppearance .VPSwitchAppearance' : '.vip-floating-dock-theme').first().click()
+  await page.locator(vite ? '.vip-appearance' : '.vip-floating-dock-theme').first().click()
   await page.waitForFunction(id => document.querySelector('.vip-mindmap')?.id !== id, svgId)
   const theme = await chart.getAttribute('data-diagram-theme')
   const current = await button(chart, '还原').textContent()
