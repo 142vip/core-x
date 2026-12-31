@@ -20,9 +20,9 @@ pnpm add @142vip/open-source
 - `OPEN_SOURCE_AUTHOR` 作者信息对象
 - `VipAuthorInfo` 类型
 
-## 配置
+## 站点地址
 
-无
+`OPEN_SOURCE_ADDRESS.SITE_DEPLOY_CORE_X_GITHUB` 指向 GitHub Pages 主站，`SITE_DEPLOY_CORE_X_NETLIFY` 指向备用站。旧版的 `*_VERCEL` 枚举已移除，调用方请改用对应的 `*_GITHUB` 或 `*_NETLIFY`。
 
 ## 使用
 
