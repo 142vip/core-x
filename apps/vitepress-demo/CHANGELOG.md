@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.9 (2026-12-31)
+
+### ✨ Features
+
+- 重组首页和导航并增加构建产物检查 &nbsp;-&nbsp; by **chufan** [<samp>(d7678)</samp>](https://github.com/142vip/core-x/commit/d7678840)
+
+### 📖 Documentation
+
+- 提供可独立构建的接入示例与通用配置指南 &nbsp;-&nbsp; by **chufan** [<samp>(15e76)</samp>](https://github.com/142vip/core-x/commit/15e76a09)
+- 分开展示通用仓库卡片与品牌组件 &nbsp;-&nbsp; by **chufan** [<samp>(6adc8)</samp>](https://github.com/142vip/core-x/commit/6adc8d2c)
+- 补充主题配色、导航和组件接入示例 &nbsp;-&nbsp; by **chufan** [<samp>(6918b)</samp>](https://github.com/142vip/core-x/commit/6918b817)
+
+**Release New Version v0.0.1-alpha.9 [👉 View New Package On NPM](https://www.npmjs.com/package/vitepress-demo)**
+
+## v0.0.1-alpha.8 (2026-12-26)
+
+### ✨ Features
+
+- 导航与首页图标改用语义图标与 CDN Logo &nbsp;-&nbsp; by **chufan** [<samp>(12219)</samp>](https://github.com/142vip/core-x/commit/12219e45)
+
+**Release New Version v0.0.1-alpha.8 [👉 View New Package On NPM](https://www.npmjs.com/package/vitepress-demo)**
+
 ## v0.0.1-alpha.7 (2026-09-11)
 
 ### ✨ Features

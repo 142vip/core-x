@@ -2,6 +2,101 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.47 (2026-12-26)
+
+### ✨ Features
+
+- **@142vip/agent-skills**:
+  - 接入 `taste` 与 `impeccable` &nbsp;-&nbsp; by **chufan** [<samp>(24540)</samp>](https://github.com/142vip/core-x/commit/2454003a)
+  - Taste 去除宿主绑定并新增通用执行协议 &nbsp;-&nbsp; by **chufan** [<samp>(7e823)</samp>](https://github.com/142vip/core-x/commit/7e82327d)
+  - Impeccable 入口与评审生成流程改为跨 Agent 能力适配 &nbsp;-&nbsp; by **chufan** [<samp>(783eb)</samp>](https://github.com/142vip/core-x/commit/783eb1c5)
+  - Impeccable 编排与素材代理说明改为宿主无关 &nbsp;-&nbsp; by **chufan** [<samp>(dddb1)</samp>](https://github.com/142vip/core-x/commit/dddb1564)
+- **@142vip/utils**:
+  - `vipLodash` 补上嵌套对象读取和随机数 &nbsp;-&nbsp; by **chufan** [<samp>(1ddb0)</samp>](https://github.com/142vip/core-x/commit/1ddb0a60)
+- **@142vip/vuepress**:
+  - 合并主题默认 markdown 与 plugins 并修正默认 logo &nbsp;-&nbsp; by **chufan** [<samp>(a4d74)</samp>](https://github.com/142vip/core-x/commit/a4d745ce)
+  - 默认注入搜索框聚焦外描边修复插件 &nbsp;-&nbsp; by **chufan** [<samp>(45a73)</samp>](https://github.com/142vip/core-x/commit/45a73271)
+  - 默认启用 KaTeX 并关闭 activeHeaderLinks &nbsp;-&nbsp; by **chufan** [<samp>(2b7c1)</samp>](https://github.com/142vip/core-x/commit/2b7c1ad0)
+- **data-source-demo**:
+  - 初始化多数据源演示工程与类型定义 &nbsp;-&nbsp; by **chufan** [<samp>(149d0)</samp>](https://github.com/142vip/core-x/commit/149d0c04)
+  - 实现数据源业务服务与连接器调度 &nbsp;-&nbsp; by **chufan** [<samp>(81bb6)</samp>](https://github.com/142vip/core-x/commit/81bb6f53)
+  - 实现控制台服务端接口与查询任务 &nbsp;-&nbsp; by **chufan** [<samp>(c95bd)</samp>](https://github.com/142vip/core-x/commit/c95bd088)
+  - 搭建 Vue 控制台框架与公共组件 &nbsp;-&nbsp; by **chufan** [<samp>(74f92)</samp>](https://github.com/142vip/core-x/commit/74f92a95)
+  - 新增数据源管理与查询分析页面 &nbsp;-&nbsp; by **chufan** [<samp>(5b4a7)</samp>](https://github.com/142vip/core-x/commit/5b4a785c)
+  - 添加演示库脚本与 CSV 示例数据 &nbsp;-&nbsp; by **chufan** [<samp>(d6f26)</samp>](https://github.com/142vip/core-x/commit/d6f26e34)
+- **vitepress-demo**:
+  - 导航与首页图标改用语义图标与 CDN Logo &nbsp;-&nbsp; by **chufan** [<samp>(12219)</samp>](https://github.com/142vip/core-x/commit/12219e45)
+- **vuepress-demo**:
+  - 导航与首页图标改用语义图标与 CDN Logo &nbsp;-&nbsp; by **chufan** [<samp>(efc63)</samp>](https://github.com/142vip/core-x/commit/efc637d8)
+  - 适配主题继承并改用透传的导航与侧栏助手 &nbsp;-&nbsp; by **chufan** [<samp>(e843e)</samp>](https://github.com/142vip/core-x/commit/e843e8c3)
+
+### 🐛 Bug Fixes
+
+- 修复doc文档编译异常 &nbsp;-&nbsp; by **chufan** [<samp>(0470d)</samp>](https://github.com/142vip/core-x/commit/0470de57)
+- **@142vip/fairy-cli**:
+  - 忽略 agent-skills 视觉技能目录的 ESLint 校验 &nbsp;-&nbsp; by **chufan** [<samp>(cc582)</samp>](https://github.com/142vip/core-x/commit/cc5821c3)
+- **@142vip/vuepress**:
+  - 修复深色模式切换时页面闪屏 &nbsp;-&nbsp; by **chufan** [<samp>(a5b89)</samp>](https://github.com/142vip/core-x/commit/a5b894b6)
+  - 修复深色模式切换时滚动条跳色与导航栏品牌区闪动 &nbsp;-&nbsp; by **chufan** [<samp>(2b0a8)</samp>](https://github.com/142vip/core-x/commit/2b0a85f0)
+  - 兼容 rc.33 配置文件漏写相对路径前缀 &nbsp;-&nbsp; by **chufan** [<samp>(7fd05)</samp>](https://github.com/142vip/core-x/commit/7fd05b59)
+  - 默认 markdown.assets.aliasSupport 设为 @-prefix &nbsp;-&nbsp; by **chufan** [<samp>(57e80)</samp>](https://github.com/142vip/core-x/commit/57e80a88)
+  - 导航栏与页面主体统一深色模式切换动效 &nbsp;-&nbsp; by **chufan** [<samp>(5fe5e)</samp>](https://github.com/142vip/core-x/commit/5fe5e957)
+- **vuepress-demo**:
+  - 构建使用独立临时目录避免覆盖 dev 搜索配置 &nbsp;-&nbsp; by **chufan** [<samp>(4e304)</samp>](https://github.com/142vip/core-x/commit/4e304499)
+
+### 💅 Refactors
+
+- **@142vip/agent-skills**:
+  - Impeccable 审查与诊断参考文档改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(166ec)</samp>](https://github.com/142vip/core-x/commit/166ec54c)
+  - Impeccable 文档与初始化参考改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(c99d6)</samp>](https://github.com/142vip/core-x/commit/c99d6a81)
+  - Impeccable 视觉调整参考文档改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(e0a2e)</samp>](https://github.com/142vip/core-x/commit/e0a2ec08)
+- **@142vip/vuepress**:
+  - 主题改为继承上游并拆分扩展模块 &nbsp;-&nbsp; by **chufan** [<samp>(fb1f7)</samp>](https://github.com/142vip/core-x/commit/fb1f77a0)
+
+### 📖 Documentation
+
+- 同步 data-source-demo 应用清单与文档入口 &nbsp;-&nbsp; by **chufan** [<samp>(783de)</samp>](https://github.com/142vip/core-x/commit/783dedd1)
+- **@142vip/agent-skills**:
+  - 写明 `taste` 与 `impeccable` 的用法 &nbsp;-&nbsp; by **chufan** [<samp>(72368)</samp>](https://github.com/142vip/core-x/commit/72368f7d)
+  - 补充跨 Agent 复用约定与项目最佳实践 &nbsp;-&nbsp; by **chufan** [<samp>(ed9a5)</samp>](https://github.com/142vip/core-x/commit/ed9a5847)
+- **@142vip/vuepress**:
+  - 同步闪屏修复、依赖基线升级与主题默认配置说明 &nbsp;-&nbsp; by **chufan** [<samp>(ce615)</samp>](https://github.com/142vip/core-x/commit/ce615ccf)
+  - 同步主题切换滚动条与导航栏修复说明 &nbsp;-&nbsp; by **chufan** [<samp>(972d6)</samp>](https://github.com/142vip/core-x/commit/972d63a6)
+  - 同步 CLI 路径兼容与 markdown.assets 默认说明 &nbsp;-&nbsp; by **chufan** [<samp>(c18bb)</samp>](https://github.com/142vip/core-x/commit/c18bbacd)
+  - 同步主题切换与搜索框描边修复说明 &nbsp;-&nbsp; by **chufan** [<samp>(8745e)</samp>](https://github.com/142vip/core-x/commit/8745e0f3)
+  - 重写使用文档并补充继承维护与升级说明 &nbsp;-&nbsp; by **chufan** [<samp>(bbc6f)</samp>](https://github.com/142vip/core-x/commit/bbc6fdb0)
+- **data-source-demo**:
+  - 补充应用说明与验证指引 &nbsp;-&nbsp; by **chufan** [<samp>(9f2fe)</samp>](https://github.com/142vip/core-x/commit/9f2fe4f4)
+
+### 📦 Build
+
+- **@142vip/vuepress**:
+  - 升级 VuePress 依赖并适配 SSR 外置策略 &nbsp;-&nbsp; by **chufan** [<samp>(fd424)</samp>](https://github.com/142vip/core-x/commit/fd42410b)
+
+### 😏 Release Packages
+
+- **@142vip/agent-skills**:
+  - Publish `v0.0.1-alpha.13` &nbsp;-&nbsp; by **chufan** [<samp>(c9e4f)</samp>](https://github.com/142vip/core-x/commit/c9e4f143)
+  - Publish `v0.0.1-alpha.14` &nbsp;-&nbsp; by **chufan** [<samp>(49473)</samp>](https://github.com/142vip/core-x/commit/494739b3)
+- **@142vip/fairy-cli**:
+  - Publish `v0.0.3-alpha.43` &nbsp;-&nbsp; by **chufan** [<samp>(9eb26)</samp>](https://github.com/142vip/core-x/commit/9eb265d0)
+  - Publish `v0.0.3-alpha.44` &nbsp;-&nbsp; by **chufan** [<samp>(3eabe)</samp>](https://github.com/142vip/core-x/commit/3eabe9dc)
+- **@142vip/utils**:
+  - Publish `v0.0.1-alpha.66` &nbsp;-&nbsp; by **chufan** [<samp>(5e296)</samp>](https://github.com/142vip/core-x/commit/5e296ee9)
+- **@142vip/vuepress**:
+  - Publish `v0.0.1-alpha.26` &nbsp;-&nbsp; by **chufan** [<samp>(e2ee9)</samp>](https://github.com/142vip/core-x/commit/e2ee9c42)
+  - Publish `v0.0.1-alpha.27` &nbsp;-&nbsp; by **chufan** [<samp>(79033)</samp>](https://github.com/142vip/core-x/commit/79033a87)
+  - Publish `v0.0.1-alpha.28` &nbsp;-&nbsp; by **chufan** [<samp>(de745)</samp>](https://github.com/142vip/core-x/commit/de745e09)
+  - Publish `v0.0.1-alpha.29` &nbsp;-&nbsp; by **chufan** [<samp>(21fca)</samp>](https://github.com/142vip/core-x/commit/21fca48d)
+- **data-source-demo**:
+  - Publish `v0.0.1-alpha.2` &nbsp;-&nbsp; by **chufan** [<samp>(5a435)</samp>](https://github.com/142vip/core-x/commit/5a435e08)
+- **vitepress-demo**:
+  - Publish `v0.0.1-alpha.8` &nbsp;-&nbsp; by **chufan** [<samp>(54823)</samp>](https://github.com/142vip/core-x/commit/548234c2)
+- **vuepress-demo**:
+  - Publish `v0.0.1-alpha.9` &nbsp;-&nbsp; by **chufan** [<samp>(2d39b)</samp>](https://github.com/142vip/core-x/commit/2d39b9da)
+
+**Release New Version v0.0.1-alpha.47 [👉 View Changes On GitHub](https://github.com/142vip/core-x/compare/v0.0.1-alpha.46...v0.0.1-alpha.47)**
+
 ## v0.0.1-alpha.46 (2026-11-19)
 
 ### ✨ Features

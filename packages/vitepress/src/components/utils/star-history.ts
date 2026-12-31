@@ -1,12 +1,9 @@
-import {
-  VIP_STAR_HISTORY_DEFAULT_REPOS,
-  VIP_STAR_HISTORY_SEALED_TOKEN,
-} from '../constants/open-source.constant'
+import { VIP_STAR_HISTORY_DEFAULT_REPOS } from '../constants/open-source.constant'
 
 const STAR_HISTORY_API = 'https://api.star-history.com/svg'
 
 /**
- * Star History 图表地址（含 sealed_token，随深浅色切换 theme）
+ * Star History 图表地址（随深浅色切换 theme）
  */
 export function getStarHistorySvgUrl(repoNames: string[] | undefined, isDark: boolean): string {
   const repos = (repoNames?.length ? repoNames : [...VIP_STAR_HISTORY_DEFAULT_REPOS])
@@ -16,7 +13,6 @@ export function getStarHistorySvgUrl(repoNames: string[] | undefined, isDark: bo
   const params = new URLSearchParams({
     repos,
     type: 'Date',
-    sealed_token: VIP_STAR_HISTORY_SEALED_TOKEN,
   })
 
   if (isDark)

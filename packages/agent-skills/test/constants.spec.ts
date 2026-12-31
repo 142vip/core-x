@@ -16,6 +16,11 @@ describe('agent-skills 常量', () => {
       'commit',
       'taste',
       'impeccable',
+      'sensitive-info',
+      'vuepress',
+      'vitepress',
+      'egg',
+      'nest',
     ])
     expect(CORE_SKILL_NAMES).not.toContain(BUSINESS_MAP_SKILL_NAME)
   })

@@ -121,6 +121,9 @@ importers:
 
   apps/vitepress-demo:
     devDependencies:
+      '@142vip/cdn':
+        specifier: 0.0.1-alpha.3
+        version: 0.0.1-alpha.3
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../../packages/open-source
@@ -133,6 +136,9 @@ importers:
 
   apps/vuepress-demo:
     devDependencies:
+      '@142vip/cdn':
+        specifier: 0.0.1-alpha.3
+        version: 0.0.1-alpha.3
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../../packages/open-source
@@ -660,12 +666,21 @@ importers:
 
   packages/vuepress:
     dependencies:
+      '@142vip/cdn':
+        specifier: 0.0.1-alpha.3
+        version: 0.0.1-alpha.3
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../open-source
       '@142vip/vue':
         specifier: 0.1.6-alpha.38
         version: 0.1.6-alpha.38(@142vip/axios@0.0.1-alpha.13)(@element-plus/icons-vue@2.3.2(vue@3.5.48(typescript@5.9.2)))(element-plus@2.13.7(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))
+      '@iconify-json/lucide':
+        specifier: 1.2.169
+        version: 1.2.169
+      '@iconify-json/ri':
+        specifier: 1.2.10
+        version: 1.2.10
       '@vue/repl':
         specifier: 4.7.2
         version: 4.7.2
@@ -675,6 +690,12 @@ importers:
       '@vuepress/helper':
         specifier: 2.0.0-rc.144
         version: 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
+      '@vuepress/plugin-git':
+        specifier: 2.0.0-rc.144
+        version: 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
+      '@vuepress/plugin-markdown-chart':
+        specifier: 2.0.0-rc.144
+        version: 2.0.0-rc.144(knvdipqid5f6uoakebuodw2lma)
       '@vuepress/plugin-slimsearch':
         specifier: 2.0.0-rc.144
         version: 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
@@ -687,6 +708,15 @@ importers:
       '@vueuse/shared':
         specifier: 15.1.0
         version: 15.1.0(vue@3.5.48(typescript@5.9.2))
+      echarts:
+        specifier: 6.1.0
+        version: 6.1.0
+      iconify-icon:
+        specifier: 2.3.0
+        version: 2.3.0
+      markdown-it:
+        specifier: 15.2.1
+        version: 15.2.1
       mermaid:
         specifier: 12.4.1
         version: 12.4.1
@@ -701,7 +731,7 @@ importers:
         version: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
       vuepress-theme-hope:
         specifier: 2.0.0-rc.112
-        version: 2.0.0-rc.112(eei7mirw7xaixbcdpnxqivk3le)
+        version: 2.0.0-rc.112(xmd3m33xdtoa23k7kfwz7nflbu)
 
 packages:
 
@@ -2102,6 +2132,12 @@ packages:
 
   '@iarna/toml@2.2.5':
     resolution: {integrity: sha512-trnsAYxU3xnS1gPHPyU961coFyLkh4gAD/0zQ5mymY4yOZ+CYvsPqUbOFSw0aDM4y0tV7tiFxL/1XfXPNC6IPg==}
+
+  '@iconify-json/lucide@1.2.169':
+    resolution: {integrity: sha512-GnhLzCgHttslo1V6BpHHDVh12jlEoG0xkpSxrCjMU4k3iJBBeWrOudNNgc6xmfDZ3NDc8LSy2kOrsGmwNgI9TQ==}
+
+  '@iconify-json/ri@1.2.10':
+    resolution: {integrity: sha512-WWMhoncVVM+Xmu9T5fgu2lhYRrKTEWhKk3Com0KiM111EeEsRLiASjpsFKnC/SrB6covhUp95r2mH8tGxhgd5Q==}
 
   '@iconify-json/simple-icons@1.2.23':
     resolution: {integrity: sha512-ySyZ0ZXdNveWnR71t7XGV7jhknxSlTtpM2TyIR1cUHTUzZLP36hYHTNqb2pYYsCzH5ed85KTTKz7vYT33FyNIQ==}
@@ -6367,6 +6403,9 @@ packages:
   ecdsa-sig-formatter@1.0.11:
     resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
 
+  echarts@6.1.0:
+    resolution: {integrity: sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==}
+
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
@@ -7407,6 +7446,9 @@ packages:
   ibm_db@3.3.2:
     resolution: {integrity: sha512-cfdlzpZVMyz4+23+X34wTIbT/nRz3BKO/F1uy8zeAcZblM5OvQNFQ3pGyRVc4PH7RJN21STFCC/18RctpM7sAg==}
     engines: {node: '>=6.0'}
+
+  iconify-icon@2.3.0:
+    resolution: {integrity: sha512-C0beI9oTDxQz6voI5CKl7MiJf0Lw4UU8K4G4t6pcUDClLmCvuMOpcvd8MAztQ2SfoH0iv7WHdxBFjekKPFKH2Q==}
 
   iconv-lite@0.4.24:
     resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
@@ -8462,9 +8504,6 @@ packages:
 
   mdn-data@2.35.0:
     resolution: {integrity: sha512-k+1+dEIm2z/BEfdvYzT/fIyAGeDBo/1AJNJI4ilFXJRYoxP/3Ds+GP8shAOIq8jYXY9N5nGB3Ag104NsagmLAA==}
-
-  mdurl@2.0.0:
-    resolution: {integrity: sha512-Lf+9+2r+Tdp5wXDXC4PcIBjTDtq4UKjCPMQhKIuzpJNW0b96kVqSwW0bT7FhRSfmAiFYgP+SCRvdrDozfh0U5w==}
 
   mdurl@2.1.0:
     resolution: {integrity: sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==}
@@ -10822,6 +10861,9 @@ packages:
     resolution: {integrity: sha512-NoZ4roiN7LnbKn9QqE1amc9DJfzvZXxF4xDavcOWt1BPkdx+m+0gJuPM+S0vCe7zTJMYUP0R8pO2XMr+Y8oLIg==}
     engines: {node: '>=6'}
 
+  tslib@2.3.0:
+    resolution: {integrity: sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==}
+
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
@@ -11850,6 +11892,9 @@ packages:
   zlogger@1.1.0:
     resolution: {integrity: sha512-WjRPkjHe4rajXun45zZRAnViTSLkIr2PEFI303u+3NYIkhWqxhpTr0j67XPzhTJMmDH27pGoTSxGg/qP8FiaJA==}
     engines: {node: '>=4.3.1'}
+
+  zrender@6.1.0:
+    resolution: {integrity: sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -13168,6 +13213,14 @@ snapshots:
 
   '@iarna/toml@2.2.5':
     optional: true
+
+  '@iconify-json/lucide@1.2.169':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/ri@1.2.10':
+    dependencies:
+      '@iconify/types': 2.0.0
 
   '@iconify-json/simple-icons@1.2.23':
     dependencies:
@@ -15910,7 +15963,7 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  '@vuepress/plugin-icon@2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)':
+  '@vuepress/plugin-icon@2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)':
     dependencies:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.8
@@ -15919,6 +15972,8 @@ snapshots:
       '@vueuse/core': 15.1.0(vue@3.5.48(typescript@5.9.2))
       vue: 3.5.48(typescript@5.9.2)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
+    optionalDependencies:
+      iconify-icon: 2.3.0
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
       - '@vuepress/bundler-vite'
@@ -15938,7 +15993,7 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-chart@2.0.0-rc.144(3wyxkb66yymgks72xuynrr2jse)':
+  '@vuepress/plugin-markdown-chart@2.0.0-rc.144(knvdipqid5f6uoakebuodw2lma)':
     dependencies:
       '@mdit/helper': 1.2.1(markdown-it@15.2.1)
       '@mdit/plugin-container': 2.2.0(markdown-it@15.2.1)
@@ -15948,6 +16003,7 @@ snapshots:
       vue: 3.5.48(typescript@5.9.2)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
     optionalDependencies:
+      echarts: 6.1.0
       mermaid: 12.4.1
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
@@ -15988,7 +16044,7 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-file-tree@2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)':
+  '@vuepress/plugin-markdown-file-tree@2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)':
     dependencies:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.8
@@ -15997,6 +16053,8 @@ snapshots:
       '@vuepress/helper': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       vue: 3.5.48(typescript@5.9.2)
       vuepress: 2.0.0-rc.33(@vue/compiler-sfc@3.5.48)(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.6.3)(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(jiti@2.7.0)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rollup@4.52.5)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(typescript@5.9.2)(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.0))(esbuild@0.28.2)(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(rolldown@1.6.0)(rollup@4.52.5)(typescript@5.9.2)(vite@8.4.6(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.44.0)(tsx@4.23.15)(yaml@2.9.0))(vue@3.5.48(typescript@5.9.2))(webpack@5.106.2(esbuild@0.28.2)(postcss@8.5.35))
+    optionalDependencies:
+      iconify-icon: 2.3.0
     transitivePeerDependencies:
       - '@vuepress/bundler-rspack'
       - '@vuepress/bundler-vite'
@@ -18087,6 +18145,11 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
+  echarts@6.1.0:
+    dependencies:
+      tslib: 2.3.0
+      zrender: 6.1.0
+
   ee-first@1.1.1: {}
 
   egg-bin@6.13.0(@types/node@26.6.3)(egg-mock@5.15.2(egg@3.31.0))(typescript@5.9.2):
@@ -19641,6 +19704,10 @@ snapshots:
       - debug
       - supports-color
 
+  iconify-icon@2.3.0:
+    dependencies:
+      '@iconify/types': 2.0.0
+
   iconv-lite@0.4.24:
     dependencies:
       safer-buffer: 2.1.2
@@ -20914,7 +20981,7 @@ snapshots:
       argparse: 2.0.1
       entities: 4.5.0
       linkify-it: 5.0.2
-      mdurl: 2.0.0
+      mdurl: 2.1.0
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
@@ -21079,8 +21146,6 @@ snapshots:
   mdn-data@2.12.2: {}
 
   mdn-data@2.35.0: {}
-
-  mdurl@2.0.0: {}
 
   mdurl@2.1.0: {}
 
@@ -23784,6 +23849,8 @@ snapshots:
       minimist: 1.2.8
       strip-bom: 3.0.0
 
+  tslib@2.3.0: {}
+
   tslib@2.8.1: {}
 
   tsscmp@1.0.6: {}
@@ -24545,7 +24612,7 @@ snapshots:
       - '@vuepress/bundler-webpack'
       - typescript
 
-  vuepress-theme-hope@2.0.0-rc.112(eei7mirw7xaixbcdpnxqivk3le):
+  vuepress-theme-hope@2.0.0-rc.112(xmd3m33xdtoa23k7kfwz7nflbu):
     dependencies:
       '@vuepress/helper': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-active-header-links': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
@@ -24556,12 +24623,12 @@ snapshots:
       '@vuepress/plugin-copy-code': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-copyright': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
       '@vuepress/plugin-git': 2.0.0-rc.144(tdk6e5e5nwpnv2qphs6ovt5j5e)
-      '@vuepress/plugin-icon': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
+      '@vuepress/plugin-icon': 2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)
       '@vuepress/plugin-links-check': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
-      '@vuepress/plugin-markdown-chart': 2.0.0-rc.144(3wyxkb66yymgks72xuynrr2jse)
+      '@vuepress/plugin-markdown-chart': 2.0.0-rc.144(knvdipqid5f6uoakebuodw2lma)
       '@vuepress/plugin-markdown-ext': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
       '@vuepress/plugin-markdown-field': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
-      '@vuepress/plugin-markdown-file-tree': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
+      '@vuepress/plugin-markdown-file-tree': 2.0.0-rc.144(o4fauvraqn3mu2hmbagetdppva)
       '@vuepress/plugin-markdown-hint': 2.0.0-rc.144(3sbhb6dyokg2hrwqjywlhpggti)
       '@vuepress/plugin-markdown-image': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
       '@vuepress/plugin-markdown-include': 2.0.0-rc.144(dt7vgeeurahrpmay6wd3y5bglm)
@@ -25008,5 +25075,9 @@ snapshots:
       pumpify: 1.5.1
       split2: 2.2.0
       through2: 2.0.5
+
+  zrender@6.1.0:
+    dependencies:
+      tslib: 2.3.0
 
   zwitch@2.0.4: {}

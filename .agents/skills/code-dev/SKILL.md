@@ -517,7 +517,7 @@ pnpm install
 
 ### 下游镜像（强制 · 消费方必守）
 
-已由 `vip-agent-skills` / `fa ai` 写入下游的通用 skill（`workflow` · `code-dev` · `self-check` · `commit` · `taste` · `impeccable`）：
+已由 `vip-agent-skills` / `fa ai` 写入下游的通用 skill（`workflow` · `code-dev` · `self-check` · `commit` · `taste` · `impeccable` · `sensitive-info` · `vuepress`）：
 
 | 禁止 | 应做 |
 |------|------|

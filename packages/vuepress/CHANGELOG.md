@@ -3,6 +3,151 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.36 (2026-12-31)
+
+### ✨ Features
+
+- 开发时自动更新结构侧栏、博客与搜索索引 &nbsp;-&nbsp; by **chufan** [<samp>(29212)</samp>](https://github.com/142vip/core-x/commit/29212ad9)
+
+### 📖 Documentation
+
+- 补充热更新配置与下游接入说明 &nbsp;-&nbsp; by **chufan** [<samp>(69e07)</samp>](https://github.com/142vip/core-x/commit/69e07515)
+
+**Release New Version v0.0.1-alpha.36 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.35 (2026-12-31)
+
+### ✨ Features
+
+- 统一桌面与移动端导航的分组和选中规则 &nbsp;-&nbsp; by **chufan** [<samp>(c3137)</samp>](https://github.com/142vip/core-x/commit/c313700c)
+- 统一首页布局与移动端目录和快捷操作 &nbsp;-&nbsp; by **chufan** [<samp>(8102c)</samp>](https://github.com/142vip/core-x/commit/8102c0b1)
+- 重排博客索引、时间轴与页脚更新信息 &nbsp;-&nbsp; by **chufan** [<samp>(094b4)</samp>](https://github.com/142vip/core-x/commit/094b4ba2)
+- 按配置装配主题样式、正文组件和品牌入口 &nbsp;-&nbsp; by **chufan** [<samp>(2c4d7)</samp>](https://github.com/142vip/core-x/commit/2c4d7695)
+
+### 📖 Documentation
+
+- 更新站点预设、导航与正文增强指南 &nbsp;-&nbsp; by **chufan** [<samp>(ef100)</samp>](https://github.com/142vip/core-x/commit/ef100245)
+
+**Release New Version v0.0.1-alpha.35 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.34 (2026-12-29)
+
+### ✨ Features
+
+- 支持按需加载图表并统一图片预览与打印样式 &nbsp;-&nbsp; by **chufan** [<samp>(67c7f)</samp>](https://github.com/142vip/core-x/commit/67c7f6c3)
+- 增加外链确认、广告位与赞助商组件 &nbsp;-&nbsp; by **chufan** [<samp>(b633d)</samp>](https://github.com/142vip/core-x/commit/b633de6d)
+
+### 🐛 Bug Fixes
+
+- 限制文章日志条数并阻止闭源页面暴露提交记录 &nbsp;-&nbsp; by **chufan** [<samp>(2560e)</samp>](https://github.com/142vip/core-x/commit/2560eb86)
+
+### 📖 Documentation
+
+- 补充主题业务组件和闭源构建说明 &nbsp;-&nbsp; by **chufan** [<samp>(c3f82)</samp>](https://github.com/142vip/core-x/commit/c3f8271f)
+
+**Release New Version v0.0.1-alpha.34 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.33 (2026-12-29)
+
+### ✨ Features
+
+- 增加文档渲染插件与快捷入口配置 &nbsp;-&nbsp; by **chufan** [<samp>(75953)</samp>](https://github.com/142vip/core-x/commit/75953461)
+- 实现分级导航与移动端阅读组件 &nbsp;-&nbsp; by **chufan** [<samp>(79591)</samp>](https://github.com/142vip/core-x/commit/795915e2)
+- 按站点配置注册主题组件与样式 &nbsp;-&nbsp; by **chufan** [<samp>(2cf9d)</samp>](https://github.com/142vip/core-x/commit/2cf9dd2e)
+
+**Release New Version v0.0.1-alpha.33 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.32 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- 修复连续深浅色切换残留动画导致的白屏与动效割裂 &nbsp;-&nbsp; by **chufan** [<samp>(872c3)</samp>](https://github.com/142vip/core-x/commit/872c39de)
+
+**Release New Version v0.0.1-alpha.32 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.31 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- 恢复并保留导航与侧栏配置助手入口 &nbsp;-&nbsp; by **chufan** [<samp>(fb452)</samp>](https://github.com/142vip/core-x/commit/fb452be8)
+
+**Release New Version v0.0.1-alpha.31 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.30 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- 修复深浅色切换时导航栏先变、动效割裂与页面闪屏 &nbsp;-&nbsp; by **chufan** [<samp>(08f45)</samp>](https://github.com/142vip/core-x/commit/08f458ae)
+
+**Release New Version v0.0.1-alpha.30 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.29 (2026-12-26)
+
+### ✨ Features
+
+- 默认启用 KaTeX 并关闭 activeHeaderLinks &nbsp;-&nbsp; by **chufan** [<samp>(2b7c1)</samp>](https://github.com/142vip/core-x/commit/2b7c1ad0)
+
+### 💅 Refactors
+
+- 主题改为继承上游并拆分扩展模块 &nbsp;-&nbsp; by **chufan** [<samp>(fb1f7)</samp>](https://github.com/142vip/core-x/commit/fb1f77a0)
+
+### 📖 Documentation
+
+- 重写使用文档并补充继承维护与升级说明 &nbsp;-&nbsp; by **chufan** [<samp>(bbc6f)</samp>](https://github.com/142vip/core-x/commit/bbc6fdb0)
+
+**Release New Version v0.0.1-alpha.29 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.28 (2026-12-24)
+
+### ✨ Features
+
+- 默认注入搜索框聚焦外描边修复插件 &nbsp;-&nbsp; by **chufan** [<samp>(45a73)</samp>](https://github.com/142vip/core-x/commit/45a73271)
+
+### 🐛 Bug Fixes
+
+- 兼容 rc.33 配置文件漏写相对路径前缀 &nbsp;-&nbsp; by **chufan** [<samp>(7fd05)</samp>](https://github.com/142vip/core-x/commit/7fd05b59)
+- 默认 markdown.assets.aliasSupport 设为 @-prefix &nbsp;-&nbsp; by **chufan** [<samp>(57e80)</samp>](https://github.com/142vip/core-x/commit/57e80a88)
+- 导航栏与页面主体统一深色模式切换动效 &nbsp;-&nbsp; by **chufan** [<samp>(5fe5e)</samp>](https://github.com/142vip/core-x/commit/5fe5e957)
+
+### 📖 Documentation
+
+- 同步 CLI 路径兼容与 markdown.assets 默认说明 &nbsp;-&nbsp; by **chufan** [<samp>(c18bb)</samp>](https://github.com/142vip/core-x/commit/c18bbacd)
+- 同步主题切换与搜索框描边修复说明 &nbsp;-&nbsp; by **chufan** [<samp>(8745e)</samp>](https://github.com/142vip/core-x/commit/8745e0f3)
+
+**Release New Version v0.0.1-alpha.28 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.27 (2026-12-24)
+
+### 🐛 Bug Fixes
+
+- 修复深色模式切换时滚动条跳色与导航栏品牌区闪动 &nbsp;-&nbsp; by **chufan** [<samp>(2b0a8)</samp>](https://github.com/142vip/core-x/commit/2b0a85f0)
+
+### 📖 Documentation
+
+- 同步主题切换滚动条与导航栏修复说明 &nbsp;-&nbsp; by **chufan** [<samp>(972d6)</samp>](https://github.com/142vip/core-x/commit/972d63a6)
+
+**Release New Version v0.0.1-alpha.27 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
+## v0.0.1-alpha.26 (2026-12-24)
+
+### ✨ Features
+
+- 合并主题默认 markdown 与 plugins 并修正默认 logo &nbsp;-&nbsp; by **chufan** [<samp>(a4d74)</samp>](https://github.com/142vip/core-x/commit/a4d745ce)
+
+### 🐛 Bug Fixes
+
+- 修复深色模式切换时页面闪屏 &nbsp;-&nbsp; by **chufan** [<samp>(a5b89)</samp>](https://github.com/142vip/core-x/commit/a5b894b6)
+
+### 📖 Documentation
+
+- 同步闪屏修复、依赖基线升级与主题默认配置说明 &nbsp;-&nbsp; by **chufan** [<samp>(ce615)</samp>](https://github.com/142vip/core-x/commit/ce615ccf)
+
+### 📦 Build
+
+- 升级 VuePress 依赖并适配 SSR 外置策略 &nbsp;-&nbsp; by **chufan** [<samp>(fd424)</samp>](https://github.com/142vip/core-x/commit/fd42410b)
+
+**Release New Version v0.0.1-alpha.26 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.25 (2026-09-22)
 
 ### ✨ Features

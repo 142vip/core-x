@@ -1,9 +1,9 @@
 {
   "name": "@142vip/vitepress",
   "type": "module",
-  "version": "0.0.1-alpha.35",
+  "version": "0.0.1-alpha.36",
   "private": false,
-  "description": "基于vitepress框架搭建静态站点的常用工具包，提供ElementPlus相关组件和主题",
+  "description": "VitePress 中文文档主题与站点配置，提供本地搜索、Mermaid、项目目录和可选的 142VIP 品牌组件",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://github.com/142vip/core-x/tree/main/packages/vitepress",
@@ -25,26 +25,38 @@
     "**/*.css",
     "dist/theme/**"
   ],
+  "imports": {
+    "#mermaid-engine": {
+      "types": "./dist/components/mermaid-engine.d.ts",
+      "import": "./dist/components/mermaid-engine.mjs",
+      "require": "./dist/components/mermaid-engine.cjs"
+    },
+    "#markdown-table": {
+      "types": "./dist/components/markdown-table.d.ts",
+      "import": "./dist/components/markdown-table.mjs",
+      "require": "./dist/components/markdown-table.cjs"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "require": "./dist/index.mjs"
     },
     "./components": {
       "types": "./dist/components/index.d.ts",
       "import": "./dist/components/index.mjs",
-      "require": "./dist/components/index.js"
+      "require": "./dist/components/index.cjs"
     },
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.mjs",
-      "require": "./dist/theme/index.js"
+      "require": "./dist/theme/index.cjs"
     },
     "./workspace": {
       "types": "./dist/workspace/index.d.ts",
       "import": "./dist/workspace/index.mjs",
-      "require": "./dist/workspace/index.js"
+      "require": "./dist/workspace/index.cjs"
     }
   },
   "main": "./dist/index.mjs",
@@ -62,7 +74,16 @@
   ],
   "scripts": {
     "build": "unbuild",
+    "test": "jest --runInBand",
     "typecheck": "tsc --noEmit"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^#mermaid-engine$": "<rootDir>/../../shared/docs-theme/mermaid-engine.ts",
+      "^#markdown-table$": "<rootDir>/../../shared/docs-theme/markdown-table.ts"
+    }
   },
   "publishConfig": {
     "access": "public",
