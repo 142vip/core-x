@@ -140,6 +140,8 @@ fa ai -t .
 fa ai --check -t .
 ```
 
+在 core-x 运行 `pnpm release` 时，选择 `main` 才会执行根项目的 `version` 脚本，生成 API 文档并检查链接。选择子包时只运行该包的生命周期脚本。预览发布计划请用 `pnpm release --dry-run`。
+
 编程式调用：
 
 ```ts

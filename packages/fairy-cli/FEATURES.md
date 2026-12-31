@@ -197,8 +197,10 @@ src/
 
 流程：`buildReleaseVersionOptions` →（`dryRun` ? `releaseVersionInfo` + changelog 预览 : `releaseVersion`）
 
+- 预览根项目用 `releasePackage(undefined, { dryRun: true })`，预览子包时将第一个参数换成对应的包信息。
+- 交互选包时，取消或未选择直接退出。找不到选中的子包时不会改发根项目；生命周期脚本失败时命令返回失败。
 - 发版计划打印：复用 `ReleaseVersionOperation.printReleasePlan`
-- 子包：`release({pkg.name}): publish \`v%s\``，`tag: false`，`cwd: pkg.path`
+- 子包：`` release({pkg.name}): publish `v%s` ``，`tag: false`，`cwd: pkg.path`
 - 根：`chore(release): publish v%s`，`tag: true`
 - `--prerelease`：透传 `changelogPrerelease: true`
 
