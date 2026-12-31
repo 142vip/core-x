@@ -28,7 +28,7 @@ for (const [, file] of logs)
 
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 assert.ok(existsSync('dist/apis/index.html'), '缺少独立 TypeDoc 首页')
-for (const path of ['', 'docs/', 'docs/apis/', 'docs/tech.html', 'docs/media.html']) {
+for (const path of ['', 'docs/apis/', 'docs/tech.html', 'docs/media.html']) {
   const url = `https://142vip.github.io/core-x/${path}`
   const html = readFileSync(join('dist', path.endsWith('.html') ? path : `${path}index.html`), 'utf8')
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `规范地址错误：${url}`)

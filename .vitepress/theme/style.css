@@ -3,53 +3,25 @@
   transform: none;
 }
 
+.VPHome .VPHero .main .tagline {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* 限制大屏上的标识尺寸，窄屏只保留导航栏里的标识。 */
 .VPHome .VPHero.has-image .image-container .image-src {
   width: clamp(180px, 18vw, 240px);
   height: auto;
 }
 
-/* 沿用主题的三栏断点和键盘交互，不再给每项套一层卡片和图标底色。 */
-.VPHome .VPFeatures .container {
-  padding-block: 24px;
-  border-block: 1px solid var(--vp-c-divider);
+/* 首页流程标题与项目表共用字号，特性卡使用主题默认布局。 */
+.VPHome .vp-doc h2 {
+  font-size: 21px;
 }
 
-.VPHome .VPFeatures .VPFeature.link {
+.VPHome .vp-doc h2:first-child {
   border: 0;
-  background: none;
-  box-shadow: none;
-  transform: none;
-}
-
-.VPHome .VPFeature .box {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 8px 12px;
-  height: auto;
-  padding: 4px 20px 4px 0;
-}
-
-.VPHome .VPFeatures .VPFeature .icon {
-  width: 22px;
-  height: 24px;
-  margin: 0;
-  background: none;
-}
-
-.VPHome .VPFeature .title {
-  transition: color var(--vip-ease);
-}
-
-.VPHome .VPFeature:is(:hover, :focus-visible) .title {
-  color: var(--vp-c-brand-1);
-}
-
-.VPHome .VPFeature .details {
-  grid-column: 2;
-  padding: 0;
-  text-wrap: balance;
+  padding-top: 0;
 }
 
 .vip-home-page .vip-home-page__section {
@@ -99,12 +71,5 @@
 @media (max-width: 959px) {
   .VPHome .VPHero.has-image .image {
     display: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .VPHome .VPFeature .box {
-    padding-right: 0;
-    row-gap: 4px;
   }
 }

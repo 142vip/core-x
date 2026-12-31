@@ -14,46 +14,14 @@ import { iconSvg, navLabel } from './icons'
 import { seoHead, SITE_DESCRIPTION, SITE_URL, siteBase, siteLogo, transformHead } from './seo'
 import { changelogSidebarConfig, createDocApiSidebarConfig, rootSidebarConfig } from './sidebar'
 
-// ============================================================
-// 路径解析工具
-// ============================================================
+const homePage = 'docs/README.md'
+const pkg = VipPackageJSON.getPackageJSON()
 
-/**
- * vitepress 的 root 是仓库根目录（未配置 srcDir），docs/ 仅为内容目录，
- * 本文件位于 .vitepress/ 下，因此 __dirname 的上一级就是仓库根目录。
- */
-const REPO_ROOT = VipNodeJS.pathResolve(__dirname, '..')
-
-/**
- * 以仓库根目录为基准解析绝对路径
- * - 统一封装 `VipNodeJS.pathJoin(__dirname, ...)`，避免各处重复拼接
- * @param paths 相对仓库根目录的路径片段
- * @example resolveFromRoot('docs/apis/typedoc-sidebar.json')
- */
-function resolveFromRoot(...paths: string[]): string {
-  return VipNodeJS.pathJoin(REPO_ROOT, ...paths)
-}
-
-// ============================================================
-// 数据读取
-// ============================================================
-
-/** 根 package.json 信息（名称、版本、描述），供导航栏 / 页脚使用 */
-const pkg = VipPackageJSON.getPackageJSON<{ description: string }>()
-
-/**
- * TypeDoc API 侧边栏数据
- * - 由 `pnpm typedoc:md`（.typedoc/md.config.js）生成到 `docs/apis/typedoc-sidebar.json`
- * - 用 `VipJSON.parse` 显式声明泛型，替代隐式 any 推断
- * - 仅 config.ts（Node 上下文）读取；sidebar.ts 保持纯数据，避免浏览器端打包 Node API
- */
+// 构建时读取生成的 API 目录，侧栏模块本身不依赖 Node.js。
 const typedocSidebar = VipJSON.parse<DefaultTheme.SidebarItem[]>(
-  VipNodeJS.readFileToStrByUTF8(resolveFromRoot('docs/apis/typedoc-sidebar.json')),
+  VipNodeJS.readFileToStrByUTF8(VipNodeJS.pathResolve(__dirname, '../docs/apis/typedoc-sidebar.json')),
   [],
 )
-
-/** API 文档侧边栏（`/docs/apis/`）：备用站点 + typedoc 文档正文 */
-const docApiSidebarConfig = createDocApiSidebarConfig(typedocSidebar)
 
 const moduleLink = '/packages/fairy-cli/'
 const demoModules = ['vuepress', 'vitepress', 'data-source']
@@ -112,7 +80,7 @@ export default defineVipVitepressConfig({
   transformHead,
   transformPageData(page) {
     // 客户端和服务端构建共用 Markdown 缓存，不能把 SVG 写回原始图标名。
-    if (page.filePath === 'docs/home.md') {
+    if (page.filePath === homePage) {
       const features: { icon: string }[] = page.frontmatter.features ?? []
       page.frontmatter = {
         ...page.frontmatter,
@@ -136,7 +104,7 @@ export default defineVipVitepressConfig({
     nav: navbarConfig,
     sidebar: {
       '/': rootSidebarConfig,
-      ...docApiSidebarConfig,
+      ...createDocApiSidebarConfig(typedocSidebar),
       '/changelogs/': changelogSidebarConfig,
     },
     socialLinks: [],
@@ -147,7 +115,7 @@ export default defineVipVitepressConfig({
       pkgName: pkg.name,
       pkgVersion: pkg.version,
     }),
-    siteTitle: pkg.name,
+    siteTitle: '@142vip工程化',
     search: {
       ...zhLocalSearch,
       options: {
@@ -180,16 +148,7 @@ export default defineVipVitepressConfig({
     ':apps/:pkg/README.md': ':apps/:pkg/index.md',
     ':apps/:pkg/CHANGELOG.md': 'changelogs/:pkg/changelog.md',
     'CHANGELOG.md': 'changelogs/core-x/changelog.md',
-    'docs/home.md': 'index.md',
-  },
-  // 编译时路径别名
-  vite: {
-    resolve: {
-      alias: {
-        '@packages': resolveFromRoot('packages'),
-        '@apps': resolveFromRoot('apps'),
-      },
-    },
+    [homePage]: 'index.md',
   },
 }, {
   appBuildLog: { version: pkg.version },
