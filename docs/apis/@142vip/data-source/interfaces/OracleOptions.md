@@ -2,21 +2,21 @@
 
 # 接口: OracleOptions
 
-定义于: [packages/data-source/src/core/sql/vip-oracle.ts:6](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-oracle.ts#L6)
+定义于: [core/sql/vip-oracle.ts:6](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-oracle.ts#L6)
 
 SQL连接基础配置
 
-## theme_extends
+## 继承
 
 - [`DataSourceConnectionOptions`](DataSourceConnectionOptions.md)
 
 ## 属性
 
-### host
+### host %{#host}%
 
 > **host**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:57](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L57)
+定义于: [data-source.interface.ts:57](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L57)
 
 #### 继承自
 
@@ -24,11 +24,11 @@ SQL连接基础配置
 
 ***
 
-### password
+### password %{#password}%
 
 > **password**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:60](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L60)
+定义于: [data-source.interface.ts:60](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L60)
 
 #### 继承自
 
@@ -36,11 +36,11 @@ SQL连接基础配置
 
 ***
 
-### port
+### port %{#port}%
 
 > **port**: `number`
 
-定义于: [packages/data-source/src/data-source.interface.ts:58](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L58)
+定义于: [data-source.interface.ts:58](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L58)
 
 #### 继承自
 
@@ -48,11 +48,11 @@ SQL连接基础配置
 
 ***
 
-### querySql
+### querySql %{#querysql}%
 
 > **querySql**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:61](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L61)
+定义于: [data-source.interface.ts:61](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L61)
 
 #### 继承自
 
@@ -60,27 +60,27 @@ SQL连接基础配置
 
 ***
 
-### serviceName?
+### serviceName? %{#servicename}%
 
 > `optional` **serviceName?**: `string`
 
-定义于: [packages/data-source/src/core/sql/vip-oracle.ts:8](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-oracle.ts#L8)
+定义于: [core/sql/vip-oracle.ts:8](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-oracle.ts#L8)
 
 ***
 
-### sid?
+### sid? %{#sid}%
 
 > `optional` **sid?**: `string`
 
-定义于: [packages/data-source/src/core/sql/vip-oracle.ts:7](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-oracle.ts#L7)
+定义于: [core/sql/vip-oracle.ts:7](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-oracle.ts#L7)
 
 ***
 
-### username
+### username %{#username}%
 
 > **username**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:59](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L59)
+定义于: [data-source.interface.ts:59](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L59)
 
 #### 继承自
 

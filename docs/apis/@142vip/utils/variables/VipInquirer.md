@@ -4,13 +4,13 @@
 
 > `const` **VipInquirer**: `object`
 
-定义于: [packages/utils/src/pkgs/inquirer.ts:196](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/inquirer.ts#L196)
+定义于: [packages/utils/src/pkgs/inquirer.ts:196](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/inquirer.ts#L196)
 
 终端交互
 
 ## 类型声明
 
-### handleSimpleSearchSource
+### handleSimpleSearchSource %{#handlesimplesearchsource}%
 
 > **handleSimpleSearchSource**: (`sources`) => `SimpleSearchSource`\<`string`\>
 
@@ -18,15 +18,15 @@
 
 #### 参数
 
-##### sources
-
-`string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `sources` | `string`[] |
 
 #### 返回
 
 `SimpleSearchSource`\<`string`\>
 
-### promptCheckBox
+### promptCheckBox %{#promptcheckbox}%
 
 > **promptCheckBox**: \<`T`\>(`message`, `choices`, `options?`) => `Promise`\<`T`[]\>
 
@@ -35,29 +35,23 @@
 
 #### 类型参数
 
-##### T
-
-`T` *extends* `string`
+| 类型参数 |
+| ------ |
+| `T` *extends* `string` |
 
 #### 参数
 
-##### message
-
-`string`
-
-##### choices
-
-`string`[] \| `VipInquirerChoiceList`\<`T`\>
-
-##### options?
-
-`VipInquirerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `choices` | `string`[] \| `VipInquirerChoiceList`\<`T`\> |
+| `options?` | `VipInquirerOptions` |
 
 #### 返回
 
 `Promise`\<`T`[]\>
 
-### promptConfirm
+### promptConfirm %{#promptconfirm}%
 
 > **promptConfirm**: (`message`, `defaultValue?`) => `Promise`\<`boolean`\>
 
@@ -65,19 +59,16 @@
 
 #### 参数
 
-##### message
-
-`string`
-
-##### defaultValue?
-
-`boolean`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `defaultValue?` | `boolean` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### promptConfirmWithSuccessExit
+### promptConfirmWithSuccessExit %{#promptconfirmwithsuccessexit}%
 
 > **promptConfirmWithSuccessExit**: (`message`, `__namedParameters`) => `Promise`\<`void`\>
 
@@ -85,25 +76,18 @@
 
 #### 参数
 
-##### message
-
-`string`
-
-##### \_\_namedParameters
-
-###### defaultValue?
-
-`boolean`
-
-###### exitMsg?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `__namedParameters` | \{ `defaultValue?`: `boolean`; `exitMsg?`: `string`; \} |
+| `__namedParameters.defaultValue?` | `boolean` |
+| `__namedParameters.exitMsg?` | `string` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### promptInput
+### promptInput %{#promptinput}%
 
 > **promptInput**: (`message`, `defaultValue?`) => `Promise`\<`string`\>
 
@@ -112,19 +96,16 @@
 
 #### 参数
 
-##### message
-
-`string`
-
-##### defaultValue?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `defaultValue?` | `string` |
 
 #### 返回
 
 `Promise`\<`string`\>
 
-### promptInputRequired
+### promptInputRequired %{#promptinputrequired}%
 
 > **promptInputRequired**: (`message`) => `Promise`\<`string`\>
 
@@ -133,15 +114,15 @@
 
 #### 参数
 
-##### message
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
 
 #### 返回
 
 `Promise`\<`string`\>
 
-### promptList
+### promptList %{#promptlist}%
 
 > **promptList**: \<`T`\>(`message`, `choices`) => `Promise`\<`T`\>
 
@@ -149,25 +130,22 @@
 
 #### 类型参数
 
-##### T
-
-`T` *extends* `string`
+| 类型参数 |
+| ------ |
+| `T` *extends* `string` |
 
 #### 参数
 
-##### message
-
-`string`
-
-##### choices
-
-`VipInquirerChoiceList`\<`T`\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `choices` | `VipInquirerChoiceList`\<`T`\> |
 
 #### 返回
 
 `Promise`\<`T`\>
 
-### promptNumber
+### promptNumber %{#promptnumber}%
 
 > **promptNumber**: (`message`, `defaultValue?`) => `Promise`\<`number` \| `undefined`\>
 
@@ -176,19 +154,16 @@
 
 #### 参数
 
-##### message
-
-`string`
-
-##### defaultValue?
-
-`number`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `defaultValue?` | `number` |
 
 #### 返回
 
 `Promise`\<`number` \| `undefined`\>
 
-### promptPassword
+### promptPassword %{#promptpassword}%
 
 > **promptPassword**: (`message`) => `Promise`\<`string`\>
 
@@ -197,15 +172,15 @@
 
 #### 参数
 
-##### message
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
 
 #### 返回
 
 `Promise`\<`string`\>
 
-### promptSearch
+### promptSearch %{#promptsearch}%
 
 > **promptSearch**: \<`T`\>(`message`, `source`, `pageSize?`) => `Promise`\<`T`\>
 
@@ -214,29 +189,23 @@
 
 #### 类型参数
 
-##### T
-
-`T` *extends* `string`
+| 类型参数 |
+| ------ |
+| `T` *extends* `string` |
 
 #### 参数
 
-##### message
-
-`string`
-
-##### source
-
-`SearchSource`\<`T`\>
-
-##### pageSize?
-
-`number`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `source` | `SearchSource`\<`T`\> |
+| `pageSize?` | `number` |
 
 #### 返回
 
 `Promise`\<`T`\>
 
-### promptSelect
+### promptSelect %{#promptselect}%
 
 > **promptSelect**: \<`T`\>(`message`, `choices`, `options?`) => `Promise`\<`T`\>
 
@@ -245,23 +214,17 @@
 
 #### 类型参数
 
-##### T
-
-`T` *extends* `string`
+| 类型参数 |
+| ------ |
+| `T` *extends* `string` |
 
 #### 参数
 
-##### message
-
-`string`
-
-##### choices
-
-`string`[] \| `VipInquirerChoiceList`\<`T`\>
-
-##### options?
-
-`VipInquirerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
+| `choices` | `string`[] \| `VipInquirerChoiceList`\<`T`\> |
+| `options?` | `VipInquirerOptions` |
 
 #### 返回
 

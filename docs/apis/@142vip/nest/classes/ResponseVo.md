@@ -2,36 +2,36 @@
 
 # 类: ResponseVo\<T\>
 
-定义于: [dtos/response.vo.ts:6](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/response.vo.ts#L6)
+定义于: [dtos/response.vo.ts:6](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/response.vo.ts#L6)
 
-## theme_extends
+## 继承
 
 - [`BaseVo`](BaseVo.md)\<`T`\>
 
-## theme_extended_by
+## 派生类型
 
 - [`ResponseSuccessVo`](ResponseSuccessVo.md)
 - [`ResponseErrorVo`](ResponseErrorVo.md)
 
 ## 类型参数
 
-### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new ResponseVo**\<`T`\>(`obj`): `ResponseVo`\<`T`\>
 
-定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base.vo.ts#L2)
+定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base.vo.ts#L2)
 
 #### 参数
 
-##### obj
-
-`T`
+| 参数 | 类型 |
+| ------ | ------ |
+| `obj` | `T` |
 
 #### 返回
 
@@ -43,11 +43,11 @@
 
 ## 属性
 
-### success
+### success %{#success}%
 
 > **success**: `boolean`
 
-定义于: [dtos/response.vo.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/response.vo.ts#L17)
+定义于: [dtos/response.vo.ts:17](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/response.vo.ts#L17)
 
 操作结果
 

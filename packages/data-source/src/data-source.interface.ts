@@ -1,5 +1,5 @@
 /**
- * 数据源请求失败时想赢结构
+ * 数据源请求失败时的错误信息
  */
 export interface DataSourceResponseError {
   message?: string

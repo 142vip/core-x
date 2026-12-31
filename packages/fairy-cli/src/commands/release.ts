@@ -82,6 +82,9 @@ async function execVipRelease(
       VipInquirer.handleSimpleSearchSource([GitGeneralBranch.MAIN, ...packageNames]),
     )
 
+    if (!packageName)
+      return
+
     if (!releaseOptions?.dryRun) {
       await VipInquirer.promptConfirmWithSuccessExit(`模块 ${VipColor.green(packageName)} 将发布新的版本，是否继续操作？`, {
         exitMsg: `${VipColor.red(`【${name}】`)} ${VipColor.yellow('用户取消发布操作！！')}`,
@@ -93,10 +96,15 @@ async function execVipRelease(
       ? VipMonorepo.getPkgJSONPath(packageName, pnpmFilter)
       : undefined
 
+    if (packageName !== GitGeneralBranch.MAIN && !pkg)
+      throw new Error(`找不到待发布的包：${packageName}`)
+
     await releasePackage(pkg, releaseOptions)
   }
-  catch {
-    // 避免交互取消时错误堆栈外泄
+  catch (error) {
+    // 只忽略用户主动取消；构建或生命周期脚本失败必须让命令返回失败。
+    if (!(error instanceof Error && error.name === 'ExitPromptError'))
+      throw error
   }
 }
 

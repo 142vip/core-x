@@ -2,30 +2,30 @@
 
 # 接口: VipLoggerOptions
 
-定义于: [packages/utils/src/core/logger.ts:12](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/logger.ts#L12)
+定义于: [packages/utils/src/core/logger.ts:12](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/logger.ts#L12)
 
 日志对象构造参数
 
 ## 属性
 
-### errorColor?
+### errorColor? %{#errorcolor}%
 
 > `optional` **errorColor?**: `string`
 
-定义于: [packages/utils/src/core/logger.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/logger.ts#L15)
+定义于: [packages/utils/src/core/logger.ts:15](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/logger.ts#L15)
 
 ***
 
-### infoColor?
+### infoColor? %{#infocolor}%
 
 > `optional` **infoColor?**: `string`
 
-定义于: [packages/utils/src/core/logger.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/logger.ts#L13)
+定义于: [packages/utils/src/core/logger.ts:13](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/logger.ts#L13)
 
 ***
 
-### logColor?
+### logColor? %{#logcolor}%
 
 > `optional` **logColor?**: `string`
 
-定义于: [packages/utils/src/core/logger.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/logger.ts#L14)
+定义于: [packages/utils/src/core/logger.ts:14](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/logger.ts#L14)

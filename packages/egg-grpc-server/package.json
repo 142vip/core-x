@@ -2,7 +2,7 @@
   "name": "@142vip/egg-grpc-server",
   "version": "0.0.1-alpha.5",
   "private": false,
-  "description": "Egg.js框架下使用grpc的插件，简化grpc服务端配置",
+  "description": "将 `app/grpc` 下的服务实现绑定到 gRPC 方法",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/egg-grpc-server/",

@@ -43,7 +43,7 @@ export interface VuepressViteBundlerOptions {
   appBuild?: VipAppBuildTimeResult | null
 }
 
-/** 默认 Vite bundler：大 chunk 阈值 + 锁定 @vueuse 解析 + SSR 打包 `@142vip/cdn` 静态资源。 */
+/** 默认 Vite bundler：大 chunk 阈值 + 锁定 `@vueuse` 解析 + SSR 打包 `@142vip/cdn` 静态资源。 */
 export function getVuepressDefaultViteBundler(options: VuepressViteBundlerOptions = {}): Bundler {
   const appBuild = options.appBuild ?? null
 

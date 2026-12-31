@@ -4,7 +4,7 @@
 
 > **grpcSimpleHandler**(`methodFunc`): \<`RequestType`, `ResponseType`\>(`call`, `callback`) => `Promise`\<`void`\>
 
-定义于: [core/grpc.handler.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc.handler.ts#L17)
+定义于: [core/grpc.handler.ts:17](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc.handler.ts#L17)
 
 处理GRPC一元调用，不涉及流
 - 异步抓换为同步处理
@@ -12,9 +12,9 @@
 
 ## 参数
 
-### methodFunc
-
-[`ServiceMethodFuncImpl`](../type-aliases/ServiceMethodFuncImpl.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `methodFunc` | [`ServiceMethodFuncImpl`](../type-aliases/ServiceMethodFuncImpl.md) |
 
 ## 返回
 
@@ -24,23 +24,17 @@
 
 ### 类型参数
 
-#### RequestType
-
-`RequestType` *extends* [`GrpcRequest`](../interfaces/GrpcRequest.md)
-
-#### ResponseType
-
-`ResponseType`
+| 类型参数 |
+| ------ |
+| `RequestType` *extends* [`GrpcRequest`](../interfaces/GrpcRequest.md) |
+| `ResponseType` |
 
 ### 参数
 
-#### call
-
-`ServerUnaryCall`\<`RequestType`, `ResponseType`\>
-
-#### callback
-
-`sendUnaryData`\<[`GrpcResponse`](../interfaces/GrpcResponse.md)\<`ResponseType`\>\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `call` | `ServerUnaryCall`\<`RequestType`, `ResponseType`\> |
+| `callback` | `sendUnaryData`\<[`GrpcResponse`](../interfaces/GrpcResponse.md)\<`ResponseType`\>\> |
 
 ### 返回
 

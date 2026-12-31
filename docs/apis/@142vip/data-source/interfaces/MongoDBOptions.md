@@ -2,43 +2,43 @@
 
 # 接口: MongoDBOptions
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:7](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L7)
+定义于: [core/sql/vip-mongo.ts:7](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L7)
 
-## theme_extends
+## 继承
 
 - `Omit`\<[`DataSourceConnectionOptions`](DataSourceConnectionOptions.md), `"querySql"`\>
 
 ## 属性
 
-### database
+### database %{#database}%
 
 > **database**: `string`
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:8](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L8)
+定义于: [core/sql/vip-mongo.ts:8](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L8)
 
 ***
 
-### findFilter?
+### findFilter? %{#findfilter}%
 
 > `optional` **findFilter?**: `Record`\<`string`, `any`\>
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:10](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L10)
+定义于: [core/sql/vip-mongo.ts:10](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L10)
 
 ***
 
-### findOptions?
+### findOptions? %{#findoptions}%
 
 > `optional` **findOptions?**: `Record`\<`string`, `any`\>
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:11](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L11)
+定义于: [core/sql/vip-mongo.ts:11](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L11)
 
 ***
 
-### host
+### host %{#host}%
 
 > **host**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:57](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L57)
+定义于: [data-source.interface.ts:57](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L57)
 
 #### 继承自
 
@@ -46,11 +46,11 @@
 
 ***
 
-### password
+### password %{#password}%
 
 > **password**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:60](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L60)
+定义于: [data-source.interface.ts:60](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L60)
 
 #### 继承自
 
@@ -58,11 +58,11 @@
 
 ***
 
-### port
+### port %{#port}%
 
 > **port**: `number`
 
-定义于: [packages/data-source/src/data-source.interface.ts:58](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L58)
+定义于: [data-source.interface.ts:58](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L58)
 
 #### 继承自
 
@@ -70,19 +70,19 @@
 
 ***
 
-### table
+### table %{#table}%
 
 > **table**: `string`
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:9](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L9)
+定义于: [core/sql/vip-mongo.ts:9](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L9)
 
 ***
 
-### username
+### username %{#username}%
 
 > **username**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:59](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L59)
+定义于: [data-source.interface.ts:59](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L59)
 
 #### 继承自
 

@@ -2,6 +2,191 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.49 (2026-12-31)
+
+### ✨ Features
+
+- 重构 `core-x` 文档首页、项目目录和分包导航 &nbsp;-&nbsp; by **chufan** [<samp>(3479d)</samp>](https://github.com/142vip/core-x/commit/3479dd17)
+- 恢复文档首页特性卡并展示开发与发布流程 &nbsp;-&nbsp; by **chufan** [<samp>(a9de2)</samp>](https://github.com/142vip/core-x/commit/a9de285e)
+- 支持项目说明和表格列渲染行内 `Markdown` &nbsp;-&nbsp; by **chufan** [<samp>(c5d13)</samp>](https://github.com/142vip/core-x/commit/c5d13387)
+- 调整文档首页卡片、页脚与接口导航 &nbsp;-&nbsp; by **chufan** [<samp>(95822)</samp>](https://github.com/142vip/core-x/commit/958226cd)
+- **@142vip/vitepress**:
+  - 支持多级移动菜单、浮动明暗切换与自适应页脚 &nbsp;-&nbsp; by **chufan** [<samp>(ba37a)</samp>](https://github.com/142vip/core-x/commit/ba37a883)
+  - 支持项目图标并改进团队和赞赏列表的图片回退 &nbsp;-&nbsp; by **chufan** [<samp>(480e7)</samp>](https://github.com/142vip/core-x/commit/480e7694)
+- **data-source-demo**:
+  - 为静态站提供只读的图书目录示例 &nbsp;-&nbsp; by **chufan** [<samp>(62160)</samp>](https://github.com/142vip/core-x/commit/62160e52)
+- **vitepress-demo**:
+  - 演示浮动外观开关和品牌页脚并校验子路径产物 &nbsp;-&nbsp; by **chufan** [<samp>(7b570)</samp>](https://github.com/142vip/core-x/commit/7b570e7f)
+- **vuepress-demo**:
+  - 支持子路径部署并补充移动导航验证说明 &nbsp;-&nbsp; by **chufan** [<samp>(cf132)</samp>](https://github.com/142vip/core-x/commit/cf132e12)
+
+### 🐛 Bug Fixes
+
+- 统一文档主题的移动端工具栏与明暗切换动效 &nbsp;-&nbsp; by **chufan** [<samp>(0d8a7)</samp>](https://github.com/142vip/core-x/commit/0d8a7d02)
+- 修复新包注册入口并移除手工维护的文档包清单 &nbsp;-&nbsp; by **chufan** [<samp>(522d9)</samp>](https://github.com/142vip/core-x/commit/522d931f)
+- **@142vip/fairy-cli**:
+  - 防止选包失败时误发根项目 &nbsp;-&nbsp; by **chufan** [<samp>(0d8dc)</samp>](https://github.com/142vip/core-x/commit/0d8dc8d8)
+- **@142vip/open-source**:
+  - 移除 `Vercel` 部署地址并修正备用站链接 &nbsp;-&nbsp; by **chufan** [<samp>(8283f)</samp>](https://github.com/142vip/core-x/commit/8283f894)
+- **@142vip/release-version**:
+  - 隔离发版脚本目录并让命令行预览保持只读 &nbsp;-&nbsp; by **chufan** [<samp>(ca312)</samp>](https://github.com/142vip/core-x/commit/ca3126ef)
+
+### 💅 Refactors
+
+- **@142vip/vuepress**:
+  - 提取双主题共用的移动菜单样式和明暗切换动效 &nbsp;-&nbsp; by **chufan** [<samp>(377fa)</samp>](https://github.com/142vip/core-x/commit/377fac8b)
+
+### 📖 Documentation
+
+- 同步工作区清单、示例入口和文档构建说明 &nbsp;-&nbsp; by **chufan** [<samp>(46098)</samp>](https://github.com/142vip/core-x/commit/4609803d)
+- 同步首页入口、示例验证命令和文档维护规范 &nbsp;-&nbsp; by **chufan** [<samp>(8149e)</samp>](https://github.com/142vip/core-x/commit/8149edcd)
+- 校正数据源、认证与请求模块的说明和示例链接 &nbsp;-&nbsp; by **chufan** [<samp>(aa199)</samp>](https://github.com/142vip/core-x/commit/aa199de6)
+- 统一 `Egg.js` 插件说明并修正示例入口 &nbsp;-&nbsp; by **chufan** [<samp>(22ac7)</samp>](https://github.com/142vip/core-x/commit/22ac779d)
+- 同步 `NestJS` 和 `gRPC` 模块用法与示例说明 &nbsp;-&nbsp; by **chufan** [<samp>(8ddf2)</samp>](https://github.com/142vip/core-x/commit/8ddf2d02)
+- 修正通用工具包说明和文档链接 &nbsp;-&nbsp; by **chufan** [<samp>(96899)</samp>](https://github.com/142vip/core-x/commit/96899b03)
+- 补充文档主题的表格、移动端导航与页脚配置 &nbsp;-&nbsp; by **chufan** [<samp>(ac16a)</samp>](https://github.com/142vip/core-x/commit/ac16aaa7)
+- 重新生成站内 `API` 参考和模块索引 &nbsp;-&nbsp; by **chufan** [<samp>(09ee1)</samp>](https://github.com/142vip/core-x/commit/09ee12ac)
+- 同步 `GitHub Wiki` 接口页面与侧栏 &nbsp;-&nbsp; by **chufan** [<samp>(75eb1)</samp>](https://github.com/142vip/core-x/commit/75eb14eb)
+- **@142vip/data-source**:
+  - 更新连接示例、驱动说明和测试入口 &nbsp;-&nbsp; by **chufan** [<samp>(acb27)</samp>](https://github.com/142vip/core-x/commit/acb27cb0)
+- **@142vip/open-source**:
+  - 同步部署地址枚举的接口文档与源码链接 &nbsp;-&nbsp; by **chufan** [<samp>(39245)</samp>](https://github.com/142vip/core-x/commit/392453bf)
+
+### 📦 Build
+
+- 整体发版时重建 `TypeDoc` 文档并检查站内链接 &nbsp;-&nbsp; by **chufan** [<samp>(9984c)</samp>](https://github.com/142vip/core-x/commit/9984c1d5)
+
+### 😏 Release Packages
+
+- **@142vip/data-source**:
+  - Publish `v0.0.1-alpha.9` &nbsp;-&nbsp; by **chufan** [<samp>(a7817)</samp>](https://github.com/142vip/core-x/commit/a7817d70)
+- **@142vip/fairy-cli**:
+  - Publish `v0.0.3-alpha.46` &nbsp;-&nbsp; by **chufan** [<samp>(a4eb1)</samp>](https://github.com/142vip/core-x/commit/a4eb1650)
+- **@142vip/open-source**:
+  - Publish `v0.0.1-alpha.5` &nbsp;-&nbsp; by **chufan** [<samp>(fd7da)</samp>](https://github.com/142vip/core-x/commit/fd7daac3)
+- **@142vip/release-version**:
+  - Publish `v0.0.1-alpha.18` &nbsp;-&nbsp; by **chufan** [<samp>(87b4c)</samp>](https://github.com/142vip/core-x/commit/87b4c368)
+- **@142vip/vitepress**:
+  - Publish `v0.0.1-alpha.37` &nbsp;-&nbsp; by **chufan** [<samp>(d0b17)</samp>](https://github.com/142vip/core-x/commit/d0b176ba)
+- **@142vip/vuepress**:
+  - Publish `v0.0.1-alpha.37` &nbsp;-&nbsp; by **chufan** [<samp>(f7f94)</samp>](https://github.com/142vip/core-x/commit/f7f94c3a)
+- **data-source-demo**:
+  - Publish `v0.0.1-alpha.3` &nbsp;-&nbsp; by **chufan** [<samp>(c946e)</samp>](https://github.com/142vip/core-x/commit/c946e81f)
+- **vitepress-demo**:
+  - Publish `v0.0.1-alpha.10` &nbsp;-&nbsp; by **chufan** [<samp>(54eaf)</samp>](https://github.com/142vip/core-x/commit/54eafda4)
+- **vuepress-demo**:
+  - Publish `v0.0.1-alpha.11` &nbsp;-&nbsp; by **chufan** [<samp>(b92aa)</samp>](https://github.com/142vip/core-x/commit/b92aa0de)
+
+**Release New Version v0.0.1-alpha.49 [👉 View Changes On GitHub](https://github.com/142vip/core-x/compare/v0.0.1-alpha.48...v0.0.1-alpha.49)**
+
+## v0.0.1-alpha.48 (2026-12-31)
+
+### ✨ Features
+
+- 提取文档站共用的多级导航、搜索样式和下拉选择器 &nbsp;-&nbsp; by **chufan** [<samp>(6438d)</samp>](https://github.com/142vip/core-x/commit/6438d880)
+- 统一文档表格配置和代码块交互 &nbsp;-&nbsp; by **chufan** [<samp>(7897a)</samp>](https://github.com/142vip/core-x/commit/7897a424)
+- 共享 `Mermaid` 图表渲染、布局与全屏预览 &nbsp;-&nbsp; by **chufan** [<samp>(9174a)</samp>](https://github.com/142vip/core-x/commit/9174abad)
+- **@142vip/agent-skills**:
+  - 增加敏感信息处理和文档站开发规范 &nbsp;-&nbsp; by **chufan** [<samp>(007af)</samp>](https://github.com/142vip/core-x/commit/007af39b)
+  - 增加 `Egg` 插件接入指南与健康检查模板 &nbsp;-&nbsp; by **chufan** [<samp>(c5311)</samp>](https://github.com/142vip/core-x/commit/c531137d)
+  - 增加 `NestJS` 启动和分页接口模板 &nbsp;-&nbsp; by **chufan** [<samp>(34d73)</samp>](https://github.com/142vip/core-x/commit/34d73f81)
+  - 增加 `VitePress` 博客起步模板与使用指南 &nbsp;-&nbsp; by **chufan** [<samp>(38045)</samp>](https://github.com/142vip/core-x/commit/3804581a)
+  - 注册三套框架指南并检查模板清单与引用 &nbsp;-&nbsp; by **chufan** [<samp>(60000)</samp>](https://github.com/142vip/core-x/commit/60000210)
+- **@142vip/vitepress**:
+  - 增加通用中文站点配置并拆分品牌页脚与回顶开关 &nbsp;-&nbsp; by **chufan** [<samp>(b6273)</samp>](https://github.com/142vip/core-x/commit/b6273620)
+  - 统一文档排版并支持响应式项目表筛选 &nbsp;-&nbsp; by **chufan** [<samp>(06b6a)</samp>](https://github.com/142vip/core-x/commit/06b6a58a)
+  - 接入多级菜单、主题色盘和正文配置 &nbsp;-&nbsp; by **chufan** [<samp>(0f568)</samp>](https://github.com/142vip/core-x/commit/0f568f93)
+- **@142vip/vuepress**:
+  - 增加文档渲染插件与快捷入口配置 &nbsp;-&nbsp; by **chufan** [<samp>(75953)</samp>](https://github.com/142vip/core-x/commit/75953461)
+  - 实现分级导航与移动端阅读组件 &nbsp;-&nbsp; by **chufan** [<samp>(79591)</samp>](https://github.com/142vip/core-x/commit/795915e2)
+  - 按站点配置注册主题组件与样式 &nbsp;-&nbsp; by **chufan** [<samp>(2cf9d)</samp>](https://github.com/142vip/core-x/commit/2cf9dd2e)
+  - 支持按需加载图表并统一图片预览与打印样式 &nbsp;-&nbsp; by **chufan** [<samp>(67c7f)</samp>](https://github.com/142vip/core-x/commit/67c7f6c3)
+  - 增加外链确认、广告位与赞助商组件 &nbsp;-&nbsp; by **chufan** [<samp>(b633d)</samp>](https://github.com/142vip/core-x/commit/b633de6d)
+  - 统一桌面与移动端导航的分组和选中规则 &nbsp;-&nbsp; by **chufan** [<samp>(c3137)</samp>](https://github.com/142vip/core-x/commit/c313700c)
+  - 统一首页布局与移动端目录和快捷操作 &nbsp;-&nbsp; by **chufan** [<samp>(8102c)</samp>](https://github.com/142vip/core-x/commit/8102c0b1)
+  - 重排博客索引、时间轴与页脚更新信息 &nbsp;-&nbsp; by **chufan** [<samp>(094b4)</samp>](https://github.com/142vip/core-x/commit/094b4ba2)
+  - 按配置装配主题样式、正文组件和品牌入口 &nbsp;-&nbsp; by **chufan** [<samp>(2c4d7)</samp>](https://github.com/142vip/core-x/commit/2c4d7695)
+  - 开发时自动更新结构侧栏、博客与搜索索引 &nbsp;-&nbsp; by **chufan** [<samp>(29212)</samp>](https://github.com/142vip/core-x/commit/29212ad9)
+- **vitepress-demo**:
+  - 重组首页和导航并增加构建产物检查 &nbsp;-&nbsp; by **chufan** [<samp>(d7678)</samp>](https://github.com/142vip/core-x/commit/d7678840)
+- **vuepress-demo**:
+  - 接入主题指南与交互示例 &nbsp;-&nbsp; by **chufan** [<samp>(8cd7d)</samp>](https://github.com/142vip/core-x/commit/8cd7d4c9)
+  - 增加广告、赞助位与图表预览示例 &nbsp;-&nbsp; by **chufan** [<samp>(07325)</samp>](https://github.com/142vip/core-x/commit/07325721)
+  - 拆分普通站点、博客和品牌配置 &nbsp;-&nbsp; by **chufan** [<samp>(5036b)</samp>](https://github.com/142vip/core-x/commit/5036bc9c)
+  - 组织分级指南并验证普通站点与品牌站点 &nbsp;-&nbsp; by **chufan** [<samp>(7ff3d)</samp>](https://github.com/142vip/core-x/commit/7ff3d231)
+
+### 🐛 Bug Fixes
+
+- 根文档站按侧栏路径生成项目表和更新日志链接 &nbsp;-&nbsp; by **chufan** [<samp>(c8122)</samp>](https://github.com/142vip/core-x/commit/c81228f0)
+- **@142vip/agent-skills**:
+  - 修复命令行忽略前两个用户参数的问题 &nbsp;-&nbsp; by **chufan** [<samp>(f332c)</samp>](https://github.com/142vip/core-x/commit/f332c893)
+- **@142vip/vitepress**:
+  - 移除趋势图固定凭据并补齐开源组件的图片回退 &nbsp;-&nbsp; by **chufan** [<samp>(3d7eb)</samp>](https://github.com/142vip/core-x/commit/3d7ebb45)
+  - 改善窄屏图表适配和全屏缩放操作 &nbsp;-&nbsp; by **chufan** [<samp>(380cb)</samp>](https://github.com/142vip/core-x/commit/380cb7be)
+- **@142vip/vuepress**:
+  - 修复深浅色切换时导航栏先变、动效割裂与页面闪屏 &nbsp;-&nbsp; by **chufan** [<samp>(08f45)</samp>](https://github.com/142vip/core-x/commit/08f458ae)
+  - 恢复并保留导航与侧栏配置助手入口 &nbsp;-&nbsp; by **chufan** [<samp>(fb452)</samp>](https://github.com/142vip/core-x/commit/fb452be8)
+  - 修复连续深浅色切换残留动画导致的白屏与动效割裂 &nbsp;-&nbsp; by **chufan** [<samp>(872c3)</samp>](https://github.com/142vip/core-x/commit/872c39de)
+  - 限制文章日志条数并阻止闭源页面暴露提交记录 &nbsp;-&nbsp; by **chufan** [<samp>(2560e)</samp>](https://github.com/142vip/core-x/commit/2560eb86)
+
+### 💅 Refactors
+
+- **@142vip/vitepress**:
+  - 复用图表、表格与仓库卡片组件 &nbsp;-&nbsp; by **chufan** [<samp>(480f3)</samp>](https://github.com/142vip/core-x/commit/480f3d49)
+- **vuepress-demo**:
+  - 导航与侧栏配置改用 defineVip* 助手 &nbsp;-&nbsp; by **chufan** [<samp>(9c1d4)</samp>](https://github.com/142vip/core-x/commit/9c1d428c)
+
+### 📖 Documentation
+
+- 同步开发规范镜像并校正局部检查命令 &nbsp;-&nbsp; by **chufan** [<samp>(9b6ee)</samp>](https://github.com/142vip/core-x/commit/9b6ee997)
+- 更新框架指南索引、同步基线和本地参考文档 &nbsp;-&nbsp; by **chufan** [<samp>(c8a04)</samp>](https://github.com/142vip/core-x/commit/c8a04294)
+- **@142vip/agent-skills**:
+  - 同步 `VuePress` 开发指南与验收步骤 &nbsp;-&nbsp; by **chufan** [<samp>(72670)</samp>](https://github.com/142vip/core-x/commit/72670e0b)
+  - 同步两套文档主题的接入和验收规则 &nbsp;-&nbsp; by **chufan** [<samp>(c28c6)</samp>](https://github.com/142vip/core-x/commit/c28c651e)
+- **@142vip/vitepress**:
+  - 补齐主题配置、表格和图表使用说明 &nbsp;-&nbsp; by **chufan** [<samp>(699f7)</samp>](https://github.com/142vip/core-x/commit/699f77c8)
+- **@142vip/vuepress**:
+  - 补充主题业务组件和闭源构建说明 &nbsp;-&nbsp; by **chufan** [<samp>(c3f82)</samp>](https://github.com/142vip/core-x/commit/c3f8271f)
+  - 更新站点预设、导航与正文增强指南 &nbsp;-&nbsp; by **chufan** [<samp>(ef100)</samp>](https://github.com/142vip/core-x/commit/ef100245)
+  - 补充热更新配置与下游接入说明 &nbsp;-&nbsp; by **chufan** [<samp>(69e07)</samp>](https://github.com/142vip/core-x/commit/69e07515)
+- **vitepress-demo**:
+  - 提供可独立构建的接入示例与通用配置指南 &nbsp;-&nbsp; by **chufan** [<samp>(15e76)</samp>](https://github.com/142vip/core-x/commit/15e76a09)
+  - 分开展示通用仓库卡片与品牌组件 &nbsp;-&nbsp; by **chufan** [<samp>(6adc8)</samp>](https://github.com/142vip/core-x/commit/6adc8d2c)
+  - 补充主题配色、导航和组件接入示例 &nbsp;-&nbsp; by **chufan** [<samp>(6918b)</samp>](https://github.com/142vip/core-x/commit/6918b817)
+- **vuepress-demo**:
+  - 添加代码选项卡、长文目录和贡献者示例 &nbsp;-&nbsp; by **chufan** [<samp>(16f4a)</samp>](https://github.com/142vip/core-x/commit/16f4a414)
+  - 补充站点接入、配色和导航配置指南 &nbsp;-&nbsp; by **chufan** [<samp>(fdac8)</samp>](https://github.com/142vip/core-x/commit/fdac8e58)
+  - 增加图表、交互表格和品牌业务示例 &nbsp;-&nbsp; by **chufan** [<samp>(3ca44)</samp>](https://github.com/142vip/core-x/commit/3ca441b5)
+
+### 😏 Release Packages
+
+- **@142vip/agent-skills**:
+  - Publish `v0.0.1-alpha.15` &nbsp;-&nbsp; by **chufan** [<samp>(3030a)</samp>](https://github.com/142vip/core-x/commit/3030a8d2)
+- **@142vip/axios**:
+  - Publish `v0.0.1-alpha.14` &nbsp;-&nbsp; by **chufan** [<samp>(536f9)</samp>](https://github.com/142vip/core-x/commit/536f99a4)
+- **@142vip/data-source**:
+  - Publish `v0.0.1-alpha.8` &nbsp;-&nbsp; by **chufan** [<samp>(2797d)</samp>](https://github.com/142vip/core-x/commit/2797d7df)
+- **@142vip/fairy-cli**:
+  - Publish `v0.0.3-alpha.45` &nbsp;-&nbsp; by **chufan** [<samp>(b8992)</samp>](https://github.com/142vip/core-x/commit/b89924dc)
+- **@142vip/vitepress**:
+  - Publish `v0.0.1-alpha.36` &nbsp;-&nbsp; by **chufan** [<samp>(658f4)</samp>](https://github.com/142vip/core-x/commit/658f4b90)
+- **@142vip/vuepress**:
+  - Publish `v0.0.1-alpha.30` &nbsp;-&nbsp; by **chufan** [<samp>(7b3b3)</samp>](https://github.com/142vip/core-x/commit/7b3b367a)
+  - Publish `v0.0.1-alpha.31` &nbsp;-&nbsp; by **chufan** [<samp>(b3c11)</samp>](https://github.com/142vip/core-x/commit/b3c11b8f)
+  - Publish `v0.0.1-alpha.32` &nbsp;-&nbsp; by **chufan** [<samp>(3f164)</samp>](https://github.com/142vip/core-x/commit/3f164aeb)
+  - Publish `v0.0.1-alpha.33` &nbsp;-&nbsp; by **chufan** [<samp>(acf93)</samp>](https://github.com/142vip/core-x/commit/acf93d39)
+  - Publish `v0.0.1-alpha.34` &nbsp;-&nbsp; by **chufan** [<samp>(dc074)</samp>](https://github.com/142vip/core-x/commit/dc074de4)
+  - Publish `v0.0.1-alpha.35` &nbsp;-&nbsp; by **chufan** [<samp>(9a712)</samp>](https://github.com/142vip/core-x/commit/9a712172)
+  - Publish `v0.0.1-alpha.36` &nbsp;-&nbsp; by **chufan** [<samp>(21562)</samp>](https://github.com/142vip/core-x/commit/21562be9)
+- **egg-demo**:
+  - Publish `v0.0.1-alpha.8` &nbsp;-&nbsp; by **chufan** [<samp>(3ca3c)</samp>](https://github.com/142vip/core-x/commit/3ca3c8ff)
+- **vitepress-demo**:
+  - Publish `v0.0.1-alpha.9` &nbsp;-&nbsp; by **chufan** [<samp>(3b95a)</samp>](https://github.com/142vip/core-x/commit/3b95af1b)
+- **vuepress-demo**:
+  - Publish `v0.0.1-alpha.10` &nbsp;-&nbsp; by **chufan** [<samp>(26d01)</samp>](https://github.com/142vip/core-x/commit/26d01226)
+
+**Release New Version v0.0.1-alpha.48 [👉 View Changes On GitHub](https://github.com/142vip/core-x/compare/v0.0.1-alpha.47...v0.0.1-alpha.48)**
+
 ## v0.0.1-alpha.47 (2026-12-26)
 
 ### ✨ Features

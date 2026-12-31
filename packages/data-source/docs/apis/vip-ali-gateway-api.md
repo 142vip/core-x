@@ -1,40 +1,27 @@
-# ali-gateway-api
+# 阿里云 API 网关
 
-## 安装
-
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+网关客户端要求请求方法小写。把 `url` 换成已授权的接口地址，密钥从环境变量读取。
 
 ```ts
-import type { AliGatewayAPIOptions } from '@142vip/data-source'
+import type { AliGatewayApiOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipAliGatewayApi } from '@142vip/data-source'
 
-const options: AliGatewayAPIOptions = {
-  url: 'https://api.dtable.cn',
-  method: 'GET',
-  apiId: 5398,
-  appKey: 27183282,
-  appSecret: '65d6491c74414cfea365d2de6287836f',
-  pathParams: 'api/gateway/test/product_show/fq2',
-  headerParams: {},
-  queryParams: {
-    wd: 1,
-  },
-  bodyParams: {},
+const options: AliGatewayApiOptions = {
+  url: 'https://api.example.com/articles',
+  method: 'get',
+  appKey: process.env.GATEWAY_APP_KEY ?? '',
+  appSecret: process.env.GATEWAY_APP_SECRET ?? '',
 }
-const vipAliGatewayApi = new VipAliGatewayApi()
-const data = await vipAliGatewayApi.getConnectionData(options)
+
+const result = await new VipAliGatewayApi().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-ali-gateway-api](../../test/vip-ali-gateway-api.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/vip-ali-gateway-api.spec.ts)
 
 ## 证书
 

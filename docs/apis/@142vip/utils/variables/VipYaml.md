@@ -4,29 +4,26 @@
 
 > `const` **VipYaml**: `object`
 
-定义于: [packages/utils/src/pkgs/yaml.ts:3](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/yaml.ts#L3)
+定义于: [packages/utils/src/pkgs/yaml.ts:3](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/yaml.ts#L3)
 
 ## 类型声明
 
-### load
+### load %{#load}%
 
 > **load**: (`str`, `opts?`) => `unknown`
 
 #### 参数
 
-##### str
-
-`string`
-
-##### opts?
-
-`LoadOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `str` | `string` |
+| `opts?` | `LoadOptions` |
 
 #### 返回
 
 `unknown`
 
-### loadAll
+### loadAll %{#loadall}%
 
 > **loadAll**: \{(`str`, `iterator?`, `opts?`): `unknown`[]; (`str`, `iterator`, `opts?`): `void`; \}
 
@@ -36,17 +33,11 @@
 
 ##### 参数
 
-###### str
-
-`string`
-
-###### iterator?
-
-`null`
-
-###### opts?
-
-`LoadOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `str` | `string` |
+| `iterator?` | `null` |
+| `opts?` | `LoadOptions` |
 
 ##### 返回
 
@@ -58,17 +49,11 @@
 
 ##### 参数
 
-###### str
-
-`string`
-
-###### iterator
-
-(`doc`) => `void`
-
-###### opts?
-
-`LoadOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `str` | `string` |
+| `iterator` | (`doc`) => `void` |
+| `opts?` | `LoadOptions` |
 
 ##### 返回
 

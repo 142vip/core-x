@@ -3,7 +3,7 @@
  *
  * 注意：`NavbarDropdown` / `NavScreenMenu` 通过 `@theme-hope` 别名替换为包内组件后，
  * 上游组件携带的 `navbar-dropdown.scss` / `nav-screen-menu.scss` 不会随组件加载；
- * 桌面分组面板由共享 navigation.css 提供，导航屏和顶栏按钮样式在此维护。
+ * 桌面分组、移动菜单与按钮动效由共享 navigation.css 提供。
  * 依赖的上游类名（升级 theme-hope 时需核对）：
  * `.vp-navbar`、`.vp-nav-item`、`.vp-nav-links`、`.vp-dropdown-title`、`.vp-dropdown`、
  * `.vip-menu-panel`、`.nav-screen-links`、`.navbar-links-item`、`.vp-nav-screen-menu*`。
@@ -182,77 +182,10 @@ html .vp-theme-color-picker li .theme-color {
 }
 
 /* ---------- 移动端导航屏 ---------- */
-html .vp-nav-screen {
-  border-top: 1px solid var(--vip-color-border);
-  padding: 0 1.25rem;
-
-  border-radius: 0;
-
-  background: var(--vp-c-bg);
-  box-shadow: none;
-}
-
-.vp-nav-screen .vp-nav-screen-container {
-  max-width: 420px;
-  padding: 1.25rem 0 3rem;
-}
-
 .vp-nav-screen .vp-appearance-wrapper {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--vp-c-divider);
-}
-
-.vp-nav-screen .nav-screen-links {
-  padding-bottom: 1rem;
-}
-
-.vp-nav-screen .nav-screen-links .navbar-links-item {
-  margin-bottom: 0.25rem;
-  padding: 0;
-  border-bottom: 0;
-}
-
-.vp-nav-screen .vip-nav-screen-menu-group > .auto-link,
-.vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link,
-.vp-nav-screen .vip-nav-screen-menu-group > .vp-nav-screen-menu-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0.625rem 0.75rem;
-  border: 0;
-  border-radius: 0.75rem;
-
-  background: transparent;
-  color: var(--vp-c-text);
-
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  text-align: start;
-
-  cursor: pointer;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-@media (hover: hover) {
-  .vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link:hover,
-  .vp-nav-screen .vip-nav-screen-menu-group > .vp-nav-screen-menu-title:hover {
-    color: var(--vip-link);
-  }
-}
-
-.vp-nav-screen .vip-nav-screen-menu-group > .auto-link.route-link-active,
-.vp-nav-screen .nav-screen-links .navbar-links-item > .auto-link.route-link-active {
-  background: transparent;
-  color: var(--vip-link);
-  font-weight: 600;
 }
 
 .vp-nav-screen .nav-screen-links .auto-link .vp-icon,
@@ -264,110 +197,6 @@ html .vp-nav-screen {
 
 .vp-nav-screen .nav-screen-links .auto-link.route-link-active .vp-icon {
   color: var(--vip-link);
-}
-
-.vp-nav-screen .vp-nav-screen-menu-title .text {
-  display: inline-flex;
-  align-items: center;
-  flex: 1;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.vp-nav-screen .vp-nav-screen-menu-title .arrow {
-  display: inline-block;
-  flex: none;
-
-  width: 1em;
-  height: 1em;
-
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") center / contain no-repeat;
-
-  opacity: 0.6;
-  transform: rotate(-90deg);
-  transition:
-    transform var(--vip-motion-normal) var(--vip-motion-ease),
-    opacity var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-nav-screen .vp-nav-screen-menu-title .arrow.down {
-  opacity: 1;
-  transform: rotate(0deg);
-}
-
-/* 折叠面板：grid-template-rows 0fr ↔ 1fr，任意层级内容都能平滑展开 */
-.vip-nav-screen-menu-collapse {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition:
-    grid-template-rows var(--vip-motion-normal) var(--vip-motion-ease),
-    opacity var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vip-nav-screen-menu-collapse.hide {
-  grid-template-rows: 0fr;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.vip-nav-screen-menu-collapse > .vp-nav-screen-menu {
-  overflow: hidden;
-  min-height: 0;
-  margin: 0.125rem 0 0.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.vp-nav-screen .vp-nav-screen-menu-item {
-  line-height: 1.5rem;
-}
-
-.vp-nav-screen .vp-nav-screen-menu .auto-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.625rem;
-
-  color: var(--vp-c-text);
-
-  font-weight: 400;
-  font-size: 0.94rem;
-  line-height: 1.5;
-
-  transition:
-    background-color var(--vip-motion-fast) var(--vip-motion-ease),
-    color var(--vip-motion-fast) var(--vip-motion-ease);
-}
-
-.vp-nav-screen .vp-nav-screen-menu .auto-link:hover {
-  background: var(--vip-menu-hover);
-  color: var(--vip-link);
-}
-
-.vp-nav-screen .vp-nav-screen-menu .auto-link.route-link-active {
-  background: transparent;
-  color: var(--vip-link);
-  font-weight: 500;
-}
-
-.vp-nav-screen .vp-nav-screen-menu-item > .vip-nav-screen-menu-group {
-  margin: 0.125rem 0;
-  padding-inline-start: 0.75rem;
-}
-
-.vp-nav-screen .vp-nav-screen-menu .vp-nav-screen-menu-title {
-  padding: 0.5rem 0.625rem;
-  border-radius: 0.625rem;
-  font-weight: 500;
-  font-size: 0.94rem;
-  line-height: 1.5;
 }
 
 .vip-nav-screen-menu-group:has(> .auto-link) {
@@ -580,104 +409,5 @@ html .vp-nav-screen {
     transform: translate(-50%, -50%) scaleX(0.4);
   }
 
-  /* 导航栏菜单按钮：44×44 热区与等宽圆角三线，展开时聚合为 X */
-  html .vp-navbar .vp-toggle-navbar-button {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-
-    box-sizing: border-box;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0.625rem;
-
-    background: transparent;
-    color: var(--vp-c-text);
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-
-    transition:
-      background-color var(--vip-motion-fast) var(--vip-motion-ease),
-      color var(--vip-motion-fast) var(--vip-motion-ease),
-      transform var(--vip-motion-fast) var(--vip-motion-ease);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button:hover {
-    color: var(--vip-link);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button:active {
-    transform: scale(0.94);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button:focus-visible {
-    outline: 2px solid var(--vp-c-accent);
-    outline-offset: 1px;
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button > span {
-    position: relative;
-    display: block;
-    overflow: visible;
-    width: 1.125rem;
-    height: 0.875rem;
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button .vp-top,
-  html .vp-navbar .vp-toggle-navbar-button .vp-middle,
-  html .vp-navbar .vp-toggle-navbar-button .vp-bottom {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-
-    width: 1.125rem;
-    height: 2px;
-    border-radius: 999px;
-
-    background: currentColor;
-
-    transition:
-      transform var(--vip-motion-normal) var(--vip-motion-ease),
-      opacity var(--vip-motion-fast) var(--vip-motion-ease);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button .vp-top {
-    transform: translate(-50%, calc(-50% - 5.5px));
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button .vp-middle {
-    transform: translate(-50%, -50%);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button .vp-bottom {
-    transform: translate(-50%, calc(-50% + 5.5px));
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button:hover .vp-top {
-    transform: translate(-50%, calc(-50% - 6.5px));
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button:hover .vp-bottom {
-    transform: translate(-50%, calc(-50% + 6.5px));
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button.is-active .vp-top {
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button.is-active .vp-middle {
-    opacity: 0;
-    transform: translate(-50%, -50%) scaleX(0.4);
-  }
-
-  html .vp-navbar .vp-toggle-navbar-button.is-active .vp-bottom {
-    transform: translate(-50%, -50%) rotate(-45deg);
-  }
 }
 `

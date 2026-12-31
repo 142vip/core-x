@@ -1,4 +1,5 @@
 @use '../../../../shared/docs-theme/navigation.css';
+@use '../../../../shared/docs-theme/theme-transition.css';
 @use '../../../../shared/docs-theme/search.css';
 @use '../../../../shared/docs-theme/markdown.css';
 @use '../../../../shared/docs-theme/mermaid.css';
@@ -30,6 +31,7 @@
   --vp-font-family-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --vip-mono: var(--vp-font-family-mono);
   --vp-nav-logo-height: 28px;
+  --vip-fast: 140ms cubic-bezier(.2, .65, .35, 1);
   --vip-ease: 180ms cubic-bezier(.2, .65, .35, 1);
 }
 
@@ -66,23 +68,6 @@ html.dark {
 
 .VPNavBarMenuGroup .button[aria-expanded="true"] .text-icon {
   transform: rotate(270deg);
-}
-
-.VPNavScreen .VPNavScreenMenuGroup,
-.VPNavScreen .VPNavScreenMenuLink {
-  border-bottom: 0;
-}
-
-.VPNavScreen :is(.VPNavScreenMenuGroup > .button, .VPNavScreenMenuLink) {
-  padding-inline: 12px;
-  border-radius: 8px;
-  font-size: 16px;
-  transition: color var(--vip-ease), background-color var(--vip-ease);
-}
-
-.VPNavScreen .VPNavScreenMenuGroup.open > .button {
-  color: var(--vip-link);
-  font-weight: 600;
 }
 
 .VPNavBar .DocSearch-Button,
@@ -284,10 +269,6 @@ html[data-vip-color]:not([data-vip-color='blue']) {
     height: 24px;
   }
 
-  .VPNavBar .VPNavBarHamburger {
-    width: 40px;
-  }
-
   .VPNavBar .VPNavBarTitle .title > span {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -296,6 +277,34 @@ html[data-vip-color]:not([data-vip-color='blue']) {
 
   .vip-palette {
     margin-left: 0;
+  }
+}
+
+.VPDocFooter .prev-next {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+
+  .pager:not(:has(.pager-link)) {
+    display: none;
+  }
+
+  &:not(:has(.prev):has(.next)) .pager {
+    grid-column: 1 / -1;
+  }
+
+  .pager-link {
+    padding: 12px clamp(10px, 3vw, 16px);
+    overflow-wrap: anywhere;
+    transition: border-color var(--vip-ease), background-color var(--vip-ease);
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--vip-link);
+      background: var(--vp-c-brand-soft);
+    }
+  }
+
+  .title {
+    margin-top: 4px;
   }
 }
 
@@ -350,7 +359,6 @@ html[data-vip-color]:not([data-vip-color='blue']) {
   transition: color var(--vip-ease);
 }
 
-.VPLocalNav .container,
 .VPSidebar .VPSidebarItem .item {
   min-height: 36px;
 }
@@ -413,12 +421,29 @@ html[data-vip-color]:not([data-vip-color='blue']) {
   transition: border-color var(--vip-ease), transform var(--vip-ease), box-shadow var(--vip-ease);
 }
 
+/* 没有图标的卡片沿用原布局，不留空列。 */
+.VPFeatures .VPFeature .box:has(> :is(.icon, .VPImage)) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 12px;
+  padding: clamp(16px, 2vw, 24px);
+
+  > :is(.icon, .VPImage, .title) {
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  > :is(.details, .link-text) {
+    grid-column: 1 / -1;
+  }
+}
+
 .VPFeatures .VPFeature .icon {
   color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
-  width: 42px;
-  height: 42px;
-  margin-bottom: 16px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--vip-radius);
 }
 
@@ -439,6 +464,15 @@ html[data-vip-color]:not([data-vip-color='blue']) {
 .VPFeature .box .details {
   font-weight: 400;
   text-wrap: pretty;
+}
+
+:is(.VPFeature, .vip-project-table td.description) code {
+  padding: .1em .32em;
+  border-radius: 4px;
+  color: var(--vp-c-text-1);
+  background: color-mix(in srgb, var(--vp-c-text-2) 8%, transparent);
+  font: .93em/1.5 var(--vp-font-family-mono);
+  overflow-wrap: anywhere;
 }
 
 @media (hover: hover) {
@@ -565,68 +599,121 @@ html[data-vip-color]:not([data-vip-color='blue']) {
     color 0.5s;
 }
 
-/* VitePress 文档站：`VipFooter` admin 变体固定暗色外壳（不随 VP 亮/暗切换） */
 .vip-footer-host {
   width: 100%;
 }
 
-$vip-footer-dark-bg: #161618;
-$vip-footer-dark-text: 235, 235, 245;
-
-/* 对齐 `@142vip/vue` admin 页脚槽位：`.global-footer` + `__surface`，不覆盖 `__inner` / 徽章区内边距 */
-.vip-footer-host .global-footer.vip-footer-host--dark {
-  --base-text-color: #{$vip-footer-dark-text};
-  --primary-color: 33, 105, 219;
-  color-scheme: dark;
+/* 品牌页脚使用站点语义色，避免上游移动端样式固定为深底浅字。 */
+.vip-footer-host .global-footer {
+  position: relative;
+  z-index: calc(var(--vp-z-index-footer) + 1);
 
   .global-footer__surface {
-    border-top: 1px solid rgba(var(--base-text-color), 0.14);
-    box-shadow: inset 0 1px 0 rgba(var(--base-text-color), 0.04);
-    background-color: $vip-footer-dark-bg;
-    background-image: linear-gradient(
-      180deg,
-      rgba(var(--base-text-color), 0.012) 0%,
-      rgba(var(--base-text-color), 0.022) 100%
-    );
+    border-top: 1px solid var(--vp-c-divider);
+    background: var(--vp-c-bg);
+    box-shadow: none;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .global-footer__inner {
+      box-sizing: border-box;
+      max-width: 1280px;
+      margin-inline: auto;
+      padding: 44px 64px 32px;
+    }
+  }
+
+  .global-footer__qrImage {
+    box-shadow: none;
+    border-radius: var(--vip-radius);
+  }
+
+  .global-footer__title {
+    color: var(--vp-c-text-1);
+  }
+
+  :is(.global-footer__sub, .global-footer__qrLabel, .vip-footer-meta__release) {
+    color: var(--vip-muted);
+  }
+
+  .global-footer__copyright {
+    flex-direction: row;
+    gap: 8px 0;
+    margin-top: 32px;
+    padding-top: 20px;
+    color: var(--vip-muted);
+    border-top: 1px solid var(--vp-c-divider);
+  }
+
+  .global-footer__copyrightBreak {
+    width: 100%;
+  }
+
+  .global-footer__copyrightItem + a.global-footer__copyrightItem::before {
+    content: '';
+    width: 1px;
+    height: 0.9em;
+    margin-inline: 12px;
+    background: var(--vp-c-divider);
+  }
+
+  .vip-footer-version {
+    padding: 4px 16px 12px;
+    color: var(--vip-muted);
+    font-size: 13px;
+    line-height: 20px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .global-footer__inner:has(+ :is(.vip-footer-links, .vip-footer-version)) {
+    padding-bottom: 8px;
   }
 
   .el-link {
-    --el-link-text-color: rgba(var(--base-text-color), 0.72);
-    --el-link-hover-text-color: rgba(var(--base-text-color), 0.92);
+    --el-link-text-color: var(--vip-muted);
+    --el-link-hover-text-color: var(--vip-link);
+    color: var(--el-link-text-color);
+
+    &:is(:hover, :focus-visible) {
+      color: var(--el-link-hover-text-color);
+    }
   }
 }
 
-/* `showBackTop`：`@142vip/vue` `VipBackTop` 在 VP 布局中的 fixed 浮动坞（`--vip-fab-*` 对齐 VP 主题） */
+/* 桌面端纵向悬浮，窄屏下与菜单和目录共用底栏。 */
 .vip-footer-floating-dock {
-  position: fixed;
-  right: max(24px, env(safe-area-inset-right, 0px));
-  bottom: calc(48px + env(safe-area-inset-bottom, 0px));
-  z-index: var(--vp-z-index-local-nav);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  pointer-events: none;
-
-  --vip-fab-fg: var(--vp-c-text-1);
+  --vip-fab-fg: var(--vip-muted);
   --vip-fab-bg: color-mix(in srgb, var(--vp-c-bg-elv, var(--vp-c-bg)) 88%, transparent);
   --vip-fab-bg-hover: var(--vp-c-bg-soft);
   --vip-fab-border: color-mix(in srgb, var(--vp-c-divider) 80%, transparent);
   --vip-fab-active-border: color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent);
   --vip-fab-shadow: 0 2px 8px color-mix(in srgb, var(--vp-c-text-1) 8%, transparent);
   --vip-color-accent-blue: var(--vp-c-brand-1);
+
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right, 0px));
+  bottom: var(--vip-dock-bottom, calc(48px + env(safe-area-inset-bottom, 0px)));
+  z-index: var(--vp-z-index-local-nav);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+html:has(.VPNavScreen, .VPLocalSearchBox, .VPSidebar.open, .vip-diagram-dialog[open]) {
+  .vip-footer-floating-dock, .VPLocalNav, .Layout::after {
+    visibility: hidden;
+  }
 }
 
 .vip-footer-floating-dock__back-top.vip-back-top {
   pointer-events: auto;
-}
-
-html.dark .vip-footer-floating-dock {
-  --vip-fab-fg: rgba(235, 235, 245, 0.72);
-  --vip-fab-bg: color-mix(in srgb, #1b1b1f 78%, transparent);
-  --vip-fab-bg-hover: color-mix(in srgb, #1b1b1f 90%, transparent);
-  --vip-fab-border: rgba(235, 235, 245, 0.16);
-  --vip-fab-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
 @media (max-width: 768px) {
@@ -643,7 +730,7 @@ html.dark .vip-footer-floating-dock {
   }
 
   .vip-footer-host .global-footer__inner {
-    padding: 36px 24px 108px;
+    padding: 36px 20px 20px;
   }
 
   .vip-footer-host .global-footer__list .el-link__inner {
@@ -655,23 +742,221 @@ html.dark .vip-footer-floating-dock {
     display: none;
   }
 
-  .vip-footer-host .global-footer__copyright,
-  .vip-footer-host .global-footer__list .el-link,
-  .vip-footer-host .global-footer__qrLabel,
-  .vip-footer-host .vip-footer-meta__release {
-    color: #b5bbc6;
+  .vip-footer-host :is(.global-footer__copyrightBreak, .vip-footer-meta__release) {
+    text-wrap: balance;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 640px) {
-  .vip-footer-floating-dock {
+/* 沿用 VitePress 的菜单、标题树和键盘行为，只移动窄屏的本页导航。 */
+@media screen and (width < 960px) {
+  .Layout:has(.VPDoc) > .VPNav {
+    position: sticky;
+    background: var(--vp-nav-bg-color);
+  }
+
+  // 覆盖默认主题针对打开状态和遮罩退场单独设置的时长。
+  .Layout > :is(.VPSidebar, .VPSidebar.open, .VPBackdrop, .VPBackdrop.fade-leave-active) {
+    top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height));
+    transition: opacity var(--vip-ease), transform var(--vip-ease);
+  }
+
+  .Layout > .VPBackdrop {
+    background: rgb(12 22 39 / 36%);
+  }
+
+  .Layout > .VPSidebar {
+    border-radius: 0;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .Layout .VPDoc {
+    padding-bottom: 40px;
+  }
+
+  // 侧栏与目录沿用原组件事件。底栏只占一行，给正文和页脚留出安全区。
+  .Layout {
+    --vip-dock-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    --vip-toolbar-height: calc(54px + var(--vip-dock-bottom));
+  }
+
+  .Layout:has(.VPLocalNav:is(.has-sidebar, :not(.empty)), .vip-footer-floating-dock) {
+    padding-bottom: var(--vip-toolbar-height);
+
+    // 只有回顶按钮时，组件未显示前不绘制空底栏。
+    &:has(.VPLocalNav.has-sidebar, .VPLocalNav:not(.empty), .vip-appearance, .vip-back-top:not([style*="display: none"]))::after {
+      content: '';
+      position: fixed;
+      inset: auto 0 0;
+      z-index: calc(var(--vp-z-index-local-nav) - 1);
+      height: var(--vip-toolbar-height);
+      border-top: 1px solid var(--vp-c-divider);
+      background: var(--vp-c-bg);
+    }
+  }
+
+  .Layout .vip-footer-floating-dock {
     right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    flex-direction: row;
+  }
+
+  .Layout .vip-footer-floating-dock,
+  .Layout .VPLocalNav .container {
+    gap: 4px;
+  }
+
+  .Layout :is(.vip-footer-floating-dock, .VPLocalNav) button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    color: var(--vp-c-text-1);
+    transition: background-color var(--vip-fast), color var(--vip-fast), transform var(--vip-ease);
+    -webkit-tap-highlight-color: transparent;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--vp-c-bg-soft);
+        color: var(--vip-link);
+      }
+    }
+
+    &:is(.open, :focus-visible, :active) {
+      background: var(--vp-c-bg-soft);
+      color: var(--vip-link);
+    }
+
+    &:active {
+      transform: scale(.96);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--vip-link);
+      outline-offset: -3px;
+    }
+  }
+
+  .Layout .vip-footer-floating-dock .vip-appearance {
+    display: grid;
+  }
+
+  .Layout .VPLocalNav {
+    --vip-dock-inset: max(16px, env(safe-area-inset-left, 0px));
+    position: fixed;
+    inset: auto auto var(--vip-dock-bottom) var(--vip-dock-inset);
+    width: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    // 没有标题时原组件会输出回顶按钮，不与右下角重复。
+    &.empty:not(.has-sidebar),
+    &.empty .VPLocalNavOutlineDropdown {
+      display: none;
+    }
+
+    .VPLocalNavOutlineDropdown {
+      padding: 0;
+    }
+
+    // 保留原生按钮的可访问名称，图标与 VuePress 端使用相同的 Remix Icon。
+    .menu-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .menu-icon, .icon {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      transform: none;
+      mask: var(--vip-icon) center / contain no-repeat;
+    }
+
+    .menu-icon {
+      --vip-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5h8v14H5zm14 14h-4V5h4zM4 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm7 9L7 8.5v7z'/%3E%3C/svg%3E");
+    }
+
+    .icon {
+      --vip-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 4h13v2H8zM4.5 6.5a1.5 1.5 0 1 1 0-3a1.5 1.5 0 0 1 0 3m0 7a1.5 1.5 0 1 1 0-3a1.5 1.5 0 0 1 0 3m0 6.9a1.5 1.5 0 1 1 0-3a1.5 1.5 0 0 1 0 3M8 11h13v2H8zm0 7h13v2H8z'/%3E%3C/svg%3E");
+    }
+
+    .items {
+      inset: auto auto calc(100% + 10px) 0;
+      width: min(340px, 100vw - var(--vip-dock-inset) - max(16px, env(safe-area-inset-right, 0px)));
+      max-height: min(60dvh, 100dvh - var(--vip-dock-bottom) - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - 80px);
+      overscroll-behavior: contain;
+      border: 1px solid var(--vp-c-divider);
+      border-radius: 14px;
+      background: var(--vp-c-bg-elv);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--vp-c-text-1) 14%, transparent);
+      &:is(.flyout-enter-active, .flyout-leave-active) {
+        transition: opacity var(--vip-ease), transform var(--vip-ease);
+      }
+
+      &:is(.flyout-enter-from, .flyout-leave-to) {
+        transform: translateY(10px);
+      }
+    }
+
+    .header {
+      display: none;
+    }
+
+    .outline {
+      padding: 8px;
+      background: none;
+    }
+
+    .nested {
+      padding: 0;
+    }
+
+    .nested .nested > li > .outline-link {
+      color: var(--vip-muted);
+      font-size: 13px;
+    }
+
+    .nested .nested {
+      padding-left: 16px;
+    }
+
+    .outline-link {
+      padding: 9px 10px;
+      line-height: 1.5;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      color: var(--vp-c-text-1);
+      border-radius: 8px;
+      transition: background-color var(--vip-ease), color var(--vip-ease);
+
+      &:is(:hover, :focus-visible, :active) {
+        color: var(--vip-link);
+        background: var(--vp-c-brand-soft);
+      }
+    }
+  }
+}
+
+@media print {
+  .Layout :is(.VPLocalNav, .vip-footer-floating-dock) {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --vip-fast: 0s;
     --vip-ease: 0s;
   }
 

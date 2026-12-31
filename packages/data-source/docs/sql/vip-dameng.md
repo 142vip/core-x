@@ -1,34 +1,28 @@
-# vip-dameng
-## 安装
+# 达梦
 
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+将连接参数换成本地实例的配置，密码从环境变量 `DB_PASSWORD` 读取。先执行一条简单查询，确认连接可用。
 
 ```ts
 import type { DamengOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipDameng } from '@142vip/data-source'
 
 const options: DamengOptions = {
-  host: '172.16.202.232',
+  host: '127.0.0.1',
   port: 5236,
-  username: 'SYSDBA',
-  password: 'SYSDBA',
-  querySql: 'select 1',
+  username: 'reader',
+  password: process.env.DB_PASSWORD ?? '',
+  querySql: 'SELECT 1',
 }
-const vipDameng = new VipDameng()
 
-const data = await vipDameng.getConnectionData(options)
+const result = await new VipDameng().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-clickhouse.spec.ts](../../test/sql/vip-dameng.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/sql/vip-dameng.spec.ts)
 
 ## 证书
 

@@ -28,7 +28,9 @@ async function runReleaseVersionCli(cliOptions: ReleaseVersionCliOptions): Promi
 
   try {
     if (cliOptions.dryRun) {
-      await releaseApi.releaseVersionDryRun(releaseOptions)
+      // prepareRelease 会写版本并执行 version；命令行预览只解析目标版本。
+      const operation = await releaseApi.releaseVersionInfo(releaseOptions)
+      operation.printReleasePlan()
       VipNodeJS.existSuccessProcess()
       return
     }

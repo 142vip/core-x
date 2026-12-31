@@ -4,7 +4,7 @@
 
 > **resolveFairyScriptsConfig**(`cwd?`): [`FairyScriptsConfig`](../type-aliases/FairyScriptsConfig.md)
 
-定义于: [packages/fairy-cli/src/utils/scripts.util.ts:41](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/scripts.util.ts#L41)
+定义于: [fairy-cli/src/utils/scripts.util.ts:41](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/scripts.util.ts#L41)
 
 聚合 `fa run` 可用脚本（仅合并，不执行）。
 
@@ -12,9 +12,9 @@
 
 ## 参数
 
-### cwd?
-
-`string` = `...`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd` | `string` |
 
 ## 返回
 

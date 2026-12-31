@@ -4,13 +4,13 @@
 
 > `const` **VipPackageJSON**: `object`
 
-定义于: [packages/utils/src/core/package-json.ts:260](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/package-json.ts#L260)
+定义于: [packages/utils/src/core/package-json.ts:260](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/package-json.ts#L260)
 
 package.json处理
 
 ## 类型声明
 
-### getCurrentVersion
+### getCurrentVersion %{#getcurrentversion}%
 
 > **getCurrentVersion**: (`cwd?`) => `string` \| `null`
 
@@ -18,15 +18,15 @@ package.json处理
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `string` \| `null`
 
-### getPackageJSON
+### getPackageJSON %{#getpackagejson}%
 
 > **getPackageJSON**: \<`T`\>(`cwd?`) => `T` & [`PackageJSONMainFest`](../interfaces/PackageJSONMainFest.md)
 
@@ -34,21 +34,21 @@ package.json处理
 
 #### 类型参数
 
-##### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `T` & [`PackageJSONMainFest`](../interfaces/PackageJSONMainFest.md)
 
-### getPackagePath
+### getPackagePath %{#getpackagepath}%
 
 > **getPackagePath**: (`cwd?`) => `string`
 
@@ -57,43 +57,43 @@ package.json处理
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `string`
 
-### getPkgGreenLabel
+### getPkgGreenLabel %{#getpkggreenlabel}%
 
 > **getPkgGreenLabel**: (`pkgName`) => `string`
 
 #### 参数
 
-##### pkgName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `pkgName` | `string` |
 
 #### 返回
 
 `string`
 
-### getPkgRedLabel
+### getPkgRedLabel %{#getpkgredlabel}%
 
 > **getPkgRedLabel**: (`pkgName`) => `string`
 
 #### 参数
 
-##### pkgName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `pkgName` | `string` |
 
 #### 返回
 
 `string`
 
-### getPort
+### getPort %{#getport}%
 
 > **getPort**: (`cwd?`) => `number`
 
@@ -101,15 +101,15 @@ package.json处理
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `number`
 
-### getReleaseVersion
+### getReleaseVersion %{#getreleaseversion}%
 
 > **getReleaseVersion**: (`currentVersion`, `releaseType`) => `string` \| `null`
 
@@ -117,19 +117,16 @@ package.json处理
 
 #### 参数
 
-##### currentVersion
-
-`string`
-
-##### releaseType
-
-`ReleaseType`
+| 参数 | 类型 |
+| ------ | ------ |
+| `currentVersion` | `string` |
+| `releaseType` | `ReleaseType` |
 
 #### 返回
 
 `string` \| `null`
 
-### getVersionGitTag
+### getVersionGitTag %{#getversiongittag}%
 
 > **getVersionGitTag**: () => `string` \| `null`
 
@@ -141,7 +138,7 @@ package.json处理
 
 `string` \| `null`
 
-### hasScript
+### hasScript %{#hasscript}%
 
 > **hasScript**: (`packageJSON`, `script`) => `boolean`
 
@@ -149,19 +146,16 @@ package.json处理
 
 #### 参数
 
-##### packageJSON
-
-[`PackageJSONMainFest`](../interfaces/PackageJSONMainFest.md)
-
-##### script
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `packageJSON` | [`PackageJSONMainFest`](../interfaces/PackageJSONMainFest.md) |
+| `script` | `string` |
 
 #### 返回
 
 `boolean`
 
-### isExistPackageJSON
+### isExistPackageJSON %{#isexistpackagejson}%
 
 > **isExistPackageJSON**: (`cwd?`) => `boolean`
 
@@ -169,15 +163,15 @@ package.json处理
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `boolean`
 
-### isExistPackageLock
+### isExistPackageLock %{#isexistpackagelock}%
 
 > **isExistPackageLock**: (`cwd?`) => `boolean`
 
@@ -185,15 +179,15 @@ package.json处理
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `boolean`
 
-### isExistPnpmLock
+### isExistPnpmLock %{#isexistpnpmlock}%
 
 > **isExistPnpmLock**: (`cwd?`) => `boolean`
 
@@ -201,15 +195,15 @@ package.json处理
 
 #### 参数
 
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd?` | `string` |
 
 #### 返回
 
 `boolean`
 
-### isPackageJSON
+### isPackageJSON %{#ispackagejson}%
 
 > **isPackageJSON**: (`packageJSON`) => `boolean`
 
@@ -218,15 +212,15 @@ package.json处理
 
 #### 参数
 
-##### packageJSON
-
-[`PackageJSONMainFest`](../interfaces/PackageJSONMainFest.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `packageJSON` | [`PackageJSONMainFest`](../interfaces/PackageJSONMainFest.md) |
 
 #### 返回
 
 `boolean`
 
-### promptReleaseVersion
+### promptReleaseVersion %{#promptreleaseversion}%
 
 > **promptReleaseVersion**: (`currentVersion`, `preid?`) => `Promise`\<`string`\>
 
@@ -234,19 +228,16 @@ package.json处理
 
 #### 参数
 
-##### currentVersion
-
-`string`
-
-##### preid?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `currentVersion` | `string` |
+| `preid?` | `string` |
 
 #### 返回
 
 `Promise`\<`string`\>
 
-### replaceOrAddToJSON
+### replaceOrAddToJSON %{#replaceoraddtojson}%
 
 > **replaceOrAddToJSON**: (`json`, `cwd?`) => `void`
 
@@ -256,19 +247,16 @@ package.json处理
 
 #### 参数
 
-##### json
-
-`Record`\<`string`, `unknown`\>
-
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `json` | `Record`\<`string`, `unknown`\> |
+| `cwd?` | `string` |
 
 #### 返回
 
 `void`
 
-### runScript
+### runScript %{#runscript}%
 
 > **runScript**: (`scriptName`, `cwd?`) => `Promise`\<`void`\>
 
@@ -276,19 +264,16 @@ package.json处理
 
 #### 参数
 
-##### scriptName
-
-`string`
-
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `scriptName` | `string` |
+| `cwd?` | `string` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### updateVersion
+### updateVersion %{#updateversion}%
 
 > **updateVersion**: (`newVersion`, `cwd?`) => `void`
 
@@ -296,13 +281,10 @@ package.json处理
 
 #### 参数
 
-##### newVersion
-
-`string`
-
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `newVersion` | `string` |
+| `cwd?` | `string` |
 
 #### 返回
 

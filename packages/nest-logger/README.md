@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/nest-logger?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-logger)
 
-Nest.js 框架日志模块，集成终端、文件等形式日志
+将 NestJS 日志输出到终端或写入文件。
 
 ## 安装
 
@@ -16,9 +16,9 @@ pnpm add @142vip/nest-logger @142vip/nest
 
 ## 功能
 
-- 基于 `nestjs-pino` + `pino` 的 Nest 日志模块
+- 基于 `nestjs-pino` + `pino` 的 NestJS 日志模块
 - `NestLoggerModule.register` 注册多路输出（终端 / 文件）
-- `NestLoggerModule.useLogger` 替换 Nest 内置 Logger
+- `NestLoggerModule.useLogger` 替换 NestJS 内置 Logger
 - `@InjectLogger()` 注入 `PinoLogger`（封装 `InjectPinoLogger`）
 - 终端美化输出 `ConsoleLogger`（`pino-pretty`）
 - HTTP 请求 `x-request-id` 作为 `genReqId`

@@ -4,13 +4,13 @@
 
 > **listFairyRunCommandNames**(`cwd?`): `string`[]
 
-定义于: [packages/fairy-cli/src/utils/scripts.util.ts:73](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/scripts.util.ts#L73)
+定义于: [fairy-cli/src/utils/scripts.util.ts:73](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/scripts.util.ts#L73)
 
 ## 参数
 
-### cwd?
-
-`string` = `...`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cwd` | `string` |
 
 ## 返回
 

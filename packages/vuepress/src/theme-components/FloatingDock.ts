@@ -1,7 +1,8 @@
 import type { ComponentPublicInstance, PropType, VNode } from 'vue'
 import type { ResolvedVipDockOptions, VipVuepressDockLink, VipVuepressDockPresetItem } from '../theme/dock'
-import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref, Transition } from 'vue'
+import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, Transition } from 'vue'
 import { AutoLink, onContentUpdated } from 'vuepress/client'
+import { switchAppearance } from '../../../../shared/docs-theme/theme-transition'
 import { VIP_COMPACT_DOCK_QUERY } from '../constants'
 import { VIP_DOCK_DEFAULTS, VipVuepressDockColumn, VipVuepressDockGraphic } from '../theme/dock'
 import { VIP_THEME_RUNTIME_ICONS } from '../theme/icons'
@@ -34,9 +35,6 @@ declare const __VIP_VUEPRESS_FLOATING_DOCK__: ResolvedVipDockOptions | null | un
 
 /** theme-hope 配色存储键，与上游 `useDarkMode` 的 `useStorage` 保持一致 */
 const SCHEME_STORAGE_KEY = 'vuepress-theme-hope-scheme'
-
-/** 主题圆形扩散动画时长（ms），与 theme-hope `ColorModeSwitch` 保持一致 */
-const THEME_TRANSITION_DURATION = 400
 
 const CONTACT_PANEL_ID = 'vip-floating-dock-contact-panel'
 const COLUMNS_FAN_ID = 'vip-floating-dock-columns-fan'
@@ -122,45 +120,7 @@ function applyColorScheme(scheme: ColorScheme): void {
 async function toggleColorScheme(event: MouseEvent): Promise<void> {
   const isDark = document.documentElement.dataset.theme === 'dark'
   const next: ColorScheme = isDark ? 'light' : 'dark'
-  const canTransition = typeof document.startViewTransition === 'function' && !prefersReducedMotion()
-  if (!canTransition) {
-    applyColorScheme(next)
-    return
-  }
-
-  const target = event.currentTarget
-  const rect = target instanceof HTMLElement ? target.getBoundingClientRect() : null
-  const fromKeyboard = event.detail === 0 && rect != null
-  const x = fromKeyboard && rect != null ? rect.left + rect.width / 2 : event.clientX
-  const y = fromKeyboard && rect != null ? rect.top + rect.height / 2 : event.clientY
-  const endRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
-  )
-
-  try {
-    const transition = document.startViewTransition(async () => {
-      applyColorScheme(next)
-      await nextTick()
-    })
-    await transition.ready
-    const animation = document.documentElement.animate(
-      {
-        clipPath: next === 'dark'
-          ? [`circle(${endRadius}px at ${x}px ${y}px)`, `circle(0px at ${x}px ${y}px)`]
-          : [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`],
-      },
-      {
-        duration: THEME_TRANSITION_DURATION,
-        fill: 'both',
-        pseudoElement: next === 'dark' ? '::view-transition-old(root)' : '::view-transition-new(root)',
-      },
-    )
-    await animation.finished.catch(() => {})
-  }
-  catch {
-    // 快速连续点击会跳过进行中的过渡，此时忽略即可
-  }
+  await switchAppearance(event, !isDark, () => applyColorScheme(next))
 }
 
 function renderDockIcon(icon: string, className: string): VNode | null {

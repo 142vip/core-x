@@ -1,35 +1,29 @@
-# vip-oracle
-## 安装
+# Oracle
 
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+将连接参数换成本地实例的配置，密码从环境变量 `DB_PASSWORD` 读取。先执行一条简单查询，确认连接可用。
 
 ```ts
 import type { OracleOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipOracle } from '@142vip/data-source'
 
 const options: OracleOptions = {
-  host: '172.16.202.232',
+  host: '127.0.0.1',
   port: 1521,
-  username: 'system',
-  password: 'helowin',
-  sid: 'helowin',
-  querySql: 'select 1',
+  username: 'reader',
+  password: process.env.DB_PASSWORD ?? '',
+  serviceName: 'XEPDB1',
+  querySql: 'SELECT 1 FROM dual',
 }
 
-const vipOracle = new VipOracle()
-const data = await vipOracle.getConnectionData(options)
+const result = await new VipOracle().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-oracle.spec.ts](../../test/sql/vip-oracle.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/sql/vip-oracle.spec.ts)
 
 ## 证书
 

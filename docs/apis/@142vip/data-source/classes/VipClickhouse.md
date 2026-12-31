@@ -2,7 +2,7 @@
 
 # 类: VipClickhouse
 
-定义于: [packages/data-source/src/core/sql/vip-clickhouse.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-clickhouse.ts#L13)
+定义于: [core/sql/vip-clickhouse.ts:13](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-clickhouse.ts#L13)
 
 ClickHouse数据库
 
@@ -12,7 +12,7 @@ ClickHouse数据库
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipClickhouse**(): `VipClickhouse`
 
@@ -22,19 +22,19 @@ ClickHouse数据库
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/sql/vip-clickhouse.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-clickhouse.ts#L17)
+定义于: [core/sql/vip-clickhouse.ts:17](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-clickhouse.ts#L17)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`ClickHouseOptions`](../interfaces/ClickHouseOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`ClickHouseOptions`](../interfaces/ClickHouseOptions.md) |
 
 #### 返回
 

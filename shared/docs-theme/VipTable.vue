@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { VipTableColumn, VipTableOptions, VipTableRow } from './markdown-table'
 import { computed, ref } from 'vue'
-import { tableAttributes } from './markdown-table'
+import { renderVipInlineMarkdown, tableAttributes } from './markdown-table'
 
 interface Props extends VipTableOptions {
   columns: readonly VipTableColumn[]
@@ -85,7 +85,10 @@ const rows = computed(() => {
         <tr v-for="row in rows" :key="String(row[rowKey])">
           <td v-for="column in columns" :key="column.key" :style="{ textAlign: column.align }">
             <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]">
-              {{ row[column.key] ?? '-' }}
+              <span v-if="column.markdown && typeof row[column.key] === 'string'" v-html="renderVipInlineMarkdown(String(row[column.key]))" />
+              <template v-else>
+                {{ row[column.key] ?? '-' }}
+              </template>
             </slot>
           </td>
         </tr>

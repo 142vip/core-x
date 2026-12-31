@@ -1,38 +1,39 @@
+import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { getVipTypedocDefaultConfig } from '@142vip/vitepress'
 
-/**
- * 仓库根目录（.typedoc 的上一级）
- * TypeDoc 将配置内相对路径基于「配置文件所在目录」解析（而非运行 cwd），
- * 故统一以仓库根绝对路径为基准，保证从任意目录执行 `pnpm typedoc:*` 结果一致。
- */
-export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+export const repoRoot = path.resolve(import.meta.dirname, '..')
+const packages = path.join(repoRoot, 'packages')
+const defaults = getVipTypedocDefaultConfig()
 
-/**
- * 默认配置（共享真源，供 api/md/wiki 三个目标配置复用）
- * - 插件参考：https://typedoc-plugin-markdown.org/plugins
- */
+// 只收录有公开 TS 入口的模块。脚手架模板和直接发布 JS 的插件由 README 说明。
 export const defaultTypedocConfig = {
-  entryPointStrategy: 'packages',
-  entryPoints: [
-    path.join(repoRoot, 'packages/axios'),
-    path.join(repoRoot, 'packages/changelog'),
-    path.join(repoRoot, 'packages/commit-linter'),
-    path.join(repoRoot, 'packages/copyright'),
-    path.join(repoRoot, 'packages/data-source'),
-    path.join(repoRoot, 'packages/eslint-config'),
-    path.join(repoRoot, 'packages/fairy-cli'),
-    path.join(repoRoot, 'packages/grpc'),
-    path.join(repoRoot, 'packages/nest-redis'),
-    path.join(repoRoot, 'packages/nest-typeorm'),
-    path.join(repoRoot, 'packages/nest'),
-    path.join(repoRoot, 'packages/oauth'),
-    path.join(repoRoot, 'packages/open-source'),
-    path.join(repoRoot, 'packages/redis'),
-    path.join(repoRoot, 'packages/release-version'),
-    path.join(repoRoot, 'packages/typeorm'),
-    path.join(repoRoot, 'packages/utils'),
-  ],
   name: 'API 参考',
-  logLevel: 'Verbose',
+  entryPointStrategy: 'packages',
+  entryPoints: readdirSync(packages)
+    .filter(name => !name.startsWith('_'))
+    .map(name => path.join(packages, name))
+    .filter(dir => existsSync(path.join(dir, 'src/index.ts')))
+    .sort(),
+  packageOptions: {
+    ...defaults.packageOptions,
+    // 包模式逐包解析；只在顶层排除外部声明不会影响子项目。
+    excludeExternals: true,
+    gitRevision: 'next',
+  },
+  locales: {
+    zh: {
+      ...defaults.locales.zh,
+      // 构造函数的引用固定为 #constructor，标题也使用源码里的名称。
+      kind_constructor: 'constructor',
+      theme_type: '类型',
+      theme_description: '说明',
+      theme_default_type: '默认类型',
+      theme_default_value: '默认值',
+      theme_extends: '继承',
+      theme_extended_by: '派生类型',
+      theme_re_exports: '重新导出',
+      theme_union_members: '联合类型成员',
+    },
+  },
 }

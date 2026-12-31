@@ -2,7 +2,8 @@
 import type { Component } from 'vue'
 import { Connection, DataAnalysis, Document, Expand, FolderOpened, Monitor, Plus } from '@element-plus/icons-vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { isPreview } from './preview'
 
 interface MenuItem {
   path: string
@@ -10,6 +11,7 @@ interface MenuItem {
   icon: Component
 }
 
+const paths = new Set(useRouter().getRoutes().map(route => route.path))
 const MENU_ITEMS: MenuItem[] = [
   { path: '/list', label: '数据源列表', icon: Monitor },
   { path: '/new', label: '新建数据源', icon: Plus },
@@ -17,7 +19,7 @@ const MENU_ITEMS: MenuItem[] = [
   { path: '/query', label: '查询分析', icon: DataAnalysis },
   { path: '/metadata', label: '元信息浏览', icon: FolderOpened },
   { path: '/logs', label: '日志中心', icon: Document },
-]
+].filter(item => paths.has(item.path))
 
 const route = useRoute()
 const drawerVisible = ref(false)
@@ -57,7 +59,8 @@ watch(() => route.fullPath, () => {
         </span>
         <span class="brand">数据源管理控制台</span>
       </div>
-      <div class="user-info">
+      <a v-if="isPreview" href="../apps/data-source-demo/" title="查看本地启动步骤">只读示例 · 使用说明</a>
+      <div v-else class="user-info">
         <span class="avatar">储</span>
         <span class="user-name">储凡</span>
       </div>

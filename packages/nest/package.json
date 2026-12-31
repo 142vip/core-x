@@ -2,7 +2,7 @@
   "name": "@142vip/nest",
   "version": "0.0.1-alpha.11",
   "private": false,
-  "description": "Nest.js框架基础模块，管理生产、开发依赖",
+  "description": "为 NestJS 提供响应拦截器、请求上下文和全局异常过滤器",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/nest/",

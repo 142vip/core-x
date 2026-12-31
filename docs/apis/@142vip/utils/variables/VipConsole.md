@@ -4,13 +4,13 @@
 
 > `const` **VipConsole**: `object`
 
-定义于: [packages/utils/src/pkgs/console.ts:52](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/console.ts#L52)
+定义于: [packages/utils/src/pkgs/console.ts:52](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/console.ts#L52)
 
 日志
 
 ## 类型声明
 
-### error
+### error %{#error}%
 
 > **error**: (`e`) => `void`
 
@@ -18,15 +18,15 @@
 
 #### 参数
 
-##### e
-
-`any`
+| 参数 | 类型 |
+| ------ | ------ |
+| `e` | `any` |
 
 #### 返回
 
 `void`
 
-### log
+### log %{#log}%
 
 > **log**: (`message?`, `level?`) => `void`
 
@@ -34,19 +34,16 @@
 
 #### 参数
 
-##### message?
-
-`string`
-
-##### level?
-
-[`VipConsoleLogLevel`](../enumerations/VipConsoleLogLevel.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `message?` | `string` |
+| `level?` | [`VipConsoleLogLevel`](../enumerations/VipConsoleLogLevel.md) |
 
 #### 返回
 
 `void`
 
-### trace
+### trace %{#trace}%
 
 > **trace**: (...`data`) => `void`
 
@@ -54,9 +51,9 @@ CLI `--trace` 追踪日志；未开启时不输出
 
 #### 参数
 
-##### data
-
-...`unknown`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| ...`data` | `unknown`[] |
 
 #### 返回
 

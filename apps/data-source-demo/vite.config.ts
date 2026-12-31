@@ -2,7 +2,8 @@ import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/core-x/data-source-demo/' : '/',
   root: fileURLToPath(new URL('./web', import.meta.url)),
   plugins: [vue()],
   resolve: {
@@ -18,7 +19,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../dist/web',
+    outDir: mode === 'pages' ? '../dist/pages' : '../dist/web',
     emptyOutDir: true,
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
@@ -30,4 +31,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

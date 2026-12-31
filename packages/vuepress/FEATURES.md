@@ -317,7 +317,7 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - 桌面和手机共用导航匹配结果：先选当前页，再看 `activeMatch`，最后取最长的目录前缀。悬停和展开不修改选中项。
 - 正文表格：`getVipHopeTheme` 的第二个参数接受 `table`。`shared/docs-theme/markdown-table.ts` 解析前一行的 `<!-- vip-table border stripe compact header no-hover -->`，只影响紧随其后的表格。关闭 `enhance.content` 后不添加滚动区。
 - `table` 可设置 `size`、`align`、`stickyHeader`、`fixedFirst` 和 `nowrap`。单表可写 `<!-- vip-table size=small sticky-header fixed-first -->`；列对齐以 Markdown 冒号为准。打印时取消固定和高度限制。
-- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持三态排序、列宽、单元格插槽及空状态。在正文增强开启时按需注册。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
+- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持三态排序、列宽、单元格插槽及空状态。列配置 `markdown: true` 时，字符串按行内 Markdown 渲染，不解析图片或原始 HTML。`#cell-列名` 插槽优先。在正文增强开启时按需注册。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
 - 导航栏多级菜单直接使用 `children` 嵌套，无需额外配置；不需要包内增强样式时传 `enhance: false` 或按项关闭
 - 右下角快捷入口（如主题源码）放到 `getVipHopeTheme(theme, { dock: { links: [...] } })`，不要占首页 Hero 操作按钮；窄屏下按钮会按可用空间换行
 - 联系作者与专栏外链（142vip 官网 / 408 / JSC）为 Dock 默认预设，下游零配置即可使用；按需用 `dock.contact` 与 `dock.columns` 关闭或逐项开关，不必自写链接

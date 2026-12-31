@@ -4,24 +4,24 @@
 
 > `const` **CHANGELOG\_COMMAND\_DETAIL**: `object`
 
-定义于: [changelog/src/changelog-cli.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/changelog-cli.ts#L15)
+定义于: [changelog/src/changelog-cli.ts:15](https://github.com/142vip/core-x/blob/next/packages/changelog/src/changelog-cli.ts#L15)
 
 与 `fa changelog` 子命令元数据对齐
 
 ## 类型声明
 
-### aliases
+### aliases %{#aliases}%
 
 > **aliases**: `string`[]
 
-### command
+### command %{#command}%
 
 > **command**: `string` = `'changelog'`
 
-### description
+### description %{#description}%
 
 > **description**: `string` = `'基于 Git 提交生成 CHANGELOG，可选写入文件并发布 GitHub Release'`
 
-### summary
+### summary %{#summary}%
 
 > **summary**: `string` = `'生成 CHANGELOG 文档'`

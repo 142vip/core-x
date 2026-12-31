@@ -27,7 +27,8 @@ scripts/
 | 根脚本 | 实际入口 |
 |--------|----------|
 | `pnpm check:commit` | `npx fa commit --quiet -s './apps/*' -s './packages/*'`（`commit-msg` 钩子） |
-| `pnpm build:docs` | `vitepress build` + `typedoc:api`（非 scripts/build） |
+| `pnpm build:docs` | `vitepress build`（仅主站） |
+| `pnpm build:pages` | `scripts/build-pages.mjs` 合并主站、TypeDoc 和三个静态示例 |
 | `pnpm release` | `npx fa release`（fairy-cli，非 scripts/npm-release） |
 
 `scripts/build` 是**维护者可选**的交互式构建，不等同于 `pnpm build`。
@@ -91,7 +92,7 @@ scripts/
 **行为**（`scripts/core/npm-pkg.ts`）：
 1. 复制 `packages/_example` 母版（最小 private 骨架）
 2. 按规范改写为可发布包：`package.json`（`publishConfig`）、源码重命名、`README` / `FEATURES` / `CHANGELOG`
-3. 同步 `.vitepress/sidebar.ts`、根 `README`、`.github/workflows/CD.yaml`、`.typedoc/config.js`
+3. 同步 `.vitepress/sidebar.ts`、根 `README`、`.github/workflows/CD.yaml`；TypeDoc 自动识别 `src/index.ts`
 4. 新包 `pnpm build` + `typecheck` 自检
 
 **模型**：新建 unbuild 包时优先用本脚本；`_example` 仅母版，不计入 31 可发布包。
