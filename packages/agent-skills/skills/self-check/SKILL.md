@@ -33,7 +33,7 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 
 #### A. 真源仓（维护 `@142vip/agent-skills` 的 monorepo）
 
-若本轮动过 `workflow` / `code-dev` / `self-check` / `commit`：
+若本轮动过 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable`：
 
 1. **只改**包内 `packages/agent-skills/skills/<name>/SKILL.md`（唯一真源）
 2. 若误改了 `.agents/skills/` 镜像 → **同一任务回写**包内文件，禁止只改镜像
@@ -45,7 +45,7 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 
 | 禁止 | 应做 |
 |------|------|
-| 手改已同步的 `workflow` / `code-dev` / `self-check` / `commit` 镜像并提交 | 通用约束变更 → 提 PR / 改动到 **真源仓**对应 skill 文档 |
+| 手改已同步的 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable` 镜像并提交 | 通用约束变更 → 提 PR / 改动到 **真源仓**对应 skill 文档 |
 | 用下游 commit「覆盖」包内容 | 下游 upgrade 包版本后执行 `pnpm exec vip-agent-skills --target .` |
 
 下游**仅可本地维护**：`AGENTS.md` · `.agents/README.md` · `business-map` · 工具薄入口（不被 sync 覆盖）。
@@ -55,6 +55,10 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 ---
 
 ## 日常迭代自检（默认）
+
+先查当前版本的命令帮助，确认路径参数与配置参数。若 `fa lint -f` 指定的是配置文件，局部检查应向 ESLint 传入项目配置和目标路径，不要把目录当配置或退回全仓自动修复。
+
+文档站先确认使用的是本地构建产物，再测生产页面。跨断点来回调整视口，检查菜单状态、横向溢出、键盘焦点及最后一行是否被遮挡。记录实际视口、主题和未覆盖设备，模拟视口不能等同真机验证。
 
 | 步骤 | 动作 | 要求 |
 |------|------|------|

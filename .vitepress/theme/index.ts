@@ -1,5 +1,5 @@
 import defineVipExtendsTheme from '@142vip/vitepress/theme'
-import { getTableData } from './components/project-data'
+import { data as tables } from './projects.data'
 import './style.css'
 
 /**
@@ -8,10 +8,5 @@ import './style.css'
  * @see https://vitepress.dev/guide/extending-default-theme#layout-slots
  */
 export default defineVipExtendsTheme(undefined, {
-  homePage: {
-    tables: [
-      { title: '最佳实践', data: getTableData('example') },
-      { title: '开源模块', data: getTableData('project') },
-    ],
-  },
+  homePage: { tables },
 })

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
 import { CORE_SKILL_NAMES } from '../src/core/constants'
 
@@ -27,6 +27,25 @@ function readFrontmatter(content: string): string {
 }
 
 describe('skill 通用化约定', () => {
+  it.each(['vitepress', 'egg', 'nest'])('%s 起步项目可从指南定位，且不会注册成工作区包', (name) => {
+    const dir = join(skillsRoot, name)
+    const starter = join(dir, 'assets', 'starter')
+    const manifest: unknown = JSON.parse(readFileSync(join(starter, 'package.json.tpl'), 'utf8'))
+    expect(manifest).toMatchObject({
+      private: true,
+      [name === 'vitepress' ? 'devDependencies' : 'dependencies']: expect.objectContaining({
+        [`@142vip/${name}`]: expect.stringMatching(/\S/),
+      }),
+    })
+    expect(existsSync(join(starter, 'package.json'))).toBe(false)
+    for (const file of listDocFiles(dir).filter(path => path.endsWith('.md'))) {
+      const doc = readFileSync(file, 'utf8')
+      for (const [, target] of doc.matchAll(/\]\(((?:\.\.?\/|assets\/|references\/)[^#)]+)\)/g)) {
+        expect(existsSync(join(dirname(file), target))).toBe(true)
+      }
+    }
+  })
+
   it('所有通用 skill 都有带 name 与 description 的 SKILL.md', () => {
     for (const name of CORE_SKILL_NAMES) {
       const skillFile = join(skillsRoot, name, 'SKILL.md')

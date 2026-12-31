@@ -1,21 +1,12 @@
 ---
-title: 变更记录
+title: 版本记录
 permalink: /changelog.html
 sidebar: false
 changelog: false
-levels: 1
 ---
 
-# 变更记录
+# 版本记录
 
-该文件包含 `vuepress-demo` 仓库和网站所有显着更改。
+以下内容通过 `include` 引入本演示站的版本记录。主题升级请查看 [@142vip/vuepress 发布记录](https://github.com/142vip/core-x/blob/next/packages/vuepress/CHANGELOG.md)，单篇文档的 Git 历史见 [排版与更新日志](./example/test-1.md)。
 
 <!-- @include: ../CHANGELOG.md#recent-alpha -->
-
-## 更多记录
-
-::: tip
-
-对于发布早于 0.0.1-alpha.1 的历史版本，详见[Github 仓库](https://github.com/142vip/408CSFamily/blob/master/CHANGELOG.md) 。
-
-:::

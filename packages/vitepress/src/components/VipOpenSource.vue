@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-import { ElImage, ElLink, ElSpace } from 'element-plus'
-import { computed } from 'vue'
+import ElImage from 'element-plus/es/components/image/index.mjs'
+import ElLink from 'element-plus/es/components/link/index.mjs'
+import ElSpace from 'element-plus/es/components/space/index.mjs'
+import { computed, ref } from 'vue'
 import { useVipDocTheme } from './composables/useVipDocTheme'
 import { VIP_OPEN_SOURCE_SPONSORS } from './constants/open-source.constant'
 import { getStarHistorySvgUrl } from './utils/star-history'
@@ -10,9 +12,12 @@ import 'element-plus/theme-chalk/el-image.css'
 import 'element-plus/theme-chalk/el-link.css'
 import 'element-plus/theme-chalk/el-space.css'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   repoNames?: string[]
-}>()
+  showPins?: boolean
+}>(), { showPins: true })
+
+const failedHistory = ref('')
 
 const { isDarkMode } = useVipDocTheme()
 
@@ -29,7 +34,7 @@ const starHistorySrc = computed(() =>
   >
     <h2>赞赏列表</h2>
     <p class="vip-doc-section__desc">
-      排名不分先后， <strong>赞赏过的一定要微信跟我说呀！！！！！！</strong>
+      感谢以下读者对项目的支持，排名不分先后。
     </p>
     <ElSpace
       wrap
@@ -54,14 +59,13 @@ const starHistorySrc = computed(() =>
           fit="cover"
           class="vip-open-source__avatar"
           loading="lazy"
-        />
+        >
+          <template #error>
+            <span class="vip-open-source__initial" :aria-label="item.alt">{{ item.title[0] }}</span>
+          </template>
+        </ElImage>
       </ElLink>
     </ElSpace>
-
-    <h2>赞助商</h2>
-    <p class="vip-doc-section__desc">
-      以下排名不分先后! 还木有收到赞助，哈哈哈，先留坑
-    </p>
   </section>
 
   <section
@@ -87,7 +91,11 @@ const starHistorySrc = computed(() =>
         class="vip-open-source__contrib-img"
         fit="contain"
         loading="lazy"
-      />
+      >
+        <template #error>
+          <span class="vip-open-source__contrib-text">查看 GitHub 贡献者</span>
+        </template>
+      </ElImage>
     </ElLink>
   </section>
 
@@ -96,16 +104,19 @@ const starHistorySrc = computed(() =>
     class="vip-open-source vip-doc-section vip-element-plus-vp-theme"
   >
     <h2>开源趋势</h2>
-    <div class="vip-open-source__star-history">
-      <img
-        :src="starHistorySrc"
-        alt="Github Star History"
-        title="Github Star History"
-        class="vip-open-source__star-img"
-        loading="lazy"
-      >
-    </div>
-    <VipGithubPins class="vip-open-source__pins" />
+    <a v-if="failedHistory === starHistorySrc" :href="starHistorySrc" target="_blank" rel="noopener noreferrer">
+      在 Star History 查看趋势图
+    </a>
+    <img
+      v-else
+      :key="starHistorySrc"
+      :src="starHistorySrc"
+      alt="GitHub 仓库星标数随时间的变化"
+      class="vip-open-source__star-img"
+      loading="lazy"
+      @error="failedHistory = starHistorySrc"
+    >
+    <VipGithubPins v-if="showPins" class="vip-open-source__pins" />
   </section>
 </template>
 
@@ -124,10 +135,10 @@ const starHistorySrc = computed(() =>
   line-height: 0;
   border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.2s;
+  transition: box-shadow var(--vip-ease);
 
   &:hover {
-    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--vp-c-brand-1);
   }
 }
 
@@ -141,7 +152,7 @@ const starHistorySrc = computed(() =>
 .vip-open-source__contrib-link {
   display: inline-block;
   max-width: 100%;
-  line-height: 0;
+  line-height: 1.6;
 }
 
 .vip-open-source__contrib-img {
@@ -150,9 +161,17 @@ const starHistorySrc = computed(() =>
   border-radius: 8px;
 }
 
-.vip-open-source__star-history {
-  display: flex;
-  justify-content: center;
+.vip-open-source__initial {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--vp-c-brand-soft);
+  font-weight: 600;
+}
+
+.vip-open-source__contrib-text {
+  display: block;
+  line-height: 1.6;
 }
 
 /* 按 SVG 原始比例展示，避免 ElImage / width:100% 放大 */

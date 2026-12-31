@@ -18,52 +18,7 @@ jest.mock('../src/core/sync', () => ({
 jest.mock('@142vip/utils', () => {
   const paint = (text: string) => text
 
-  function parseArgv(argv: string[]): {
-    target?: string
-    check: boolean
-    force: boolean
-    dryRun: boolean
-  } {
-    const options: { target?: string, check: boolean, force: boolean, dryRun: boolean } = {
-      check: false,
-      force: false,
-      dryRun: false,
-    }
-    for (let index = 0; index < argv.length; index++) {
-      const arg = argv[index]
-      if (arg === '--check') {
-        options.check = true
-      }
-      else if (arg === '--force') {
-        options.force = true
-      }
-      else if (arg === '--dry-run') {
-        options.dryRun = true
-      }
-      else if (arg === '-t' || arg === '--target') {
-        options.target = argv[index + 1]
-        index += 1
-      }
-    }
-    return options
-  }
-
-  class VipPackageCliCommander {
-    registerCliVersionBanner(): void {}
-
-    bootstrapStandalone(
-      _meta: unknown,
-      hooks: {
-        registerBusinessOptions: (root: { option: () => unknown }) => void
-        action: (options: ReturnType<typeof parseArgv>) => void
-      },
-      argv: string[],
-    ): void {
-      const root = { option: () => root }
-      hooks.registerBusinessOptions(root)
-      hooks.action(parseArgv(argv))
-    }
-  }
+  const { VipPackageCliCommander } = jest.requireActual<typeof import('@142vip/utils')>('@142vip/utils')
 
   return {
     VipPackageCliCommander,
@@ -128,6 +83,12 @@ describe('runCli', () => {
     setCliEnv(ENV_AGENT_SKILLS_TARGET, undefined)
     runCli([])
     expect(sync).toHaveBeenLastCalledWith(expect.objectContaining({ target: '/cwd' }))
+  })
+
+  it('检查选项放在开头时仍然只读，并使用指定目录', () => {
+    sync.mockReturnValue(syncResult(true))
+    runCli(['--check', '--target', '/external'])
+    expect(sync).toHaveBeenCalledWith({ target: '/external', check: true, force: false, dryRun: false })
   })
 
   it('--check 与 --dry-run 同时出现时以 UsageError 退出', () => {

@@ -52,9 +52,23 @@ export function getVuepressDefaultViteBundler(options: VuepressViteBundlerOption
       ...(appBuild != null
         ? {
             define: appBuild.define,
-            plugins: [appBuild.plugin],
           }
         : {}),
+      plugins: [
+        ...(appBuild == null ? [] : [appBuild.plugin]),
+        {
+          // SSR 产物放在站点临时目录。裸导入可能命中根目录的另一份 Vue，
+          // 导致渲染器读取不到当前组件，VPIcon 和 GitChangelog 无法解析。
+          name: 'vip-vuepress-ssr-vue',
+          apply: 'build',
+          enforce: 'pre',
+          resolveId(id, _importer, options) {
+            if (options.ssr && (id === 'vue' || id === 'vue/server-renderer')) {
+              return { id: require.resolve(id), external: true }
+            }
+          },
+        },
+      ],
       build: {
         chunkSizeWarningLimit: 4096,
       },

@@ -4,9 +4,11 @@ import VipHomePage from './VipHomePage.vue'
 import VipMermaid from './VipMermaid.vue'
 import VipOpenSource from './VipOpenSource.vue'
 import VipProjectTable from './VipProjectTable.vue'
+import VipSelect from './VipSelect.vue'
+import VipTable from './VipTable.vue'
 import VipTeam from './VipTeam.vue'
 
-export type { VipHomeTableConfig } from '../core/vip'
+export type { VipHomeTableConfig, VipProjectTableProps } from '../core/vip'
 
 export {
   VipContactAuthor,
@@ -15,5 +17,7 @@ export {
   VipMermaid,
   VipOpenSource,
   VipProjectTable,
+  VipSelect,
+  VipTable,
   VipTeam,
 }
