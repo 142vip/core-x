@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/egg-swagger?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-swagger)
 
-Egg.js 框架下 Swagger 插件（当前为骨架实现）。
+Egg.js 的 Swagger 插件骨架，尚未实现文档生成。
 
 ## 安装
 

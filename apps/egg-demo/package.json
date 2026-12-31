@@ -2,7 +2,7 @@
   "name": "egg-demo",
   "version": "0.0.1-alpha.8",
   "private": true,
-  "description": "@142vip/egg相关包和插件的使用Demo",
+  "description": "演示如何在 Egg.js 中注册和配置 `@142vip/egg` 插件",
   "scripts": {
     "dev": "egg-bin dev",
     "dev:axios": "EGG_SERVER_ENV=axios egg-bin dev",

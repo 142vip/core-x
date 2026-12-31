@@ -2,7 +2,7 @@
   "name": "@142vip/egg-sequelize",
   "version": "0.0.1-alpha.3",
   "private": false,
-  "description": "Egg.js框架下使用sequelize的插件，简化sequelize配置",
+  "description": "在 Egg.js 中创建和管理 Sequelize 连接",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/egg-sequelize/",
