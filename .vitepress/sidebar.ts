@@ -9,8 +9,8 @@ import { defineVipSidebarConfig } from '@142vip/vitepress'
 export enum ProjectId {
   BUSINESS = '商业模块',
   TOOLS = '通用工具',
-  EGG = 'Egg.js框架',
-  NEST = 'Nest.js框架',
+  EGG = 'Egg.js 框架',
+  NEST = 'NestJS 框架',
   BLOG = '博客工具',
   INFRA = '工程化',
   DEMO = '最佳实践',
@@ -128,13 +128,13 @@ function getChangelogsSidebar(demo: boolean): SidebarConfig {
 // ============================================================
 
 /** 每页保留完整包目录，只加载当前包的成员。大型包按 TypeDoc 输出目录继续拆分。 */
-export function createDocApiSidebarConfig(packages: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
+export function createDocApiSidebarConfig(packages: DefaultTheme.SidebarItem[], htmlUrl: string): DefaultTheme.SidebarMulti {
   const root = '/docs/apis/'
   const catalog = [
     { text: '模块索引', link: root, items: packages.map(({ text, link }) => ({ text, link })) },
     { text: '其他格式', items: [
       { text: 'GitHub Wiki', link: 'https://github.com/142vip/core-x/wiki' },
-      { text: 'TypeDoc', link: '/apis/', target: '_self' },
+      { text: 'TypeDoc', link: htmlUrl, target: '_self' },
     ] },
   ]
   const sidebar: DefaultTheme.SidebarMulti = { [root]: catalog }

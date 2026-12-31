@@ -7,6 +7,7 @@ import {
   defineVipVitepressConfig,
   enableVipFooter,
   getVipThemeConfig,
+  renderVipInlineMarkdown,
   zhLocalSearch,
 } from '@142vip/vitepress'
 
@@ -22,6 +23,9 @@ const typedocSidebar = VipJSON.parse<DefaultTheme.SidebarItem[]>(
   VipNodeJS.readFileToStrByUTF8(VipNodeJS.pathResolve(__dirname, '../docs/apis/typedoc-sidebar.json')),
   [],
 )
+
+if (!typedocSidebar.length)
+  throw new Error('缺少 API 目录，请先运行 pnpm typedoc:md')
 
 const moduleLink = '/packages/fairy-cli/'
 const demoModules = ['vuepress', 'vitepress', 'data-source']
@@ -60,8 +64,6 @@ export default defineVipVitepressConfig({
   titleTemplate: ':title | 142VIP · core-x',
   lastUpdated: true,
   description: SITE_DESCRIPTION,
-  // typedoc-github-wiki-theme 的 `../wiki/` 链专为 GitHub Wiki 设计，站内无对应页
-  ignoreDeadLinks: [/\.\.\/wiki\//],
   // 这里会覆盖包内默认排除项，所以 node_modules、scripts 要保留。
   // 技能 Markdown 里有示例标签，不是文档页；扫进来会按 Vue 模板编译失败。
   srcExclude: [
@@ -69,6 +71,8 @@ export default defineVipVitepressConfig({
     '**/AGENTS.md',
     'node_modules',
     'scripts',
+    'docs/wiki',
+    'packages/_example',
     'packages/agent-skills/skills',
     '.agents/skills',
     // 两个独立站点各有自己的 public 目录和路由，根站只收录应用 README 和更新日志。
@@ -79,12 +83,21 @@ export default defineVipVitepressConfig({
   head: seoHead,
   transformHead,
   transformPageData(page) {
+    // API 页由源码注释生成，直接编辑生成文件会在下次发版时被覆盖。
+    if (page.filePath.startsWith('docs/apis/'))
+      page.frontmatter.editLink = false
+
     // 客户端和服务端构建共用 Markdown 缓存，不能把 SVG 写回原始图标名。
-    if (page.filePath === homePage) {
-      const features: { icon: string }[] = page.frontmatter.features ?? []
+    if (page.frontmatter.layout === 'home' && Array.isArray(page.frontmatter.features)) {
+      const features: { icon: string, title: string, details?: string, link?: string }[] = page.frontmatter.features
       page.frontmatter = {
         ...page.frontmatter,
-        features: features.map(feature => ({ ...feature, icon: iconSvg(feature.icon) })),
+        features: features.map(feature => ({
+          ...feature,
+          icon: iconSvg(feature.icon),
+          title: renderVipInlineMarkdown(feature.title, false),
+          details: renderVipInlineMarkdown(feature.details ?? '', !feature.link),
+        })),
       }
     }
 
@@ -95,7 +108,6 @@ export default defineVipVitepressConfig({
   },
   sitemap: {
     hostname: SITE_URL,
-    transformItems: items => items.filter(item => !item.url.startsWith('docs/wiki/')),
   },
   themeConfig: getVipThemeConfig({
     logo: siteLogo,
@@ -104,15 +116,15 @@ export default defineVipVitepressConfig({
     nav: navbarConfig,
     sidebar: {
       '/': rootSidebarConfig,
-      ...createDocApiSidebarConfig(typedocSidebar),
+      ...createDocApiSidebarConfig(typedocSidebar, includeDemos ? '/apis/' : new URL('apis/', SITE_URL).href),
       '/changelogs/': changelogSidebarConfig,
     },
     socialLinks: [],
     floatingAppearance: true,
     backTop: true,
     ...enableVipFooter({
+      labels: { copyright: `版权所有 © 2015–{year} ${OPEN_SOURCE_ADDRESS.AUTHOR_NAME} ✨` },
       showBadge: true,
-      pkgName: pkg.name,
       pkgVersion: pkg.version,
     }),
     siteTitle: '@142vip工程化',
@@ -121,9 +133,9 @@ export default defineVipVitepressConfig({
       options: {
         ...zhLocalSearch.options,
         _render(source, env, md) {
-          // Wiki 和变更记录重复正文；API 只索引符号名与包名，避免首次搜索下载整个类型库。
+          // 变更记录重复正文；API 只索引符号名与包名，避免首次搜索下载整个类型库。
           const path = env.relativePath
-          if (path.startsWith('docs/wiki/') || path.endsWith('CHANGELOG.md'))
+          if (path.endsWith('CHANGELOG.md'))
             return ''
           if (path.startsWith('docs/apis/')) {
             const heading = source.match(/^# .+$/m)?.[0]

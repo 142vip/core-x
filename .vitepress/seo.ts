@@ -4,7 +4,7 @@ import { vipDocSite } from '@142vip/utils'
 
 export const siteBase = vipDocSite.getBase('core-x')
 export const SITE_URL = `${OPEN_SOURCE_ADDRESS.SITE_DEPLOY_CORE_X_GITHUB}/`
-export const SITE_DESCRIPTION = 'core-x 是 142VIP 的 TypeScript 工具库。查阅 Node.js、Egg、Nest、数据源和文档站模块的接入指南、API 与在线示例。'
+export const SITE_DESCRIPTION = 'core-x 是 142VIP 的 TypeScript 工具库。查阅 Node.js、Egg.js、NestJS、数据源和文档站模块的接入指南、API 与在线示例。'
 
 export const siteLogo = '/core-x.svg'
 const logo = new URL(siteLogo.slice(1), SITE_URL).href
@@ -35,7 +35,7 @@ export const seoHead: HeadConfig[] = [
 
 // page 是重写后的文件名；镜像站和本地预览也指向同一份 Pages 正文。
 export const transformHead: UserConfig['transformHead'] = ({ page, title, description }) => {
-  if (page === '404.md' || page.startsWith('docs/wiki/'))
+  if (page === '404.md')
     return [['meta', { name: 'robots', content: 'noindex,follow' }]]
 
   const path = page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')

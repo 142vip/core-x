@@ -22,16 +22,23 @@ features:
     details: 对照示例项目，从安装到配置一步步上手。
     icon: book-open-check
   - title: 功能丰富
-    details: 提供请求封装、数据源接入和文档主题。
+    details: 提供 `HTTP` 客户端、数据库连接器和文档主题。
     icon: blocks
   - title: 适用工程化
-    details: 在 Monorepo 中复用配置，按包构建和发布。
+    details: 在 `pnpm` 工作区中按包构建和发布。
     icon: workflow
 ---
 
 ## 开发流程
 
-首次开发时，在仓库根目录运行 `npx fa ci`。修改模块后，重新构建该包，再运行对应的[示例项目](#project-table)验证，无需先发布到 npm。
+在仓库根目录运行 `npx fa ci` 安装依赖。
+
+以 [`@142vip/vitepress`](/packages/vitepress/) 为例，修改主题后，重新构建模块并启动示例站：
+
+```bash
+pnpm --dir packages/vitepress build
+pnpm --dir apps/vitepress-demo dev
+```
 
 ```mermaid
 flowchart TD
@@ -45,7 +52,12 @@ flowchart TD
 
 ## 发布流程
 
-推送到 `next` 或 `fix/cd` 时都会[部署文档](/docs/tech.md)。只有最后一条提交符合发版格式，才会自动发布版本。
+运行 `pnpm release`，按发布范围选择目标。想先看版本号和更新日志，用 `pnpm release --dry-run`。
+
+| 发布范围 | 选择项 | 提交前缀 |
+| --- | --- | --- |
+| 单个包 | 包名，例如 `@142vip/utils` | `release(@142vip/utils):` |
+| 整个仓库 | `main` | `chore(release):` |
 
 ```mermaid
 flowchart TD
@@ -53,7 +65,10 @@ flowchart TD
   Commit --> Package[单包发版]
   Commit --> Repo[仓库发版]
   Package --> Npm[发布到 npm]
-  Repo --> Release["创建 Release<br/>更新 Wiki"]
+  Repo --> Release[创建 GitHub Release]
+  Push --> Docs[构建文档和示例]
+  Docs --> Pages[部署 GitHub Pages]
+  Pages --> Wiki[同步 GitHub Wiki]
 ```
 
-单包发版的提交以 `release(@142vip/xxx):` 开头，仓库发版以 `chore(release):` 开头。手动选择包发布到 npm 不会重新部署文档。
+**整体发版**会在提交前[更新 API 参考和 Wiki](/docs/tech.md#更新-api-参考)。推送到 `next` 或 `fix/cd` 时，流水线会[部署文档](/docs/tech.md)，成功后同步 GitHub Wiki。只有最后一条提交符合发版格式时才会发布版本。

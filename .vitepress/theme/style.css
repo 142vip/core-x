@@ -14,7 +14,7 @@
   height: auto;
 }
 
-/* 首页流程标题与项目表共用字号，特性卡使用主题默认布局。 */
+/* 首页流程标题与项目表共用字号。 */
 .VPHome .vp-doc h2 {
   font-size: 21px;
 }
@@ -22,6 +22,11 @@
 .VPHome .vp-doc h2:first-child {
   border: 0;
   padding-top: 0;
+}
+
+/* 首个标题没有分隔线和上内边距，锚点也从首行开始。 */
+.VPHome .vp-doc h2:first-child > .header-anchor {
+  top: 0;
 }
 
 .vip-home-page .vip-home-page__section {
