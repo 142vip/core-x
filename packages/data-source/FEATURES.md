@@ -161,7 +161,20 @@
 cd packages/data-source && pnpm build && pnpm test && pnpm typecheck
 ```
 
-HTTP 用例在本机临时端口上校验 `VipHttpApi`。SQL Server 按 IP 连接（`encrypt: false`）。Oracle 用例只在 `x64` 且本机有 Instant Client 时执行。达梦实验室当前握手返回 `ECONNRESET`，默认跳过；需要时 `DATA_SOURCE_LIVE=1 pnpm test`。
+默认测试不需要外部服务。CSV 使用内存数据，HTTP 使用本机临时端口，网关和 DTable 用例在 SDK 或 HTTP 层模拟返回。真实数据库用例由 Jest 标记为跳过，不以连接失败代替断言。
+
+### 数据库联调
+
+在有权访问测试库的环境中，按需选一个连接器运行。以 MySQL 为例，先通过本地环境注入 `DATA_SOURCE_MYSQL_HOST`、`DATA_SOURCE_MYSQL_USER`、`DATA_SOURCE_MYSQL_PASSWORD`，不要把凭据写进仓库。默认端口为 3306，库名为 `test`，可用 `DATA_SOURCE_MYSQL_PORT` 和 `DATA_SOURCE_MYSQL_DATABASE` 覆盖。
+
+```sh
+# 从仓库根目录执行，只运行 MySQL 联调
+DATA_SOURCE_LIVE=1 pnpm --dir packages/data-source exec jest --runInBand --runTestsByPath test/sql/vip-mysql.spec.ts
+```
+
+其他连接器把变量名中的 `MYSQL` 换成 `CLICKHOUSE`、`DAMENG`、`IBM_DB`、`KINGBASE`、`MONGO`、`MSSQL`、`ORACLE` 或 `POSTGRESQL`。Oracle 需要 x64 和 Instant Client，使用 `DATABASE` 指定 SID；MongoDB 需要在测试库的 `test` 集合预置至少一条文档。
+
+开启联调后，缺少必填配置、无法连接或查询结果不符均会使测试失败。用例包含一次错误密码验证，请使用专用测试账号。
 
 ## 演示
 
