@@ -2,42 +2,42 @@
 
 # 接口: DTableApiOptions
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:29](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L29)
+定义于: [core/apis/vip-dtable-api.ts:29](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L29)
 
 ## 属性
 
-### apiKey
+### apiKey %{#apikey}%
 
 > **apiKey**: `string`
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:30](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L30)
+定义于: [core/apis/vip-dtable-api.ts:30](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L30)
 
 ***
 
-### maxRecords?
+### maxRecords? %{#maxrecords}%
 
 > `optional` **maxRecords?**: `number`
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:42](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L42)
+定义于: [core/apis/vip-dtable-api.ts:42](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L42)
 
 单次请求最大数量，最大1000，因为接口分页1000
 
 ***
 
-### tableId
+### tableId %{#tableid}%
 
 > **tableId**: `string`
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:34](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L34)
+定义于: [core/apis/vip-dtable-api.ts:34](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L34)
 
 表ID
 
 ***
 
-### viewId
+### viewId %{#viewid}%
 
 > **viewId**: `string`
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:38](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L38)
+定义于: [core/apis/vip-dtable-api.ts:38](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L38)
 
 视图ID

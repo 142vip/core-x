@@ -1,6 +1,6 @@
 # nest-demo
 
-`@142vip/nest-starter` 及相关 Nest 插件的使用示例。
+`@142vip/nest-starter` 及相关 NestJS 插件的使用示例。
 
 ## 快速开始
 

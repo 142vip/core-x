@@ -2,20 +2,20 @@
 
 # 枚举: CpuArchitectureEnum
 
-定义于: [packages/utils/src/enums/cpu-architecture.enum.ts:1](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/cpu-architecture.enum.ts#L1)
+定义于: [packages/utils/src/enums/cpu-architecture.enum.ts:1](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/cpu-architecture.enum.ts#L1)
 
 ## 枚举成员
 
-### LINUX\_AMD
+### LINUX\_AMD %{#linux_amd}%
 
 > **LINUX\_AMD**: `"linux/amd64"`
 
-定义于: [packages/utils/src/enums/cpu-architecture.enum.ts:3](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/cpu-architecture.enum.ts#L3)
+定义于: [packages/utils/src/enums/cpu-architecture.enum.ts:3](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/cpu-architecture.enum.ts#L3)
 
 ***
 
-### LINUX\_ARM
+### LINUX\_ARM %{#linux_arm}%
 
 > **LINUX\_ARM**: `"linux/arm64"`
 
-定义于: [packages/utils/src/enums/cpu-architecture.enum.ts:2](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/cpu-architecture.enum.ts#L2)
+定义于: [packages/utils/src/enums/cpu-architecture.enum.ts:2](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/cpu-architecture.enum.ts#L2)

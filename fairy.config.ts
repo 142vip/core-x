@@ -38,8 +38,7 @@ export default defineFairyConfig({
     ],
   },
   scripts: {
-    'build:docs-proxy': 'NEED_PROXY=true npx vitepress build && pnpm typedoc:api',
-    'build': 'pnpm build:packages && pnpm build:apps && pnpm build:docs && pnpm build:docs-proxy',
-    'dev': 'npx vitepress dev --port 8080 --host --force --strictPort --open',
+    build: 'pnpm build:packages && pnpm build:apps && pnpm build:docs && pnpm build:docs-proxy',
+    dev: 'npx vitepress dev --port 8080 --host --force --strictPort --open',
   },
 })

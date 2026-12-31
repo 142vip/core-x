@@ -12,6 +12,7 @@ import { getVipMermaidOptions } from './mermaid-theme'
 import { themeColorKey, themeColors } from './theme-color'
 import { mergeVipViteConfig } from './vite'
 
+export { renderVipInlineMarkdown } from '#markdown-table'
 export type { VipTableColumn, VipTableOptions, VipTableRow } from '#markdown-table'
 
 /**
@@ -70,7 +71,7 @@ function mergeVipMarkdownConfig(markdown: MarkdownOptions = {}, mermaid?: VipMer
 }
 
 /**
- * 定义 Vitepress 配置
+ * 定义 VitePress 配置
  * - 自动合并 `defaultVipThemeConfig`、默认 favicon `head`、SSR Vite 配置
  * - favicon：在站点 `head` 配置；logo / socialLinks：在 `getVipThemeConfig` 配置
  *

@@ -1,3 +1,18 @@
+import MarkdownIt from 'markdown-it'
+
+// 说明只需要行内排版，不解析原始 HTML 和图片，链接沿用 markdown-it 的协议检查。
+const inline = new MarkdownIt('zero').enable(['escape', 'backticks', 'emphasis', 'strikethrough', 'link', 'entity'])
+
+export function renderVipInlineMarkdown(text: string, allowLinks = true): string {
+  if (allowLinks)
+    return inline.renderInline(text)
+
+  // 整张卡片已经是链接时，只保留链接文字，避免嵌套锚点。
+  const tokens = inline.parseInline(text, {})[0]?.children ?? []
+  const content = tokens.filter(token => token.type !== 'link_open' && token.type !== 'link_close')
+  return inline.renderer.renderInline(content, inline.options, {})
+}
+
 enum TableSize {
   Small = 'small',
   Default = 'default',
@@ -37,6 +52,8 @@ export interface VipTableColumn {
   /** 最小列宽（像素），内容较多时由表格内部滚动。 */
   minWidth?: number
   sortable?: boolean
+  /** 仅解析字符串单元格；默认按纯文本显示。 */
+  markdown?: boolean
 }
 
 export type VipTableRow = Record<string, string | number | boolean | null | undefined>

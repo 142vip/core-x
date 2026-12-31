@@ -4,43 +4,22 @@
 
 > **formatCommitRuntimeParams**(`input`): [`VipCliDryRunParam`](../../utils/interfaces/VipCliDryRunParam.md)[]
 
-定义于: [packages/fairy-cli/src/utils/commit.util.ts:206](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/commit.util.ts#L206)
+定义于: [fairy-cli/src/utils/commit.util.ts:369](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/commit.util.ts#L369)
 
-`fa commit --dry-run` 要打印的生效参数。
-`scopeGlobs` 来自配置原文；`effectiveScopes` 是 `-s` 或 glob 扫描并上配置 `scopes` 之后的白名单。
-`verify` 只标明是否配置，不打印函数体。
+`fa commit --dry-run` 要打印的生效参数（与 `formatCommitConfigTrace` + `formatCommitValidationTrace` 同源）。
 
 ## 参数
 
-### input
-
-#### cliScopeGlobs
-
-`string`[]
-
-#### fileConfig
-
-[`VipCommitLinterConfig`](../../commit-linter/interfaces/VipCommitLinterConfig.md)
-
-#### linterOptions
-
-[`CommitLinterOptions`](../../commit-linter/interfaces/CommitLinterOptions.md)
-
-#### message?
-
-`string`
-
-#### push?
-
-`boolean`
-
-#### quiet?
-
-`boolean`
-
-#### source
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `input` | \{ `cliScopeGlobs`: `string`[]; `fileConfig?`: [`VipCommitLinterConfig`](../../commit-linter/interfaces/VipCommitLinterConfig.md); `message?`: `string`; `push?`: `boolean`; `quiet?`: `boolean`; `runtime`: [`CommitLinterRuntime`](../interfaces/CommitLinterRuntime.md); `source`: `string`; \} |
+| `input.cliScopeGlobs` | `string`[] |
+| `input.fileConfig?` | [`VipCommitLinterConfig`](../../commit-linter/interfaces/VipCommitLinterConfig.md) |
+| `input.message?` | `string` |
+| `input.push?` | `boolean` |
+| `input.quiet?` | `boolean` |
+| `input.runtime` | [`CommitLinterRuntime`](../interfaces/CommitLinterRuntime.md) |
+| `input.source` | `string` |
 
 ## 返回
 

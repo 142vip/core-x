@@ -2,7 +2,7 @@
   "name": "@142vip/egg-redis",
   "version": "0.0.1-alpha.1",
   "private": false,
-  "description": "Egg.js框架下使用redis的插件，简化redis配置",
+  "description": "在 Egg.js 中连接 Redis，支持单机、集群和哨兵模式",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/egg-redis/",

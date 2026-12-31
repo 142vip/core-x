@@ -2,7 +2,7 @@
 
 # 类: NestTypeOrmModule
 
-定义于: [packages/nest-typeorm/src/core/typeorm.module.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-typeorm/src/core/typeorm.module.ts#L14)
+定义于: [typeorm.module.ts:14](https://github.com/142vip/core-x/blob/next/packages/nest-typeorm/src/core/typeorm.module.ts#L14)
 
 参考：
 - https://docs.nestjs.cn/techniques/sql
@@ -10,7 +10,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new NestTypeOrmModule**(): `NestTypeOrmModule`
 
@@ -20,24 +20,21 @@
 
 ## 方法
 
-### forFeature()
+### forFeature() %{#forfeature}%
 
 > `static` **forFeature**(`entities?`, `dataSource?`): `DynamicModule`
 
-定义于: [packages/nest-typeorm/src/core/typeorm.module.ts:34](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-typeorm/src/core/typeorm.module.ts#L34)
+定义于: [typeorm.module.ts:34](https://github.com/142vip/core-x/blob/next/packages/nest-typeorm/src/core/typeorm.module.ts#L34)
 
 注册实体
 完全兼容 TypeOrmModule.forFeature()
 
 #### 参数
 
-##### entities?
-
-`EntityClassOrSchema`[] = `[]`
-
-##### dataSource?
-
-`string` \| [`DataSourceOptions`](../type-aliases/DataSourceOptions.md) \| [`DataSource`](DataSource.md)
+| 参数 | 类型 | 默认值 |
+| ------ | ------ | ------ |
+| `entities` | `EntityClassOrSchema`[] | `[]` |
+| `dataSource` | `string` \| `DataSourceOptions` \| `DataSource` | `DEFAULT_DATA_SOURCE_NAME` |
 
 #### 返回
 
@@ -45,20 +42,20 @@
 
 ***
 
-### forRoot()
+### forRoot() %{#forroot}%
 
 > `static` **forRoot**(`options?`): `DynamicModule`
 
-定义于: [packages/nest-typeorm/src/core/typeorm.module.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-typeorm/src/core/typeorm.module.ts#L19)
+定义于: [typeorm.module.ts:19](https://github.com/142vip/core-x/blob/next/packages/nest-typeorm/src/core/typeorm.module.ts#L19)
 
 同步注册数据库连接。
 直接委托 TypeOrmModule.forRoot，避免额外包装导致 TypeOrmCoreModule 的 DataSource 无法全局注入。
 
 #### 参数
 
-##### options?
-
-[`TypeOrmModuleOptions`](../type-aliases/TypeOrmModuleOptions.md) = `{}`
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | `TypeOrmModuleOptions` |
 
 #### 返回
 
@@ -66,19 +63,19 @@
 
 ***
 
-### forRootAsync()
+### forRootAsync() %{#forrootasync}%
 
 > `static` **forRootAsync**(`options`): `DynamicModule`
 
-定义于: [packages/nest-typeorm/src/core/typeorm.module.ts:26](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-typeorm/src/core/typeorm.module.ts#L26)
+定义于: [typeorm.module.ts:26](https://github.com/142vip/core-x/blob/next/packages/nest-typeorm/src/core/typeorm.module.ts#L26)
 
 异步注册数据库连接，行为与 TypeOrmModule.forRootAsync 一致。
 
 #### 参数
 
-##### options
-
-[`TypeOrmModuleAsyncOptions`](../interfaces/TypeOrmModuleAsyncOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | `TypeOrmModuleAsyncOptions` |
 
 #### 返回
 
@@ -86,20 +83,20 @@
 
 ***
 
-### register()
+### register() %{#register}%
 
 > `static` **register**(`config`): `DynamicModule`
 
-定义于: [packages/nest-typeorm/src/core/typeorm.module.ts:48](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-typeorm/src/core/typeorm.module.ts#L48)
+定义于: [typeorm.module.ts:48](https://github.com/142vip/core-x/blob/next/packages/nest-typeorm/src/core/typeorm.module.ts#L48)
 
 兼容方法，等同于 forRoot
 完全兼容 TypeOrmModule.forRoot()
 
 #### 参数
 
-##### config
-
-[`TypeOrmModuleOptions`](../type-aliases/TypeOrmModuleOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `config` | `TypeOrmModuleOptions` |
 
 #### 返回
 

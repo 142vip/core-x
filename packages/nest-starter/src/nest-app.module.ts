@@ -6,7 +6,7 @@ import type { DynamicModule, Type } from '@nestjs/common'
  *
  * 为何不用基类：
  * - TypeScript 无法对子类的 static register() 做编译期强制
- * - Nest 生态普遍使用 @Module + static register()，与 NestRootModule 等一致
+ * - Nest 生态普遍使用 `@Module` 和 `static register()`，与 NestRootModule 等一致
  * - resolveAppModule 在运行时检测 register 是否存在即可
  *
  * 使用方式：业务 AppModule 实现同名 static register，无需 extends 任何类

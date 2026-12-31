@@ -2,33 +2,33 @@
 
 # 类: ResponseErrorVo\<T\>
 
-定义于: [dtos/response.vo.ts:58](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/response.vo.ts#L58)
+定义于: [dtos/response.vo.ts:58](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/response.vo.ts#L58)
 
 响应-请求失败
 
-## theme_extends
+## 继承
 
 - [`ResponseVo`](ResponseVo.md)\<`T`\>
 
 ## 类型参数
 
-### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new ResponseErrorVo**\<`T`\>(`obj`): `ResponseErrorVo`\<`T`\>
 
-定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base.vo.ts#L2)
+定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base.vo.ts#L2)
 
 #### 参数
 
-##### obj
-
-`T`
+| 参数 | 类型 |
+| ------ | ------ |
+| `obj` | `T` |
 
 #### 返回
 
@@ -40,11 +40,11 @@
 
 ## 属性
 
-### message
+### message %{#message}%
 
 > **message**: `string`
 
-定义于: [dtos/response.vo.ts:69](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/response.vo.ts#L69)
+定义于: [dtos/response.vo.ts:69](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/response.vo.ts#L69)
 
 错误信息
 
@@ -56,11 +56,11 @@
 
 ***
 
-### success
+### success %{#success}%
 
 > **success**: `boolean`
 
-定义于: [dtos/response.vo.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/response.vo.ts#L17)
+定义于: [dtos/response.vo.ts:17](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/response.vo.ts#L17)
 
 操作结果
 

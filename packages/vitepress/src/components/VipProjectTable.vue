@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { VipProjectTableProps } from '../core/vip'
 import { computed, ref } from 'vue'
-import { tableAttributes } from '#markdown-table'
+import { renderVipInlineMarkdown, tableAttributes } from '#markdown-table'
 
 const props = withDefaults(defineProps<VipProjectTableProps>(), {
   title: '项目目录',
@@ -39,7 +39,7 @@ const links = [
         {{ title }}
       </h2>
       <template v-if="searchable">
-        <span role="status">{{ rows.length }} 个项目</span>
+        <span class="visually-hidden" role="status">{{ rows.length }} 个项目</span>
         <label>
           <span class="vpi-search" aria-hidden="true" />
           <input
@@ -47,7 +47,8 @@ const links = [
             v-model="query"
             type="search"
             :aria-label="`筛选${title || '项目'}`"
-            placeholder="搜索名称、说明或版本"
+            placeholder="搜索项目"
+            title="搜索名称、说明或版本"
             @keydown.esc="resetSearch"
           >
         </label>
@@ -73,11 +74,13 @@ const links = [
       <tbody>
         <tr v-for="row in rows" :key="row.name">
           <th scope="row">
-            <span v-if="row.id">{{ row.id }} </span>{{ row.name }}
+            <span class="project-name">
+              <span v-if="row.icon" class="project-icon" aria-hidden="true" :style="{ maskImage: `url('${row.icon}')` }" />
+              <span v-else-if="row.id">{{ row.id }}</span>
+              {{ row.name }}
+            </span>
           </th>
-          <td class="description">
-            {{ row.description }}
-          </td>
+          <td class="description" v-html="renderVipInlineMarkdown(row.description ?? '')" />
           <td class="version">
             <span v-if="row.private" title="私有包，不发布到 npm">{{ row.version }}</span>
             <a v-else :href="row.npm || `https://www.npmjs.com/package/${row.name}`" :aria-label="`${row.name} ${row.version} npm`">{{ row.version }}</a>
@@ -128,8 +131,7 @@ const links = [
 header {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 14px;
   margin-bottom: 16px;
 }
 
@@ -142,13 +144,26 @@ header {
   letter-spacing: -.02em;
 }
 
-[role="status"], label, td.description, td.version {
+label, td.description, td.version {
   color: var(--vp-c-text-2);
 }
 
-[role="status"] {
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+td.description :deep(a) {
+  color: var(--vp-c-brand-1);
+}
+
+.project-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--vp-c-brand-1);
+  mask: center / contain no-repeat;
 }
 
 label {
@@ -156,6 +171,8 @@ label {
   align-items: center;
   gap: 8px;
   margin-left: auto;
+  min-width: 0;
+  width: min(230px, 55%);
   padding-inline: 12px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
@@ -163,7 +180,7 @@ label {
 }
 
 input {
-  width: 196px;
+  width: 100%;
   min-width: 0;
   height: 36px;
   color: var(--vp-c-text-1);
@@ -366,8 +383,8 @@ a, button {
 }
 
 @container (max-width: 539px) {
-  label {
-    width: 100%;
+  .vip-project-table-block header h2 {
+    font-size: 18px;
   }
 
   input {
@@ -408,7 +425,7 @@ a, button {
   }
 }
 /* 避免很窄的正文把包名和预发布版本各拆成两行。 */
-@container (max-width: 315px) {
+@container (max-width: 390px) {
   tbody tr {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -2,38 +2,38 @@
 
 # 接口: ApiQueryConfig
 
-定义于: [packages/data-source/src/data-source.interface.ts:46](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L46)
+定义于: [data-source.interface.ts:46](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L46)
 
 API Query 配置
 
 ## 属性
 
-### body
+### body %{#body}%
 
 > **body**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:49](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L49)
+定义于: [data-source.interface.ts:49](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L49)
 
 ***
 
-### headers
+### headers %{#headers}%
 
 > **headers**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:50](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L50)
+定义于: [data-source.interface.ts:50](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L50)
 
 ***
 
-### params
+### params %{#params}%
 
 > **params**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:48](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L48)
+定义于: [data-source.interface.ts:48](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L48)
 
 ***
 
-### path
+### path %{#path}%
 
 > **path**: `string`
 
-定义于: [packages/data-source/src/data-source.interface.ts:47](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.interface.ts#L47)
+定义于: [data-source.interface.ts:47](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.interface.ts#L47)

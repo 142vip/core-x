@@ -2,17 +2,17 @@
 
 # 类: VipInquirerSeparator
 
-定义于: [packages/utils/src/pkgs/inquirer.ts:213](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/inquirer.ts#L213)
+定义于: [packages/utils/src/pkgs/inquirer.ts:213](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/inquirer.ts#L213)
 
 分隔符
 
-## theme_extends
+## 继承
 
 - `Separator`
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipInquirerSeparator**(`separator?`): `VipInquirerSeparator`
 
@@ -20,9 +20,9 @@
 
 #### 参数
 
-##### separator?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `separator?` | `string` |
 
 #### 返回
 
@@ -31,49 +31,3 @@
 #### 继承自
 
 `Separator.constructor`
-
-## 属性
-
-### separator
-
-> `readonly` **separator**: `string`
-
-定义于: node\_modules/.pnpm/@inquirer+core@10.1.9\_@types+node@26.6.3/node\_modules/@inquirer/core/dist/commonjs/lib/Separator.d.ts:6
-
-#### 继承自
-
-`Separator.separator`
-
-***
-
-### type
-
-> `readonly` **type**: `"separator"` = `"separator"`
-
-定义于: node\_modules/.pnpm/@inquirer+core@10.1.9\_@types+node@26.6.3/node\_modules/@inquirer/core/dist/commonjs/lib/Separator.d.ts:7
-
-#### 继承自
-
-`Separator.type`
-
-## 方法
-
-### isSeparator()
-
-> `static` **isSeparator**(`choice`): `choice is Separator`
-
-定义于: node\_modules/.pnpm/@inquirer+core@10.1.9\_@types+node@26.6.3/node\_modules/@inquirer/core/dist/commonjs/lib/Separator.d.ts:9
-
-#### 参数
-
-##### choice
-
-`unknown`
-
-#### 返回
-
-`choice is Separator`
-
-#### 继承自
-
-`Separator.isSeparator`

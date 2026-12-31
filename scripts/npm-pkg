@@ -14,7 +14,7 @@
 # 流程:
 #   1. 复制 packages/_example（最小母版，private）
 #   2. 按仓库规范改写为可发布包（package.json / 源码 / README / CHANGELOG）
-#   3. 同步 .vitepress/sidebar.ts、根 README、CD.yaml、.typedoc/config.js
+#   3. 同步 .vitepress/sidebar.ts、根 README、CD.yaml（TypeDoc 自动识别 src/index.ts）
 #   4. 新包 pnpm build + typecheck 自检
 #
 # =============================================================================

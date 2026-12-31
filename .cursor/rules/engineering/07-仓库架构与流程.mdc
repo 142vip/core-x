@@ -1,11 +1,11 @@
 ---
-description: 【必读】仓库架构与流程（与根 README Mermaid 同构）
+description: 【必读】仓库架构与流程
 alwaysApply: true
 ---
 
 # 仓库架构与流程
 
-> **对外图源**：根 `README.md`。本文件与根 README **五段 Mermaid 保持同构**（`10-Mermaid图表规范`）。**改图必两处同步**。
+> 这里记录仓库内部流程。对外使用说明见根 `README.md`，开发与发布流程见 `docs/README.md`，部署图见 `docs/tech.md`。
 
 ## 1. 仓库架构
 
@@ -16,7 +16,7 @@ flowchart TB
   PKGS["packages/ · 31 × @142vip/*"]
   APPS["apps/ · 5 × *-demo"]
   VP[".vitepress/ · 根文档站 :8080"]
-  DOCS["docs/ · index · apis · wiki"]
+  DOCS["docs/ · README · apis · wiki"]
   SCR["scripts/ · ci · 发布 · commit"]
   GHA[".github/ · CI + CD"]
 
@@ -73,9 +73,9 @@ sequenceDiagram
   Dev->>Hook: git commit
   Hook->>Hook: fa lint --fix · check:commit
   Dev->>CI: PR → next
-  CI->>CI: pnpm i · fa lint · test · build:docs
+  CI->>CI: pnpm i · fa lint · test · build:docs · build:pages
   CI->>CD: merge next
-  CD->>NPM: release @142vip/*
+  CD->>NPM: 仅匹配发版提交或手动选择时发布
   CD->>CD: GitHub Pages
 ```
 
@@ -92,8 +92,6 @@ flowchart LR
 ```
 
 ## 6. 本地开发流程
-
-与根 README §本地开发 **逐字同构**。
 
 ```mermaid
 flowchart TD
@@ -116,5 +114,5 @@ flowchart TD
 ## 8. 核心约束
 
 - packages：ESM 优先 + CJS 兼容（`business/ESM与模块发布`）
-- Mermaid：根 README ↔ 本文件 **五段同构**；结构变化时同步（`10`）
+- Mermaid：结构变化时同步对应指南中的图表（`10`）
 - 任务结束：`lint:fix`（0 error）→ cd build → 文档自检（`09`）

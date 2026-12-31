@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/nest-redis?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-redis)
 
-Nest.js 框架下 Redis 使用最佳实践
+在 NestJS 中配置和注入 Redis 客户端。
 
 ## 安装
 

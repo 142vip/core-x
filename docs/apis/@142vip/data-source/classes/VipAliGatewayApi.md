@@ -2,7 +2,7 @@
 
 # 类: VipAliGatewayApi
 
-定义于: [packages/data-source/src/core/apis/vip-ali-gateway-api.ts:25](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-ali-gateway-api.ts#L25)
+定义于: [core/apis/vip-ali-gateway-api.ts:25](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-ali-gateway-api.ts#L25)
 
 阿里云网关API
 参考：https://www.npmjs.com/package/aliyun-api-gateway
@@ -13,7 +13,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipAliGatewayApi**(): `VipAliGatewayApi`
 
@@ -23,19 +23,19 @@
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`params`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/apis/vip-ali-gateway-api.ts:29](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-ali-gateway-api.ts#L29)
+定义于: [core/apis/vip-ali-gateway-api.ts:29](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-ali-gateway-api.ts#L29)
 
 获取连接数据
 
 #### 参数
 
-##### params
-
-[`AliGatewayApiOptions`](../interfaces/AliGatewayApiOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `params` | [`AliGatewayApiOptions`](../interfaces/AliGatewayApiOptions.md) |
 
 #### 返回
 

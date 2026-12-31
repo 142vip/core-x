@@ -24,11 +24,11 @@ pnpm add @142vip/egg
 - `VipMySQLPool`：mysql2 连接池封装
 - `SequelizeORM` / `VipSequelize`：Sequelize 连接与实体约定
 - `IORedis` / `RedisMode`：ioredis 客户端工厂
-- `registerPlugin`：基于 Egg `addSingleton` 的简易注册（旧路径）
+- `registerPlugin`：基于 Egg.js `addSingleton` 的简易注册（旧路径）
 
 ## 配置
 
-本包为库，无 Egg `plugin.js` 条目。子插件通过 `defaultPluginConfig` 生成 `config.default.js` 顶层键（如 `axios`、`mysql`）。
+本包为库，无 Egg.js `plugin.js` 条目。子插件通过 `defaultPluginConfig` 生成 `config.default.js` 顶层键（如 `axios`、`mysql`）。
 
 子插件 `config/config.default.js` 最小示例：
 
@@ -67,7 +67,7 @@ const {
 } = require('@142vip/egg')
 ```
 
-在自定义 Egg 插件 `app.js` 中继承 `EggPluginBoot`：
+在自定义 Egg.js 插件 `app.js` 中继承 `EggPluginBoot`：
 
 ```js
 const { RegisterEggPluginName, EggPluginBoot } = require('@142vip/egg')

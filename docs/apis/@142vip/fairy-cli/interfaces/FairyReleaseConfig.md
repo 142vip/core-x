@@ -2,154 +2,154 @@
 
 # 接口: FairyReleaseConfig
 
-定义于: [packages/fairy-cli/src/config.ts:48](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L48)
+定义于: [fairy-cli/src/config.ts:49](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L49)
 
 `fairy.config` → `release`：`fa release` 的默认参数。命令行显式传入优先
 
 ## 属性
 
-### branch?
+### branch? %{#branch}%
 
 > `optional` **branch?**: `string`
 
-定义于: [packages/fairy-cli/src/config.ts:65](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L65)
+定义于: [fairy-cli/src/config.ts:66](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L66)
 
 `--branch`，命令默认 `next`
 
 ***
 
-### checkBranch?
+### checkBranch? %{#checkbranch}%
 
 > `optional` **checkBranch?**: `string`[]
 
-定义于: [packages/fairy-cli/src/config.ts:69](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L69)
+定义于: [fairy-cli/src/config.ts:70](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L70)
 
 `--check-branch`，可多条
 
 ***
 
-### checkRelease?
+### checkRelease? %{#checkrelease}%
 
 > `optional` **checkRelease?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:67](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L67)
+定义于: [fairy-cli/src/config.ts:68](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L68)
 
 `--check-release`
 
 ***
 
-### commit?
+### commit? %{#commit}%
 
 > `optional` **commit?**: `string`
 
-定义于: [packages/fairy-cli/src/config.ts:53](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L53)
+定义于: [fairy-cli/src/config.ts:54](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L54)
 
 `--commit`：发版提交说明
 
 ***
 
-### dryRun?
+### dryRun? %{#dryrun}%
 
 > `optional` **dryRun?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:77](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L77)
+定义于: [fairy-cli/src/config.ts:78](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L78)
 
 `--dry-run`
 
 ***
 
-### execute?
+### execute? %{#execute}%
 
 > `optional` **execute?**: `string`
 
-定义于: [packages/fairy-cli/src/config.ts:61](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L61)
+定义于: [fairy-cli/src/config.ts:62](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L62)
 
 `--execute`
 
 ***
 
-### filter?
+### filter? %{#filter}%
 
 > `optional` **filter?**: `string`[]
 
-定义于: [packages/fairy-cli/src/config.ts:71](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L71)
+定义于: [fairy-cli/src/config.ts:72](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L72)
 
 `-F,--filter`，可多条
 
 ***
 
-### package?
+### package? %{#package}%
 
 > `optional` **package?**: `string`
 
-定义于: [packages/fairy-cli/src/config.ts:63](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L63)
+定义于: [fairy-cli/src/config.ts:64](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L64)
 
 `--package`
 
 ***
 
-### preid?
+### preid? %{#preid}%
 
 > `optional` **preid?**: `string`
 
-定义于: [packages/fairy-cli/src/config.ts:49](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L49)
+定义于: [fairy-cli/src/config.ts:50](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L50)
 
 ***
 
-### prerelease?
+### prerelease? %{#prerelease}%
 
 > `optional` **prerelease?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:73](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L73)
+定义于: [fairy-cli/src/config.ts:74](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L74)
 
 `--prerelease`
 
 ***
 
-### push?
+### push? %{#push}%
 
 > `optional` **push?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:55](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L55)
+定义于: [fairy-cli/src/config.ts:56](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L56)
 
 `--push`，命令默认 `true`
 
 ***
 
-### recursive?
+### recursive? %{#recursive}%
 
 > `optional` **recursive?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:59](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L59)
+定义于: [fairy-cli/src/config.ts:60](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L60)
 
 `-r,--recursive`
 
 ***
 
-### skipConfirm?
+### skipConfirm? %{#skipconfirm}%
 
 > `optional` **skipConfirm?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:57](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L57)
+定义于: [fairy-cli/src/config.ts:58](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L58)
 
 `--skip-confirm`
 
 ***
 
-### tag?
+### tag? %{#tag}%
 
 > `optional` **tag?**: `string`
 
-定义于: [packages/fairy-cli/src/config.ts:51](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L51)
+定义于: [fairy-cli/src/config.ts:52](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L52)
 
 `--tag`
 
 ***
 
-### vip?
+### vip? %{#vip}%
 
 > `optional` **vip?**: `boolean`
 
-定义于: [packages/fairy-cli/src/config.ts:75](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L75)
+定义于: [fairy-cli/src/config.ts:76](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L76)
 
 `--vip`

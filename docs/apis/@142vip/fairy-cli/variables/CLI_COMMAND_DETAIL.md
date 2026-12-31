@@ -4,13 +4,13 @@
 
 > `const` **CLI\_COMMAND\_DETAIL**: `object`
 
-定义于: [packages/fairy-cli/src/constant.ts:51](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/constant.ts#L51)
+定义于: [fairy-cli/src/constant.ts:51](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/constant.ts#L51)
 
 子命令注册元数据，供 `registerFairySubcommand` / `initCommand` 使用
 
 ## 类型声明
 
-### ai
+### ai %{#ai}%
 
 > **ai**: `object`
 
@@ -30,7 +30,7 @@
 
 > **summary**: `string` = `'Agent Skills 管理'`
 
-### changelog
+### changelog %{#changelog}%
 
 > **changelog**: `object`
 
@@ -50,7 +50,7 @@
 
 > **summary**: `string` = `'生成 CHANGELOG'`
 
-### clean
+### clean %{#clean}%
 
 > **clean**: `object`
 
@@ -70,7 +70,7 @@
 
 > **summary**: `string` = `'清理项目文件'`
 
-### commit
+### commit %{#commit}%
 
 > **commit**: `object`
 
@@ -90,7 +90,7 @@
 
 > **summary**: `string` = `'Git 提交与校验'`
 
-### copyright
+### copyright %{#copyright}%
 
 > **copyright**: `object`
 
@@ -110,7 +110,7 @@
 
 > **summary**: `string` = `'软著源代码文档'`
 
-### deploy
+### deploy %{#deploy}%
 
 > **deploy**: `object`
 
@@ -130,7 +130,7 @@
 
 > **summary**: `string` = `'项目部署'`
 
-### install
+### install %{#install}%
 
 > **install**: `object`
 
@@ -150,7 +150,7 @@
 
 > **summary**: `string` = `'安装依赖'`
 
-### lint
+### lint %{#lint}%
 
 > **lint**: `object`
 
@@ -170,7 +170,7 @@
 
 > **summary**: `string` = `'ESLint 检查与格式化'`
 
-### login
+### login %{#login}%
 
 > **login**: `object`
 
@@ -190,7 +190,7 @@
 
 > **summary**: `string` = `'登录平台'`
 
-### publish
+### publish %{#publish}%
 
 > **publish**: `object`
 
@@ -210,7 +210,7 @@
 
 > **summary**: `string` = `'推送 npm 包'`
 
-### release
+### release %{#release}%
 
 > **release**: `object`
 
@@ -230,7 +230,7 @@
 
 > **summary**: `string` = `'发布新版本'`
 
-### run
+### run %{#run}%
 
 > **run**: `object`
 
@@ -250,7 +250,7 @@
 
 > **summary**: `string` = `'执行自定义命令'`
 
-### sync
+### sync %{#sync}%
 
 > **sync**: `object`
 

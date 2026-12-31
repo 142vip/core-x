@@ -34,7 +34,7 @@ const dir = 'packages/vitepress'
 const projects: VipProject[] = [{
   name: '@142vip/vitepress',
   version: '0.0.1-alpha.35',
-  description: '中文文档主题和项目目录',
+  description: '为 `VitePress` 添加**项目目录**',
   sourceCode: `${repo}/tree/next/${dir}`,
   readme: `${repo}/blob/next/${dir}/README.md`,
   changelog: `${repo}/blob/next/${dir}/CHANGELOG.md`,
@@ -55,6 +55,8 @@ import ProjectList from './ProjectList.vue'
 
 <ProjectList />
 ```
+
+说明列 `description` 支持行内代码、强调、删除线和链接，不解析图片或原始 HTML。上例中，`VitePress` 显示为行内代码，**项目目录**显示为粗体。
 
 ## 表格选项
 

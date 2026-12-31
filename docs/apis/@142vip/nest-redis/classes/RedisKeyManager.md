@@ -2,29 +2,29 @@
 
 # 类: RedisKeyManager\<T\>
 
-定义于: [redis-key.manager.ts:4](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-redis/src/redis-key.manager.ts#L4)
+定义于: [redis-key.manager.ts:4](https://github.com/142vip/core-x/blob/next/packages/nest-redis/src/redis-key.manager.ts#L4)
 
 redis key管理器
 
 ## 类型参数
 
-### T
-
-`T` *extends* `string`
+| 类型参数 |
+| ------ |
+| `T` *extends* `string` |
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new RedisKeyManager**\<`T`\>(`clientKey`): `RedisKeyManager`\<`T`\>
 
-定义于: [redis-key.manager.ts:5](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-redis/src/redis-key.manager.ts#L5)
+定义于: [redis-key.manager.ts:5](https://github.com/142vip/core-x/blob/next/packages/nest-redis/src/redis-key.manager.ts#L5)
 
 #### 参数
 
-##### clientKey
-
-`T`
+| 参数 | 类型 |
+| ------ | ------ |
+| `clientKey` | `T` |
 
 #### 返回
 
@@ -32,19 +32,19 @@ redis key管理器
 
 ## 方法
 
-### generateKey()
+### generateKey() %{#generatekey}%
 
 > **generateKey**(`key`): `string`
 
-定义于: [redis-key.manager.ts:12](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest-redis/src/redis-key.manager.ts#L12)
+定义于: [redis-key.manager.ts:12](https://github.com/142vip/core-x/blob/next/packages/nest-redis/src/redis-key.manager.ts#L12)
 
 创建缓存key
 
 #### 参数
 
-##### key
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `key` | `string` |
 
 #### 返回
 

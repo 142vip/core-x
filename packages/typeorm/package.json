@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1-alpha.0",
   "private": false,
-  "description": "TypeORM数据库操作工具，基于TypeORM的封装",
+  "description": "为 TypeORM 提供实体基类和数据库操作工具",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/typeorm/",

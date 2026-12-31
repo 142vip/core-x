@@ -4,7 +4,7 @@
 
 > **loadCommitLinterConfigForCli**(`cliConfigPath?`): [`VipCommitLinterConfig`](../../commit-linter/interfaces/VipCommitLinterConfig.md)
 
-定义于: [packages/fairy-cli/src/utils/commit.util.ts:83](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/commit.util.ts#L83)
+定义于: [fairy-cli/src/utils/commit.util.ts:109](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/commit.util.ts#L109)
 
 加载 commit-linter 配置。优先级：
 `fa commit -f`（含 `fairy.config` → `commit.config`）\>
@@ -14,9 +14,9 @@
 
 ## 参数
 
-### cliConfigPath?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cliConfigPath?` | `string` |
 
 ## 返回
 

@@ -7,7 +7,8 @@ import ElImage from 'element-plus/es/components/image/index.mjs'
 import ElLink from 'element-plus/es/components/link/index.mjs'
 import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import { computed, defineAsyncComponent, defineComponent, h, provide } from 'vue'
+import { computed, defineAsyncComponent, defineComponent, h, onBeforeUnmount, onMounted, provide } from 'vue'
+import VipAppearance from '../components/VipAppearance.vue'
 import VipNavGroup from '../components/VipNavGroup.vue'
 import { useVipFooter } from './composables/use-vip-footer'
 import VipThemeColor from './VipThemeColor.vue'
@@ -22,6 +23,7 @@ import '../vip-theme.css'
 const VipHomePage = defineAsyncComponent(() => import('../components/VipHomePage.vue'))
 const VipMermaid = defineAsyncComponent(() => import('../components/VipMermaid.vue'))
 
+const VipFooterLinks = defineAsyncComponent(() => import('./VipFooterLinks.vue'))
 const VipFooter = defineAsyncComponent(async () => {
   const components = await import('@142vip/vue/components')
   return components.VipFooter
@@ -83,6 +85,32 @@ function flattenSlotNodes(nodes: VNode | VNode[] | null | undefined): VNode[] {
   return Array.isArray(nodes) ? nodes.filter(Boolean) : [nodes]
 }
 
+/** 侧栏由默认布局管理。复用遮罩的关闭事件，让布局同时解除滚动锁。 */
+function useMobileSidebar() {
+  let desktop: MediaQueryList | undefined
+
+  function closeSidebar() {
+    document.querySelector<HTMLElement>('.Layout:has(> .VPSidebar.open) > .VPBackdrop')?.click()
+  }
+
+  function onNavigation(event: MouseEvent) {
+    if (!desktop?.matches && event.target instanceof Element && event.target.closest('.VPNav, .VPSidebar.open a[href]'))
+      closeSidebar()
+  }
+
+  onMounted(() => {
+    desktop = window.matchMedia('(min-width: 960px)')
+    desktop.addEventListener('change', closeSidebar)
+    // 先关闭侧栏，再由顶部导航处理菜单、搜索等操作。
+    document.addEventListener('click', onNavigation, true)
+  })
+
+  onBeforeUnmount(() => {
+    desktop?.removeEventListener('change', closeSidebar)
+    document.removeEventListener('click', onNavigation, true)
+  })
+}
+
 /**
  * 集成 vitepress 的默认主题，自定义拓展
  * - 为共享页脚和回顶按钮注册 Element Plus 组件，服务端和客户端保持一致
@@ -111,32 +139,40 @@ export default function defineVipExtendsTheme(
   const LayoutFooter = defineComponent({
     name: 'LayoutFooter',
     setup() {
-      const { backTopLabel, footerProps, isVisible, showBackTop } = useVipFooter()
+      const { theme } = useData<VipThemeConfig>()
+      const { backTopLabel, footerProps, isVisible, showBackTop, showBrandLinks } = useVipFooter()
 
       return () => {
-        if (!isVisible.value && !showBackTop.value) {
+        const appearance = theme.value.floatingAppearance
+        if (!isVisible.value && !showBackTop.value && !appearance) {
           return null
         }
 
         const nodes = []
 
-        // 回到顶部
-        if (showBackTop.value) {
+        if (appearance || showBackTop.value) {
           nodes.push(
             h('div', { class: 'vip-footer-floating-dock vip-element-plus-vp-theme' }, [
-              h(VipBackTop, {
-                class: 'vip-footer-floating-dock__back-top',
-                ariaLabel: backTopLabel.value,
-              }),
+              appearance ? h(VipAppearance) : null,
+              showBackTop.value
+                ? h(VipBackTop, {
+                    class: 'vip-footer-floating-dock__back-top',
+                    ariaLabel: backTopLabel.value,
+                  })
+                : null,
             ]),
           )
         }
 
         if (isVisible.value) {
+          // 只提供版本号时由主题排版；传入包名的站点继续使用组件的完整版本行。
+          const { pkgName, pkgVersion } = footerProps.value
           nodes.push(
-            h('footer', { class: 'global-footer vip-footer-host--dark' }, [
+            h('footer', { class: 'global-footer' }, [
               h('div', { class: 'global-footer__surface' }, [
                 h(VipFooter, footerProps.value),
+                !pkgName && pkgVersion ? h('p', { class: 'vip-footer-version' }, `Release Version ${pkgVersion}`) : null,
+                showBrandLinks.value ? h(VipFooterLinks) : null,
               ]),
             ]),
           )
@@ -151,16 +187,26 @@ export default function defineVipExtendsTheme(
     extends: DefaultTheme,
     Layout: defineComponent({
       setup() {
+        useMobileSidebar()
         // 只在扩展布局内替换导航分组；保留站点原始配置、语言切换和自定义导航组件。
         const data = useData<VipThemeConfig>()
         const siteTheme = data.theme
+        // 外观仍由 VitePress 的 isDark 管理。固定模式没有可切换的偏好，不生成浮动按钮。
+        const floating = computed(() => {
+          const mode = data.site.value.appearance
+          return !!siteTheme.value.floatingAppearance && !!mode && mode !== 'force-dark' && mode !== 'force-auto'
+        })
         const theme = computed(() => ({
           ...siteTheme.value,
+          floatingAppearance: floating.value,
+          socialLinks: siteTheme.value.socialLinks?.length ? siteTheme.value.socialLinks : undefined,
           nav: siteTheme.value.nav?.map(item => 'items' in item && item.items
             ? { component: 'VipNavGroup', props: { item } }
             : item),
         }))
-        provide(dataSymbol, { ...data, theme })
+        // 默认主题依据 site.appearance 决定是否渲染桌面、平板和手机的外观入口。
+        const site = computed(() => floating.value ? { ...data.site.value, appearance: false } : data.site.value)
+        provide(dataSymbol, { ...data, site, theme })
         return () => {
           const userSlots = { ...(options?.layoutSlots ?? {}) }
           const userNavAfter = userSlots['nav-bar-content-after']

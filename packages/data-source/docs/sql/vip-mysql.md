@@ -1,35 +1,29 @@
-# vip-mysql
-## 安装
+# MySQL
 
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+将连接参数换成本地实例的配置，密码从环境变量 `DB_PASSWORD` 读取。先执行一条简单查询，确认连接可用。
 
 ```ts
 import type { MysqlOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipMysql } from '@142vip/data-source'
 
 const options: MysqlOptions = {
-  host: '172.16.202.232',
-  port: 3309,
-  username: 'root',
-  password: 'DTStack2022',
-  database: 'information_schema',
-  querySql: 'select 1',
+  host: '127.0.0.1',
+  port: 3306,
+  username: 'reader',
+  password: process.env.DB_PASSWORD ?? '',
+  database: 'demo',
+  querySql: 'SELECT 1',
 }
 
-const vipMysql = new VipMysql()
-const data = await vipMysql.getConnectionData(options)
+const result = await new VipMysql().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-mysql.spec.ts](../../test/sql/vip-mysql.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/sql/vip-mysql.spec.ts)
 
 ## 证书
 

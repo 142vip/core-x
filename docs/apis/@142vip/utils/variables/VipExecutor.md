@@ -4,13 +4,13 @@
 
 > `const` **VipExecutor**: `object`
 
-定义于: [packages/utils/src/core/exec.ts:221](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/exec.ts#L221)
+定义于: [packages/utils/src/core/exec.ts:221](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/exec.ts#L221)
 
 执行器
 
 ## 类型声明
 
-### commandStandardExecutor
+### commandStandardExecutor %{#commandstandardexecutor}%
 
 > **commandStandardExecutor**: (`cmd`) => `Promise`\<[`StandardExecutorResponse`](../interfaces/StandardExecutorResponse.md)\>
 
@@ -20,15 +20,15 @@
 
 #### 参数
 
-##### cmd
-
-[`Command`](../type-aliases/Command.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `cmd` | [`Command`](../type-aliases/Command.md) |
 
 #### 返回
 
 `Promise`\<[`StandardExecutorResponse`](../interfaces/StandardExecutorResponse.md)\>
 
-### execCommand
+### execCommand %{#execcommand}%
 
 > **execCommand**: (`cmd`, `opts?`) => `Promise`\<[`CommandResponse`](../interfaces/CommandResponse.md)\>
 
@@ -36,37 +36,31 @@
 
 #### 参数
 
-##### cmd
-
-[`Command`](../type-aliases/Command.md)
-
-##### opts?
-
-`Omit`\<`SpawnOptionsWithoutStdio`, `"stdio"` \| `"cwd"`\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `cmd` | [`Command`](../type-aliases/Command.md) |
+| `opts?` | `Omit`\<`SpawnOptionsWithoutStdio`, `"stdio"` \| `"cwd"`\> |
 
 #### 返回
 
 `Promise`\<[`CommandResponse`](../interfaces/CommandResponse.md)\>
 
-### execCommandSync
+### execCommandSync %{#execcommandsync}%
 
 > **execCommandSync**: (`cmd`, `cwd?`) => `string`
 
 #### 参数
 
-##### cmd
-
-`string`
-
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `cmd` | `string` |
+| `cwd?` | `string` |
 
 #### 返回
 
 `string`
 
-### execShell
+### execShell %{#execshell}%
 
 > **execShell**: (`commands`) => `Promise`\<`void`\>
 
@@ -74,15 +68,15 @@
 
 #### 参数
 
-##### commands
-
-`string` \| [`ShellCommand`](../interfaces/ShellCommand.md) \| [`ShellCommand`](../interfaces/ShellCommand.md)[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `commands` | `string` \| [`ShellCommand`](../interfaces/ShellCommand.md) \| [`ShellCommand`](../interfaces/ShellCommand.md)[] |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### getCommandTrimResponse
+### getCommandTrimResponse %{#getcommandtrimresponse}%
 
 > **getCommandTrimResponse**: (`command`) => `Promise`\<`string` \| `null`\>
 
@@ -90,9 +84,9 @@
 
 #### 参数
 
-##### command
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `command` | `string` |
 
 #### 返回
 

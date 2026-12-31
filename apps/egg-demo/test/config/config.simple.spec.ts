@@ -13,8 +13,8 @@ describe('单实例配置测试 - @142vip/egg-axios', () => {
     expect(process.env.EGG_SERVER_ENV).toBe(EGG_SERVER_ENV.AXIOS)
   })
 
-  it('实例的配置与插件的配置相等', async () => {
-    const vipAxios = await app.axios
+  it('实例的配置与插件的配置相等', () => {
+    const vipAxios = app.axios
 
     expect(vipAxios).toBeDefined()
     const instanceNames = vipAxios.getInstanceNames()
@@ -22,9 +22,8 @@ describe('单实例配置测试 - @142vip/egg-axios', () => {
     expect(vipAxios.getInstanceNames()).toEqual([PluginInstanceName.DEFAULT])
 
     // axios实例的配置
-    const instanceConfig = vipAxios.getInstance(PluginInstanceName.DEFAULT).getConfig()
-
-    expect(instanceConfig.timeout).toEqual(axiosSimpleConfig.client.timeout)
+    const instanceConfig = vipAxios.getInstance(PluginInstanceName.DEFAULT)?.getConfig()
+    expect(instanceConfig).toMatchObject({ timeout: axiosSimpleConfig.client.timeout })
 
     // 对比client配置是否相等
     const config = app.config.axios

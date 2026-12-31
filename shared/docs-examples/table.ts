@@ -26,12 +26,12 @@ export const columns = [
   { key: 'articles', label: '文章数', align: 'right', sortable: true, minWidth: 108 },
   { key: 'editor', label: '负责小组', minWidth: 116 },
   { key: 'status', label: '发布状态', align: 'center', minWidth: 108 },
-  { key: 'update', label: '本次改动', minWidth: 180 },
+  { key: 'update', label: '本次改动', markdown: true, minWidth: 180 },
 ] as const
 
 export const releases = [
-  { section: '指南', articles: 12, editor: '编辑组', status: '已发布', update: '更新安装命令' },
-  { section: '示例', articles: 3, editor: '前端组', status: '校对中', update: '补充深色模式截图' },
+  { section: '指南', articles: 12, editor: '编辑组', status: '已发布', update: '更新 `pnpm` 安装命令' },
+  { section: '示例', articles: 3, editor: '前端组', status: '校对中', update: '补充**深色模式**截图' },
   { section: '手册', articles: 28, editor: '平台组', status: '已发布', update: '校对配置项的默认值' },
   { section: '专栏', articles: 7, editor: '编辑组', status: '校对中', update: '检查转载链接' },
   { section: '日志', articles: 16, editor: '平台组', status: '已发布', update: '整理版本变更' },

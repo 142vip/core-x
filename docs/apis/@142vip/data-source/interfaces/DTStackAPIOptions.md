@@ -2,19 +2,19 @@
 
 # 接口: DTStackAPIOptions
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:18](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L18)
+定义于: [core/apis/vip-dtstack-api.ts:18](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L18)
 
-## theme_extends
+## 继承
 
 - `DTStackAPIAuth`
 
 ## 属性
 
-### apiId
+### apiId %{#apiid}%
 
 > **apiId**: `number`
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L13)
+定义于: [core/apis/vip-dtstack-api.ts:13](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L13)
 
 #### 继承自
 
@@ -22,11 +22,11 @@
 
 ***
 
-### appKey
+### appKey %{#appkey}%
 
 > **appKey**: `number`
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L14)
+定义于: [core/apis/vip-dtstack-api.ts:14](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L14)
 
 #### 继承自
 
@@ -34,11 +34,11 @@
 
 ***
 
-### appSecret
+### appSecret %{#appsecret}%
 
 > **appSecret**: `string`
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L15)
+定义于: [core/apis/vip-dtstack-api.ts:15](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L15)
 
 #### 继承自
 
@@ -46,48 +46,48 @@
 
 ***
 
-### bodyParams
+### bodyParams %{#bodyparams}%
 
 > **bodyParams**: `Record`\<`string`, `unknown`\>
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:23](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L23)
+定义于: [core/apis/vip-dtstack-api.ts:23](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L23)
 
 ***
 
-### headerParams
+### headerParams %{#headerparams}%
 
 > **headerParams**: `Record`\<`string`, `unknown`\>
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:22](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L22)
+定义于: [core/apis/vip-dtstack-api.ts:22](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L22)
 
 ***
 
-### method
+### method %{#method}%
 
 > **method**: `"GET"` \| `"POST"`
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:20](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L20)
+定义于: [core/apis/vip-dtstack-api.ts:20](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L20)
 
 ***
 
-### pathParams
+### pathParams %{#pathparams}%
 
 > **pathParams**: `string`
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:21](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L21)
+定义于: [core/apis/vip-dtstack-api.ts:21](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L21)
 
 ***
 
-### queryParams
+### queryParams %{#queryparams}%
 
 > **queryParams**: `Record`\<`string`, `unknown`\>
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:24](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L24)
+定义于: [core/apis/vip-dtstack-api.ts:24](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L24)
 
 ***
 
-### url
+### url %{#url}%
 
 > **url**: `string`
 
-定义于: [packages/data-source/src/core/apis/vip-dtstack-api.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtstack-api.ts#L19)
+定义于: [core/apis/vip-dtstack-api.ts:19](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtstack-api.ts#L19)

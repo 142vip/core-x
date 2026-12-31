@@ -4,11 +4,11 @@
 
 > `const` **VipNodeJS**: `object`
 
-定义于: [packages/utils/src/core/nodejs.ts:284](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/nodejs.ts#L284)
+定义于: [packages/utils/src/core/nodejs.ts:284](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/nodejs.ts#L284)
 
 ## 类型声明
 
-### existErrorProcess
+### existErrorProcess %{#existerrorprocess}%
 
 > **existErrorProcess**: () => `void`
 
@@ -18,7 +18,7 @@
 
 `void`
 
-### existPath
+### existPath %{#existpath}%
 
 > **existPath**: (`path`) => `boolean`
 
@@ -26,15 +26,15 @@
 
 #### 参数
 
-##### path
-
-`PathLike`
+| 参数 | 类型 |
+| ------ | ------ |
+| `path` | `PathLike` |
 
 #### 返回
 
 `boolean`
 
-### existSuccessProcess
+### existSuccessProcess %{#existsuccessprocess}%
 
 > **existSuccessProcess**: () => `void`
 
@@ -44,7 +44,7 @@
 
 `void`
 
-### exitProcess
+### exitProcess %{#exitprocess}%
 
 > **exitProcess**: (`exitCode?`) => `void`
 
@@ -52,15 +52,15 @@
 
 #### 参数
 
-##### exitCode?
-
-`number`
+| 参数 | 类型 |
+| ------ | ------ |
+| `exitCode?` | `number` |
 
 #### 返回
 
 `void`
 
-### getCPUArch
+### getCPUArch %{#getcpuarch}%
 
 > **getCPUArch**: () => `Architecture`
 
@@ -70,7 +70,7 @@ CPU 架构
 
 `Architecture`
 
-### getEnv
+### getEnv %{#getenv}%
 
 > **getEnv**: () => `ProcessEnv`
 
@@ -80,7 +80,7 @@ CPU 架构
 
 `ProcessEnv`
 
-### getProcess
+### getProcess %{#getprocess}%
 
 > **getProcess**: () => `Process`
 
@@ -88,7 +88,7 @@ CPU 架构
 
 `Process`
 
-### getProcessArgv
+### getProcessArgv %{#getprocessargv}%
 
 > **getProcessArgv**: () => `string`[]
 
@@ -98,7 +98,7 @@ CPU 架构
 
 `string`[]
 
-### getProcessArgvByIndex
+### getProcessArgvByIndex %{#getprocessargvbyindex}%
 
 > **getProcessArgvByIndex**: (`index`) => `string` \| `null`
 
@@ -113,15 +113,15 @@ Would generate the output:
 
 #### 参数
 
-##### index
-
-`number`
+| 参数 | 类型 |
+| ------ | ------ |
+| `index` | `number` |
 
 #### 返回
 
 `string` \| `null`
 
-### getProcessCwd
+### getProcessCwd %{#getprocesscwd}%
 
 > **getProcessCwd**: () => `string`
 
@@ -131,7 +131,7 @@ Would generate the output:
 
 `string`
 
-### getProcessEnv
+### getProcessEnv %{#getprocessenv}%
 
 > **getProcessEnv**: (`key`) => `string` \| `undefined`
 
@@ -139,15 +139,15 @@ Would generate the output:
 
 #### 参数
 
-##### key
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `key` | `string` |
 
 #### 返回
 
 `string` \| `undefined`
 
-### getProcessFirstArgv
+### getProcessFirstArgv %{#getprocessfirstargv}%
 
 > **getProcessFirstArgv**: () => `string`
 
@@ -157,7 +157,7 @@ Would generate the output:
 
 `string`
 
-### getProcessPlatform
+### getProcessPlatform %{#getprocessplatform}%
 
 > **getProcessPlatform**: () => `Platform`
 
@@ -167,7 +167,7 @@ Would generate the output:
 
 `Platform`
 
-### getProcessStdin
+### getProcessStdin %{#getprocessstdin}%
 
 > **getProcessStdin**: () => `ReadStream`
 
@@ -175,7 +175,7 @@ Would generate the output:
 
 `ReadStream`
 
-### getProcessStdout
+### getProcessStdout %{#getprocessstdout}%
 
 > **getProcessStdout**: () => `WriteStream`
 
@@ -183,7 +183,7 @@ Would generate the output:
 
 `WriteStream`
 
-### getProcessVersions
+### getProcessVersions %{#getprocessversions}%
 
 > **getProcessVersions**: () => `ProcessVersions`
 
@@ -193,7 +193,7 @@ Would generate the output:
 
 `ProcessVersions`
 
-### isBuffer
+### isBuffer %{#isbuffer}%
 
 > **isBuffer**: (`data`) => `boolean`
 
@@ -201,11 +201,9 @@ Would generate the output:
 
 #### 参数
 
-##### data
-
-`object`
-
-输入数据
+| 参数 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| `data` | `object` | 输入数据 |
 
 #### 返回
 
@@ -213,7 +211,7 @@ Would generate the output:
 
 boolean
 
-### isDirectory
+### isDirectory %{#isdirectory}%
 
 > **isDirectory**: (`path`) => `boolean`
 
@@ -221,15 +219,15 @@ boolean
 
 #### 参数
 
-##### path
-
-`PathLike`
+| 参数 | 类型 |
+| ------ | ------ |
+| `path` | `PathLike` |
 
 #### 返回
 
 `boolean`
 
-### isExistDir
+### isExistDir %{#isexistdir}%
 
 > **isExistDir**: (`name`, `cwd?`) => `boolean`
 
@@ -237,19 +235,16 @@ boolean
 
 #### 参数
 
-##### name
-
-`string`
-
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `name` | `string` |
+| `cwd?` | `string` |
 
 #### 返回
 
 `boolean`
 
-### isExistFile
+### isExistFile %{#isexistfile}%
 
 > **isExistFile**: (`name`, `cwd?`) => `boolean`
 
@@ -257,19 +252,16 @@ boolean
 
 #### 参数
 
-##### name
-
-`string`
-
-##### cwd?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `name` | `string` |
+| `cwd?` | `string` |
 
 #### 返回
 
 `boolean`
 
-### mkdirSync
+### mkdirSync %{#mkdirsync}%
 
 > **mkdirSync**: (`path`) => `void`
 
@@ -277,31 +269,29 @@ boolean
 
 #### 参数
 
-##### path
-
-`PathLike`
-
-目录路径
+| 参数 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| `path` | `PathLike` | 目录路径 |
 
 #### 返回
 
 `void`
 
-### pathDirname
+### pathDirname %{#pathdirname}%
 
 > **pathDirname**: (`dirPath`) => `string`
 
 #### 参数
 
-##### dirPath
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `dirPath` | `string` |
 
 #### 返回
 
 `string`
 
-### pathExtname
+### pathExtname %{#pathextname}%
 
 > **pathExtname**: (`path`) => `string`
 
@@ -309,15 +299,15 @@ boolean
 
 #### 参数
 
-##### path
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `path` | `string` |
 
 #### 返回
 
 `string`
 
-### pathJoin
+### pathJoin %{#pathjoin}%
 
 > **pathJoin**: (...`paths`) => `string`
 
@@ -326,57 +316,51 @@ boolean
 
 #### 参数
 
-##### paths
-
-...`string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| ...`paths` | `string`[] |
 
 #### 返回
 
 `string`
 
-### pathResolve
+### pathResolve %{#pathresolve}%
 
 > **pathResolve**: (...`pathSegments`) => `string`
 
 #### 参数
 
-##### pathSegments
-
-...`string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| ...`pathSegments` | `string`[] |
 
 #### 返回
 
 `string`
 
-### pick
+### pick %{#pick}%
 
 > **pick**: \<`T`, `K`\>(`obj`, `keys`) => `Pick`\<`T`, `K`\>
 
 #### 类型参数
 
-##### T
-
-`T`
-
-##### K
-
-`K` *extends* `string` \| `number` \| `symbol`
+| 类型参数 |
+| ------ |
+| `T` |
+| `K` *extends* `string` \| `number` \| `symbol` |
 
 #### 参数
 
-##### obj
-
-`T`
-
-##### keys
-
-`K`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `obj` | `T` |
+| `keys` | `K`[] |
 
 #### 返回
 
 `Pick`\<`T`, `K`\>
 
-### printStandardNodeDevEnv
+### printStandardNodeDevEnv %{#printstandardnodedevenv}%
 
 > **printStandardNodeDevEnv**: () => `Promise`\<`void`\>
 
@@ -386,7 +370,7 @@ boolean
 
 `Promise`\<`void`\>
 
-### readdirSync
+### readdirSync %{#readdirsync}%
 
 > **readdirSync**: (`path`, `options?`) => `string`[]
 
@@ -394,19 +378,16 @@ boolean
 
 #### 参数
 
-##### path
-
-`PathLike`
-
-##### options?
-
-`BufferEncoding` \| \{ `encoding`: BufferEncoding \| null; `recursive?`: `boolean`; `withFileTypes?`: `false`; \} \| `null`
+| 参数 | 类型 |
+| ------ | ------ |
+| `path` | `PathLike` |
+| `options?` | `BufferEncoding` \| \{ `encoding`: BufferEncoding \| null; `recursive?`: `boolean`; `withFileTypes?`: `false`; \} \| `null` |
 
 #### 返回
 
 `string`[]
 
-### readFileToStrByUTF8
+### readFileToStrByUTF8 %{#readfiletostrbyutf8}%
 
 > **readFileToStrByUTF8**: (`filePath`) => `string`
 
@@ -414,15 +395,15 @@ boolean
 
 #### 参数
 
-##### filePath
-
-`PathLike`
+| 参数 | 类型 |
+| ------ | ------ |
+| `filePath` | `PathLike` |
 
 #### 返回
 
 `string`
 
-### setProcessEnv
+### setProcessEnv %{#setprocessenv}%
 
 > **setProcessEnv**: (`key`, `value`) => `void`
 
@@ -430,23 +411,16 @@ boolean
 
 #### 参数
 
-##### key
-
-`string`
-
-键
-
-##### value
-
-`string`
-
-值
+| 参数 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| `key` | `string` | 键 |
+| `value` | `string` | 值 |
 
 #### 返回
 
 `void`
 
-### writeFileByUTF8
+### writeFileByUTF8 %{#writefilebyutf8}%
 
 > **writeFileByUTF8**: (`filePath`, `data`) => `void`
 
@@ -454,13 +428,10 @@ boolean
 
 #### 参数
 
-##### filePath
-
-`PathLike`
-
-##### data
-
-`string` \| `ArrayBufferView`\<`ArrayBufferLike`\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `filePath` | `PathLike` |
+| `data` | `string` \| `ArrayBufferView`\<`ArrayBufferLike`\> |
 
 #### 返回
 

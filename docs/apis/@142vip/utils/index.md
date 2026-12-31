@@ -52,6 +52,7 @@
 - [VipCommanderExitError](interfaces/VipCommanderExitError.md)
 - [VipCommanderOptions](interfaces/VipCommanderOptions.md)
 - [VipLoggerOptions](interfaces/VipLoggerOptions.md)
+- [VipMonorepoPkgQueryOptions](interfaces/VipMonorepoPkgQueryOptions.md)
 - [VipNpmCiInstallOptions](interfaces/VipNpmCiInstallOptions.md)
 - [VipPackageCliErrorPresentation](interfaces/VipPackageCliErrorPresentation.md)
 

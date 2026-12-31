@@ -21,13 +21,14 @@ export default defineVipVitepressConfig({
   themeConfig: getVipThemeConfig({
     search: zhLocalSearch,
     backTop: true,
-    socialLinks: { github: 'https://github.com/142vip' },
-    ...enableVipFooter({ pkgName: name, pkgVersion: version }),
+    floatingAppearance: true,
+    socialLinks: [],
+    ...enableVipFooter({ showBadge: true, pkgName: name, pkgVersion: version }),
   }),
 }, { mermaid: true })
 ```
 
-主题入口仍然使用 `defineVipExtendsTheme()`。在[页脚预览](../vip/footer.md)可以看到实际效果。页脚默认跟随首页和没有侧栏的页面显示；[团队与开源项目](../vip/community.md)这类带侧栏的文章只显示回顶按钮。
+主题入口仍然使用 `defineVipExtendsTheme()`。在[页脚预览](../vip/footer.md)可以看到实际效果。页脚默认跟随首页和没有侧栏的页面显示；[团队与开源项目](../vip/community.md)这类带侧栏的文章不显示页脚，右下角仍可切换明暗模式和回到顶部。
 
 ## 替换图标和社交链接
 

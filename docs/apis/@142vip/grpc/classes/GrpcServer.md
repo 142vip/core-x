@@ -2,17 +2,17 @@
 
 # 类: GrpcServer
 
-定义于: [core/grpc-server.ts:24](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L24)
+定义于: [core/grpc-server.ts:24](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L24)
 
 Grpc 服务端
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new GrpcServer**(): `GrpcServer`
 
-定义于: [core/grpc-server.ts:39](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L39)
+定义于: [core/grpc-server.ts:39](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L39)
 
 #### 返回
 
@@ -20,11 +20,11 @@ Grpc 服务端
 
 ## 方法
 
-### forceShutdown()
+### forceShutdown() %{#forceshutdown}%
 
 > **forceShutdown**(): `void`
 
-定义于: [core/grpc-server.ts:103](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L103)
+定义于: [core/grpc-server.ts:103](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L103)
 
 强制关闭连接
 
@@ -34,11 +34,11 @@ Grpc 服务端
 
 ***
 
-### getConnectInfo()
+### getConnectInfo() %{#getconnectinfo}%
 
 > **getConnectInfo**(): [`GrpcConnectInfo`](../interfaces/GrpcConnectInfo.md)[]
 
-定义于: [core/grpc-server.ts:96](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L96)
+定义于: [core/grpc-server.ts:96](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L96)
 
 #### 返回
 
@@ -46,11 +46,11 @@ Grpc 服务端
 
 ***
 
-### getConnectUris()
+### getConnectUris() %{#getconnecturis}%
 
 > **getConnectUris**(): `string`[]
 
-定义于: [core/grpc-server.ts:92](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L92)
+定义于: [core/grpc-server.ts:92](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L92)
 
 获取连接地址
 
@@ -60,19 +60,19 @@ Grpc 服务端
 
 ***
 
-### listen()
+### listen() %{#listen}%
 
 > **listen**(`connectUri`): `Promise`\<`number`\>
 
-定义于: [core/grpc-server.ts:47](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L47)
+定义于: [core/grpc-server.ts:47](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L47)
 
 监听端口，即启动
 
 #### 参数
 
-##### connectUri
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `connectUri` | `string` |
 
 #### 返回
 
@@ -80,23 +80,20 @@ Grpc 服务端
 
 ***
 
-### registerService()
+### registerService() %{#registerservice}%
 
 > **registerService**(`serviceDef`, `methodHandlers`): `void`
 
-定义于: [core/grpc-server.ts:83](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L83)
+定义于: [core/grpc-server.ts:83](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L83)
 
 添加服务
 
 #### 参数
 
-##### serviceDef
-
-`ServiceDefinition`
-
-##### methodHandlers
-
-[`UntypedMethodImplementation`](../interfaces/UntypedMethodImplementation.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `serviceDef` | `ServiceDefinition` |
+| `methodHandlers` | [`UntypedMethodImplementation`](../interfaces/UntypedMethodImplementation.md) |
 
 #### 返回
 
@@ -104,23 +101,20 @@ Grpc 服务端
 
 ***
 
-### setHealthStatus()
+### setHealthStatus() %{#sethealthstatus}%
 
 > **setHealthStatus**(`methodName`, `status`): `void`
 
-定义于: [core/grpc-server.ts:70](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/core/grpc-server.ts#L70)
+定义于: [core/grpc-server.ts:70](https://github.com/142vip/core-x/blob/next/packages/grpc/src/core/grpc-server.ts#L70)
 
 设置某个方法的健康状况
 
 #### 参数
 
-##### methodName
-
-`string`
-
-##### status
-
-`GrpcHealthStatus`
+| 参数 | 类型 |
+| ------ | ------ |
+| `methodName` | `string` |
+| `status` | `GrpcHealthStatus` |
 
 #### 返回
 

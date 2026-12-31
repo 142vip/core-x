@@ -1,0 +1,5 @@
+/* 注释中的完整网址和泛型签名可能比手机屏幕更宽，允许正文在必要时断行。 */
+.col-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

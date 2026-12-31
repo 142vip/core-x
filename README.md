@@ -1,24 +1,20 @@
 # @142vip/core-x
 
-`X`代表一切都有可能，`core-x` 仓库是基于自身技术栈在进行工程化实践中封装的工具包、通用模块。
+`@142vip/core-x` 是 142VIP 的 `TypeScript` 工具库。`packages/` 下的模块独立发布，`apps/` 下的示例通过 `pnpm` 工作区使用本地包。
 
-## 在线浏览
+[开发文档](https://142vip.github.io/core-x/) · [API 参考](https://142vip.github.io/core-x/docs/apis/) · [版本迭代](https://142vip.github.io/core-x/changelogs/core-x/changelog.html) · [Netlify 备用](https://pkg-x.netlify.app/)
 
-- Github： <https://142vip.github.io/core-x>
-- Netlify 备用： <https://pkg-x.netlify.app>
-- Vercel： <https://pkg-x.vercel.app>
+## 在线示例
 
-## 我的开源
+| 站点 | 可以查看的内容 | 本地运行 |
+| --- | --- | --- |
+| [VuePress](https://142vip.github.io/core-x/vuepress-demo/) | 博客、专栏、搜索、图表和外链确认 | [`vuepress-demo`](apps/vuepress-demo/README.md) |
+| [VitePress](https://142vip.github.io/core-x/vitepress-demo/) | 文档主题、表格、项目目录和代码示例 | [`vitepress-demo`](apps/vitepress-demo/README.md) |
+| [数据源控制台](https://142vip.github.io/core-x/data-source-demo/) | 只读示例，浏览表结构、字段与日志 | [`data-source-demo`](apps/data-source-demo/README.md) |
 
-### 示例项目
+[`egg-demo`](apps/egg-demo/README.md) 和 [`nest-demo`](apps/nest-demo/README.md) 需要 `Node.js` 服务，按各自的 `README.md` 在本机运行。
 
-- [`data-source-demo`](https://github.com/142vip/core-x/tree/main/apps/data-source-demo)
-- [`egg-demo`](https://github.com/142vip/core-x/tree/main/apps/egg-demo)
-- [`nest-demo`](https://github.com/142vip/core-x/tree/main/apps/nest-demo)
-- [`vitepress-demo`](https://github.com/142vip/core-x/tree/main/apps/vitepress-demo)
-- [`vuepress-demo`](https://github.com/142vip/core-x/tree/main/apps/vuepress-demo)
-
-### 开源模块
+## 开源模块
 
 - [`@142vip/agent-skills`](https://www.npmjs.com/package/@142vip/agent-skills)
 - [`@142vip/axios`](https://www.npmjs.com/package/@142vip/axios)
@@ -52,159 +48,70 @@
 - [`@142vip/vitepress`](https://www.npmjs.com/package/@142vip/vitepress)
 - [`@142vip/vuepress`](https://www.npmjs.com/package/@142vip/vuepress)
 
-## 使用
+## 本地开发
 
-```shell
-# 克隆后安装（任选其一；都会装依赖，并经 @142vip/fairy-cli postinstall 编译包）
-pnpm i
+使用 `Node.js 22.22` 或更新的 `22.x` 版本，以及 `pnpm 9.6`。在仓库根目录安装依赖，不要逐个进入示例目录安装。
+
+```bash
 npx fa ci
-npx fa i -f
-
-# 文档站开发（根目录）
-pnpm dev                    # 根站 :8080
-
-# 单包 / demo（推荐进入对应目录）
-cd packages/vitepress && pnpm build
-cd apps/vitepress-demo && pnpm dev      # :3080
-
-# 全量编译（根目录）
-pnpm build:packages         # 所有 @142vip/* 包
-pnpm build:apps             # 所有 *-demo
-pnpm build:docs             # 文档站 + TypeDoc API
-pnpm build                  # 全量
-
-# 代码质量（fa 子命令，不写进根 package.json）
-npx fa lint
-npx fa lint --fix
-
-# 测试（根目录 Turbo；各包先 ^build 再 jest，包间并行）
-pnpm test
-pnpm test:coverage          # 报告在各包 coverage/（lcov + HTML）
-
-# PR 级验证（根 package.json：npx fa lint + pnpm test + pnpm build:docs）
-pnpm verify
-
-# 清理（fairy 默认脚本）
-npx fa run clean:cache
-npx fa run clean
+pnpm dev                         # 主站，端口 8080
 ```
 
-## 仓库架构
+站点首页在 [`docs/README.md`](docs/README.md)。修改模块源码后，先构建该包，再启动对应的示例。以文档主题为例，在仓库根目录执行：
 
-pnpm 9 + Turbo monorepo：`packages/` 含 31 个可发布 `@142vip/*` npm 包，`apps/` 含 5 个 `*-demo` 示例。
-
-```mermaid
-flowchart TB
-  ROOT["core-x · pnpm9 + turbo"]
-
-  PKGS["packages/ · 31 × @142vip/*"]
-  APPS["apps/ · 5 × *-demo"]
-  VP[".vitepress/ · 根文档站 :8080"]
-  DOCS["docs/ · index · apis · wiki"]
-  SCR["scripts/ · ci · 发布 · commit"]
-  GHA[".github/ · CI + CD"]
-
-  ROOT --> PKGS
-  ROOT --> APPS
-  ROOT --> VP
-  ROOT --> DOCS
-  ROOT --> SCR
-  ROOT --> GHA
-  APPS --> PKGS
-  VP --> PKGS
-  DOCS --> VP
-  SCR --> GHA
+```bash
+pnpm --dir packages/vitepress build
+pnpm --dir apps/vitepress-demo dev  # http://localhost:3080/
 ```
 
-## 技术分层
+提交前运行 `pnpm --dir packages/vitepress test` 和 `pnpm --dir apps/vitepress-demo test`，分别验证主题逻辑和示例站的构建产物。
 
-```mermaid
-flowchart LR
-  DEMO["apps/*-demo ×5"] --> PKG["@142vip/* ×31"]
-  PKG --> UTIL["utils · open-source"]
-  PKG --> CLI["fairy-cli · release-version · eslint-config"]
-  PKG --> FW["Nest · Egg · VitePress · VuePress"]
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm build:packages` / `pnpm build:apps` | 分别构建可发布模块和示例 |
+| `npx fa lint` | 检查代码风格；加 `--fix` 应用自动修复 |
+| `pnpm test` / `pnpm test:coverage` | 运行工作区测试或生成覆盖率报告 |
+| `pnpm verify` | 依次检查代码、运行测试、构建主站 |
+| `pnpm typedoc:md` | 从源码更新 API 页面和侧栏 |
+| `pnpm typedoc` | 生成 API、Wiki 和独立 HTML，构建主站并检查链接 |
+| `pnpm build:docs` / `pnpm build:docs-proxy` | 单独构建主站，分别挂载在 `/`、`/core-x/` |
+
+### 更新 API 文档
+
+- **修改接口**：同步修改源码注释和包内 `README.md` 的示例。用 `pnpm typedoc:md` 刷新 API 页面和侧栏。
+- **整体发版**：运行 `pnpm release` 并选择 `main`。提交前自动执行 `pnpm typedoc`，生成文档并检查链接。单包发版不刷新全仓文档。
+
+各命令的输出目录见 [TypeDoc 配置](.typedoc/README.md)。
+
+## GitHub Pages
+
+```bash
+pnpm build:pages
+pnpm preview:pages
 ```
 
-## 模块发布
+打开 `http://localhost:8082/core-x/`。本地构建会重新生成 API 参考和 Wiki，并把主站、独立 API 和三个示例站写入 `dist/`。
 
-npm 包默认 **ESM** 交付，**同时提供 CJS** 以兼容 `require`（unbuild 双格式）；Nest 系为 CommonJS；Egg 子插件多为源码直发。
-
-```mermaid
-flowchart LR
-  SRC["src/"] --> UB["unbuild · 18 包"]
-  SRC --> TSC["tsc · Nest 5 包"]
-  SRC --> EGG["Egg 插件 8 包 · 无 build 脚本"]
-  UB --> DIST["dist .mjs + .cjs"]
-  TSC --> DIST2["dist .js CJS"]
-  EGG --> NPM["npm @142vip/*"]
-  DIST --> EXP["exports"]
-  DIST2 --> EXP
-  EXP --> NPM
-```
-
-## 开发与发布流程
-
-```mermaid
-sequenceDiagram
-  participant Dev as 开发者
-  participant Hook as git hooks
-  participant CI as GitHub CI
-  participant CD as GitHub CD
-  participant NPM as npm
-
-  Dev->>Dev: cd build · fa lint --fix · 文档同步
-  Dev->>Hook: git commit
-  Hook->>Hook: fa lint --fix · check:commit
-  Dev->>CI: PR → next
-  CI->>CI: pnpm i · fa lint · test · build:docs
-  CI->>CD: merge next
-  CD->>NPM: release @142vip/*
-  CD->>CD: GitHub Pages
-```
-
-## 本地开发流程
-
-```mermaid
-flowchart TD
-  A["pnpm i / npx fa ci / npx fa i -f"] --> B["改 packages / apps"]
-  B --> C["cd 模块目录 && pnpm build"]
-  C --> D["npx fa lint --fix · 0 error"]
-  D --> T["pnpm test · 或 pnpm verify"]
-  T --> E["同步文档 · README · sidebar"]
-  E --> F{"预览?"}
-  F -->|根站 :8080| G["pnpm dev"]
-  F -->|demo :3080| H["cd apps/vitepress-demo && pnpm dev"]
-  G --> I["pnpm build:docs"]
-  H --> I
-```
+主仓库的 `next` 或 `fix/cd` 分支收到推送后，工作流将 `dist/` 部署到 GitHub Pages，成功后再同步 GitHub Wiki。详见[目录映射与部署步骤](docs/tech.md)。
 
 ## 趋势
 
-<a href="https://github.com/142vip/core-x" title="@142vip/core-x">
-  <picture>
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date" />
-  </picture>
-</a>
+[![开源项目 Star 趋势](https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date)](https://github.com/142vip/core-x)
 
 ## 贡献者
 
 **感谢所有向仓库贡献代码的开发者**
 
-<a href="https://github.com/142vip/core-x/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=142vip/core-x" alt="@142vip/core-x" title="@142vip/core-x" />
-</a>
+[![仓库贡献者](https://contrib.rocks/image?repo=142vip/core-x)](https://github.com/142vip/core-x/graphs/contributors)
 
 ## 联系作者
 
-左侧为公众号，右侧为微信好友。添加好友时请备注来意。
+如果这些文章对你有帮助，欢迎关注公众号，或加微信交流。**商务合作请备注来意**
 
 <div align="center" id="we-media-container">
     <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-code-450x450.webp" width="152" alt="关注公众号">
     <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-443-450x450.jpg" width="152" alt="添加微信好友">
 </div>
-
-<!-- #endregion we-media -->
 
 ## 证书
 

@@ -1,4 +1,3 @@
-import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { vipDocSite } from '@142vip/utils'
 import {
   defineVipNavbarConfig,
@@ -11,7 +10,7 @@ import {
 import { name, version } from '../../../packages/vitepress/package.json'
 import { includeDocExamples } from '../../../shared/docs-examples/markdown'
 
-const base = vipDocSite.getBase('core-x')
+const base = vipDocSite.getBase('core-x/vitepress-demo')
 const guide = [
   { text: '快速开始', link: '/guide/start' },
   { text: '导航与搜索', link: '/guide/navigation' },
@@ -72,11 +71,12 @@ export default defineVipVitepressConfig({
     nav,
     sidebar,
     search: zhLocalSearch,
-    socialLinks: [{ icon: 'github', link: OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X }],
+    socialLinks: [],
+    floatingAppearance: true,
     outline: { label: '目录', level: [2, 3] },
     backTop: true,
     // 首页通过 frontmatter 关闭页脚，专区用无侧栏的预览页展示实际组件。
-    ...enableVipFooter({ pkgName: name, pkgVersion: version }),
+    ...enableVipFooter({ showBadge: true, pkgName: name, pkgVersion: version }),
   }),
 }, {
   appBuildLog: { version },

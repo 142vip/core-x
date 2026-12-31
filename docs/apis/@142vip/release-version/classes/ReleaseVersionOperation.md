@@ -2,39 +2,39 @@
 
 # 类: ReleaseVersionOperation
 
-定义于: [release-version/src/core/releasex-operation.ts:27](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L27)
+定义于: [release-version/src/core/releasex-operation.ts:29](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L29)
 
 单次发版流程的状态机：持有选项、中间状态，并编排完整发版步骤
 
 ## 属性
 
-### options
+### options %{#options}%
 
 > `readonly` **options**: [`ReleaseVersionOperationOptions`](../interfaces/ReleaseVersionOperationOptions.md)
 
-定义于: [release-version/src/core/releasex-operation.ts:29](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L29)
+定义于: [release-version/src/core/releasex-operation.ts:31](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L31)
 
 归一化后的发版选项（commit / tag / push 等）
 
 ***
 
-### state
+### state %{#state}%
 
 > `readonly` **state**: [`ReleaseVersionOperationState`](../interfaces/ReleaseVersionOperationState.md)
 
-定义于: [release-version/src/core/releasex-operation.ts:32](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L32)
+定义于: [release-version/src/core/releasex-operation.ts:34](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L34)
 
 发版过程中的中间状态（版本号、commit/tag 文案等）
 
 ## 访问器
 
-### results
+### results %{#results}%
 
 #### Getter 签名
 
 > **get** **results**(): [`ReleaseVersionResults`](../interfaces/ReleaseVersionResults.md)
 
-定义于: [release-version/src/core/releasex-operation.ts:53](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L53)
+定义于: [release-version/src/core/releasex-operation.ts:55](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L55)
 
 根据当前 state 与 options 生成对外结果快照
 
@@ -44,11 +44,11 @@
 
 ## 方法
 
-### finalizeRelease()
+### finalizeRelease() %{#finalizerelease}%
 
 > **finalizeRelease**(): `Promise`\<`ReleaseVersionOperation`\>
 
-定义于: [release-version/src/core/releasex-operation.ts:101](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L101)
+定义于: [release-version/src/core/releasex-operation.ts:103](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L103)
 
 发版收尾阶段：git commit → tag → postversion → push
 
@@ -58,11 +58,11 @@
 
 ***
 
-### prepareRelease()
+### prepareRelease() %{#preparerelease}%
 
 > **prepareRelease**(): `Promise`\<`ReleaseVersionOperation`\>
 
-定义于: [release-version/src/core/releasex-operation.ts:84](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L84)
+定义于: [release-version/src/core/releasex-operation.ts:86](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L86)
 
 发版准备阶段：确认 → preversion → 写版本 → CHANGELOG → execute → version 脚本
 
@@ -72,19 +72,19 @@
 
 ***
 
-### printReleasePlan()
+### printReleasePlan() %{#printreleaseplan}%
 
 > **printReleasePlan**(`title?`): `void`
 
-定义于: [release-version/src/core/releasex-operation.ts:175](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L175)
+定义于: [release-version/src/core/releasex-operation.ts:177](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L177)
 
 打印发版计划摘要（CLI 试运行与发版前确认复用）
 
 #### 参数
 
-##### title?
-
-`string` = `'发版计划：'`
+| 参数 | 类型 | 默认值 |
+| ------ | ------ | ------ |
+| `title` | `string` | `'发版计划：'` |
 
 #### 返回
 
@@ -92,11 +92,11 @@
 
 ***
 
-### resolveVersions()
+### resolveVersions() %{#resolveversions}%
 
 > **resolveVersions**(): `Promise`\<`ReleaseVersionOperation`\>
 
-定义于: [release-version/src/core/releasex-operation.ts:75](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L75)
+定义于: [release-version/src/core/releasex-operation.ts:77](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L77)
 
 解析当前版本与目标版本（交互式选择新版本）
 - 不修改 `package.json`，不写 CHANGELOG
@@ -107,19 +107,19 @@
 
 ***
 
-### create()
+### create() %{#create}%
 
 > `static` **create**(`input`): `Promise`\<`ReleaseVersionOperation`\>
 
-定义于: [release-version/src/core/releasex-operation.ts:66](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/core/releasex-operation.ts#L66)
+定义于: [release-version/src/core/releasex-operation.ts:68](https://github.com/142vip/core-x/blob/next/packages/release-version/src/core/releasex-operation.ts#L68)
 
 创建发版操作实例（仅归一化选项，不读写磁盘）
 
 #### 参数
 
-##### input
-
-[`ReleaseVersionOptions`](../interfaces/ReleaseVersionOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `input` | [`ReleaseVersionOptions`](../interfaces/ReleaseVersionOptions.md) |
 
 #### 返回
 

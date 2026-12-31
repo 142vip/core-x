@@ -2,26 +2,26 @@
 
 # 接口: GrpcConnectInfo
 
-定义于: [enum/grpc.interface.ts:8](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/enum/grpc.interface.ts#L8)
+定义于: [enum/grpc.interface.ts:8](https://github.com/142vip/core-x/blob/next/packages/grpc/src/enum/grpc.interface.ts#L8)
 
 Grpc 连接信息
 
 ## 属性
 
-### connectUri
+### connectUri %{#connecturi}%
 
 > **connectUri**: `string`
 
-定义于: [enum/grpc.interface.ts:12](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/enum/grpc.interface.ts#L12)
+定义于: [enum/grpc.interface.ts:12](https://github.com/142vip/core-x/blob/next/packages/grpc/src/enum/grpc.interface.ts#L12)
 
 连接地址
 
 ***
 
-### port
+### port %{#port}%
 
 > **port**: `number`
 
-定义于: [enum/grpc.interface.ts:16](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/enum/grpc.interface.ts#L16)
+定义于: [enum/grpc.interface.ts:16](https://github.com/142vip/core-x/blob/next/packages/grpc/src/enum/grpc.interface.ts#L16)
 
 连接端口

@@ -1,15 +1,38 @@
 import type { RouteRecordRaw } from 'vue-router'
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { isPreview } from './preview'
 
 const SourceListView = () => import('./views/SourceListView.vue')
-const SourceFormView = () => import('./views/SourceFormView.vue')
-const ConnectionTestView = () => import('./views/ConnectionTestView.vue')
-const QueryAnalysisView = () => import('./views/QueryAnalysisView.vue')
 const MetadataBrowserView = () => import('./views/MetadataBrowserView.vue')
 const LogCenterView = () => import('./views/LogCenterView.vue')
 const SourceDetailView = () => import('./views/SourceDetailView.vue')
 
+// 在构建期排除需要 Node 服务的页面，静态站也不会生成这些页面的脚本。
+const serverRoutes: RouteRecordRaw[] = isPreview
+  ? []
+  : [
+      {
+        path: '/new',
+        name: 'new',
+        component: () => import('./views/SourceFormView.vue'),
+        meta: { menu: '/new' },
+      },
+      {
+        path: '/test',
+        name: 'test',
+        component: () => import('./views/ConnectionTestView.vue'),
+        meta: { menu: '/test' },
+      },
+      {
+        path: '/query',
+        name: 'query',
+        component: () => import('./views/QueryAnalysisView.vue'),
+        meta: { menu: '/query' },
+      },
+    ]
+
 const routes: RouteRecordRaw[] = [
+  ...serverRoutes,
   {
     path: '/',
     redirect: '/list',
@@ -19,24 +42,6 @@ const routes: RouteRecordRaw[] = [
     name: 'list',
     component: SourceListView,
     meta: { menu: '/list' },
-  },
-  {
-    path: '/new',
-    name: 'new',
-    component: SourceFormView,
-    meta: { menu: '/new' },
-  },
-  {
-    path: '/test',
-    name: 'test',
-    component: ConnectionTestView,
-    meta: { menu: '/test' },
-  },
-  {
-    path: '/query',
-    name: 'query',
-    component: QueryAnalysisView,
-    meta: { menu: '/query' },
   },
   {
     path: '/metadata',

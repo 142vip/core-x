@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/nest?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest)
 
-Nest.js 框架基础模块，管理生产、开发依赖
+为 NestJS 提供响应拦截器、请求上下文和全局异常过滤器。
 
 ## 安装
 

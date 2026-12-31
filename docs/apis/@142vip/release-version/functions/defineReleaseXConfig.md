@@ -4,15 +4,15 @@
 
 > **defineReleaseXConfig**(`config`): `Partial`\<[`ReleaseVersionOptions`](../interfaces/ReleaseVersionOptions.md)\>
 
-定义于: [release-version/src/config.ts:34](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/config.ts#L34)
+定义于: [release-version/src/config.ts:34](https://github.com/142vip/core-x/blob/next/packages/release-version/src/config.ts#L34)
 
 用户侧 `releasex.config.*` 的类型安全声明入口
 
 ## 参数
 
-### config
-
-`Partial`\<[`ReleaseVersionOptions`](../interfaces/ReleaseVersionOptions.md)\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `config` | `Partial`\<[`ReleaseVersionOptions`](../interfaces/ReleaseVersionOptions.md)\> |
 
 ## 返回
 
