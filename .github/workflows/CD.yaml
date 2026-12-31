@@ -182,7 +182,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
-          node-version: 22.10.0
+          node-version: '>=22.22.0 <23'
           cache: pnpm
           package-manager-cache: false
 
@@ -192,12 +192,8 @@ jobs:
       - name: Install dependencies
         run: pnpm i --frozen-lockfile --force
 
-      # 编译文档站（代理 base），再生成 API 文档，最后才上传 dist
-      - name: Build with VitePress
-        run: pnpm build:docs-proxy
-
-      - name: Build Typedoc API
-        run: pnpm typedoc:api
+      - name: Build documentation, API and demos
+        run: pnpm build:pages
 
       # 产物名带上 run_attempt：重跑 job 会在同一次 run 里再上传一份。
       # deploy-pages 按名称精确匹配，固定名 github-pages 重名会直接失败
