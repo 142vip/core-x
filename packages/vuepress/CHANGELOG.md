@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.37 (2026-12-31)
+
+### 💅 Refactors
+
+- 提取双主题共用的移动菜单样式和明暗切换动效 &nbsp;-&nbsp; by **chufan** [<samp>(377fa)</samp>](https://github.com/142vip/core-x/commit/377fac8b)
+
+**Release New Version v0.0.1-alpha.37 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.36 (2026-12-31)
 
 ### ✨ Features
