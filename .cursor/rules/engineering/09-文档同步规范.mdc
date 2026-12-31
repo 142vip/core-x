@@ -12,8 +12,7 @@ alwaysApply: true
 | 位置 | 内容 | 维护方式 |
 |------|------|----------|
 | **根 `README.md`** | GitHub 入口、模块、示例、常用命令 | 手改 |
-| **`docs/home.md`** | VitePress 首页 | hero/features 配置；项目表由主题注入 |
-| **`docs/index.md`** | 开发指南 | 工作区依赖图、构建与验证命令 |
+| **`docs/README.md`** | VitePress 首页 | hero/features 配置；项目表由主题注入 |
 | **`docs/tech.md`** | 构建与部署 | 与 `scripts/build-pages.mjs` 和工作流一致 |
 | **`docs/media.md`** | 联系作者 | 复用 `VipContactAuthor` |
 | **`docs/apis/`** | API 参考 | `pnpm typedoc:md` 生成，**勿手改** |
@@ -31,7 +30,7 @@ alwaysApply: true
 | `sidebar.ts` | **31 包 + 5 demo**；npm 名准确（如 `oauth2.0`） |
 | `theme/projects.data.ts` | 侧栏分组、包清单与项目图标 |
 | `theme/index.ts` | `defineVipExtendsTheme` + `homePage` |
-| `docs/home.md` | hero/features frontmatter；链接指向现存包 |
+| `docs/README.md` | 特性图标、开发流程与发布条件 |
 
 ## 完整性（禁止丢模块）
 
@@ -54,7 +53,7 @@ alwaysApply: true
 ```
 □ README 31 包 + 5 demo 完整？
 □ sidebar 与 packages/、apps/ 一一对应？oauth 显示 oauth2.0？
-□ docs/home.md 与 docs/index.md 分别对应首页和开发指南？
+□ docs/README.md 是否映射到站点根路径？
 □ 改动包的 README、FEATURES、docs/tech 等手改文档已更新？
 □ API 变更已 build:docs？
 □ 工作区与部署图是否和代码一致（见 `10`）？

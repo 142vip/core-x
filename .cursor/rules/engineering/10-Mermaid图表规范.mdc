@@ -9,7 +9,7 @@ alwaysApply: true
 
 ## 变更时同步
 
-- 工作区依赖：检查 `docs/index.md` 中模块与示例的引用方向。
+- 开发与发布：核对 `docs/README.md` 的流程图、工作区命令和发版条件。
 - 部署目录或构建顺序：按 `scripts/build-pages.mjs` 核对 `docs/tech.md`。
 - 新增或删除模块：同步 README、侧栏、`16` 和 `07` 的数量与分类。
 - 变更 CI/CD、钩子或分支：同步 `07` 对应流程和 README 中的命令。

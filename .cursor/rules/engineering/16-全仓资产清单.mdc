@@ -20,8 +20,7 @@ alwaysApply: true
 | `jest.config.ts` | 根 Jest |
 | `.typedoc/*.config.js` | Markdown → `docs/apis/`；Wiki → `docs/wiki/`；独立 HTML → `dist/apis/` |
 | `.vitepress/` | 根文档站配置与主题 |
-| `docs/home.md` | VitePress 首页；`VipHomePage` 由主题插槽注入 |
-| `docs/index.md` | 开发指南，访问路径为 `/docs/` |
+| `docs/README.md` | VitePress 首页；`VipHomePage` 由主题插槽注入 |
 | `docs/tech.md` | GitHub Pages 构建与部署 |
 | `docs/media.md` | 联系作者，复用站点组件 |
 | `docs/apis/`、`docs/wiki/` | TypeDoc 生成，勿手改 |

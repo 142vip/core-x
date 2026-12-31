@@ -87,9 +87,9 @@ pnpm verify                 # 根脚本：npx fa lint + pnpm test + pnpm build:d
 - [ ] **清单完整**：31 包 + 5 demo，无遗漏、无幽灵条目、无死链
 - [ ] `.vitepress/sidebar.ts` 与 `packages/`、`apps/` 一一对应
 - [ ] **`.vitepress/`** 已检查：`config.ts`（nav/版本）、`theme/` 首页数据与代码一致
-- [ ] **`docs/`** 与代码一致：`home.md` 为首页，`index.md` 为开发指南；`tech.md`/`media.md` 手改内容已更新；`apis/` 已生成
+- [ ] **`docs/`** 与代码一致：`README.md` 为首页；`tech.md`/`media.md` 手改内容已更新；`apis/` 已生成
 - [ ] API 变更已 `typedoc:md`、`typedoc:wiki`，部署改动已验证 `build:pages`
-- [ ] 开发指南与部署说明中的图表和实际流程一致（`10` 变更对照表）；Markdown 符合 `17`
+- [ ] 首页与部署说明中的图表和实际流程一致（`10` 变更对照表）；Markdown 符合 `17`
 - [ ] `TODO.md` 仅含未完成项；rules 外无 `.cursor/rules` 引用（`14`）
 
 ## F. 按域专项

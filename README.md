@@ -57,12 +57,14 @@ npx fa ci
 pnpm dev                         # 主站，端口 8080
 ```
 
-改动包源码后，先构建对应的包，再启动示例。下列命令在仓库根目录执行：
+站点首页在 [docs/README.md](docs/README.md)。修改模块源码后，先构建该包，再启动对应的示例。以文档主题为例，在仓库根目录执行：
 
 ```bash
 pnpm --dir packages/vitepress build
-pnpm --dir apps/vitepress-demo dev
+pnpm --dir apps/vitepress-demo dev  # http://localhost:3080/
 ```
+
+提交前运行 `pnpm --dir packages/vitepress test` 和 `pnpm --dir apps/vitepress-demo test`，分别验证主题逻辑和示例站的构建产物。
 
 | 命令 | 用途 |
 | --- | --- |

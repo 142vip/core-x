@@ -5,7 +5,7 @@ alwaysApply: true
 
 # 仓库架构与流程
 
-> 这里记录仓库内部流程。对外使用说明见根 `README.md`，工作区和部署图分别在 `docs/index.md`、`docs/tech.md`。
+> 这里记录仓库内部流程。对外使用说明见根 `README.md`，开发与发布流程见 `docs/README.md`，部署图见 `docs/tech.md`。
 
 ## 1. 仓库架构
 
@@ -16,7 +16,7 @@ flowchart TB
   PKGS["packages/ · 31 × @142vip/*"]
   APPS["apps/ · 5 × *-demo"]
   VP[".vitepress/ · 根文档站 :8080"]
-  DOCS["docs/ · home · index · apis · wiki"]
+  DOCS["docs/ · README · apis · wiki"]
   SCR["scripts/ · ci · 发布 · commit"]
   GHA[".github/ · CI + CD"]
 

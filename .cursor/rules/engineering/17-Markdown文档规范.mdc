@@ -57,8 +57,8 @@ alwaysApply: true
 |------|------|
 | 根 `README.md` | 用户入口、模块列表与示例；见 `09` |
 | 包 `README.md` | API、安装、示例与 `exports` 一致 |
-| `docs/home.md` | VitePress 首页 frontmatter |
-| `docs/index.md`、`docs/tech.md` | 开发指南、构建与部署，图表紧邻对应步骤 |
+| `docs/README.md` | VitePress 首页、开发流程和发布流程 |
+| `docs/tech.md` | 构建与部署，图表紧邻对应步骤 |
 | `.cursor/rules/*.md` | 给人看的索引；**不**出现在对外文档 |
 
 ## 9. 自检

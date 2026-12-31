@@ -22,14 +22,14 @@ flowchart TD
 
 | 访问路径 | 内容来源 |
 | --- | --- |
-| `/core-x/` | `docs/home.md` 和工作区项目清单 |
+| `/core-x/` | `docs/README.md` 和工作区项目清单 |
 | `/core-x/docs/apis/` | `pnpm typedoc:md` 生成的 Markdown |
 | `/core-x/apis/` | `pnpm typedoc:api` 生成的独立 HTML |
 | `/core-x/vuepress-demo/` | `apps/vuepress-demo/docs/.vuepress/dist/` |
 | `/core-x/vitepress-demo/` | `apps/vitepress-demo/dist/` |
 | `/core-x/data-source-demo/` | `apps/data-source-demo/dist/pages/` |
 
-主站和独立 API 页共用 `public/core-x.svg`。首页的 `features.icon` 填 Lucide 图标名，导航和项目表的图标在 `.vitepress/icons.ts` 中解析。构建时只写入用到的 SVG。
+仓库根目录的 `README.md` 用于 GitHub，站点首页来自 `docs/README.md`，构建时映射到 `/`。主站和独立 API 页共用 `public/core-x.svg`。首页的 `features.icon` 填 Lucide 图标名，导航和项目表的图标在 `.vitepress/icons.ts` 中解析。构建时只写入用到的 SVG。
 
 ## 本地预览
 
