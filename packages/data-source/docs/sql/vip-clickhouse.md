@@ -1,35 +1,29 @@
-# vip-clickhouse
-## 安装
+# ClickHouse
 
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-sourcee
-```
-
-## 使用
+将连接参数换成本地实例的配置，密码从环境变量 `DB_PASSWORD` 读取。先执行一条简单查询，确认连接可用。
 
 ```ts
 import type { ClickHouseOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipClickhouse } from '@142vip/data-source'
 
 const options: ClickHouseOptions = {
-  host: '172.16.202.232',
+  host: '127.0.0.1',
   port: 8123,
-  username: 'easyv',
-  password: 'Easyv123',
+  username: 'reader',
+  password: process.env.DB_PASSWORD ?? '',
   database: 'default',
-  querySql: 'select 1',
+  querySql: 'SELECT 1',
 }
-const vipClickhouse = new VipClickhouse()
 
-const data = await vipClickhouse.getConnectionData(options)
+const result = await new VipClickhouse().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-clickhouse.spec.ts](../../test/sql/vip-clickhouse.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/sql/vip-clickhouse.spec.ts)
 
 ## 证书
 

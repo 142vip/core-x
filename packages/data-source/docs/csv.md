@@ -1,32 +1,25 @@
-# CSV
+# 读取 CSV
 
-## 安装
-
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+首行是字段名。下面的示例直接解析内存中的 UTF-8 数据。
 
 ```ts
 import type { CSVOptions } from '@142vip/data-source'
+import { Buffer } from 'node:buffer'
 import { VipCsv } from '@142vip/data-source'
 
-const vipCsv = new VipCsv()
 const options: CSVOptions = {
-  // eslint-disable-next-line node/prefer-global/buffer
-  file: Buffer.from('id,name\n1,csv测试', 'utf-8'),
-  encode: 'utf-8',
+  file: Buffer.from('id,name\n1,示例', 'utf8'),
+  encode: 'utf8',
 }
-const data = await vipCsv.getConnectionData(options)
+
+const result = await new VipCsv().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-csv.spec.ts](../test/vip-csv.spec.ts)
+[返回安装说明](../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/vip-csv.spec.ts)
 
 ## 证书
 
