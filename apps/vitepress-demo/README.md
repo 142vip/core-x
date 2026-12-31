@@ -13,8 +13,10 @@
 
 ## 在线浏览
 
-- Netlify： <https://apps-vitepress-demo.netlify.app>
-- Vercel： <https://apps-vitepress-demo.vercel.app>
+- GitHub Pages：<https://142vip.github.io/core-x/vitepress-demo/>
+- Netlify 备用：<https://apps-vitepress-demo.netlify.app>
+
+在仓库根目录运行 `pnpm build:pages`、`pnpm preview:pages`，打开 `http://localhost:8082/core-x/vitepress-demo/`。单独执行 `pnpm build` 时仍以 `/` 为站点根路径。
 
 ## 本地验证
 
@@ -32,7 +34,7 @@ pnpm --dir apps/vitepress-demo build
 pnpm --dir apps/vitepress-demo preview
 ```
 
-用 `build:proxy` 构建时，站点前缀为 `/core-x/`。预览时也要指定相同前缀：`pnpm --dir apps/vitepress-demo exec vitepress preview --base /core-x/`。
+用 `build:proxy` 构建时，站点前缀为 `/core-x/vitepress-demo/`。预览时也要指定相同前缀：`pnpm --dir apps/vitepress-demo exec vitepress preview --base /core-x/vitepress-demo/`。
 
 ## 回归检查
 
@@ -48,8 +50,8 @@ pnpm --dir apps/vitepress-demo preview
 | --- | --- |
 | 首页 | 查看包名、版本和工作区项目；首页不应出现品牌页脚 |
 | 快速开始 | 在空项目试用不含 142VIP 标志和外链的基础配置 |
-| 导航与搜索 | 搜索 Mermaid，切换摘要视图，用方向键选择结果并回车跳转 |
-| 主题与插槽 | 用色盘换色后刷新，再切换明暗模式，确认选中菜单和链接一起变色 |
+| 导航与搜索 | 手机上展开「通用功能 → 正文排版」进入图表示例；桌面端搜索 Mermaid，用方向键选择结果并回车跳转 |
+| 主题与插槽 | 用色盘换色后刷新，再用右下角按钮切换明暗，确认「142VIP 专区 → 页脚预览」底色和文字同步变化 |
 | 表格与代码块 | 点三次「文章数」恢复原顺序，检查固定表头；悬停时检查右上角语言名是否切换为复制按钮，滚动长行和宽表，切换代码组后复制命令并核对粘贴内容 |
 | Mermaid 接入 | 切换主题色，核对默认流程图和单图配色；在手机上全屏打开思维导图，双指放大后拖到「发布」分支，点百分比还原 |
 | Mermaid 图表示例 | 对照表格检查柱线图，切换明暗模式检查雷达图图例；对比图表按钮和源码区的复制结果 |
