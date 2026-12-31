@@ -13,6 +13,7 @@ import { blogOptions } from './blog'
 import { vipOptions } from './vip'
 
 const pkg = VipPackageJSON.getPackageJSON()
+const base = vipDocSite.getBase('core-x/vuepress-demo')
 
 const guidePages = [
   { text: '指南首页', link: '/guide/' },
@@ -125,7 +126,7 @@ export const sidebarConfig = defineVipSidebarConfig({
  * - `appBuildLog`：控制台输出版本与构建时间
  */
 export default defineVipVuepressConfig({
-  base: vipDocSite.getBase(''),
+  base,
   title: '@142vip/vuepress',
   description: '使用 @142vip/vuepress 配置文档站，体验导航、搜索与 Markdown 扩展。',
   port: 3090,
@@ -149,7 +150,7 @@ export default defineVipVuepressConfig({
   // 主题配置
   theme: getVipHopeTheme({
     // 站点 Logo 与 favicon（favicon 由主题注入页头，无需在站点 head 中重复声明 link）
-    hostname: 'https://apps-vuepress-demo.netlify.app',
+    hostname: base === '/' ? 'https://apps-vuepress-demo.netlify.app' : 'https://142vip.github.io',
     logo: '/mark.svg',
     favicon: '/mark.svg',
     blog: blogOptions.blog,
@@ -166,7 +167,8 @@ export default defineVipVuepressConfig({
       gfm: true,
       footnote: true,
     },
-    // 仓库
+    // 保留提交记录的仓库地址，导航栏不再单独显示 GitHub 入口。
+    repoDisplay: false,
     repo: '142vip/core-x',
     // 显式指定仓库地址，CI 没有 Git remote 时也能生成可点击的提交链接。
     plugins: {

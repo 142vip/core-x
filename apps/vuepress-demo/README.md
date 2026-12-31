@@ -4,8 +4,10 @@
 
 ## 在线浏览
 
-- Netlify： <https://apps-vuepress-demo.netlify.app>
-- Vercel： <https://apps-vuepress-demo.vercel.app>
+- GitHub Pages：<https://142vip.github.io/core-x/vuepress-demo/>
+- Netlify 备用：<https://apps-vuepress-demo.netlify.app>
+
+在仓库根目录运行 `pnpm build:pages`、`pnpm preview:pages`，打开 `http://localhost:8082/core-x/vuepress-demo/`。单独执行 `pnpm build` 时仍以 `/` 为站点根路径。
 
 ## 在仓库中运行
 
