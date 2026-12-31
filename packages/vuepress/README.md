@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/vuepress?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/vuepress)
 
-用 Markdown 搭建文档站和博客。安装一个包即可使用主题、中文搜索、文章目录、代码高亮和图表。参看[使用手册](https://apps-vuepress-demo.netlify.app/)、[博客示例](https://apps-vuepress-demo.netlify.app/article/)与 [142VIP 专区](https://apps-vuepress-demo.netlify.app/vip/)。
+用 Markdown 搭建文档站和博客。安装一个包即可使用主题、中文搜索、文章目录、代码高亮和图表。参看[使用手册](https://142vip.github.io/core-x/vuepress-demo/)、[博客示例](https://142vip.github.io/core-x/vuepress-demo/article/)与 [142VIP 专区](https://142vip.github.io/core-x/vuepress-demo/vip/)。
 
 ## 安装
 
@@ -186,7 +186,7 @@ const layout = ref('auto')
 
 `getVipHopeTheme` 按开关生成首屏 CSS，浏览器无需等待客户端脚本拼接样式。颜色沿用站点主题色；在 `docs/.vuepress/styles/index.scss` 里可用 `--vip-table-head` 与 `--vip-table-hover` 单独调整表头和行悬停色。
 
-- 导航栏：桌面端点击栏目，点带箭头的 `children` 分类继续展开，空间不足时在面板内展开；移动端打开菜单时只显示一级，点分组查看子项。顶栏仅保留细分隔线，当前栏目以主题色和字重标记
+- 导航栏：桌面端点击栏目，点带箭头的 `children` 分类继续展开，空间不足时在面板内展开；手机上先显示一级栏目，再按需展开分类。与 `@142vip/vitepress` 共用展开动效，系统开启「减少动态效果」时直接切换。顶栏仅保留细分隔线，当前栏目以主题色和字重标记
 - 搜索：顶栏只显示放大镜，不绘制圆底或键帽。输入建议排在搜索框下方，结果按文章分组。用方向键切换结果，按回车打开文章。
 - 悬浮提示：统一 balloon 气泡的圆角、留白、投影与亮暗自适应底色，缩短出现 / 消失动效并延迟出现避免误触闪烁，清理页面元信息提示文案末尾的装饰 emoji（如「写作日期📅」→「写作日期」），触屏设备不显示气泡
 - 滚动条：页面、侧边栏、目录、下拉面板、搜索结果等滚动区统一为细滚动条（WebKit 纵向 4px、横向 3px，代码块横向滑块只显示 2px，Firefox 使用 `thin`），亮 / 暗色与 hover / active 状态自适应
