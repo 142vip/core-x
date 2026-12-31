@@ -2,19 +2,19 @@
 
 # 接口: ReleaseVersionStatePatch
 
-定义于: [release-version/src/releasex.interface.ts:125](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L125)
+定义于: [release-version/src/releasex.interface.ts:125](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L125)
 
-## theme_extends
+## 继承
 
 - `Partial`\<[`ReleaseVersionOperationState`](ReleaseVersionOperationState.md)\>
 
 ## 属性
 
-### commitMessage?
+### commitMessage? %{#commitmessage}%
 
 > `optional` **commitMessage?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:121](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L121)
+定义于: [release-version/src/releasex.interface.ts:121](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L121)
 
 #### 继承自
 
@@ -22,11 +22,11 @@
 
 ***
 
-### currentVersion?
+### currentVersion? %{#currentversion}%
 
 > `optional` **currentVersion?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:119](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L119)
+定义于: [release-version/src/releasex.interface.ts:119](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L119)
 
 #### 继承自
 
@@ -34,11 +34,11 @@
 
 ***
 
-### currentVersionSource?
+### currentVersionSource? %{#currentversionsource}%
 
 > `optional` **currentVersionSource?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:118](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L118)
+定义于: [release-version/src/releasex.interface.ts:118](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L118)
 
 #### 继承自
 
@@ -46,19 +46,19 @@
 
 ***
 
-### event?
+### event? %{#event}%
 
 > `optional` **event?**: [`VersionProgressEvent`](../enumerations/VersionProgressEvent.md)
 
-定义于: [release-version/src/releasex.interface.ts:126](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L126)
+定义于: [release-version/src/releasex.interface.ts:126](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L126)
 
 ***
 
-### newVersion?
+### newVersion? %{#newversion}%
 
 > `optional` **newVersion?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:120](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L120)
+定义于: [release-version/src/releasex.interface.ts:120](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L120)
 
 #### 继承自
 
@@ -66,11 +66,11 @@
 
 ***
 
-### release?
+### release? %{#release}%
 
 > `optional` **release?**: [`VipReleaseType`](../../utils/type-aliases/VipReleaseType.md)
 
-定义于: [release-version/src/releasex.interface.ts:117](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L117)
+定义于: [release-version/src/releasex.interface.ts:117](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L117)
 
 #### 继承自
 
@@ -78,19 +78,19 @@
 
 ***
 
-### script?
+### script? %{#script}%
 
 > `optional` **script?**: [`VersionHooks`](../enumerations/VersionHooks.md)
 
-定义于: [release-version/src/releasex.interface.ts:127](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L127)
+定义于: [release-version/src/releasex.interface.ts:127](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L127)
 
 ***
 
-### tagName?
+### tagName? %{#tagname}%
 
 > `optional` **tagName?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:122](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/release-version/src/releasex.interface.ts#L122)
+定义于: [release-version/src/releasex.interface.ts:122](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L122)
 
 #### 继承自
 

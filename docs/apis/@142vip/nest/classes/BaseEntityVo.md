@@ -2,25 +2,25 @@
 
 # 类: BaseEntityVo
 
-定义于: [dtos/base-entity.vo.ts:6](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base-entity.vo.ts#L6)
+定义于: [dtos/base-entity.vo.ts:6](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base-entity.vo.ts#L6)
 
-## theme_extends
+## 继承
 
 - [`BaseVo`](BaseVo.md)\<`BaseEntityVo`\>
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new BaseEntityVo**(`obj`): `BaseEntityVo`
 
-定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base.vo.ts#L2)
+定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base.vo.ts#L2)
 
 #### 参数
 
-##### obj
-
-`BaseEntityVo`
+| 参数 | 类型 |
+| ------ | ------ |
+| `obj` | `BaseEntityVo` |
 
 #### 返回
 
@@ -32,11 +32,11 @@
 
 ## 属性
 
-### createdAt
+### createdAt %{#createdat}%
 
 > **createdAt**: `Date`
 
-定义于: [dtos/base-entity.vo.ts:27](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base-entity.vo.ts#L27)
+定义于: [dtos/base-entity.vo.ts:27](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base-entity.vo.ts#L27)
 
 创建时间
 
@@ -48,11 +48,11 @@
 
 ***
 
-### id
+### id %{#id}%
 
 > **id**: `number`
 
-定义于: [dtos/base-entity.vo.ts:16](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base-entity.vo.ts#L16)
+定义于: [dtos/base-entity.vo.ts:16](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base-entity.vo.ts#L16)
 
 主键
 
@@ -64,11 +64,11 @@
 
 ***
 
-### updatedAt
+### updatedAt %{#updatedat}%
 
 > **updatedAt**: `Date`
 
-定义于: [dtos/base-entity.vo.ts:38](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base-entity.vo.ts#L38)
+定义于: [dtos/base-entity.vo.ts:38](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base-entity.vo.ts#L38)
 
 更新时间
 

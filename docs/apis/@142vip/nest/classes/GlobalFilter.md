@@ -2,7 +2,7 @@
 
 # 类: GlobalFilter
 
-定义于: [filters/global.filter.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/filters/global.filter.ts#L13)
+定义于: [filters/global.filter.ts:13](https://github.com/142vip/core-x/blob/next/packages/nest/src/filters/global.filter.ts#L13)
 
 ## 实现
 
@@ -10,7 +10,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new GlobalFilter**(): `GlobalFilter`
 
@@ -20,34 +20,28 @@
 
 ## 属性
 
-### logger
+### logger %{#logger}%
 
 > `protected` `readonly` **logger**: `Logger`
 
-定义于: [filters/global.filter.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/filters/global.filter.ts#L14)
+定义于: [filters/global.filter.ts:14](https://github.com/142vip/core-x/blob/next/packages/nest/src/filters/global.filter.ts#L14)
 
 ## 方法
 
-### catch()
+### catch() %{#catch}%
 
 > **catch**(`e`, `host`): `Promise`\<`void`\>
 
-定义于: [filters/global.filter.ts:16](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/filters/global.filter.ts#L16)
+定义于: [filters/global.filter.ts:16](https://github.com/142vip/core-x/blob/next/packages/nest/src/filters/global.filter.ts#L16)
 
 Method to implement a custom exception filter.
 
 #### 参数
 
-##### e
-
-`unknown`
-
-##### host
-
-`ArgumentsHost`
-
-used to access an array of arguments for
-the in-flight request
+| 参数 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| `e` | `unknown` | - |
+| `host` | `ArgumentsHost` | used to access an array of arguments for the in-flight request |
 
 #### 返回
 

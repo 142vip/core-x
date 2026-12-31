@@ -4,13 +4,13 @@
 
 > `const` **VipGit**: `object`
 
-定义于: [packages/utils/src/core/git.ts:252](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/git.ts#L252)
+定义于: [packages/utils/src/core/git.ts:252](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/git.ts#L252)
 
 Git业务相关
 
 ## 类型声明
 
-### convertEmoji
+### convertEmoji %{#convertemoji}%
 
 > **convertEmoji**: (`content`, `withSpace?`) => `string`
 
@@ -19,19 +19,16 @@ git emoji表情转换
 
 #### 参数
 
-##### content
-
-`string`
-
-##### withSpace?
-
-`boolean` \| `"leading"` \| `"trailing"` \| `"both"`
+| 参数 | 类型 |
+| ------ | ------ |
+| `content` | `string` |
+| `withSpace?` | `boolean` \| `"leading"` \| `"trailing"` \| `"both"` |
 
 #### 返回
 
 `string`
 
-### execCommit
+### execCommit %{#execcommit}%
 
 > **execCommit**: (`args`) => `void`
 
@@ -39,15 +36,15 @@ git emoji表情转换
 
 #### 参数
 
-##### args
-
-`string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | `string`[] |
 
 #### 返回
 
 `void`
 
-### execPush
+### execPush %{#execpush}%
 
 > **execPush**: (`args`) => `void`
 
@@ -57,15 +54,15 @@ git emoji表情转换
 
 #### 参数
 
-##### args
-
-`string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | `string`[] |
 
 #### 返回
 
 `void`
 
-### execTag
+### execTag %{#exectag}%
 
 > **execTag**: (`args`) => `void`
 
@@ -73,15 +70,15 @@ git emoji表情转换
 
 #### 参数
 
-##### args
-
-`string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | `string`[] |
 
 #### 返回
 
 `void`
 
-### getCommitFirstLineMsg
+### getCommitFirstLineMsg %{#getcommitfirstlinemsg}%
 
 > **getCommitFirstLineMsg**: () => `string`
 
@@ -93,7 +90,7 @@ git emoji表情转换
 
 `string`
 
-### getCommitLogs
+### getCommitLogs %{#getcommitlogs}%
 
 > **getCommitLogs**: (`latestTag`, `branch?`) => `string`[]
 
@@ -101,19 +98,16 @@ git emoji表情转换
 
 #### 参数
 
-##### latestTag
-
-`string`
-
-##### branch?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `latestTag` | `string` |
+| `branch?` | `string` |
 
 #### 返回
 
 `string`[]
 
-### getCommitTrimMsg
+### getCommitTrimMsg %{#getcommittrimmsg}%
 
 > **getCommitTrimMsg**: () => `string`
 
@@ -124,7 +118,7 @@ git emoji表情转换
 
 `string`
 
-### getCurrentBranch
+### getCurrentBranch %{#getcurrentbranch}%
 
 > **getCurrentBranch**: () => `string`
 
@@ -134,7 +128,7 @@ git emoji表情转换
 
 `string`
 
-### getGitHubRepo
+### getGitHubRepo %{#getgithubrepo}%
 
 > **getGitHubRepo**: (`baseUrl`) => `string`
 
@@ -142,15 +136,15 @@ git emoji表情转换
 
 #### 参数
 
-##### baseUrl
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `baseUrl` | `string` |
 
 #### 返回
 
 `string`
 
-### getLastMatchingTag
+### getLastMatchingTag %{#getlastmatchingtag}%
 
 > **getLastMatchingTag**: (`inputTag`) => `string` \| `undefined`
 
@@ -158,15 +152,15 @@ git emoji表情转换
 
 #### 参数
 
-##### inputTag
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `inputTag` | `string` |
 
 #### 返回
 
 `string` \| `undefined`
 
-### getRecentCommit
+### getRecentCommit %{#getrecentcommit}%
 
 > **getRecentCommit**: () => [`GitInfo`](../interfaces/GitInfo.md)
 
@@ -178,7 +172,7 @@ git emoji表情转换
 
 [`GitInfo`](../interfaces/GitInfo.md)
 
-### getRecentCommitHash
+### getRecentCommitHash %{#getrecentcommithash}%
 
 > **getRecentCommitHash**: () => `string`
 
@@ -188,7 +182,7 @@ git emoji表情转换
 
 `string`
 
-### getRecentCommitsByScope
+### getRecentCommitsByScope %{#getrecentcommitsbyscope}%
 
 > **getRecentCommitsByScope**: (`gitScope`) => `string`[]
 
@@ -196,15 +190,15 @@ git emoji表情转换
 
 #### 参数
 
-##### gitScope
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `gitScope` | `string` |
 
 #### 返回
 
 `string`[]
 
-### getRecentCommitShortHash
+### getRecentCommitShortHash %{#getrecentcommitshorthash}%
 
 > **getRecentCommitShortHash**: () => `string`
 
@@ -214,7 +208,7 @@ git emoji表情转换
 
 `string`
 
-### getRemoteNames
+### getRemoteNames %{#getremotenames}%
 
 > **getRemoteNames**: () => `string`[]
 
@@ -224,7 +218,7 @@ git emoji表情转换
 
 `string`[]
 
-### getTagInHead
+### getTagInHead %{#gettaginhead}%
 
 > **getTagInHead**: () => `string` \| `null`
 
@@ -234,7 +228,7 @@ git emoji表情转换
 
 `string` \| `null`
 
-### getTags
+### getTags %{#gettags}%
 
 > **getTags**: () => `string`[]
 
@@ -244,7 +238,7 @@ git emoji表情转换
 
 `string`[]
 
-### isPrerelease
+### isPrerelease %{#isprerelease}%
 
 > **isPrerelease**: (`version`) => `boolean`
 
@@ -252,15 +246,15 @@ git emoji表情转换
 
 #### 参数
 
-##### version
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` |
 
 #### 返回
 
 `boolean`
 
-### isRepoShallow
+### isRepoShallow %{#isreposhallow}%
 
 > **isRepoShallow**: () => `boolean`
 
@@ -270,7 +264,7 @@ git emoji表情转换
 
 `boolean`
 
-### parseCommitMsg
+### parseCommitMsg %{#parsecommitmsg}%
 
 > **parseCommitMsg**: (`message`) => [`GitCommit`](../interfaces/GitCommit.md) \| `null`
 
@@ -278,15 +272,15 @@ git emoji表情转换
 
 #### 参数
 
-##### message
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message` | `string` |
 
 #### 返回
 
 [`GitCommit`](../interfaces/GitCommit.md) \| `null`
 
-### validateBranch
+### validateBranch %{#validatebranch}%
 
 > **validateBranch**: (`allowBranch?`) => `void`
 
@@ -294,9 +288,9 @@ git emoji表情转换
 
 #### 参数
 
-##### allowBranch?
-
-`string` \| `string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `allowBranch?` | `string` \| `string`[] |
 
 #### 返回
 

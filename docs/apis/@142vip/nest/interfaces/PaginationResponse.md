@@ -2,37 +2,37 @@
 
 # 接口: PaginationResponse\<T\>
 
-定义于: [interfaces/pagination.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interfaces/pagination.ts#L19)
+定义于: [interfaces/pagination.ts:19](https://github.com/142vip/core-x/blob/next/packages/nest/src/interfaces/pagination.ts#L19)
 
 分页的响应参数
 
-## theme_extends
+## 继承
 
 - [`PaginationParams`](PaginationParams.md)
 
 ## 类型参数
 
-### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 ## 属性
 
-### pageCount?
+### pageCount? %{#pagecount}%
 
 > `optional` **pageCount?**: `number`
 
-定义于: [interfaces/pagination.ts:23](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interfaces/pagination.ts#L23)
+定义于: [interfaces/pagination.ts:23](https://github.com/142vip/core-x/blob/next/packages/nest/src/interfaces/pagination.ts#L23)
 
 总页数，拦截器最后处理
 
 ***
 
-### pageNum
+### pageNum %{#pagenum}%
 
 > **pageNum**: `number`
 
-定义于: [interfaces/pagination.ts:9](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interfaces/pagination.ts#L9)
+定义于: [interfaces/pagination.ts:9](https://github.com/142vip/core-x/blob/next/packages/nest/src/interfaces/pagination.ts#L9)
 
 页号
 
@@ -42,11 +42,11 @@
 
 ***
 
-### pageSize
+### pageSize %{#pagesize}%
 
 > **pageSize**: `number`
 
-定义于: [interfaces/pagination.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interfaces/pagination.ts#L13)
+定义于: [interfaces/pagination.ts:13](https://github.com/142vip/core-x/blob/next/packages/nest/src/interfaces/pagination.ts#L13)
 
 单页大小
 
@@ -56,20 +56,20 @@
 
 ***
 
-### records
+### records %{#records}%
 
 > **records**: `T`[]
 
-定义于: [interfaces/pagination.ts:31](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interfaces/pagination.ts#L31)
+定义于: [interfaces/pagination.ts:31](https://github.com/142vip/core-x/blob/next/packages/nest/src/interfaces/pagination.ts#L31)
 
 分页数据
 
 ***
 
-### total
+### total %{#total}%
 
 > **total**: `number`
 
-定义于: [interfaces/pagination.ts:27](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interfaces/pagination.ts#L27)
+定义于: [interfaces/pagination.ts:27](https://github.com/142vip/core-x/blob/next/packages/nest/src/interfaces/pagination.ts#L27)
 
 数据总数

@@ -4,18 +4,19 @@
 
 > **commitLinter**(`options?`): [`GitCommitLinter`](../interfaces/GitCommitLinter.md)
 
-定义于: [commit-linter/src/commit-linter.ts:130](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/commit-linter/src/commit-linter.ts#L130)
+定义于: [commit-linter/src/commit-linter.ts:131](https://github.com/142vip/core-x/blob/next/packages/commit-linter/src/commit-linter.ts#L131)
 
 校验 Git Commit 信息（Conventional Commits）。
 
-传入 `options` 时启用 type / scope / subject 白名单与 `verify`；
-仅省略 `options` 时只做首行格式解析。
+- 省略 `options`：仅解析首行格式；
+- 传入 `options` 且配置了 `types` / `scopes` / `verify` 之一：启用对应白名单校验；
+- 仅传入 `commit` 等、未配置上述白名单字段：仍只做格式解析（单包仓 `fa commit --quiet` 等场景）。
 
 ## 参数
 
-### options?
-
-[`CommitLinterOptions`](../interfaces/CommitLinterOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options?` | [`CommitLinterOptions`](../interfaces/CommitLinterOptions.md) |
 
 ## 返回
 

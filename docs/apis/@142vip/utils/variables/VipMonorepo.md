@@ -4,11 +4,11 @@
 
 > `const` **VipMonorepo**: `object`
 
-定义于: [packages/utils/src/core/monorepo.ts:79](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/monorepo.ts#L79)
+定义于: [packages/utils/src/core/monorepo.ts:118](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/monorepo.ts#L118)
 
 ## 类型声明
 
-### getPackageJSONPathList
+### getPackageJSONPathList %{#getpackagejsonpathlist}%
 
 > **getPackageJSONPathList**: () => `string`[]
 
@@ -18,29 +18,27 @@
 
 `string`[]
 
-### getPkgJSONPath
+### getPkgJSONPath %{#getpkgjsonpath}%
 
-> **getPkgJSONPath**: (`pkgName`, `filter?`) => [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md) \| `undefined`
+> **getPkgJSONPath**: (`pkgName`, `filter?`, `options?`) => [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md) \| `undefined`
 
 获取某个包的PkgJSON信息
 
 #### 参数
 
-##### pkgName
-
-`string`
-
-##### filter?
-
-`string` \| `string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `pkgName` | `string` |
+| `filter?` | `string` \| `string`[] |
+| `options?` | [`VipMonorepoPkgQueryOptions`](../interfaces/VipMonorepoPkgQueryOptions.md) |
 
 #### 返回
 
 [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md) \| `undefined`
 
-### getPkgNames
+### getPkgNames %{#getpkgnames}%
 
-> **getPkgNames**: (`filter?`) => `string`[]
+> **getPkgNames**: (`filter?`, `options?`) => `string`[]
 
 获取所有包名
 - 仅仅支持pnpm
@@ -48,17 +46,18 @@
 
 #### 参数
 
-##### filter?
-
-`string` \| `string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `filter?` | `string` \| `string`[] |
+| `options?` | [`VipMonorepoPkgQueryOptions`](../interfaces/VipMonorepoPkgQueryOptions.md) |
 
 #### 返回
 
 `string`[]
 
-### getReleasePkgJSON
+### getReleasePkgJSON %{#getreleasepkgjson}%
 
-> **getReleasePkgJSON**: (`filter?`) => [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md)[]
+> **getReleasePkgJSON**: (`filter?`, `options?`) => [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md)[]
 
 获取发布的包名
 参考：
@@ -67,9 +66,10 @@
 
 #### 参数
 
-##### filter?
-
-`string` \| `string`[]
+| 参数 | 类型 |
+| ------ | ------ |
+| `filter?` | `string` \| `string`[] |
+| `options?` | [`VipMonorepoPkgQueryOptions`](../interfaces/VipMonorepoPkgQueryOptions.md) |
 
 #### 返回
 

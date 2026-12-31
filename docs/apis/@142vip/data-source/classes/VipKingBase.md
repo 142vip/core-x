@@ -2,7 +2,7 @@
 
 # 类: VipKingBase
 
-定义于: [packages/data-source/src/core/sql/vip-kingbase.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-kingbase.ts#L14)
+定义于: [core/sql/vip-kingbase.ts:14](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-kingbase.ts#L14)
 
 金仓数据源
 
@@ -12,7 +12,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipKingBase**(): `VipKingBase`
 
@@ -22,19 +22,19 @@
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/sql/vip-kingbase.ts:18](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-kingbase.ts#L18)
+定义于: [core/sql/vip-kingbase.ts:18](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-kingbase.ts#L18)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`KingBaseOptions`](../interfaces/KingBaseOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`KingBaseOptions`](../interfaces/KingBaseOptions.md) |
 
 #### 返回
 

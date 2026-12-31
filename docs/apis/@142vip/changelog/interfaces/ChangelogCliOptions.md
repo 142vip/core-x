@@ -2,21 +2,21 @@
 
 # 接口: ChangelogCliOptions
 
-定义于: [changelog/src/core/changelog.interface.ts:96](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L96)
+定义于: [changelog/src/core/changelog.interface.ts:96](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L96)
 
 CLI / 程序化调用入参（合并 VipCommander 通用选项）
 
-## theme_extends
+## 继承
 
 - [`VipCommanderOptions`](../../utils/interfaces/VipCommanderOptions.md)
 
 ## 属性
 
-### dryRun?
+### dryRun? %{#dryrun}%
 
 > `optional` **dryRun?**: `boolean`
 
-定义于: [utils/src/pkgs/commander.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/commander.ts#L19)
+定义于: [utils/src/pkgs/commander.ts:19](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/commander.ts#L19)
 
 注册 `--dry-run`（子命令 `-h` 展示，紧挨 `--help` 上方）
 
@@ -26,31 +26,31 @@ CLI / 程序化调用入参（合并 VipCommander 通用选项）
 
 ***
 
-### from?
+### from? %{#from}%
 
 > `optional` **from?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:100](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L100)
+定义于: [changelog/src/core/changelog.interface.ts:100](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L100)
 
 起始 Git 标签或 commit
 
 ***
 
-### github?
+### github? %{#github}%
 
 > `optional` **github?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:104](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L104)
+定义于: [changelog/src/core/changelog.interface.ts:104](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L104)
 
 远程仓库 `owner/repo`；默认从 git remote 推断
 
 ***
 
-### help?
+### help? %{#help}%
 
 > `optional` **help?**: `boolean`
 
-定义于: [utils/src/pkgs/commander.ts:25](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/commander.ts#L25)
+定义于: [utils/src/pkgs/commander.ts:25](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/commander.ts#L25)
 
 注册 `-h, --help`（置于 Options 末尾）
 
@@ -60,71 +60,71 @@ CLI / 程序化调用入参（合并 VipCommander 通用选项）
 
 ***
 
-### name?
+### name? %{#name}%
 
 > `optional` **name?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:106](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L106)
+定义于: [changelog/src/core/changelog.interface.ts:106](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L106)
 
 Release / CHANGELOG 版本标题；默认与 `to` 一致
 
 ***
 
-### output?
+### output? %{#output}%
 
 > `optional` **output?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:110](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L110)
+定义于: [changelog/src/core/changelog.interface.ts:110](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L110)
 
 CHANGELOG.md 输出路径（建议绝对路径）
 
 ***
 
-### prerelease?
+### prerelease? %{#prerelease}%
 
 > `optional` **prerelease?**: `boolean`
 
-定义于: [changelog/src/core/changelog.interface.ts:108](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L108)
+定义于: [changelog/src/core/changelog.interface.ts:108](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L108)
 
 是否标记为 GitHub Pre-release；默认 `false`（Latest）
 
 ***
 
-### scopeName?
+### scopeName? %{#scopename}%
 
 > `optional` **scopeName?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:112](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L112)
+定义于: [changelog/src/core/changelog.interface.ts:112](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L112)
 
 Monorepo 子包 scope 名（仅收录该 scope 的提交）
 
 ***
 
-### to?
+### to? %{#to}%
 
 > `optional` **to?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:102](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L102)
+定义于: [changelog/src/core/changelog.interface.ts:102](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L102)
 
 结束 Git 标签或 commit；默认当前 HEAD 对应 tag / 分支
 
 ***
 
-### token?
+### token? %{#token}%
 
 > `optional` **token?**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:98](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L98)
+定义于: [changelog/src/core/changelog.interface.ts:98](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L98)
 
 GitHub Personal Access Token；亦可 `GITHUB_TOKEN` / `TOKEN` 环境变量
 
 ***
 
-### trace?
+### trace? %{#trace}%
 
 > `optional` **trace?**: `boolean`
 
-定义于: [utils/src/pkgs/commander.ts:23](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/commander.ts#L23)
+定义于: [utils/src/pkgs/commander.ts:23](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/commander.ts#L23)
 
 注册 `--trace`（根程序 `-h` 展示；开启后 `VipConsole.trace` 输出执行日志）
 
@@ -134,11 +134,11 @@ GitHub Personal Access Token；亦可 `GITHUB_TOKEN` / `TOKEN` 环境变量
 
 ***
 
-### vip?
+### vip? %{#vip}%
 
 > `optional` **vip?**: `boolean`
 
-定义于: [utils/src/pkgs/commander.ts:21](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/commander.ts#L21)
+定义于: [utils/src/pkgs/commander.ts:21](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/commander.ts#L21)
 
 注册 `--vip`（子命令 `-h` 展示，紧挨 `--help` 上方）
 

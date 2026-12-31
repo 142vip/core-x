@@ -2,7 +2,7 @@
 
 # 类: VipCsv
 
-定义于: [packages/data-source/src/core/vip-csv.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/vip-csv.ts#L14)
+定义于: [core/vip-csv.ts:14](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/vip-csv.ts#L14)
 
 ## 实现
 
@@ -10,7 +10,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipCsv**(): `VipCsv`
 
@@ -20,19 +20,19 @@
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/vip-csv.ts:18](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/vip-csv.ts#L18)
+定义于: [core/vip-csv.ts:18](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/vip-csv.ts#L18)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`CSVOptions`](../interfaces/CSVOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`CSVOptions`](../interfaces/CSVOptions.md) |
 
 #### 返回
 

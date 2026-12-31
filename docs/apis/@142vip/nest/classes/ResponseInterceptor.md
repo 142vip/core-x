@@ -2,7 +2,7 @@
 
 # 类: ResponseInterceptor
 
-定义于: [interceptors/response.interceptor.ts:20](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interceptors/response.interceptor.ts#L20)
+定义于: [interceptors/response.interceptor.ts:20](https://github.com/142vip/core-x/blob/next/packages/nest/src/interceptors/response.interceptor.ts#L20)
 
 ## 实现
 
@@ -10,7 +10,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new ResponseInterceptor**(): `ResponseInterceptor`
 
@@ -20,29 +20,20 @@
 
 ## 方法
 
-### intercept()
+### intercept() %{#intercept}%
 
 > **intercept**(`context`, `next`): `Observable`\<`unknown`\>
 
-定义于: [interceptors/response.interceptor.ts:21](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/interceptors/response.interceptor.ts#L21)
+定义于: [interceptors/response.interceptor.ts:21](https://github.com/142vip/core-x/blob/next/packages/nest/src/interceptors/response.interceptor.ts#L21)
 
 Method to implement a custom interceptor.
 
 #### 参数
 
-##### context
-
-`ExecutionContext`
-
-an `ExecutionContext` object providing methods to access the
-route handler and class about to be invoked.
-
-##### next
-
-`CallHandler`
-
-a reference to the `CallHandler`, which provides access to an
-`Observable` representing the response stream from the route handler.
+| 参数 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| `context` | `ExecutionContext` | an `ExecutionContext` object providing methods to access the route handler and class about to be invoked. |
+| `next` | `CallHandler` | a reference to the `CallHandler`, which provides access to an `Observable` representing the response stream from the route handler. |
 
 #### 返回
 

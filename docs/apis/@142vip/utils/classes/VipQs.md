@@ -2,11 +2,11 @@
 
 # 类: VipQs
 
-定义于: [packages/utils/src/pkgs/qs.ts:4](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/qs.ts#L4)
+定义于: [packages/utils/src/pkgs/qs.ts:4](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/qs.ts#L4)
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipQs**(): `VipQs`
 
@@ -16,23 +16,20 @@
 
 ## 方法
 
-### parse()
+### parse() %{#parse}%
 
 > **parse**(`str`, `options?`): `ParsedQs`
 
-定义于: [packages/utils/src/pkgs/qs.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/qs.ts#L15)
+定义于: [packages/utils/src/pkgs/qs.ts:15](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/qs.ts#L15)
 
 解析 query string
 
 #### 参数
 
-##### str
-
-`string`
-
-##### options?
-
-IParseOptions\<BooleanOptional\> & \{ decoder?: undefined; \}
+| 参数 | 类型 |
+| ------ | ------ |
+| `str` | `string` |
+| `options?` | IParseOptions\<BooleanOptional\> & \{ decoder?: undefined; \} |
 
 #### 返回
 
@@ -40,23 +37,20 @@ IParseOptions\<BooleanOptional\> & \{ decoder?: undefined; \}
 
 ***
 
-### stringify()
+### stringify() %{#stringify}%
 
 > **stringify**(`obj`, `options?`): `string`
 
-定义于: [packages/utils/src/pkgs/qs.ts:8](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/qs.ts#L8)
+定义于: [packages/utils/src/pkgs/qs.ts:8](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/qs.ts#L8)
 
 序列化 query string
 
 #### 参数
 
-##### obj
-
-`any`
-
-##### options?
-
-`IStringifyOptions`\<`BooleanOptional`\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `obj` | `any` |
+| `options?` | `IStringifyOptions`\<`BooleanOptional`\> |
 
 #### 返回
 

@@ -2,13 +2,13 @@
 
 # 类: RedisFactory
 
-定义于: [packages/redis/src/core/redis.factory.ts:8](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/redis/src/core/redis.factory.ts#L8)
+定义于: [redis.factory.ts:8](https://github.com/142vip/core-x/blob/next/packages/redis/src/core/redis.factory.ts#L8)
 
 Redis工厂类
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new RedisFactory**(): `RedisFactory`
 
@@ -18,19 +18,19 @@ Redis工厂类
 
 ## 方法
 
-### createClient()
+### createClient() %{#createclient}%
 
 > **createClient**(`config`): `Redis`
 
-定义于: [packages/redis/src/core/redis.factory.ts:12](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/redis/src/core/redis.factory.ts#L12)
+定义于: [redis.factory.ts:12](https://github.com/142vip/core-x/blob/next/packages/redis/src/core/redis.factory.ts#L12)
 
 简单&哨兵模式
 
 #### 参数
 
-##### config
-
-[`RedisClientConfig`](../interfaces/RedisClientConfig.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `config` | [`RedisClientConfig`](../interfaces/RedisClientConfig.md) |
 
 #### 返回
 
@@ -38,19 +38,19 @@ Redis工厂类
 
 ***
 
-### createCluster()
+### createCluster() %{#createcluster}%
 
 > **createCluster**(`config`): `Cluster`
 
-定义于: [packages/redis/src/core/redis.factory.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/redis/src/core/redis.factory.ts#L19)
+定义于: [redis.factory.ts:19](https://github.com/142vip/core-x/blob/next/packages/redis/src/core/redis.factory.ts#L19)
 
 集群模式
 
 #### 参数
 
-##### config
-
-[`RedisClusterConfig`](../interfaces/RedisClusterConfig.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `config` | [`RedisClusterConfig`](../interfaces/RedisClusterConfig.md) |
 
 #### 返回
 
@@ -58,19 +58,19 @@ Redis工厂类
 
 ***
 
-### getClient()
+### getClient() %{#getclient}%
 
 > **getClient**(`config`): [`RedisClient`](../type-aliases/RedisClient.md)
 
-定义于: [packages/redis/src/core/redis.factory.ts:26](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/redis/src/core/redis.factory.ts#L26)
+定义于: [redis.factory.ts:26](https://github.com/142vip/core-x/blob/next/packages/redis/src/core/redis.factory.ts#L26)
 
 获取Redis客户端
 
 #### 参数
 
-##### config
-
-[`RedisConfig`](../interfaces/RedisConfig.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `config` | [`RedisConfig`](../interfaces/RedisConfig.md) |
 
 #### 返回
 

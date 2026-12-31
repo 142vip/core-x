@@ -4,21 +4,17 @@
 
 > **runCommitMessageVerify**(`options`): [`GitCommitLinter`](../../commit-linter/interfaces/GitCommitLinter.md)
 
-定义于: [packages/fairy-cli/src/utils/commit.util.ts:245](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/commit.util.ts#L245)
+定义于: [fairy-cli/src/utils/commit.util.ts:400](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/commit.util.ts#L400)
 
 `--quiet`：校验 commit 首行（commit-msg 钩子）
 
 ## 参数
 
-### options
-
-#### linterOptions
-
-[`CommitLinterOptions`](../../commit-linter/interfaces/CommitLinterOptions.md)
-
-#### message?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | \{ `linterOptions`: [`CommitLinterOptions`](../../commit-linter/interfaces/CommitLinterOptions.md); `message?`: `string`; \} |
+| `options.linterOptions` | [`CommitLinterOptions`](../../commit-linter/interfaces/CommitLinterOptions.md) |
+| `options.message?` | `string` |
 
 ## 返回
 

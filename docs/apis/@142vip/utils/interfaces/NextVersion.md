@@ -2,60 +2,60 @@
 
 # 接口: NextVersion
 
-定义于: [packages/utils/src/pkgs/semver.ts:56](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L56)
+定义于: [packages/utils/src/pkgs/semver.ts:56](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L56)
 
 ## 属性
 
-### major
+### major %{#major}%
 
 > **major**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:57](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L57)
+定义于: [packages/utils/src/pkgs/semver.ts:57](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L57)
 
 ***
 
-### minor
+### minor %{#minor}%
 
 > **minor**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:58](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L58)
+定义于: [packages/utils/src/pkgs/semver.ts:58](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L58)
 
 ***
 
-### next
+### next %{#next}%
 
 > **next**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:63](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L63)
+定义于: [packages/utils/src/pkgs/semver.ts:63](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L63)
 
 ***
 
-### patch
+### patch %{#patch}%
 
 > **patch**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:59](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L59)
+定义于: [packages/utils/src/pkgs/semver.ts:59](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L59)
 
 ***
 
-### preMajor
+### preMajor %{#premajor}%
 
 > **preMajor**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:60](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L60)
+定义于: [packages/utils/src/pkgs/semver.ts:60](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L60)
 
 ***
 
-### preMinor
+### preMinor %{#preminor}%
 
 > **preMinor**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:61](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L61)
+定义于: [packages/utils/src/pkgs/semver.ts:61](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L61)
 
 ***
 
-### prePatch
+### prePatch %{#prepatch}%
 
 > **prePatch**: `string`
 
-定义于: [packages/utils/src/pkgs/semver.ts:62](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L62)
+定义于: [packages/utils/src/pkgs/semver.ts:62](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L62)

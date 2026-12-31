@@ -4,19 +4,16 @@
 
 > **formatVipCliTraceLabel**(`identity`, `step`): `string`
 
-定义于: [packages/utils/src/pkgs/cli-presentation.ts:106](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/cli-presentation.ts#L106)
+定义于: [packages/utils/src/pkgs/cli-presentation.ts:106](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/cli-presentation.ts#L106)
 
 `--trace` 前缀（含包名与版本）
 
 ## 参数
 
-### identity
-
-[`VipCliIdentity`](../interfaces/VipCliIdentity.md)
-
-### step
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `identity` | [`VipCliIdentity`](../interfaces/VipCliIdentity.md) |
+| `step` | `string` |
 
 ## 返回
 
