@@ -65,9 +65,19 @@ export default defineVipVitepressConfig({
 }, { mermaid: { theme: 'neutral' } })
 ```
 
-品牌页脚跟随页面切换深浅色。`enableVipFooter({ showBadge: true })` 在版权信息下方显示 142VIP、GitHub 和 NPM 图文链接。传入徽章数组时使用自定义链接和图片，不传则隐藏。
+品牌页脚跟随页面切换深浅色，默认署名为「微信公众号：储凡」。`enableVipFooter` 支持以下配置：
 
-`themeConfig.floatingAppearance: true` 将明暗按钮移到右下角，位于回顶按钮上方。默认保留导航栏入口。固定外观或强制跟随系统时，不显示切换按钮。`socialLinks: []` 可隐藏导航栏社交链接。
+| 配置项 | 用途 |
+| --- | --- |
+| `labels.copyright` | 自定义版权行。例如 `'© {year} 示例站'`，`{year}` 会替换为当前年份。 |
+| `showBadge` | 传 `true` 显示官网、GitHub 和 npm 链接；传数组自定义徽章；不传则隐藏。 |
+| `pkgName`、`pkgVersion` | 同时传入时显示包名和版本号。只传 `pkgVersion` 时显示 `Release Version 1.0.0`（以实际版本为准）。 |
+
+宽度小于 960px 时，`defineVipExtendsTheme()` 在底栏左侧显示「菜单」和「目录」图标，无需额外配置。菜单打开侧栏，目录列出本文标题。两者沿用 `themeConfig.sidebar` 和 `themeConfig.outline`，没有对应内容时不显示入口。顶部导航仍可操作。
+
+文章底部的「上一篇」和「下一篇」等宽并排，长标题自动换行。只有一个链接时占满整行。可用单页的 `prev: false` 或 `next: false` 隐藏对应链接。
+
+`themeConfig.floatingAppearance: true` 将明暗按钮移到右下角，桌面端位于回顶按钮上方，手机端与回顶按钮并排。从深色切到浅色时，浅色从点击位置展开；用键盘操作时，从按钮中心展开。系统开启「减少动态效果」或浏览器不支持视图过渡时直接切换。默认保留导航栏入口。固定外观或强制跟随系统时，不显示切换按钮。`socialLinks: []` 可隐藏导航栏社交链接。
 
 原生 `footer` 和 VIP 页脚只显示一种。有侧栏时不显示品牌页脚。旧的 `showBackTop` 跟随页脚，新站可用 `themeConfig.backTop` 单独控制，单页 frontmatter 的 `backTop` 优先。
 
@@ -158,6 +168,7 @@ const rows = [{ name: '指南', count: 12 }, { name: '示例', count: 3 }]
 </template>
 ```
 
+- 在列定义中加 `markdown: true`，即可在字符串单元格中使用行内代码、强调和链接。其他列默认显示原文。指定 `#cell-列名` 插槽时，以插槽内容为准。
 - `label` 是无障碍名称；`rowKey` 指向行内唯一、稳定的字段。`columns` 和 `data` 的类型分别是 `VipTableColumn[]` 和 `VipTableRow[]`。
 - `minWidth` 的单位是像素。点击可排序的列标题，依次升序、降序、还原。数值按大小比较，`null` 和 `undefined` 排在最后，原数组保持不变。
 - `#cell-字段名` 插槽接收 `row` 和 `value`；空表可用 `#empty` 代替默认文案。
@@ -165,7 +176,9 @@ const rows = [{ name: '指南', count: 12 }, { name: '示例', count: 3 }]
 
 ### 项目目录
 
-项目清单用 `VipProjectTable`。每行可传 `icon`（单色 SVG 的 URL），图标随主题色变化；不传时仍可用 `id` 显示文字前缀。下面的示例既可放在 Vue 文件中，也可把组件标签直接写在 Markdown 正文里。
+首页卡片的 `title` 和 `details` 可以在 `transformPageData` 中用 `renderVipInlineMarkdown(text)` 转成行内 HTML。卡片已有 `link` 时，传入 `renderVipInlineMarkdown(text, false)` 只保留链接文字，避免嵌套链接。
+
+项目清单用 `VipProjectTable`。说明列 `description` 默认解析行内 Markdown，不渲染图片或原始 HTML。每行可传 `icon`（单色 SVG 的 URL），图标随主题色变化；不传时仍可用 `id` 显示文字前缀。下面的示例既可放在 Vue 文件中，也可把组件标签直接写在 Markdown 正文里。
 
 ```vue
 <script setup lang="ts">
@@ -175,7 +188,7 @@ import { VipProjectTable } from '@142vip/vitepress/components'
 const repo = 'https://github.com/142vip/core-x'
 const projects: VipProject[] = [{
   name: '@142vip/vitepress',
-  description: '中文文档主题与项目目录',
+  description: '为 `VitePress` 添加**项目目录**',
   version: '0.0.1-alpha.35',
   sourceCode: `${repo}/tree/next/packages/vitepress`,
   readme: `${repo}/blob/next/packages/vitepress/README.md`,

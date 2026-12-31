@@ -38,7 +38,7 @@ pnpm --dir apps/vitepress-demo preview
 
 ## 回归检查
 
-`pnpm --dir apps/vitepress-demo test` 依次构建演示站和快速开始示例，再用 Node 检查静态 HTML、搜索索引、工作区数据、Markdown 渲染规则及图表主题。已执行 `build:proxy` 时，用 `pnpm --dir apps/vitepress-demo test:dist` 检查现有产物，不重新构建。
+`pnpm --dir apps/vitepress-demo test` 依次构建演示站和快速开始示例，再用 Node.js 检查静态 HTML、搜索索引、工作区数据、Markdown 渲染规则及图表主题。已执行 `build:proxy` 时，用 `pnpm --dir apps/vitepress-demo test:dist` 检查现有产物，不重新构建。
 
 单独预览通用站点时，运行 `pnpm --dir apps/vitepress-demo exec vitepress dev .vitepress/examples`。它使用自己的页脚，不显示品牌组件。
 
@@ -62,7 +62,7 @@ pnpm --dir apps/vitepress-demo preview
 
 ## 浏览器回归
 
-先运行 `pnpm --dir apps/vitepress-demo test` 生成页面。浏览器测试需要本机 Chrome 和可由 Node 加载的 `playwright-core`，不需要启动开发服务器。测试工具装在独立目录时，先将它所在的 `node_modules` 加入 `NODE_PATH`。
+先运行 `pnpm --dir apps/vitepress-demo test` 生成页面。浏览器测试需要本机 Chrome 和可由 Node.js 加载的 `playwright-core`，不需要启动开发服务器。测试工具装在独立目录时，先将它所在的 `node_modules` 加入 `NODE_PATH`。
 
 ```sh
 pnpm --dir apps/vitepress-demo test:browser

@@ -361,6 +361,7 @@ const rows = [{ name: '指南', count: 12 }, { name: '示例', count: 3 }]
 </template>
 ```
 
+- 在列定义中加 `markdown: true`，即可在字符串单元格中使用行内代码、强调和链接。其他列默认显示原文。指定 `#cell-列名` 插槽时，以插槽内容为准。
 - `label` 是无障碍名称；`rowKey` 指向行内唯一、稳定的字段。`columns` 和 `data` 的类型分别是 `VipTableColumn[]` 和 `VipTableRow[]`。
 - `minWidth` 的单位是像素。点击可排序的列标题，依次升序、降序、还原。数值按大小比较，`null` 和 `undefined` 排在最后，原数组保持不变。
 - `#cell-字段名` 插槽接收 `row` 和 `value`；空表可用 `#empty` 代替默认文案。
