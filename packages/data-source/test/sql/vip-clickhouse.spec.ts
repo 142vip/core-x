@@ -1,33 +1,31 @@
 import type { ClickHouseOptions } from '@142vip/data-source'
 import { VipClickhouse } from '@142vip/data-source'
-import { describe, expect, it } from '@jest/globals'
+import { beforeAll, expect, it } from '@jest/globals'
+import { describeLive, getDatabaseOptions } from './live'
 
-describe('vip-clickhouse', () => {
-  const options: ClickHouseOptions = {
-    host: '172.16.202.232',
-    port: 8123,
-    username: 'easyv',
-    password: 'Easyv123',
-    database: 'default',
-    querySql: 'select 1',
-  }
-  const vipClickhouse = new VipClickhouse()
+describeLive('vip-clickhouse', () => {
+  const client = new VipClickhouse()
+  let options: ClickHouseOptions
+
+  beforeAll(() => {
+    const connection = getDatabaseOptions('CLICKHOUSE', 8123)
+    options = {
+      ...connection,
+      querySql: 'select 1',
+    }
+  })
+
   it('连接数据库成功，返回查询结果', async () => {
-    const response = await vipClickhouse.getConnectionData(options)
-
-    console.log('连接数据库成功，返回查询结果：', response)
+    const response = await client.getConnectionData(options)
     expect(response.success).toBe(true)
     expect(response.data).toEqual([{ 1: 1 }])
   })
 
-  it('连接数据库失败，返回失败信息', async () => {
-    const response = await vipClickhouse.getConnectionData({
+  it('密码错误时返回失败', async () => {
+    const response = await client.getConnectionData({
       ...options,
-      // 特意密码错误
-      password: 'Easyv123456',
+      password: `${options.password}-invalid`,
     })
-
-    console.log('连接数据库失败，返回失败信息：', response)
     expect(response.success).toBe(false)
   })
 })

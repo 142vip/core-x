@@ -26,7 +26,7 @@ pnpm add -D @142vip/fairy-cli
 - 子命令通用选项：`--dry-run`（打印生效参数，以及将执行的命令/HTTP 步骤）、`--trace`（调试日志）、`--vip`（@142vip 多包仓库专用，见 `release` / `sync`）
 - 登录 Docker / npm（`login`）
 - 依赖安装（`install` / `i`，默认 pnpm，`--ignore-scripts`）；`fa ci` 执行 `pnpm i --frozen-lockfile --force`
-- `fairy.config.*`：`hooks`、`scripts`（`fa run`）、`install`。默认含 `precommit`、`commitmsg`、`preinstall`（有 `scripts/` 时 `chmod +x`）以及 `lint` / `clean*` / `sync`
+- `fairy.config.*`：`hooks`、`scripts`（`fa run`）、`install`。默认含 `precommit`、`commitmsg`、`preinstall`（有 `scripts/` 时 `chmod +x`）以及 `clean*` / `sync`。代码检查使用独立子命令 `fa lint`。
 - `fa run <name>`：内置 → `fairy.config` → `scripts` → `package.json` → `scripts`（后者优先）；`fa -h` / `fa run -h` 列出
 - `fa i` / `fa ci` 执行 `preinstall` 与 `postinstall`；`postinstall` 末尾安装 git 钩子。`fa install --hook-only <name>` 只跑指定钩子
 - 多包版本发布（`release`）

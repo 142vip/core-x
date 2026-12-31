@@ -1,34 +1,36 @@
-import type { DTableApiOptions } from '@142vip/data-source'
-import { VipDTableApi } from '@142vip/data-source'
-import { describe, expect, it } from '@jest/globals'
+import { VipDTableApi, VipHttpApi } from '@142vip/data-source'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
 
 describe('vip-dtable-api', () => {
-  const options: DTableApiOptions = {
-    apiKey: 'uaksepOr7GfUOkkRc',
-    tableId: 'tblFScCoW99Fva4HL',
-    viewId: 'viwIGcFu4xW9nviAw',
-  }
-  const vipDTableApi = new VipDTableApi()
+  const api = new VipDTableApi()
+  const options = { apiKey: 'test-key', tableId: 'items', viewId: 'list', maxRecords: 2 }
 
-  it('测试GET请求 - 同步获取', async () => {
-    const time = new Date().getTime()
-    // 获取数据总量
-    const total = await vipDTableApi.getPaginationTotal(options)
-    const response = await vipDTableApi.getConnectionData(options)
-
-    console.log('测试GET请求，同步获取耗时：', new Date().getTime() - time, JSON.stringify(response))
-    expect(response.success).toBe(true)
-    expect(response.data?.length).toBe(total)
+  afterEach(() => {
+    jest.restoreAllMocks()
   })
 
-  it('测试GET请求 - 并发获取', async () => {
-    const time = new Date().getTime()
-    // 获取数据总量
-    const total = await vipDTableApi.getPaginationTotal(options)
-    const response = await vipDTableApi.getConnectionDataByConcurrency(options)
+  it.each(['getConnectionData', 'getConnectionDataByConcurrency'] as const)('%s 按页合并记录，保留不足一页的尾批', async (method) => {
+    // 首次请求只取总数，后续两页只应提取每条记录的 fields。
+    const request = jest.spyOn(VipHttpApi.prototype, 'getConnectionData')
+      .mockRejectedValue(new Error('意外的分页请求'))
+      .mockResolvedValueOnce({ success: true, data: { total: 3 } })
+      .mockResolvedValueOnce({ success: true, data: { records: [{ fields: { id: 1 } }, { fields: { id: 2 } }] } })
+      .mockResolvedValueOnce({ success: true, data: { records: [{ fields: { id: 3 } }] } })
 
-    console.log('测试GET请求，并发获取耗时：', new Date().getTime() - time, JSON.stringify(response))
-    expect(response.success).toBe(true)
-    expect(response.data?.length).toBe(total)
+    const response = await api[method](options)
+    expect(response).toEqual({ success: true, data: [{ id: 1 }, { id: 2 }, { id: 3 }] })
+    expect(request).toHaveBeenCalledTimes(3)
+    expect(request.mock.calls.slice(1).map(([config]) => config.params)).toEqual([
+      { view_id: 'list', page: 1, size: 2 },
+      { view_id: 'list', page: 2, size: 2 },
+    ])
+  })
+
+  it('空表不再请求分页数据', async () => {
+    const request = jest.spyOn(VipHttpApi.prototype, 'getConnectionData')
+      .mockResolvedValue({ success: true, data: { total: 0 } })
+    const response = await api.getConnectionData(options)
+    expect(response).toEqual({ success: true, data: [] })
+    expect(request).toHaveBeenCalledTimes(1)
   })
 })

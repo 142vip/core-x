@@ -53,7 +53,8 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 22.10.0
+          # 锁定的 VuePress 2.0.0-rc.33 要求 Node.js >= 22.22.0。
+          node-version: '>=22.22.0 <23'
           cache: pnpm
           package-manager-cache: false
 

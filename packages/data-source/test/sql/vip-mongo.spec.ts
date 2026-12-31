@@ -1,23 +1,23 @@
 import type { MongoDBOptions } from '@142vip/data-source'
 import { VipMongo } from '@142vip/data-source'
-import { describe, expect, it } from '@jest/globals'
+import { beforeAll, expect, it } from '@jest/globals'
+import { describeLive, getDatabaseOptions } from './live'
 
-describe('vip-mongo', () => {
-  const options: MongoDBOptions = {
-    host: '172.16.202.232',
-    port: 27017,
-    username: 'easyv',
-    password: 'easyv',
-    database: 'test',
-    table: 'test',
-    findFilter: {},
-    findOptions: {},
-  }
-  const vipMongo = new VipMongo()
+describeLive('vip-mongo', () => {
+  const client = new VipMongo()
+  let options: MongoDBOptions
+
+  beforeAll(() => {
+    const connection = getDatabaseOptions('MONGO', 27017)
+    options = {
+      ...connection,
+      table: 'test',
+      findOptions: { limit: 1 },
+    }
+  })
+
   it('连接数据库成功，返回查询结果', async () => {
-    const response = await vipMongo.getConnectionData(options)
-
-    console.log('连接数据库成功，返回查询结果：', response)
+    const response = await client.getConnectionData(options)
     expect(response.success).toBe(true)
     expect(response.data).toBeDefined()
     expect(response.data).toBeInstanceOf(Array)
@@ -25,14 +25,11 @@ describe('vip-mongo', () => {
     expect(response.data?.[0]).toHaveProperty('_id')
   })
 
-  it('连接数据库失败，返回失败信息', async () => {
-    const response = await vipMongo.getConnectionData({
+  it('密码错误时返回失败', async () => {
+    const response = await client.getConnectionData({
       ...options,
-      // 特意密码错误
-      password: 'easyv123456',
+      password: `${options.password}-invalid`,
     })
-
-    console.log('连接数据库失败，返回失败信息：', response)
     expect(response.success).toBe(false)
   })
 })
