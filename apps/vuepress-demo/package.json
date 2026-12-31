@@ -13,7 +13,8 @@
   },
   "scripts": {
     "test:browser": "node --test ../../shared/docs-examples/verify-browser.mjs",
-    "dev": "vuepress dev docs --clean-cache",
+    "test:dev": "node --test scripts/verify-dev.mjs",
+    "dev": "vuepress dev docs",
     "build": "vuepress build docs --temp docs/.vuepress/.temp/build --cache docs/.vuepress/.cache/build",
     "build:starter": "vuepress build docs/.vuepress/starter -c ./starter.ts --dest docs/.vuepress/.temp/starter-dist --temp docs/.vuepress/.temp/starter --cache docs/.vuepress/.cache/starter",
     "test": "pnpm build && pnpm build:starter && node --test scripts/verify-dist.mjs",
