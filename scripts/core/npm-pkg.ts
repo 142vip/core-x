@@ -13,12 +13,12 @@ const PACKAGES = VipNodeJS.pathJoin(ROOT, 'packages')
 const SCAFFOLD = VipNodeJS.pathJoin(PACKAGES, '_example')
 
 const SIDEBAR_MARKERS = {
-  business: `💵 \${ProjectId.BUSINESS}`,
-  tools: `🛠 \${ProjectId.TOOLS}`,
-  egg: `🐣 \${ProjectId.EGG}`,
-  nest: `🦅 \${ProjectId.NEST}`,
-  blog: `💻 \${ProjectId.BLOG}`,
-  infra: `🏆 \${ProjectId.INFRA}`,
+  business: 'BUSINESS',
+  tools: 'TOOLS',
+  egg: 'EGG',
+  nest: 'NEST',
+  blog: 'BLOG',
+  infra: 'INFRA',
 } as const
 
 type GroupKey = keyof typeof SIDEBAR_MARKERS
@@ -236,15 +236,10 @@ function patchJson(dir: string, pkgDir: string, pkgName: string, description: st
   VipJSON.writeFile(jsonFile)
 }
 
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-
 function insertSorted(content: string, block: RegExp, line: string): string {
   const match = block.exec(content)
-  if (match == null) {
-    return content
-  }
+  if (match == null)
+    throw new Error(`未找到插入位置：${line.trim()}`)
   const lines = match[1].split('\n').filter(row => row.trim().length > 0)
   if (lines.some(row => row.includes(line.trim()))) {
     return content
@@ -262,7 +257,7 @@ function syncDocs(pkgName: string, pkgDir: string, group: GroupKey): void {
   const entry = `      { text: '${pkgName}', link: '/packages/${pkgDir}/index.md' },`
   const nextSidebar = insertSorted(
     sidebar,
-    new RegExp(`text: \`${escapeRegExp(marker)}\`,\\s*\\n\\s*items: \\[([\\s\\S]*?)\\n\\s*\\],`),
+    new RegExp(`text: ProjectId\\.${marker},\\s*items: \\[\\n((?: +\\{ text: [^\\n]+\\n)+)`),
     entry,
   )
   if (nextSidebar !== sidebar) {
@@ -271,32 +266,17 @@ function syncDocs(pkgName: string, pkgDir: string, group: GroupKey): void {
 
   const readmeFile = VipNodeJS.pathJoin(ROOT, 'README.md')
   const pkgLine = `- [\`${pkgName}\`](https://www.npmjs.com/package/${pkgName})`
-  let readme = VipNodeJS.readFileToStrByUTF8(readmeFile)
-  const start = readme.indexOf('### 开源模块')
-  const end = readme.indexOf('\n## ', start + 1)
-  if (start !== -1 && !readme.includes(pkgLine)) {
-    const section = readme.slice(start, end === -1 ? undefined : end)
-    const lines = section.split('\n').filter(row => row.startsWith('- [`@142vip/'))
-    lines.push(pkgLine)
-    lines.sort((a, b) => a.localeCompare(b))
-    readme = `${readme.slice(0, start)}### 开源模块\n\n${lines.join('\n')}${end === -1 ? '' : readme.slice(end)}`
-    VipNodeJS.writeFileByUTF8(readmeFile, readme)
-  }
+  const readme = VipNodeJS.readFileToStrByUTF8(readmeFile)
+  const nextReadme = insertSorted(readme, /## 开源模块\n\n((?:- \[`@142vip\/[^\n]+\n)+)/, pkgLine)
+  if (nextReadme !== readme)
+    VipNodeJS.writeFileByUTF8(readmeFile, nextReadme)
 
   const cdFile = VipNodeJS.pathJoin(ROOT, '.github/workflows/CD.yaml')
   const cdLine = `          - '${pkgName}'`
   let cd = VipNodeJS.readFileToStrByUTF8(cdFile)
   if (!cd.includes(cdLine)) {
-    cd = insertSorted(cd, /options:\n((?: {10}- '@142vip\/[^']+'\n)+)(?=#)/, cdLine)
+    cd = insertSorted(cd, /options:\n((?: {10}- '@142vip\/[^']+'\n)+)/, cdLine)
     VipNodeJS.writeFileByUTF8(cdFile, cd)
-  }
-
-  const typedocFile = VipNodeJS.pathJoin(ROOT, '.typedoc/config.js')
-  const typedocLine = `    path.join(repoRoot, 'packages/${pkgDir}'),`
-  let typedoc = VipNodeJS.readFileToStrByUTF8(typedocFile)
-  if (!typedoc.includes(`'packages/${pkgDir}'`)) {
-    typedoc = insertSorted(typedoc, /entryPoints: \[([\s\S]*?)\n {2}\],/, typedocLine)
-    VipNodeJS.writeFileByUTF8(typedocFile, typedoc)
   }
 }
 

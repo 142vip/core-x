@@ -7,6 +7,8 @@ import type {
   ReleaseVersionResults,
   ReleaseVersionStatePatch,
 } from '../releasex.interface'
+import { execFileSync } from 'node:child_process'
+import process from 'node:process'
 import { changelogApi } from '@142vip/changelog'
 import {
   VipColor,
@@ -295,7 +297,12 @@ export class ReleaseVersionOperation {
       VipNodeJS.existErrorProcess()
     }
 
-    await VipExecutor.execShell({ command: `npm run ${script} --silent`, description: '运行脚本命令' })
+    // 从目标包运行，避免子包误触发根仓库的 version。脚本失败时必须中断，不能进入提交阶段。
+    execFileSync('npm', ['run', script, '--silent'], {
+      cwd: this.options.cwd,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    })
     this.patchState({ event: VersionProgressEvent.NpmScript, script })
   }
 

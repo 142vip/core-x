@@ -4,15 +4,15 @@
 
 > **printStandardCommitMessage**(`message?`): `void`
 
-定义于: [commit-linter/src/commit-linter.ts:22](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/commit-linter/src/commit-linter.ts#L22)
+定义于: [commit-linter/src/commit-linter.ts:22](https://github.com/142vip/core-x/blob/next/packages/commit-linter/src/commit-linter.ts#L22)
 
 打印标准 Git Commit 模板（type / scope / subject 说明）
 
 ## 参数
 
-### message?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `message?` | `string` |
 
 ## 返回
 

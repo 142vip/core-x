@@ -12,5 +12,5 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": ["./config.ts", "./sidebar.ts", "./seo.ts", "./theme/**/*.ts"]
+  "include": ["./config.ts", "./sidebar.ts", "./seo.ts", "./theme/**/*.ts", "../packages/vitepress/types/pkg.d.ts"]
 }

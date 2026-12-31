@@ -4,25 +4,22 @@
 
 > **fetchJson**\<`T`\>(`url`, `init?`): `Promise`\<`T`\>
 
-定义于: [packages/fairy-cli/src/utils/http.util.ts:40](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/http.util.ts#L40)
+定义于: [fairy-cli/src/utils/http.util.ts:40](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/http.util.ts#L40)
 
 请求并解析 JSON（CNPM 同步等 API）
 
 ## 类型参数
 
-### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 ## 参数
 
-### url
-
-`string`
-
-### init?
-
-`RequestInit`
+| 参数 | 类型 |
+| ------ | ------ |
+| `url` | `string` |
+| `init?` | `RequestInit` |
 
 ## 返回
 

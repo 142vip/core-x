@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/egg-validate?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-validate)
 
-Egg.js 框架下参数校验插件（当前为骨架实现，依赖 joi）。
+基于 `joi` 的 Egg.js 插件骨架，尚未提供参数校验接口。
 
 ## 安装
 

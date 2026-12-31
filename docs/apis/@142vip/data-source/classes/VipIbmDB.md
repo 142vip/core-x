@@ -2,7 +2,7 @@
 
 # 类: VipIbmDB
 
-定义于: [packages/data-source/src/core/sql/vip-ibm-db.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-ibm-db.ts#L15)
+定义于: [core/sql/vip-ibm-db.ts:15](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-ibm-db.ts#L15)
 
 DB2 数据源
 
@@ -12,7 +12,7 @@ DB2 数据源
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipIbmDB**(): `VipIbmDB`
 
@@ -22,19 +22,19 @@ DB2 数据源
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/sql/vip-ibm-db.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-ibm-db.ts#L19)
+定义于: [core/sql/vip-ibm-db.ts:19](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-ibm-db.ts#L19)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`IbmDBOptions`](../interfaces/IbmDBOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`IbmDBOptions`](../interfaces/IbmDBOptions.md) |
 
 #### 返回
 

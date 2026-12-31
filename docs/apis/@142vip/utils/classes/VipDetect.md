@@ -2,11 +2,11 @@
 
 # 类: VipDetect
 
-定义于: [packages/utils/src/pkgs/detect.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/detect.ts#L15)
+定义于: [packages/utils/src/pkgs/detect.ts:15](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/detect.ts#L15)
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipDetect**(): `VipDetect`
 
@@ -16,17 +16,17 @@
 
 ## 方法
 
-### detectIndent()
+### detectIndent() %{#detectindent}%
 
 > **detectIndent**(`str`): `DetectIndent`
 
-定义于: [packages/utils/src/pkgs/detect.ts:30](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/detect.ts#L30)
+定义于: [packages/utils/src/pkgs/detect.ts:30](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/detect.ts#L30)
 
 #### 参数
 
-##### str
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `str` | `string` |
 
 #### 返回
 
@@ -34,17 +34,17 @@
 
 ***
 
-### detectNewLine()
+### detectNewLine() %{#detectnewline}%
 
 > **detectNewLine**(`str`): "\n" \| "\r\n" \| `undefined`
 
-定义于: [packages/utils/src/pkgs/detect.ts:34](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/detect.ts#L34)
+定义于: [packages/utils/src/pkgs/detect.ts:34](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/detect.ts#L34)
 
 #### 参数
 
-##### str
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `str` | `string` |
 
 #### 返回
 
@@ -52,19 +52,19 @@
 
 ***
 
-### detectPort()
+### detectPort() %{#detectport}%
 
 > **detectPort**(`port`): `Promise`\<`boolean`\>
 
-定义于: [packages/utils/src/pkgs/detect.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/detect.ts#L19)
+定义于: [packages/utils/src/pkgs/detect.ts:19](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/detect.ts#L19)
 
 检测端口
 
 #### 参数
 
-##### port
-
-`number`
+| 参数 | 类型 |
+| ------ | ------ |
+| `port` | `number` |
 
 #### 返回
 
@@ -72,11 +72,11 @@
 
 ***
 
-### getAddress()
+### getAddress() %{#getaddress}%
 
 > **getAddress**(): `Promise`\<[`Address`](../interfaces/Address.md)\>
 
-定义于: [packages/utils/src/pkgs/detect.ts:41](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/detect.ts#L41)
+定义于: [packages/utils/src/pkgs/detect.ts:41](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/detect.ts#L41)
 
 获取地址
 

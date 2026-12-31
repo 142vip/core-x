@@ -2,17 +2,17 @@
 
 # 接口: DataSourceManager
 
-定义于: [packages/data-source/src/data-source.manager.ts:5](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.manager.ts#L5)
+定义于: [data-source.manager.ts:5](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.manager.ts#L5)
 
 数据源管理器
 
 ## 属性
 
-### getDataBaseNames
+### getDataBaseNames %{#getdatabasenames}%
 
 > **getDataBaseNames**: () => `Promise`\<[`DataSourceParseResponse`](DataSourceParseResponse.md)\<`string`[]\>\>
 
-定义于: [packages/data-source/src/data-source.manager.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.manager.ts#L17)
+定义于: [data-source.manager.ts:17](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.manager.ts#L17)
 
 获取表名列表
 
@@ -22,23 +22,20 @@
 
 ***
 
-### getTableColumns
+### getTableColumns %{#gettablecolumns}%
 
 > **getTableColumns**: (`tableName`, `schema?`) => `Promise`\<[`DataSourceParseResponse`](DataSourceParseResponse.md)\<[`DataSourceColumn`](DataSourceColumn.md)[]\>\>
 
-定义于: [packages/data-source/src/data-source.manager.ts:25](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.manager.ts#L25)
+定义于: [data-source.manager.ts:25](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.manager.ts#L25)
 
 获取表字段列表
 
 #### 参数
 
-##### tableName
-
-`string`
-
-##### schema?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `tableName` | `string` |
+| `schema?` | `string` |
 
 #### 返回
 
@@ -46,11 +43,11 @@
 
 ***
 
-### getTableNames
+### getTableNames %{#gettablenames}%
 
 > **getTableNames**: () => `Promise`\<[`DataSourceParseResponse`](DataSourceParseResponse.md)\<[`DataSourceTable`](DataSourceTable.md)[]\>\>
 
-定义于: [packages/data-source/src/data-source.manager.ts:21](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.manager.ts#L21)
+定义于: [data-source.manager.ts:21](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.manager.ts#L21)
 
 获取表名列表
 
@@ -60,11 +57,11 @@
 
 ***
 
-### parseData
+### parseData %{#parsedata}%
 
 > **parseData**: () => `Promise`\<[`DataSourceParseResponse`](DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/data-source.manager.ts:9](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.manager.ts#L9)
+定义于: [data-source.manager.ts:9](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.manager.ts#L9)
 
 解析数据
 
@@ -74,11 +71,11 @@
 
 ***
 
-### testConnect
+### testConnect %{#testconnect}%
 
 > **testConnect**: () => `Promise`\<[`DataSourceParseResponse`](DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/data-source.manager.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.manager.ts#L13)
+定义于: [data-source.manager.ts:13](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.manager.ts#L13)
 
 测试连接
 

@@ -1,35 +1,24 @@
-# HTTP API
+# HTTP 请求
 
-## 安装
-
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
-
-请求经 `@142vip/axios` 的 `createVipAxios()` 发出。未传 `validateStatus` 时非 2xx 不抛错，`HttpStatus.OK` 返回响应体，否则 `{ success: false }`。
+泛型参数描述响应数据，不是请求配置。下面的接口应返回文章列表。
 
 ```ts
 import type { HttpApiOptions } from '@142vip/data-source'
 import { VipHttpApi } from '@142vip/data-source'
 
 const options: HttpApiOptions = {
-  url: 'http://172.16.202.252:8100/api/easyv-ds/v1/example',
+  url: 'https://api.example.com/articles',
   method: 'GET',
-  data: {},
 }
 
-const vipHttpApi = new VipHttpApi()
-const data = await vipHttpApi.getConnectionData<HttpApiOptions>(options)
+const result = await new VipHttpApi().getConnectionData<{ id: number, title: string }[]>(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-http-api.spec.ts](../../test/vip-http-api.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/vip-http-api.spec.ts)
 
 ## 证书
 

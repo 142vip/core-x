@@ -4,13 +4,13 @@
 
 > `const` **VipDocker**: `object`
 
-定义于: [packages/utils/src/core/docker.ts:397](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/docker.ts#L397)
+定义于: [packages/utils/src/core/docker.ts:397](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/docker.ts#L397)
 
 docker工具
 
 ## 类型声明
 
-### buildImage
+### buildImage %{#buildimage}%
 
 > **buildImage**: (`args`) => `Promise`\<`void`\>
 
@@ -20,15 +20,15 @@ docker工具
 
 #### 参数
 
-##### args
-
-`BuildImageDockerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | `BuildImageDockerOptions` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### createContainer
+### createContainer %{#createcontainer}%
 
 > **createContainer**: (`args`) => `Promise`\<`void`\>
 
@@ -36,15 +36,15 @@ docker工具
 
 #### 参数
 
-##### args
-
-`CreateContainerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | `CreateContainerOptions` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### createNetwork
+### createNetwork %{#createnetwork}%
 
 > **createNetwork**: (`options`) => `Promise`\<`boolean`\>
 
@@ -52,15 +52,15 @@ docker工具
 
 #### 参数
 
-##### options
-
-`CreateNetworkOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | `CreateNetworkOptions` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### deleteContainer
+### deleteContainer %{#deletecontainer}%
 
 > **deleteContainer**: (`containerName`) => `Promise`\<`boolean`\>
 
@@ -68,15 +68,15 @@ docker工具
 
 #### 参数
 
-##### containerName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `containerName` | `string` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### deleteForceContainer
+### deleteForceContainer %{#deleteforcecontainer}%
 
 > **deleteForceContainer**: (`containerName`) => `Promise`\<`boolean`\>
 
@@ -84,15 +84,15 @@ docker工具
 
 #### 参数
 
-##### containerName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `containerName` | `string` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### deleteImage
+### deleteImage %{#deleteimage}%
 
 > **deleteImage**: (`imageName`) => `Promise`\<[`CommandResponse`](../interfaces/CommandResponse.md)\>
 
@@ -100,15 +100,15 @@ docker工具
 
 #### 参数
 
-##### imageName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `imageName` | `string` |
 
 #### 返回
 
 `Promise`\<[`CommandResponse`](../interfaces/CommandResponse.md)\>
 
-### deletePruneImages
+### deletePruneImages %{#deletepruneimages}%
 
 > **deletePruneImages**: () => `Promise`\<[`CommandResponse`](../interfaces/CommandResponse.md)\>
 
@@ -118,7 +118,7 @@ docker工具
 
 `Promise`\<[`CommandResponse`](../interfaces/CommandResponse.md)\>
 
-### getImageAddress
+### getImageAddress %{#getimageaddress}%
 
 > **getImageAddress**: (`containerName`) => `Promise`\<`string` \| `null`\>
 
@@ -126,15 +126,15 @@ docker工具
 
 #### 参数
 
-##### containerName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `containerName` | `string` |
 
 #### 返回
 
 `Promise`\<`string` \| `null`\>
 
-### isExistContainer
+### isExistContainer %{#isexistcontainer}%
 
 > **isExistContainer**: (`containerName`) => `Promise`\<`boolean`\>
 
@@ -142,15 +142,15 @@ docker工具
 
 #### 参数
 
-##### containerName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `containerName` | `string` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### isExistDocker
+### isExistDocker %{#isexistdocker}%
 
 > **isExistDocker**: (`args?`) => `Promise`\<`boolean`\>
 
@@ -158,15 +158,15 @@ docker工具
 
 #### 参数
 
-##### args?
-
-`DockerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args?` | `DockerOptions` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### isExistDockerCompose
+### isExistDockerCompose %{#isexistdockercompose}%
 
 > **isExistDockerCompose**: (`args?`) => `Promise`\<`boolean`\>
 
@@ -174,15 +174,15 @@ docker工具
 
 #### 参数
 
-##### args?
-
-`DockerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args?` | `DockerOptions` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### isExistImage
+### isExistImage %{#isexistimage}%
 
 > **isExistImage**: (`imageName`) => `Promise`\<`boolean`\>
 
@@ -190,15 +190,15 @@ docker工具
 
 #### 参数
 
-##### imageName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `imageName` | `string` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### isExistNetwork
+### isExistNetwork %{#isexistnetwork}%
 
 > **isExistNetwork**: (`networkName`) => `Promise`\<`boolean`\>
 
@@ -206,15 +206,15 @@ docker工具
 
 #### 参数
 
-##### networkName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `networkName` | `string` |
 
 #### 返回
 
 `Promise`\<`boolean`\>
 
-### listContainer
+### listContainer %{#listcontainer}%
 
 > **listContainer**: () => `Promise`\<`void`\>
 
@@ -224,7 +224,7 @@ docker工具
 
 `Promise`\<`void`\>
 
-### listContainerNames
+### listContainerNames %{#listcontainernames}%
 
 > **listContainerNames**: () => `Promise`\<`string`[]\>
 
@@ -234,7 +234,7 @@ docker工具
 
 `Promise`\<`string`[]\>
 
-### listContainerStatus
+### listContainerStatus %{#listcontainerstatus}%
 
 > **listContainerStatus**: () => `Promise`\<`object`[]\>
 
@@ -244,7 +244,7 @@ docker工具
 
 `Promise`\<`object`[]\>
 
-### listNetworkNames
+### listNetworkNames %{#listnetworknames}%
 
 > **listNetworkNames**: () => `Promise`\<`string`[]\>
 
@@ -254,7 +254,7 @@ docker工具
 
 `Promise`\<`string`[]\>
 
-### listNoRunningContainerNames
+### listNoRunningContainerNames %{#listnorunningcontainernames}%
 
 > **listNoRunningContainerNames**: () => `Promise`\<`string`[]\>
 
@@ -264,7 +264,7 @@ docker工具
 
 `Promise`\<`string`[]\>
 
-### listPruneImages
+### listPruneImages %{#listpruneimages}%
 
 > **listPruneImages**: () => `Promise`\<`void`\>
 
@@ -274,7 +274,7 @@ docker工具
 
 `Promise`\<`void`\>
 
-### listRunningContainer
+### listRunningContainer %{#listrunningcontainer}%
 
 > **listRunningContainer**: () => `Promise`\<`void`\>
 
@@ -284,7 +284,7 @@ docker工具
 
 `Promise`\<`void`\>
 
-### listRunningContainerNames
+### listRunningContainerNames %{#listrunningcontainernames}%
 
 > **listRunningContainerNames**: () => `Promise`\<`string`[]\>
 
@@ -294,21 +294,21 @@ docker工具
 
 `Promise`\<`string`[]\>
 
-### pullImage
+### pullImage %{#pullimage}%
 
 > **pullImage**: (`imageAddress`) => `Promise`\<`void`\>
 
 #### 参数
 
-##### imageAddress
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `imageAddress` | `string` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### pushImage
+### pushImage %{#pushimage}%
 
 > **pushImage**: (`imageName`) => `Promise`\<`void`\>
 
@@ -316,15 +316,15 @@ docker工具
 
 #### 参数
 
-##### imageName
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `imageName` | `string` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### scriptExecutor
+### scriptExecutor %{#scriptexecutor}%
 
 > **scriptExecutor**: (`command`) => `Promise`\<`void`\>
 
@@ -332,15 +332,15 @@ docker命令的通用执行器
 
 #### 参数
 
-##### command
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `command` | `string` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### userLogin
+### userLogin %{#userlogin}%
 
 > **userLogin**: (`args`) => `Promise`\<`void`\>
 
@@ -348,9 +348,9 @@ docker命令的通用执行器
 
 #### 参数
 
-##### args
-
-`UserLoginDockerOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | `UserLoginDockerOptions` |
 
 #### 返回
 

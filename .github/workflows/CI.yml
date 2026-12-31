@@ -79,7 +79,6 @@ jobs:
         run: |
           pnpm build:docs
 
-      # 构建镜像 ，支持base拓展代理
-      - name: Build Core-X Proxy Docs
-        run: |
-          pnpm build:docs-proxy
+      # 与部署使用相同的子目录和资源校验。
+      - name: Verify GitHub Pages
+        run: pnpm build:pages

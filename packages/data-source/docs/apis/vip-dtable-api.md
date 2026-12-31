@@ -1,40 +1,27 @@
-# dtable-api
+# DTable 记录
 
-## 安装
-
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+指定表和视图后，按页读取记录。用 `maxRecords` 限制读取数量。
 
 ```ts
-import type { DTableAPIOptions } from '@142vip/data-source'
+import type { DTableApiOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipDTableApi } from '@142vip/data-source'
 
-const options: DTableAPIOptions = {
-  url: 'https://api.dtable.cn',
-  method: 'GET',
-  apiId: 5398,
-  appKey: 27183282,
-  appSecret: '65d6491c74414cfea365d2de6287836f',
-  pathParams: 'api/gateway/test/product_show/fq2',
-  headerParams: {},
-  queryParams: {
-    wd: 1,
-  },
-  bodyParams: {},
+const options: DTableApiOptions = {
+  apiKey: process.env.DTABLE_API_KEY ?? '',
+  tableId: 'your-table-id',
+  viewId: 'your-view-id',
+  maxRecords: 100,
 }
-const vipDTableApi = new VipDTableApi()
-const data = await vipDTableApi.getConnectionData(options)
+
+const result = await new VipDTableApi().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-dtable-api.spec.ts](../../test/vip-dtable-api.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/vip-dtable-api.spec.ts)
 
 ## 证书
 

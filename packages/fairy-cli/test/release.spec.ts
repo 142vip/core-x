@@ -157,6 +157,15 @@ describe('releaseMain', () => {
     expect(mockedReleasePackage).toHaveBeenCalledWith(undefined, { dryRun: true })
   })
 
+  it('根仓库文档生成失败时返回错误', async () => {
+    promptSearch.mockResolvedValueOnce(GitGeneralBranch.MAIN)
+    mockedReleasePackage.mockRejectedValueOnce(new Error('TypeDoc failed'))
+
+    const program = new VipPackageCliCommander('fa', '1.0.0')
+    await releaseMain(program)
+    await expect(runCliArgv(program, ['release', '--vip'])).rejects.toThrow('TypeDoc failed')
+  })
+
   it('非 vip 且缺少 package 时报错退出', async () => {
     const program = new VipPackageCliCommander('fa', '1.0.0')
     await releaseMain(program)

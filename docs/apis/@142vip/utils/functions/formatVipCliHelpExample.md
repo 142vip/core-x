@@ -4,19 +4,16 @@
 
 > **formatVipCliHelpExample**(`commandLine`, `equivalentNote?`): `string`
 
-定义于: [packages/utils/src/pkgs/cli-presentation.ts:193](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/cli-presentation.ts#L193)
+定义于: [packages/utils/src/pkgs/cli-presentation.ts:193](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/cli-presentation.ts#L193)
 
 示例命令行 + 等价说明（`（fan / ffr 相同）`）
 
 ## 参数
 
-### commandLine
-
-`string`
-
-### equivalentNote?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `commandLine` | `string` |
+| `equivalentNote?` | `string` |
 
 ## 返回
 

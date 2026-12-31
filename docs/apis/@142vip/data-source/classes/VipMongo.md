@@ -2,7 +2,7 @@
 
 # 类: VipMongo
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:21](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L21)
+定义于: [core/sql/vip-mongo.ts:21](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L21)
 
 MongoDB数据源
 
@@ -12,7 +12,7 @@ MongoDB数据源
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipMongo**(): `VipMongo`
 
@@ -22,19 +22,19 @@ MongoDB数据源
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`WithId`\<`Document`\>[]\>\>
 
-定义于: [packages/data-source/src/core/sql/vip-mongo.ts:25](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mongo.ts#L25)
+定义于: [core/sql/vip-mongo.ts:25](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mongo.ts#L25)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`MongoDBOptions`](../interfaces/MongoDBOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`MongoDBOptions`](../interfaces/MongoDBOptions.md) |
 
 #### 返回
 

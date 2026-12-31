@@ -1,11 +1,25 @@
 import { describe, expect, it, jest } from '@jest/globals'
-import { defineVipTypedocConfig, defineVipVitepressConfig, enableVipFooter, getVipBrandCdnUrl, getVipThemeConfig, getVipTypedocDefaultConfig, resolveVipSocialLinks, toVipFooterComponentProps, zhLocalSearch } from '../src'
+import { defineVipTypedocConfig, defineVipVitepressConfig, enableVipFooter, getVipBrandCdnUrl, getVipThemeConfig, getVipTypedocDefaultConfig, renderVipInlineMarkdown, resolveVipSocialLinks, toVipFooterComponentProps, zhLocalSearch } from '../src'
 import { getStarHistorySvgUrl } from '../src/components/utils/star-history'
 import { createVipMermaidConfig, parseVipMermaidFenceInfo, resolveVipMermaidTheme } from '../src/core/mermaid-theme'
 import { resolveWorkspacePackageMaps } from '../src/workspace'
 
 // Jest 在 CommonJS 环境运行，构建时间插件依赖的 import.meta 由 demo 的实际构建验证。
 jest.mock('@142vip/vue/vite', () => ({}))
+
+describe('卡片和项目说明', () => {
+  it('渲染行内代码和强调，卡片自身可点击时不嵌套链接', () => {
+    const text = '用 `pnpm` [**安装**](./start)'
+    expect(renderVipInlineMarkdown(text)).toBe('用 <code>pnpm</code> <a href="./start"><strong>安装</strong></a>')
+    expect(renderVipInlineMarkdown(text, false)).toBe('用 <code>pnpm</code> <strong>安装</strong>')
+  })
+
+  it('不执行 HTML，不加载图片或生成脚本链接', () => {
+    const html = renderVipInlineMarkdown('<b>说明</b> ![图](./logo.png) [链接](javascript:alert(1))')
+    expect(html).toContain('&lt;b&gt;说明&lt;/b&gt;')
+    expect(html).not.toMatch(/<img|href="javascript:/)
+  })
+})
 
 describe('站点默认值', () => {
   it('普通站点不添加品牌资源，保留原生页脚与本地搜索', () => {
@@ -80,12 +94,18 @@ describe('品牌资源和文档工具', () => {
     expect(resolveVipSocialLinks([])).toEqual([])
   })
 
-  it('不把回顶按钮参数传给品牌页脚', () => {
+  it('品牌页脚使用公众号署名，不透传回顶按钮参数', () => {
     expect(toVipFooterComponentProps({
       showBackTop: true,
       labels: { backTop: '顶部' },
       pkgName: 'docs',
-    })).toEqual({ variant: 'admin', pkgName: 'docs' })
+    })).toEqual({
+      variant: 'admin',
+      pkgName: 'docs',
+      labels: { copyright: 'All Rights Reserved © 2015 - {year}. 微信公众号：储凡' },
+    })
+    const labels = { copyright: '© {year} 示例站', contact: '联系团队' }
+    expect(toVipFooterComponentProps({ labels }).labels).toEqual(labels)
   })
 
   it('趋势图只传公开仓库名、坐标轴和深色主题', () => {

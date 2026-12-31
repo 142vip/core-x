@@ -1,4 +1,3 @@
-import type { GrpcServer } from '@142vip/grpc'
 import { vipDetect } from '@142vip/utils'
 import { beforeAll, expect } from '@jest/globals'
 import { app } from 'egg-mock/bootstrap'
@@ -6,35 +5,23 @@ import { EGG_SERVER_ENV } from '../plugin.config'
 
 describe('@142vip/egg-grpc-server 测试 - 单实例 ', () => {
   process.env.EGG_SERVER_ENV = EGG_SERVER_ENV.GRPC_SERVER
-  let grpcServer
 
   beforeAll(() => {
-    // 从agent.js加载的对象获取grpcServer
-    grpcServer = app.agent.grpcServer
-    expect(grpcServer).toBeDefined()
-    console.log(1111, grpcServer)
+    expect(app.agent.grpcServer).toBeDefined()
   })
 
   afterAll(() => {
-    grpcServer.getInstance('default').forceShutdown()
+    app.agent.grpcServer.getInstance()?.forceShutdown()
   })
 
-  it('加载插件 - 检查默认实例', async () => {
-    expect(grpcServer).toBeDefined()
-
-    // 校验instanceNames
-    const grpcServerInstanceNames = grpcServer.getInstanceNames()
-    expect(grpcServerInstanceNames).toBeDefined()
-    expect(grpcServerInstanceNames).toHaveLength(1)
-    expect(grpcServerInstanceNames).toContain('default')
+  it('加载插件 - 检查默认实例', () => {
+    expect(app.agent.grpcServer.getInstanceNames()).toEqual(['default'])
   })
 
   it('端口、连接地址检测', async () => {
-    // 从agent.js加载的对象获取grpcServer
-    const grpcServer = app.agent.grpcServer
-    expect(grpcServer).toHaveProperty('getInstance')
-    const grpcServerInstance = grpcServer.getInstance<GrpcServer>('default') as GrpcServer
-    expect(grpcServerInstance).toBeDefined()
+    const grpcServerInstance = app.agent.grpcServer.getInstance()
+    if (!grpcServerInstance)
+      throw new Error('未加载 gRPC 服务端默认实例')
 
     // 连接地址
     const connectInfos = grpcServerInstance.getConnectInfo()

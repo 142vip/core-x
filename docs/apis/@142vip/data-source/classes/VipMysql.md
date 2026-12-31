@@ -2,7 +2,7 @@
 
 # 类: VipMysql
 
-定义于: [packages/data-source/src/core/sql/vip-mysql.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mysql.ts#L13)
+定义于: [core/sql/vip-mysql.ts:13](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mysql.ts#L13)
 
 MySQL 数据源
 
@@ -12,7 +12,7 @@ MySQL 数据源
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipMysql**(): `VipMysql`
 
@@ -22,19 +22,19 @@ MySQL 数据源
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/sql/vip-mysql.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-mysql.ts#L17)
+定义于: [core/sql/vip-mysql.ts:17](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-mysql.ts#L17)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`MysqlOptions`](../interfaces/MysqlOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`MysqlOptions`](../interfaces/MysqlOptions.md) |
 
 #### 返回
 

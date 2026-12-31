@@ -1,37 +1,30 @@
-# vip-mongo
+# MongoDB
 
-## 安装
-
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+查询 `demo.books` 集合，最多返回 10 条记录。请先设置 `DB_PASSWORD`。
 
 ```ts
 import type { MongoDBOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipMongo } from '@142vip/data-source'
 
 const options: MongoDBOptions = {
-  host: '172.16.202.232',
+  host: '127.0.0.1',
   port: 27017,
-  username: 'easyv',
-  password: 'easyv',
-  database: 'test',
-  table: 'test',
-  findFilter: {},
-  findOptions: {},
+  username: 'reader',
+  password: process.env.DB_PASSWORD ?? '',
+  database: 'demo',
+  table: 'books',
+  findOptions: { limit: 10 },
 }
-const vipMongo = new VipMongo()
-const response = await vipMongo.getConnectionData(options)
+
+const result = await new VipMongo().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
 ```
 
-## 单元测试
-
-- [vip-mongo.spec.ts](../../test/sql/vip-mongo.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/sql/vip-mongo.spec.ts)
 
 ## 证书
 

@@ -13,6 +13,7 @@ import type {
   QueryJobView,
 } from 'data-source-demo'
 import type { LogType } from 'data-source-demo/enums'
+import { isPreview, previewApi } from './preview'
 
 interface ApiResponse<T> {
   success: boolean
@@ -21,6 +22,10 @@ interface ApiResponse<T> {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  // 静态站不允许把数据源配置、SQL 等内容发往托管站点。
+  if (isPreview)
+    throw new Error('此操作需要在本地启动数据源服务')
+
   const config: RequestInit = {
     ...options,
     headers: {
@@ -63,7 +68,7 @@ function toSearchParams(params: Record<string, string | number | undefined>): st
   return search.toString()
 }
 
-export const api = {
+const serverApi = {
   listSources(): Promise<ClientDataSource[]> {
     return requestData<ClientDataSource[]>('/api/data-sources')
   },
@@ -129,5 +134,7 @@ export const api = {
     return request<MetadataResponse<MetadataColumn[]>>(`/api/metadata/columns?${query}`)
   },
 }
+
+export const api: typeof serverApi = isPreview ? { ...serverApi, ...previewApi } : serverApi
 
 export type { DataSourceConfig }

@@ -4,11 +4,11 @@
 
 > `const` **VipNpm**: `object`
 
-定义于: [packages/utils/src/core/npm.ts:354](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/core/npm.ts#L354)
+定义于: [packages/utils/src/core/npm.ts:358](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/npm.ts#L358)
 
 ## 类型声明
 
-### formatCiPnpmInstallCommand
+### formatCiPnpmInstallCommand %{#formatcipnpminstallcommand}%
 
 > **formatCiPnpmInstallCommand**: (`args`) => `string`
 
@@ -17,25 +17,18 @@
 
 #### 参数
 
-##### args
-
-###### extraArgs?
-
-`string` \| readonly `string`[]
-
-###### ignoreScripts?
-
-`boolean`
-
-###### registry
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | \{ `extraArgs?`: `string` \| readonly `string`[]; `ignoreScripts?`: `boolean`; `registry`: `string`; \} |
+| `args.extraArgs?` | `string` \| readonly `string`[] |
+| `args.ignoreScripts?` | `boolean` |
+| `args.registry` | `string` |
 
 #### 返回
 
 `string`
 
-### formatVersionStr
+### formatVersionStr %{#formatversionstr}%
 
 > **formatVersionStr**: (`template`, `newVersion`) => `string`
 
@@ -45,19 +38,16 @@
 
 #### 参数
 
-##### template
-
-`string`
-
-##### newVersion
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `template` | `string` |
+| `newVersion` | `string` |
 
 #### 返回
 
 `string`
 
-### getCorepackVersion
+### getCorepackVersion %{#getcorepackversion}%
 
 > **getCorepackVersion**: () => `Promise`\<`string` \| `null`\>
 
@@ -65,7 +55,7 @@
 
 `Promise`\<`string` \| `null`\>
 
-### getNodeVersion
+### getNodeVersion %{#getnodeversion}%
 
 > **getNodeVersion**: () => `Promise`\<`string` \| `null`\>
 
@@ -75,7 +65,7 @@
 
 `Promise`\<`string` \| `null`\>
 
-### getNpmVersion
+### getNpmVersion %{#getnpmversion}%
 
 > **getNpmVersion**: () => `Promise`\<`string` \| `null`\>
 
@@ -85,7 +75,7 @@
 
 `Promise`\<`string` \| `null`\>
 
-### getPackageJSONByPnpm
+### getPackageJSONByPnpm %{#getpackagejsonbypnpm}%
 
 > **getPackageJSONByPnpm**: (`pnpmLsCommand`) => [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md)[]
 
@@ -96,15 +86,15 @@
 
 #### 参数
 
-##### pnpmLsCommand
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `pnpmLsCommand` | `string` |
 
 #### 返回
 
 [`PackageJSONWithPath`](../interfaces/PackageJSONWithPath.md)[]
 
-### getPnpmVersion
+### getPnpmVersion %{#getpnpmversion}%
 
 > **getPnpmVersion**: () => `Promise`\<`string` \| `null`\>
 
@@ -112,7 +102,7 @@
 
 `Promise`\<`string` \| `null`\>
 
-### getTurboPackApps
+### getTurboPackApps %{#getturbopackapps}%
 
 > **getTurboPackApps**: () => `Promise`\<`string`[]\>
 
@@ -122,7 +112,7 @@
 
 `Promise`\<`string`[]\>
 
-### getTurboPackVersion
+### getTurboPackVersion %{#getturbopackversion}%
 
 > **getTurboPackVersion**: () => `Promise`\<`string` \| `null`\>
 
@@ -130,69 +120,44 @@
 
 `Promise`\<`string` \| `null`\>
 
-### installByNpm
+### installByNpm %{#installbynpm}%
 
 > **installByNpm**: (`args`) => `Promise`\<`void`\>
 
 #### 参数
 
-##### args
-
-###### cwd?
-
-`string`
-
-###### force?
-
-`boolean`
-
-###### ignoreScripts?
-
-`boolean`
-
-###### registry?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | \{ `cwd?`: `string`; `force?`: `boolean`; `ignoreScripts?`: `boolean`; `registry?`: `string`; \} |
+| `args.cwd?` | `string` |
+| `args.force?` | `boolean` |
+| `args.ignoreScripts?` | `boolean` |
+| `args.registry?` | `string` |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### installByPnpm
+### installByPnpm %{#installbypnpm}%
 
 > **installByPnpm**: (`args`) => `Promise`\<`void`\>
 
 #### 参数
 
-##### args
-
-###### corepackNpmRegistry?
-
-`string`
-
-无 pnpm 时经 corepack 启用
-
-###### cwd?
-
-`string`
-
-###### force?
-
-`boolean`
-
-###### ignoreScripts?
-
-`boolean`
-
-###### registry?
-
-`string`
+| 参数 | 类型 | 说明 |
+| ------ | ------ | ------ |
+| `args` | \{ `corepackNpmRegistry?`: `string`; `cwd?`: `string`; `force?`: `boolean`; `ignoreScripts?`: `boolean`; `registry?`: `string`; \} | - |
+| `args.corepackNpmRegistry?` | `string` | 无 pnpm 时经 corepack 启用 |
+| `args.cwd?` | `string` | - |
+| `args.force?` | `boolean` | - |
+| `args.ignoreScripts?` | `boolean` | - |
+| `args.registry?` | `string` | - |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### installForCi
+### installForCi %{#installforci}%
 
 > **installForCi**: (`options`) => `Promise`\<`void`\>
 
@@ -201,15 +166,15 @@
 
 #### 参数
 
-##### options?
-
-[`VipNpmCiInstallOptions`](../interfaces/VipNpmCiInstallOptions.md) = `{}`
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`VipNpmCiInstallOptions`](../interfaces/VipNpmCiInstallOptions.md) |
 
 #### 返回
 
 `Promise`\<`void`\>
 
-### isExistNodeJs
+### isExistNodeJs %{#isexistnodejs}%
 
 > **isExistNodeJs**: () => `Promise`\<`boolean`\>
 
@@ -217,7 +182,7 @@
 
 `Promise`\<`boolean`\>
 
-### isExistNpm
+### isExistNpm %{#isexistnpm}%
 
 > **isExistNpm**: () => `Promise`\<`boolean`\>
 
@@ -225,7 +190,7 @@
 
 `Promise`\<`boolean`\>
 
-### isExistPnpm
+### isExistPnpm %{#isexistpnpm}%
 
 > **isExistPnpm**: () => `Promise`\<`boolean`\>
 
@@ -233,7 +198,7 @@
 
 `Promise`\<`boolean`\>
 
-### isExistTurboPack
+### isExistTurboPack %{#isexistturbopack}%
 
 > **isExistTurboPack**: () => `Promise`\<`boolean`\>
 
@@ -241,7 +206,7 @@
 
 `Promise`\<`boolean`\>
 
-### logInstallToolchain
+### logInstallToolchain %{#loginstalltoolchain}%
 
 > **logInstallToolchain**: () => `Promise`\<`void`\>
 
@@ -251,17 +216,16 @@
 
 `Promise`\<`void`\>
 
-### userLogin
+### userLogin %{#userlogin}%
 
 > **userLogin**: (`args`) => `Promise`\<`void`\>
 
 #### 参数
 
-##### args
-
-###### registry
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `args` | \{ `registry`: `string`; \} |
+| `args.registry` | `string` |
 
 #### 返回
 

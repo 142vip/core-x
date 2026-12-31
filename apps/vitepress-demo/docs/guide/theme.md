@@ -12,11 +12,33 @@
 import { defineVipVitepressConfig } from '@142vip/vitepress'
 
 export default defineVipVitepressConfig({
-  themeConfig: { themeColor: true },
+  themeConfig: { themeColor: true, floatingAppearance: true, backTop: true },
 }, { brand: false })
 ```
 
 主题入口仍需调用 `defineVipExtendsTheme()`。默认选中蓝色，也可以选择青绿、琥珀或玫红。浏览器允许本地存储时会记住选择。要固定站点配色，删去 `themeColor` 或设为 `false`，再按下一节修改变量。
+
+## 手机菜单和目录
+
+把窗口缩到 960px 以下，向下滚动本页。底栏左侧第一个图标打开站点侧栏，顶部导航仍可用。点击遮罩或按 `Esc` 关闭侧栏。点旁边的列表图标展开目录后，选择「修改主题色」，页面会跳到对应标题。
+
+站点已使用 `defineVipExtendsTheme()` 时，不需要再注册组件。下面的配置只影响当前文章：
+
+```yaml
+---
+sidebar: false
+outline: [2, 3]
+prev: false
+---
+```
+
+这篇文章不显示「菜单」，「目录」收录二、三级标题。默认情况下，「上一篇」与「下一篇」并排显示；关闭上一篇后，下一篇独占一行。
+
+## 右下角切换明暗
+
+`floatingAppearance: true` 把明暗按钮从导航栏移到右下角。向下滚动，桌面端的回顶按钮出现在它下方，手机端则在它右侧。只想保留明暗切换时，关闭 `backTop` 即可。
+
+不设置 `floatingAppearance` 时，入口留在导航栏。站点的 `appearance` 设为 `false`、`'force-dark'` 或 `'force-auto'` 时，不显示切换按钮。系统开启「减少动态效果」后，切换时不播放扩散动画。
 
 ## 修改主题色
 
@@ -125,4 +147,4 @@ outline: [2, 3]
 ---
 ```
 
-单页 `backTop` 优先于站点设置，`outline` 只决定右侧目录收录哪些标题。两者互不影响。
+单页 `backTop` 优先于站点设置，`outline` 决定桌面和手机目录收录哪些标题。两者互不影响。

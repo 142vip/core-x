@@ -4,8 +4,10 @@
 
 ## 在线浏览
 
-- Netlify： <https://apps-vuepress-demo.netlify.app>
-- Vercel： <https://apps-vuepress-demo.vercel.app>
+- GitHub Pages：<https://142vip.github.io/core-x/vuepress-demo/>
+- Netlify 备用：<https://apps-vuepress-demo.netlify.app>
+
+在仓库根目录运行 `pnpm build:pages`、`pnpm preview:pages`，打开 `http://localhost:8082/core-x/vuepress-demo/`。单独执行 `pnpm build` 时仍以 `/` 为站点根路径。
 
 ## 在仓库中运行
 
@@ -16,7 +18,7 @@ pnpm --dir packages/vuepress build
 pnpm --dir apps/vuepress-demo dev
 ```
 
-打开 `http://localhost:3090/`。保存正文或样式后查看当前页面即可，修改站点配置会自动重启预览。Demo 通过 `workspace:*` 使用当前仓库里的包。修改包内 Node 端代码后，仍需重新构建包并重启预览。
+打开 `http://localhost:3090/`。保存正文或样式后查看当前页面即可，修改站点配置会自动重启预览。Demo 通过 `workspace:*` 使用当前仓库里的包。修改包内 Node.js 端代码后，仍需重新构建包并重启预览。
 
 ## 验证
 
@@ -43,7 +45,7 @@ pnpm --dir apps/vuepress-demo test
 
 ## 浏览器回归
 
-浏览器测试需要本机 Chrome 和可由 Node 加载的 `playwright-core`。测试工具装在独立目录时，先将它所在的 `node_modules` 加入 `NODE_PATH`。
+浏览器测试需要本机 Chrome 和可由 Node.js 加载的 `playwright-core`。测试工具装在独立目录时，先将它所在的 `node_modules` 加入 `NODE_PATH`。
 
 `pnpm --dir apps/vuepress-demo test:dev` 自动在本机空闲端口启动临时站点，验证正文、样式、自动侧栏、博客、搜索和站点配置的更新。测试结束后关闭服务并删除临时站点，不改动示例文档。
 

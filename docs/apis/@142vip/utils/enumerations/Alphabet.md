@@ -2,54 +2,54 @@
 
 # 枚举: Alphabet
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:10](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L10)
+定义于: [packages/utils/src/pkgs/nanoid.ts:10](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L10)
 
 字符集
 
 ## 枚举成员
 
-### COMPLEX
+### COMPLEX %{#complex}%
 
 > **COMPLEX**: `"-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"`
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:16](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L16)
+定义于: [packages/utils/src/pkgs/nanoid.ts:16](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L16)
 
 ***
 
-### DEFAULT
+### DEFAULT %{#default}%
 
 > **DEFAULT**: `"0123456789abcdefghijklmnopqrstuvwxyz"`
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:11](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L11)
+定义于: [packages/utils/src/pkgs/nanoid.ts:11](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L11)
 
 ***
 
-### ONLY\_CHAR
+### ONLY\_CHAR %{#only_char}%
 
 > **ONLY\_CHAR**: `"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"`
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L15)
+定义于: [packages/utils/src/pkgs/nanoid.ts:15](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L15)
 
 ***
 
-### ONLY\_LOWER\_CHAR
+### ONLY\_LOWER\_CHAR %{#only_lower_char}%
 
 > **ONLY\_LOWER\_CHAR**: `"abcdefghijklmnopqrstuvwxyz"`
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:13](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L13)
+定义于: [packages/utils/src/pkgs/nanoid.ts:13](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L13)
 
 ***
 
-### ONLY\_NUMBER
+### ONLY\_NUMBER %{#only_number}%
 
 > **ONLY\_NUMBER**: `"0123456789"`
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:12](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L12)
+定义于: [packages/utils/src/pkgs/nanoid.ts:12](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L12)
 
 ***
 
-### ONLY\_UPPER\_CHAR
+### ONLY\_UPPER\_CHAR %{#only_upper_char}%
 
 > **ONLY\_UPPER\_CHAR**: `"ABCDEFGHIJKLMNOPQRSTUVWXYZ"`
 
-定义于: [packages/utils/src/pkgs/nanoid.ts:14](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/nanoid.ts#L14)
+定义于: [packages/utils/src/pkgs/nanoid.ts:14](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/nanoid.ts#L14)

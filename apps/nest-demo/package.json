@@ -2,7 +2,7 @@
   "name": "nest-demo",
   "version": "0.0.1-alpha.6",
   "private": true,
-  "description": "@142vip/nest相关包和插件的使用Demo",
+  "description": "演示如何使用 `@142vip/nest` 及配套模块搭建 NestJS 服务",
   "authorInfo": {
     "name": "微信公众号：储凡",
     "email": "fairy_vip@2925.com",

@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/grpc?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/grpc)
 
-Grpc 工具包，支持 proto 文件加载、解析，Grpc 客户端、服务端数据连接交互，支持健康检查。
+加载 `.proto` 文件，创建 gRPC 客户端和服务端，支持健康检查。
 
 ## 安装
 

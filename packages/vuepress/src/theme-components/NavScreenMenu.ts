@@ -62,10 +62,10 @@ export default defineComponent({
             renderVipIcon(config.icon),
             config.text,
           ]),
-          h('span', { class: ['arrow', isOpen ? 'down' : 'end'] }),
+          h('span', { 'class': 'arrow', 'aria-hidden': 'true' }),
         ]),
         h('div', {
-          class: ['vip-nav-screen-menu-collapse', { hide: !isOpen }],
+          class: 'vip-nav-screen-menu-collapse',
           inert: !isOpen,
         }, [
           h('ul', { id: groupMenuId, class: 'vp-nav-screen-menu' }, renderItems(config.children, key, depth)),

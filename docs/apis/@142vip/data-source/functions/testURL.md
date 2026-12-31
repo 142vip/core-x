@@ -4,15 +4,15 @@
 
 > **testURL**(`url`): `boolean`
 
-定义于: [packages/data-source/src/data-source.utils.ts:6](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/data-source.utils.ts#L6)
+定义于: [data-source.utils.ts:6](https://github.com/142vip/core-x/blob/next/packages/data-source/src/data-source.utils.ts#L6)
 
 正则校验url
 
 ## 参数
 
-### url
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `url` | `string` |
 
 ## 返回
 
