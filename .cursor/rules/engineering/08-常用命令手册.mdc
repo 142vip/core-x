@@ -137,9 +137,8 @@ pnpm release                             # 维护者
 ## TypeDoc
 
 ```bash
-pnpm typedoc:api
-pnpm typedoc:wiki
-pnpm build:docs
+pnpm typedoc:md                          # 更新 API 页面和侧栏
+pnpm typedoc                             # 整体发版自动执行，包含主站构建和链接检查
 ```
 
 ## 模型选用原则

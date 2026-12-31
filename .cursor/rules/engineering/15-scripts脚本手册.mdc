@@ -92,7 +92,7 @@ scripts/
 **行为**（`scripts/core/npm-pkg.ts`）：
 1. 复制 `packages/_example` 母版（最小 private 骨架）
 2. 按规范改写为可发布包：`package.json`（`publishConfig`）、源码重命名、`README` / `FEATURES` / `CHANGELOG`
-3. 同步 `.vitepress/sidebar.ts`、根 `README`、`.github/workflows/CD.yaml`、`.typedoc/config.js`
+3. 同步 `.vitepress/sidebar.ts`、根 `README`、`.github/workflows/CD.yaml`；TypeDoc 自动识别 `src/index.ts`
 4. 新包 `pnpm build` + `typecheck` 自检
 
 **模型**：新建 unbuild 包时优先用本脚本；`_example` 仅母版，不计入 31 可发布包。

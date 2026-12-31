@@ -43,7 +43,7 @@ alwaysApply: true
 | 代码变更 | 文档动作 |
 |----------|----------|
 | 增删包/demo | README 列表、`sidebar.ts`、`16`、对应 README |
-| 公开 API | 包 README + FEATURES + `typedoc:md`、`typedoc:wiki` 和 `build:docs` |
+| 公开 API | 同步源码注释、包 README 和 FEATURES；`pnpm typedoc:md` 预览，仓库整体发版自动执行 `pnpm typedoc` |
 | 命令/端口 | README「使用」、`08`、包/demo README |
 | 架构/数量/CI/本地流程 | 根 README、相关指南及 `07` 对应流程 |
 | VitePress 主题 | `packages/vitepress` + `.vitepress/` + `vitepress-demo` |

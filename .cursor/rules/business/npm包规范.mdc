@@ -125,7 +125,7 @@ FEATURES 须**紧跟代码**：公开 API 变更时同任务更新。
 
 ## npm-pkg 产出约定
 
-复制 `_example` 后须具备完整 README / FEATURES 上述章节（确无内容的节写「无」，有则写实）+ `CHANGELOG.md`，并同步 sidebar、根 README、`CD.yaml`、`.typedoc/config.js`，末尾 `pnpm build` + `typecheck`。
+复制 `_example` 后须具备完整 README / FEATURES 上述章节（确无内容的节写「无」，有则写实）+ `CHANGELOG.md`，并同步 sidebar、根 README、`CD.yaml`（TypeDoc 自动识别 `src/index.ts`），末尾 `pnpm build` + `typecheck`。
 
 `_example` 为 `private` 母版，**不计入** 31 可发布包。
 
