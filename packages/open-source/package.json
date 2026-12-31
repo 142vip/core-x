@@ -1,7 +1,7 @@
 {
   "name": "@142vip/open-source",
   "type": "module",
-  "version": "0.0.1-alpha.4",
+  "version": "0.0.1-alpha.5",
   "private": false,
   "description": "汇集开源项目的仓库地址、常量和枚举",
   "author": "mmdapl <mmdapl@163.com>",
