@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { VipProjectTableProps } from '../core/vip'
 import { computed, ref } from 'vue'
-import { tableAttributes } from '#markdown-table'
+import { renderVipInlineMarkdown, tableAttributes } from '#markdown-table'
 
 const props = withDefaults(defineProps<VipProjectTableProps>(), {
   title: '项目目录',
@@ -80,9 +80,7 @@ const links = [
               {{ row.name }}
             </span>
           </th>
-          <td class="description">
-            {{ row.description }}
-          </td>
+          <td class="description" v-html="renderVipInlineMarkdown(row.description ?? '')" />
           <td class="version">
             <span v-if="row.private" title="私有包，不发布到 npm">{{ row.version }}</span>
             <a v-else :href="row.npm || `https://www.npmjs.com/package/${row.name}`" :aria-label="`${row.name} ${row.version} npm`">{{ row.version }}</a>
@@ -148,6 +146,10 @@ header {
 
 label, td.description, td.version {
   color: var(--vp-c-text-2);
+}
+
+td.description :deep(a) {
+  color: var(--vp-c-brand-1);
 }
 
 .project-name {

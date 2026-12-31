@@ -626,6 +626,9 @@ importers:
       element-plus:
         specifier: 2.13.7
         version: 2.13.7(typescript@5.9.3)(vue@3.5.40(typescript@5.9.3))
+      markdown-it:
+        specifier: 15.2.1
+        version: 15.2.1
       mermaid:
         specifier: 11.16.0
         version: 11.16.0

@@ -6,6 +6,7 @@ import type {
   VipFooterLabels as VueVipFooterLabels,
 } from '@142vip/vue/components'
 import type { VipTableAppearance } from '#markdown-table'
+import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 
 export type { VipFooterBadgeLink, VipFooterLink, VipFooterSocialLink }
 
@@ -53,11 +54,11 @@ export type VipFooterLabels = VueVipFooterLabels & {
 /**
  * VitePress `themeConfig.vipFooter` 配置。
  * - 设为 `false` 可关闭 `defineVipExtendsTheme` 注入的全局页脚
- * - 内容字段继承 `@142vip/vue` `VipFooterContent`，未传时由 `VipFooter` 内置默认提供
+ * - 通过 `labels.copyright` 自定义版权行，`{year}` 会替换为当前年份。
  */
 export interface VipFooterConfig extends VipFooterContent {
   labels?: Partial<VipFooterLabels>
-  /** 随品牌页脚显示回顶按钮；全站回顶请使用 themeConfig.backTop。 */
+  /** 随品牌页脚显示回顶按钮；全站回顶请使用 `themeConfig.backTop`。 */
   showBackTop?: boolean
   /** 仅 `getVipFooter` 使用；全局页脚请用 `VipFooter` */
   license?: string
@@ -71,7 +72,11 @@ export function toVipFooterComponentProps(config: VipFooterConfig) {
   return {
     variant: 'admin' as const,
     ...rest,
-    ...(Object.keys(footerLabels).length > 0 ? { labels: footerLabels } : {}),
+    // 年份由页脚组件渲染，站点可以单独覆盖署名。
+    labels: {
+      copyright: `All Rights Reserved © 2015 - {year}. ${OPEN_SOURCE_ADDRESS.AUTHOR_NAME}`,
+      ...footerLabels,
+    },
   }
 }
 
@@ -82,12 +87,13 @@ export interface VipThemeFooterSlice {
 }
 
 /**
- * 启用全局页脚并关闭 VitePress 默认单行 footer。
+ * 启用品牌页脚并关闭 VitePress 默认页脚。默认署名为「微信公众号：储凡」。
  * 与 `getVipThemeConfig` 搭配：`getVipThemeConfig({ ...enableVipFooter(params), nav })`
  *
  * @example
  * ```ts
  * enableVipFooter({
+ *   labels: { copyright: '© {year} 示例站' },
  *   showBadge: true,
  *   pkgName: pkg.name,
  *   pkgVersion: pkg.version,
