@@ -1,38 +1,36 @@
 import type { OracleOptions } from '@142vip/data-source'
 import { arch } from 'node:os'
 import { VipOracle } from '@142vip/data-source'
-import { describe, expect, it } from '@jest/globals'
+import { beforeAll, describe, expect, it } from '@jest/globals'
+import { describeLive, getDatabaseOptions } from './live'
 
-// 非 x64 不加载 Instant Client，Thin 模式连不上这台旧版本 Oracle（NJS-138）
-const describeOracle = arch() === 'x64' ? describe : describe.skip
+// 旧版 Oracle 需要 x64 环境下的 Instant Client。
+const describeOracle = arch() === 'x64' ? describeLive : describe.skip
 
 describeOracle('vip-oracle', () => {
-  const options: OracleOptions = {
-    host: '172.16.202.232',
-    port: 1521,
-    username: 'system',
-    password: 'helowin',
-    sid: 'helowin',
-    querySql: 'select 1',
-  }
-  const vipOracle = new VipOracle()
+  const client = new VipOracle()
+  let options: OracleOptions
 
-  it('连接数据库成功，返回查询结果', async () => {
-    const response = await vipOracle.getConnectionData(options)
-
-    console.log('连接数据库成功，返回查询结果：', response)
-    expect(response.success).toBe(true)
-    expect(response.data).toEqual([{ '?column?': 1 }])
+  beforeAll(() => {
+    const connection = getDatabaseOptions('ORACLE', 1521)
+    options = {
+      ...connection,
+      sid: connection.database,
+      querySql: 'select 1 as n from dual',
+    }
   })
 
-  it('连接数据库失败，返回失败信息', async () => {
-    const response = await vipOracle.getConnectionData({
-      ...options,
-      // 特意密码错误
-      password: 'helowin123456',
-    })
+  it('连接数据库成功，返回查询结果', async () => {
+    const response = await client.getConnectionData(options)
+    expect(response.success).toBe(true)
+    expect(response.data).toEqual([{ N: 1 }])
+  })
 
-    console.log('连接数据库失败，返回失败信息：', response)
+  it('密码错误时返回失败', async () => {
+    const response = await client.getConnectionData({
+      ...options,
+      password: `${options.password}-invalid`,
+    })
     expect(response.success).toBe(false)
   })
 })
