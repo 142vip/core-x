@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/oauth2.0?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/oauth2.0)
 
-Oauth2.0 授权认证，支持通用授权协议。
+OAuth 2.0 接口骨架，尚未实现授权流程。
 
 ## 安装
 

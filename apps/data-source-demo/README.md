@@ -48,7 +48,7 @@
 - 应用内核心模块（`src/core`）：基于 unbuild 输出 ESM + CJS 双格式产物，Jest + ts-jest 单元测试
 - `@142vip/data-source`：MySQL、PostgreSQL、Oracle、SQL Server、MongoDB、ClickHouse、达梦、金仓、IBM DB2、HTTP API、阿里云网关、DTable、实时计算 API、CSV
 - `@142vip/utils`：`vipDayjs` 时间处理、日志与状态码
-- 服务端：Node 原生 HTTP 服务 + worker_threads 查询任务
+- 服务端：Node.js 原生 HTTP 服务，使用 `worker_threads` 执行查询任务
 - 前端：Vue 3 + Vue Router + Vite + Element Plus + `@element-plus/icons-vue` + `@142vip/vue` 消息封装，暗色控制台与响应式布局
 
 ## 快速开始
