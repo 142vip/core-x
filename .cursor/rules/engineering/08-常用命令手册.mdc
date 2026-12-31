@@ -45,6 +45,7 @@ pnpm install
 | 单包 test | `cd packages/utils && pnpm test` | `pnpm --filter @142vip/utils test` |
 | 单包 typecheck | `cd packages/vitepress && pnpm typecheck` | `pnpm --filter @142vip/vitepress typecheck` |
 | demo dev | `cd apps/vitepress-demo && pnpm dev` | `pnpm --filter vitepress-demo dev` |
+| vuepress-demo | `pnpm --dir apps/vuepress-demo dev` | 3090 |
 | nest-demo | `cd apps/nest-demo && pnpm start` | `pnpm --filter nest-demo start` |
 | egg-demo | `cd apps/egg-demo && pnpm dev` | `pnpm --filter egg-demo dev` |
 
@@ -80,7 +81,9 @@ cd packages/<pkg> && pnpm typecheck    # 若有
 # 全量（根目录）
 pnpm build:packages                      # turbo @142vip/*
 pnpm build:apps                          # turbo *-demo
-pnpm build:docs                          # vitepress + typedoc:api
+pnpm build:docs                          # 主站
+pnpm build:pages                         # 主站、TypeDoc、三个示例
+pnpm preview:pages                       # 预览已构建的 /core-x/，端口 8082
 pnpm build                               # 完整构建
 ```
 
@@ -147,6 +150,6 @@ pnpm build:docs
 改 demo   →  cd apps/<demo> && pnpm dev/build
 根级任务  →  npx fa lint --fix / pnpm build:docs / pnpm build
 任务结束  →  npx fa lint -f 改动路径 → 牵连 build → 逻辑变更跑牵连 test
-交付/PR   →  pnpm verify（CI：fa lint · test · build:docs；coverage 仅本地）
-文档      →  与代码一致，31 包 + 4 demo 不遗漏（09）
+交付/PR   →  pnpm verify（CI：fa lint · test · build:docs · build:pages；coverage 仅本地）
+文档      →  与代码一致，31 包 + 5 demo 不遗漏（09）
 ```

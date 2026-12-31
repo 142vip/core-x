@@ -18,14 +18,15 @@ alwaysApply: true
 | `tsconfig.json` | 路径别名 `@142vip/*` → `packages/*/src` |
 | `tsconfig.package.json` / `tsconfig.nest-pkg.json` | 分包 TS 模板 |
 | `jest.config.ts` | 根 Jest |
-| `typedoc*.config.js` | API → `docs/apis/`；wiki → `docs/wiki/` |
+| `.typedoc/*.config.js` | Markdown → `docs/apis/`；Wiki → `docs/wiki/`；独立 HTML → `dist/apis/` |
 | `.vitepress/` | 根文档站配置与主题 |
-| `docs/index.md` | VitePress 首页 | frontmatter（hero/features）；`HomePage` 由 theme 插槽注入 |
-| `docs/tech.md` | 维护者备忘 | npm/docker 登录 |
-| `docs/media.md` | 自媒体 | 手改 |
-| `docs/apis/`、`docs/wiki/` | TypeDoc | 生成，勿手改 |
+| `docs/home.md` | VitePress 首页；`VipHomePage` 由主题插槽注入 |
+| `docs/index.md` | 开发指南，访问路径为 `/docs/` |
+| `docs/tech.md` | GitHub Pages 构建与部署 |
+| `docs/media.md` | 联系作者，复用站点组件 |
+| `docs/apis/`、`docs/wiki/` | TypeDoc 生成，勿手改 |
 | `scripts/` | 见 `15-scripts脚本手册` |
-| `.github/workflows/` | `CI.yml`（PR lint + test + build:docs）、`CD.yaml`（next 发版 + Pages） |
+| `.github/workflows/` | `CI.yml`（PR lint + test + build:docs + build:pages）、`CD.yaml`（next 发版 + Pages） |
 | `Dockerfile` / `nginx.conf` | 文档站容器部署 |
 | `spider/` | **非 workspace**：离线爬虫 `.cjs`（文件头 `eslint-disable no-console`） |
 | `.codegraph/` | CodeGraph 索引（任务前 `codegraph sync`） |
@@ -100,7 +101,7 @@ alwaysApply: true
 | `egg-demo` | Egg 插件集成演示 | `cd apps/egg-demo && pnpm test` |
 | `nest-demo` | Nest 启动演示 | `cd apps/nest-demo && pnpm start` |
 | `vitepress-demo` | VitePress 主题 demo | `cd apps/vitepress-demo && pnpm dev`（:3080）/ `build` |
-| `vuepress-demo` | VuePress demo | `cd apps/vuepress-demo && pnpm build` |
+| `vuepress-demo` | VuePress demo | `pnpm --dir apps/vuepress-demo dev`（:3090）/ `build` |
 
 ## 文档站内容来源
 
@@ -108,18 +109,18 @@ alwaysApply: true
 |---------------|----------|
 | `/packages/:pkg/` | `packages/:pkg/README.md`（rewrite） |
 | `/apps/:pkg/` | `apps/:pkg/README.md` |
-| `/docs/apis/` | `pnpm typedoc:api` 生成 |
-| `/changelogs/:pkg/` | 各包 `CHANGELOG.md`（rewrite） |
+| `/docs/apis/`、`/apis/` | 分别由 `pnpm typedoc:md`、`pnpm typedoc:api` 生成 |
+| `/changelogs/:pkg/changelog.html` | 各包 `CHANGELOG.md`（rewrite） |
 | 侧栏分类 | `.vitepress/sidebar.ts`（须覆盖上表全部包） |
 
-在线站点：`https://142vip.github.io/core-x`（及 Netlify / Vercel 镜像，见根 README）。
+在线站点：`https://142vip.github.io/core-x`（及 Netlify 镜像，见根 README）。
 
 ## CI / CD 事实
 
 | 工作流 | 触发 | 主要步骤 |
 |--------|------|----------|
-| `CI.yml` | PR → `next` | `pnpm i --frozen-lockfile --force` → `npx fa lint` → `pnpm test` → `build:docs` → `build:docs-proxy`（`services.redis`；不跑 `test:coverage`） |
-| `CD.yaml` | push `next` | GitHub Release、npm 发布（`workflow_dispatch` 选手动包）、GitHub Pages（`build:docs-proxy` 后 `pnpm typedoc:api`，再上传 `dist`） |
+| `CI.yml` | PR → `next` | `pnpm i --frozen-lockfile --force` → `npx fa lint` → `pnpm test` → `build:docs` → `build:pages`（`services.redis`；不跑 `test:coverage`） |
+| `CD.yaml` | push `next` | GitHub Release、npm 发布（`workflow_dispatch` 选手动包）、GitHub Pages（`pnpm build:pages` 合并主站、API 和三个示例站，再上传 `dist`） |
 
 发布分支：`next`（`.npmrc` → `publish-branch=next`）。CD 可选包列表与上表 31 包一致。
 

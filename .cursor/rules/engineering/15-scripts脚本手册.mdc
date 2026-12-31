@@ -27,7 +27,8 @@ scripts/
 | 根脚本 | 实际入口 |
 |--------|----------|
 | `pnpm check:commit` | `npx fa commit --quiet -s './apps/*' -s './packages/*'`（`commit-msg` 钩子） |
-| `pnpm build:docs` | `vitepress build` + `typedoc:api`（非 scripts/build） |
+| `pnpm build:docs` | `vitepress build`（仅主站） |
+| `pnpm build:pages` | `scripts/build-pages.mjs` 合并主站、TypeDoc 和三个静态示例 |
 | `pnpm release` | `npx fa release`（fairy-cli，非 scripts/npm-release） |
 
 `scripts/build` 是**维护者可选**的交互式构建，不等同于 `pnpm build`。

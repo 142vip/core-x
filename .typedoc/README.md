@@ -29,15 +29,12 @@ Monorepo（31 包）+ VitePress 场景下的 API 文档方案：
 | `pnpm typedoc:md` | `npx typedoc --options .typedoc/md.config.js` |
 | `pnpm typedoc:wiki` | `npx typedoc --options .typedoc/wiki.config.js` |
 
-## 消费链路
+## 构建顺序
 
-- `typedoc:md` 产物 `docs/apis/typedoc-sidebar.json` 被根 `.vitepress/config.ts` 读取，注入 vitepress 侧边栏（`/docs/apis/` → "API - 文档"）。
-- `build:docs` / `build:docs-proxy` 内含 `typedoc:api`，CI 依赖此链路。
-- 所有产物（`dist/apis`、`docs/apis`、`docs/wiki`）路径与迁移前一致，**输出位置与消费方式不变**。
+1. 修改公开接口后，运行 `pnpm typedoc:md`、`pnpm typedoc:wiki`，检查生成的内容。不要直接修改生成文件。
+2. `pnpm build:docs` 只构建主站。VitePress 从 `docs/apis/typedoc-sidebar.json` 读取包目录，详情页按包和成员类型显示侧栏。
+3. `pnpm build:pages` 按 `/core-x/` 构建主站，再执行 `pnpm typedoc:api` 并加入三个示例。独立 API 位于 `dist/apis/`，先生成它再构建主站会被清空。
 
-## 注意
+## 配置说明
 
-- TypeDoc 将配置内相对路径基于**配置文件所在目录**解析（非运行 cwd），因此本目录所有路径（`entryPoints`、`out`）统一通过 `config.js` 导出的 `repoRoot`（仓库根绝对路径）拼接，保证从任意目录执行 `pnpm typedoc:*` 结果一致。
-- 目标配置通过 `defineVipTypedocConfig`（`@142vip/vitepress`）合并默认值，改动默认配置需同步审视三个目标。
-- `md.config.js` 开启 `sanitizeComments: true`（typedoc-plugin-markdown）：转义 JsDoc 注释内裸 `<` `>` `{` `}`（如上游注释 `Partial<T>`），避免被 Vue 编译器误判为 HTML 标签导致 vitepress build 失败（"Element is missing end tag"）。仅 md 目标开启，api/wiki 不受影响。
-- 完整文档刷新链路验证命令为 `pnpm build:docs`（vitepress build + typedoc:api）。vitepress 站点 root 是**仓库根目录**（`.vitepress/`），不要用 `vitepress build docs`。
+三个目标都通过 `@142vip/vitepress` 的 `defineVipTypedocConfig` 合并默认值。目录以 `config.js` 导出的 `repoRoot` 为基准。Markdown 和 Wiki 都开启 `sanitizeComments`，避免注释中的泛型被误读为 HTML 标签。

@@ -23,12 +23,12 @@ alwaysApply: false
 | 改什么 | 同步哪里 |
 |--------|----------|
 | 新增/删除包或 demo | `sidebar.ts`、根 README 包列表、`16`、对应 `README.md` |
-| 包 API / 用法 | `packages/*/README.md`；刷新 `docs/apis/`（`build:docs`） |
+| 包 API / 用法 | `packages/*/README.md`；刷新 `docs/apis/`（`pnpm typedoc:md`） |
 | demo 端口/命令 | `apps/*/README.md`、`08` |
 | 导航 / 版本 / rewrites | `.vitepress/config.ts` |
 | 侧栏分类 / 链接 | `.vitepress/sidebar.ts` |
-| 首页表格 / demo 列表 | `sidebar.ts` → `getTableData('example' \| 'project')`（`project-data.ts`），勿再维护 Demo 白名单 |
-| 首页 UI | `theme/components/HomePage.vue`；经 `defineVipExtendsTheme({ homePage })` 注入正文下方（**勿**在 `docs/index.md` 里 import） |
+| 首页表格 / demo 列表 | `sidebar.ts` 的 `workspaceProjects` → `theme/projects.data.ts` |
+| 首页 UI | `docs/home.md` 配置首屏标识和文档入口；`theme/index.ts` 注入项目表 |
 | 主题继承 / 注册 | `theme/index.ts` 对齐 `@142vip/vitepress` |
 
 **禁止**：文档有、代码无（幽灵条目）；代码有、sidebar/README 无（遗漏）；手改 `docs/apis/` 生成文件。
@@ -38,20 +38,21 @@ alwaysApply: false
 ```
 .vitepress/
 ├── config.ts                 # nav、rewrites、主题配置、版本
-├── sidebar.ts                # 侧栏（31 包 + 4 demo）
-├── theme/
-│   ├── index.ts              # defineVipExtendsTheme({ homePage: () => h(HomePage) })
-│   ├── style.css
-│   └── components/
-│       ├── HomePage.vue
-│       └── project-data.ts   # 首页数据（读 sidebar + package.json）
-docs/index.md                 # 首页 frontmatter（hero/features）；可选 Markdown 正文
+├── sidebar.ts                # 项目分组和按包拆分的 API 侧栏
+├── icons.ts                  # 构建时解析导航、首页和表格的 Lucide 图标
+├── seo.ts                    # 分享元信息和规范地址
+└── theme/
+    ├── index.ts              # defineVipExtendsTheme
+    ├── style.css
+    └── projects.data.ts      # 首页表格数据
+docs/home.md                  # 首页，重写到 /
+docs/index.md                 # 开发指南
 ```
 
 ## 核心 API（不可破坏）
 
 ```ts
-defineVipVitepressConfig(userConfig)                    // 原样返回
+defineVipVitepressConfig(userConfig)                    // 合并主题默认配置
 defineVipVitepressConfig(userConfig, { mermaid: true }) // 增量合并 markdown + vite
 ```
 
@@ -81,6 +82,7 @@ defineVipVitepressConfig(userConfig, { mermaid: true }) // 增量合并 markdown
 ```bash
 cd packages/vitepress && pnpm build && pnpm typecheck
 cd apps/vitepress-demo && pnpm build
-pnpm build:docs              # 根站 + typedoc:api；验证 .vitepress 与文档一致
+pnpm build:docs              # 验证主站
+pnpm build:pages             # 主站、独立 TypeDoc 和示例子站
 pnpm dev                     # 可选预览 :8080
 ```
