@@ -4,13 +4,13 @@
 
 > **printCommitVerifyResult**(`verifiedCommit`): `void`
 
-定义于: [packages/fairy-cli/src/utils/commit.util.ts:257](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/utils/commit.util.ts#L257)
+定义于: [fairy-cli/src/utils/commit.util.ts:412](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/commit.util.ts#L412)
 
 ## 参数
 
-### verifiedCommit
-
-[`GitCommitLinter`](../../commit-linter/interfaces/GitCommitLinter.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `verifiedCommit` | [`GitCommitLinter`](../../commit-linter/interfaces/GitCommitLinter.md) |
 
 ## 返回
 

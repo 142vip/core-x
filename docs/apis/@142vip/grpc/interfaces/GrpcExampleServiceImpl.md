@@ -2,21 +2,21 @@
 
 # 接口: GrpcExampleServiceImpl
 
-定义于: [example.ts:16](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/example.ts#L16)
+定义于: [example.ts:16](https://github.com/142vip/core-x/blob/next/packages/grpc/src/example.ts#L16)
 
 ## 属性
 
-### clientStreamToServer
+### clientStreamToServer %{#clientstreamtoserver}%
 
 > **clientStreamToServer**: (`requestData`) => `Promise`\<[`ExampleResponseDataType`](ExampleResponseDataType.md)\>
 
-定义于: [example.ts:18](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/example.ts#L18)
+定义于: [example.ts:18](https://github.com/142vip/core-x/blob/next/packages/grpc/src/example.ts#L18)
 
 #### 参数
 
-##### requestData
-
-[`ExampleRequestDataType`](ExampleRequestDataType.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `requestData` | [`ExampleRequestDataType`](ExampleRequestDataType.md) |
 
 #### 返回
 
@@ -24,17 +24,17 @@
 
 ***
 
-### clientStreamToServerStream
+### clientStreamToServerStream %{#clientstreamtoserverstream}%
 
 > **clientStreamToServerStream**: (`requestData`) => `Promise`\<[`ExampleResponseDataType`](ExampleResponseDataType.md)\>
 
-定义于: [example.ts:20](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/example.ts#L20)
+定义于: [example.ts:20](https://github.com/142vip/core-x/blob/next/packages/grpc/src/example.ts#L20)
 
 #### 参数
 
-##### requestData
-
-[`ExampleRequestDataType`](ExampleRequestDataType.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `requestData` | [`ExampleRequestDataType`](ExampleRequestDataType.md) |
 
 #### 返回
 
@@ -42,17 +42,17 @@
 
 ***
 
-### clientToServer
+### clientToServer %{#clienttoserver}%
 
 > **clientToServer**: (`requestData`) => `Promise`\<[`ExampleResponseDataType`](ExampleResponseDataType.md)\>
 
-定义于: [example.ts:17](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/example.ts#L17)
+定义于: [example.ts:17](https://github.com/142vip/core-x/blob/next/packages/grpc/src/example.ts#L17)
 
 #### 参数
 
-##### requestData
-
-[`ExampleRequestDataType`](ExampleRequestDataType.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `requestData` | [`ExampleRequestDataType`](ExampleRequestDataType.md) |
 
 #### 返回
 
@@ -60,17 +60,17 @@
 
 ***
 
-### clientToServerStream
+### clientToServerStream %{#clienttoserverstream}%
 
 > **clientToServerStream**: (`requestData`) => `Promise`\<[`ExampleResponseDataType`](ExampleResponseDataType.md)\>
 
-定义于: [example.ts:19](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/grpc/src/example.ts#L19)
+定义于: [example.ts:19](https://github.com/142vip/core-x/blob/next/packages/grpc/src/example.ts#L19)
 
 #### 参数
 
-##### requestData
-
-[`ExampleRequestDataType`](ExampleRequestDataType.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `requestData` | [`ExampleRequestDataType`](ExampleRequestDataType.md) |
 
 #### 返回
 

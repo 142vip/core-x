@@ -262,3 +262,176 @@ html .vip-menu-panel .vip-nav-branch:has(.route-link-active, .link.active) > but
     transform: translateY(-3px);
   }
 }
+
+/* 两端保留各自的移动断点、滚动锁和关闭逻辑，只统一视觉与过渡。 */
+html :is(.vp-nav-screen, .VPNavScreen) {
+  --transition-fade-in-down-offset: 0px;
+  padding-inline: clamp(12px, 4vw, 24px);
+  overscroll-behavior: contain;
+  background: var(--vp-c-bg);
+  border: 0;
+  box-shadow: none;
+}
+
+html :is(.vp-nav-screen, .VPNavScreen) > :is(.vp-nav-screen-container, .container) {
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 12px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+  transition: transform var(--vip-ease);
+}
+
+/* 上游的 fade-in-down 在整个面板上设置了 !important，位移只给菜单内容。 */
+html :is(.vp-nav-screen, .VPNavScreen):is(.fade-in-down-enter-active, .fade-in-down-leave-active, .fade-enter-active, .fade-leave-active) {
+  transition: opacity var(--vip-ease) !important;
+}
+
+html :is(.vp-nav-screen, .VPNavScreen):is(.fade-in-down-enter-from, .fade-in-down-leave-to, .fade-enter-from, .fade-leave-to) > :is(.vp-nav-screen-container, .container) {
+  transform: translateY(-8px);
+}
+
+html .vp-nav-screen .nav-screen-links .navbar-links-item {
+  padding: 0;
+  border: 0;
+}
+
+html :is(.vp-nav-screen, .VPNavScreen) :is(.auto-link, .VPNavScreenMenuLink, .VPNavScreenMenuGroupLink, .vp-nav-screen-menu-title) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--vip-radius);
+  background: transparent;
+  color: var(--vip-nav-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color var(--vip-ease), background-color var(--vip-ease);
+}
+
+html :is(.vp-nav-screen, .VPNavScreen) .vp-nav-screen-menu :is(.auto-link, .VPNavScreenMenuGroupLink, .vp-nav-screen-menu-title) {
+  min-height: 44px;
+  padding-block: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--vip-muted);
+}
+
+html :is(.vp-nav-screen, .VPNavScreen) :is(.nav-screen-links, .VPNavScreenMenu) :is(.route-link-active, [aria-current="page"], [aria-expanded="true"], :focus-visible) {
+  color: var(--vip-link);
+  font-weight: 600;
+}
+
+.vip-nav-screen-menu-group .vp-nav-screen-menu-title .text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vip-nav-screen-menu-group .vp-nav-screen-menu-title .arrow {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline: 6px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  transition: transform var(--vip-ease);
+}
+
+.vip-nav-screen-menu-group .vp-nav-screen-menu-title[aria-expanded="true"] .arrow {
+  transform: rotate(135deg);
+}
+
+/* 不为子菜单预估高度，inert 同时移除折叠项的键盘焦点。 */
+.vip-nav-screen-menu-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--vip-ease), opacity var(--vip-ease);
+}
+
+.vip-nav-screen-menu-collapse[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.vip-nav-screen-menu-collapse > .vp-nav-screen-menu {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: clamp(12px, 4vw, 20px);
+  list-style: none;
+}
+
+/* 44px 点击区；将三条线绕同一中心收成关闭图标。 */
+html :is(.vp-navbar, .VPNavBar) :is(.vp-toggle-navbar-button, .VPNavBarHamburger) {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--vip-nav-text);
+  transition: color var(--vip-ease);
+}
+
+html :is(.vp-navbar, .VPNavBar) :is(.vp-toggle-navbar-button, .VPNavBarHamburger) > span {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  overflow: visible;
+}
+
+/* 覆盖两个上游主题在 active:hover 时各自的位移和旋转。 */
+html :is(.vp-navbar, .VPNav .VPNavBar) button:is(.vp-toggle-navbar-button, .VPNavBarHamburger)[aria-expanded] > span > span[class] {
+  position: absolute;
+  inset: 6px 0 auto;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateY(var(--line-y, 0)) rotate(var(--line-angle, 0deg));
+  transition: transform var(--vip-ease), opacity var(--vip-ease);
+}
+
+:is(.vp-toggle-navbar-button, .VPNavBarHamburger)[aria-expanded="false"] > span > span:first-child {
+  --line-y: -5.5px;
+}
+
+:is(.vp-toggle-navbar-button, .VPNavBarHamburger)[aria-expanded="false"] > span > span:last-child {
+  --line-y: 5.5px;
+}
+
+:is(.vp-toggle-navbar-button, .VPNavBarHamburger)[aria-expanded="true"] > span > span:first-child {
+  --line-angle: 45deg;
+}
+
+:is(.vp-toggle-navbar-button, .VPNavBarHamburger)[aria-expanded="true"] > span > span:nth-child(2) {
+  opacity: 0;
+}
+
+:is(.vp-toggle-navbar-button, .VPNavBarHamburger)[aria-expanded="true"] > span > span:last-child {
+  --line-angle: -45deg;
+}
+
+@media (hover: hover) {
+  html :is(.vp-nav-screen, .VPNavScreen) :is(.nav-screen-links, .VPNavScreenMenu) :is(a, button):hover {
+    background: var(--vp-c-bg-soft);
+    color: var(--vip-link);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html :is(.vp-nav-screen, .VPNavScreen, .vp-toggle-navbar-button, .VPNavBarHamburger),
+  html :is(.vp-nav-screen, .VPNavScreen, .vp-toggle-navbar-button, .VPNavBarHamburger) * {
+    transition: none !important;
+  }
+}

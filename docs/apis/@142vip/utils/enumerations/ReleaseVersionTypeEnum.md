@@ -2,70 +2,70 @@
 
 # 枚举: ReleaseVersionTypeEnum
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:4](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L4)
+定义于: [packages/utils/src/enums/release-version.enum.ts:4](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L4)
 
 发布的版本类型
 
 ## 枚举成员
 
-### MAJOR
+### MAJOR %{#major}%
 
 > **MAJOR**: `"major"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:5](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L5)
+定义于: [packages/utils/src/enums/release-version.enum.ts:5](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L5)
 
 ***
 
-### MINOR
+### MINOR %{#minor}%
 
 > **MINOR**: `"minor"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:7](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L7)
+定义于: [packages/utils/src/enums/release-version.enum.ts:7](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L7)
 
 ***
 
-### NEXT
+### NEXT %{#next}%
 
 > **NEXT**: `"next"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:12](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L12)
+定义于: [packages/utils/src/enums/release-version.enum.ts:12](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L12)
 
 ***
 
-### PATCH
+### PATCH %{#patch}%
 
 > **PATCH**: `"patch"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:9](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L9)
+定义于: [packages/utils/src/enums/release-version.enum.ts:9](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L9)
 
 ***
 
-### PRE\_MAJOR
+### PRE\_MAJOR %{#pre_major}%
 
 > **PRE\_MAJOR**: `"premajor"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:6](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L6)
+定义于: [packages/utils/src/enums/release-version.enum.ts:6](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L6)
 
 ***
 
-### PRE\_MINOR
+### PRE\_MINOR %{#pre_minor}%
 
 > **PRE\_MINOR**: `"preminor"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:8](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L8)
+定义于: [packages/utils/src/enums/release-version.enum.ts:8](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L8)
 
 ***
 
-### PRE\_PATCH
+### PRE\_PATCH %{#pre_patch}%
 
 > **PRE\_PATCH**: `"prepatch"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:10](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L10)
+定义于: [packages/utils/src/enums/release-version.enum.ts:10](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L10)
 
 ***
 
-### PRE\_RELEASE
+### PRE\_RELEASE %{#pre_release}%
 
 > **PRE\_RELEASE**: `"prerelease"`
 
-定义于: [packages/utils/src/enums/release-version.enum.ts:11](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/release-version.enum.ts#L11)
+定义于: [packages/utils/src/enums/release-version.enum.ts:11](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/release-version.enum.ts#L11)

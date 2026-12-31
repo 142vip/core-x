@@ -2,7 +2,7 @@
 
 # 类: VipDameng
 
-定义于: [packages/data-source/src/core/sql/vip-dameng.ts:11](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-dameng.ts#L11)
+定义于: [core/sql/vip-dameng.ts:11](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-dameng.ts#L11)
 
 达梦数据库
 
@@ -12,7 +12,7 @@
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipDameng**(): `VipDameng`
 
@@ -22,19 +22,19 @@
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`unknown`\>\>
 
-定义于: [packages/data-source/src/core/sql/vip-dameng.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/sql/vip-dameng.ts#L15)
+定义于: [core/sql/vip-dameng.ts:15](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/sql/vip-dameng.ts#L15)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`DamengOptions`](../interfaces/DamengOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`DamengOptions`](../interfaces/DamengOptions.md) |
 
 #### 返回
 

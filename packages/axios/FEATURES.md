@@ -180,6 +180,8 @@ export * from 'axios-retry'
 cd packages/axios && pnpm build && pnpm test && pnpm typecheck
 ```
 
+HTTP 请求测试使用回环地址和系统分配的临时端口，验证请求方法、路径、查询参数与 JSON 收发，不访问公网。
+
 ## 演示
 
 无

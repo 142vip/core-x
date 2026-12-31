@@ -24,7 +24,6 @@ COPY . .
 ## 安装git，博客编译需要使用git信息
 RUN apk add --no-cache git --repository https://mirrors.aliyun.com/alpine/v3.14/main/
 
-# 参考：https://vercel.com/guides/corepack-errors-github-actions
 RUN npm install -g corepack@latest
 
 ## 基于容器自动构建

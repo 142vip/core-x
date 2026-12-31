@@ -2,21 +2,21 @@
 
 # 接口: Commit
 
-定义于: [changelog/src/core/changelog.interface.ts:80](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L80)
+定义于: [changelog/src/core/changelog.interface.ts:80](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L80)
 
 生成 Markdown 时使用的提交记录（可附带 GitHub 解析后的作者）
 
-## theme_extends
+## 继承
 
 - [`GitCommitRecord`](GitCommitRecord.md)
 
 ## 属性
 
-### author
+### author %{#author}%
 
 > **author**: [`GitCommitAuthor`](GitCommitAuthor.md)
 
-定义于: [changelog/src/core/changelog.interface.ts:22](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L22)
+定义于: [changelog/src/core/changelog.interface.ts:22](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L22)
 
 主作者信息
 
@@ -26,11 +26,11 @@
 
 ***
 
-### authors
+### authors %{#authors}%
 
 > **authors**: [`GitCommitAuthor`](GitCommitAuthor.md)[]
 
-定义于: [changelog/src/core/changelog.interface.ts:66](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L66)
+定义于: [changelog/src/core/changelog.interface.ts:66](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L66)
 
 主作者 + `Co-authored-by` 合并后的作者列表
 
@@ -40,11 +40,11 @@
 
 ***
 
-### body
+### body %{#body}%
 
 > **body**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:18](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L18)
+定义于: [changelog/src/core/changelog.interface.ts:18](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L18)
 
 提交正文（首行之后的 body）
 
@@ -54,11 +54,11 @@
 
 ***
 
-### description
+### description %{#description}%
 
 > **description**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:58](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L58)
+定义于: [changelog/src/core/changelog.interface.ts:58](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L58)
 
 去除引用后的描述文本
 
@@ -68,11 +68,11 @@
 
 ***
 
-### isBreaking
+### isBreaking %{#isbreaking}%
 
 > **isBreaking**: `boolean`
 
-定义于: [changelog/src/core/changelog.interface.ts:68](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L68)
+定义于: [changelog/src/core/changelog.interface.ts:68](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L68)
 
 是否含 breaking change（`!` 或 body 中的 BREAKING CHANGE）
 
@@ -82,11 +82,11 @@
 
 ***
 
-### message
+### message %{#message}%
 
 > **message**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:16](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L16)
+定义于: [changelog/src/core/changelog.interface.ts:16](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L16)
 
 提交标题（Conventional Commits 首行）
 
@@ -96,11 +96,11 @@
 
 ***
 
-### references
+### references %{#references}%
 
 > **references**: [`GitCommitReference`](GitCommitReference.md)[]
 
-定义于: [changelog/src/core/changelog.interface.ts:64](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L64)
+定义于: [changelog/src/core/changelog.interface.ts:64](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L64)
 
 从描述与 hash 提取的引用列表
 
@@ -110,21 +110,21 @@
 
 ***
 
-### resolvedAuthors?
+### resolvedAuthors? %{#resolvedauthors}%
 
 > `optional` **resolvedAuthors?**: [`GitAuthorInfo`](GitAuthorInfo.md)[]
 
-定义于: [changelog/src/core/changelog.interface.ts:82](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L82)
+定义于: [changelog/src/core/changelog.interface.ts:82](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L82)
 
 经 GitHub API 解析后的作者（含 `login`）
 
 ***
 
-### scope
+### scope %{#scope}%
 
 > **scope**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:62](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L62)
+定义于: [changelog/src/core/changelog.interface.ts:62](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L62)
 
 scope（括号内，可能经 `scopeMap` 映射）
 
@@ -134,11 +134,11 @@ scope（括号内，可能经 `scopeMap` 映射）
 
 ***
 
-### shortHash
+### shortHash %{#shorthash}%
 
 > **shortHash**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:20](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L20)
+定义于: [changelog/src/core/changelog.interface.ts:20](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L20)
 
 短 hash（`%h`）
 
@@ -148,11 +148,11 @@ scope（括号内，可能经 `scopeMap` 映射）
 
 ***
 
-### type
+### type %{#type}%
 
 > **type**: `string`
 
-定义于: [changelog/src/core/changelog.interface.ts:60](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/changelog.interface.ts#L60)
+定义于: [changelog/src/core/changelog.interface.ts:60](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/changelog.interface.ts#L60)
 
 commit type（如 `feat` / `fix`）
 

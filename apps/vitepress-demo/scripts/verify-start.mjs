@@ -9,5 +9,5 @@ test('快速开始示例使用自有页脚、中文搜索和图表，不加载�
   assert.match(page, /class="vip-mermaid"/)
   assert.match(page, /class="VPFooter[^"]*"[\s\S]*?开发笔记/)
   assert.doesNotMatch(page, /vip-palette-trigger|VITEPRESS_THEME_COLOR/)
-  assert.doesNotMatch(page, /class="global-footer |vip-team__members|vip-open-source|vip-favicon|vip-logo/)
+  assert.doesNotMatch(page, /<footer class="global-footer"|vip-team__members|vip-open-source|vip-favicon|vip-logo/)
 })

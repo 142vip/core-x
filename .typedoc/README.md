@@ -1,43 +1,30 @@
-# .typedoc
+# API 文档
 
-仓库 TypeDoc 配置统一管理目录（2026-08 由根目录 4 个 `typedoc*.config.js` 迁移整合）。
+修改公开方法时，把参数约束、返回值和异常情况写在声明旁。安装步骤和可运行的示例放在包 README。不要直接编辑 `docs/apis/` 和 `docs/wiki/`，下次生成会覆盖这两个目录。
 
-## 方案选型（2026-08 调研结论）
+## 本地检查
 
-Monorepo（31 包）+ VitePress 场景下的 API 文档方案：
+在仓库根目录执行。只改了注释时，运行第一条即可。
 
-- **TypeDoc + typedoc-plugin-markdown + typedoc-vitepress-theme（当前方案，推荐）**：单层依赖即覆盖「多包聚合（`entryPointStrategy: 'packages'`）+ Markdown 产物 + vitepress sidebar 注入」全链路；生态活跃（typedoc-plugin-markdown 4.12.0，2026-06 仍在发版）。
-- **API Extractor + api-documenter**（备选）：微软系，类型树严谨，但需要 `api-extractor.json` 逐包配置 + 二次文档管线，多步繁琐，与 VitePress 集成成本高。
-- **Docusaurus**（备选）：自带插件生态好，但需更换文档框架，破坏现有 vitepress 站点，不满足「非破坏改动」约束。
-
-结论：维持 TypeDoc 路线，通过本目录统一配置管理，不引入新框架。
-
-## 配置分层
-
-| 文件 | 职责 | 对应产物 |
-| --- | --- | --- |
-| `config.js` | 共享默认配置真源（17 个包的 entryPoints、名称等） | — |
-| `api.config.js` | 生成 HTML API 文档 | `dist/apis` |
-| `md.config.js` | 生成 VitePress 可消费的 Markdown（含 sidebar） | `docs/apis` |
-| `wiki.config.js` | 生成 GitHub Wiki Markdown | `docs/wiki` |
-
-## 脚本映射（package.json）
-
-| Script | 配置 |
+| 命令 | 输出 |
 | --- | --- |
-| `pnpm typedoc:api` | `npx typedoc --options .typedoc/api.config.js` |
-| `pnpm typedoc:md` | `npx typedoc --options .typedoc/md.config.js` |
-| `pnpm typedoc:wiki` | `npx typedoc --options .typedoc/wiki.config.js` |
+| `pnpm typedoc:md` | `docs/apis/` 下的页面和 `typedoc-sidebar.json` |
+| `pnpm typedoc:wiki` | `docs/wiki/` 下的 GitHub Wiki 页面 |
+| `pnpm typedoc:api` | `dist/apis/` 下的独立 HTML |
+| `pnpm build:pages` | 从同一份源码构建 API、Wiki、主站和三个示例站；线上部署成功后，工作流再同步 Wiki |
+| `pnpm typedoc` | 更新站内 API、Wiki 和独立 HTML，构建主站并检查链接，不提交文件 |
 
-## 消费链路
+打开主站的「API 参考」，先查包名，再点进一个修改过的成员。找不到新成员时，检查它是否从 `src/index.ts` 导出。新增包无需登记到 TypeDoc 配置。`config.js` 从 `packages/` 查找 TypeScript 入口，跳过以下划线开头的模板目录。只有 JavaScript 入口的插件请查阅各自的 README。
 
-- `typedoc:md` 产物 `docs/apis/typedoc-sidebar.json` 被根 `.vitepress/config.ts` 读取，注入 vitepress 侧边栏（`/docs/apis/` → "API - 文档"）。
-- `build:docs` / `build:docs-proxy` 内含 `typedoc:api`，CI 依赖此链路。
-- 所有产物（`dist/apis`、`docs/apis`、`docs/wiki`）路径与迁移前一致，**输出位置与消费方式不变**。
+## 整体发版
 
-## 注意
+运行 `pnpm release` 并选择 `main`。写入仓库版本和 CHANGELOG 后，根项目的 `version` 脚本会执行 `pnpm typedoc`。主站构建会清空 `dist/`，所以独立 HTML 最后生成。链接检查通过后，脚本只暂存 API 与 Wiki 两个目录的变更。单包发版不会触发根项目的脚本。
 
-- TypeDoc 将配置内相对路径基于**配置文件所在目录**解析（非运行 cwd），因此本目录所有路径（`entryPoints`、`out`）统一通过 `config.js` 导出的 `repoRoot`（仓库根绝对路径）拼接，保证从任意目录执行 `pnpm typedoc:*` 结果一致。
-- 目标配置通过 `defineVipTypedocConfig`（`@142vip/vitepress`）合并默认值，改动默认配置需同步审视三个目标。
-- `md.config.js` 开启 `sanitizeComments: true`（typedoc-plugin-markdown）：转义 JsDoc 注释内裸 `<` `>` `{` `}`（如上游注释 `Partial<T>`），避免被 Vue 编译器误判为 HTML 标签导致 vitepress build 失败（"Element is missing end tag"）。仅 md 目标开启，api/wiki 不受影响。
-- 完整文档刷新链路验证命令为 `pnpm build:docs`（vitepress build + typedoc:api）。vitepress 站点 root 是**仓库根目录**（`.vitepress/`），不要用 `vitepress build docs`。
+如果检查失败，先根据报错定位来源页，修正源码注释或 Markdown。重新运行 `pnpm typedoc` 验证，再检查版本号、CHANGELOG 和暂存区，避免重复升版。部署目录和 Wiki 发布条件见[构建与部署](../docs/tech.md)。
+
+## 配置
+
+- `config.js` 复用 `@142vip/vitepress` 的默认值。包模式下，`entryPoints` 指定包目录，`packageOptions` 控制各包是否排除第三方声明。
+- `md.config.js` 生成站内目录。参数用表格展示，避免参数名和类属性名生成相同的标题 ID。
+- `api.config.js` 生成独立 HTML，窄屏换行规则在 `api.css`。`links.js` 在渲染结束时适配主站的标题锚点和独立页面的自引用。
+- `wiki.config.js` 生成 GitHub 专用的扁平目录。Wiki 链接按 GitHub 路径解析，不参与主站打包。

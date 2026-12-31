@@ -16,21 +16,18 @@ npm install @142vip/data-source
 pnpm add @142vip/data-source
 ```
 
-## 功能
+## 连接示例
 
-- SQL / 文档库：`VipMysql`、`VipPostgreSql`、`VipOracle`、`VipSqlServer`、`VipMongo`、`VipClickhouse`
-- API 类：`VipHttpApi`（经 `@142vip/axios`）、`VipAliGatewayApi`、`VipDTableApi`、`VipDtStackApi`
-- `VipCsv` CSV 解析
-- 统一 `DataSourceParseResponse` 返回结构
-- `DataSourceManager` 接口（表/库元数据约定）
+[MySQL](./docs/sql/vip-mysql.md)、[PostgreSQL](./docs/sql/vip-postgresql.md)、[KingbaseES](./docs/sql/vip-kingbase.md)、[MongoDB](./docs/sql/vip-mongo.md)、[ClickHouse](./docs/sql/vip-clickhouse.md)、[达梦](./docs/sql/vip-dameng.md)、[SQL Server](./docs/sql/vip-mssql.md)、[Oracle](./docs/sql/vip-oracle.md)、[Db2](./docs/sql/vip-ibm-db.md)
 
-## 配置
+[阿里云 API 网关](./docs/apis/vip-ali-gateway-api.md)、[HTTP 请求](./docs/apis/vip-http-api.md)、[DTable 记录](./docs/apis/vip-dtable-api.md)、[DTStack API](./docs/apis/vip-dtstack-api.md)、[读取 CSV](./docs/csv.md)
 
-各连接器使用各自的 `*Options`（多数 SQL 类继承 `DataSourceConnectionOptions`：`host` `port` `username` `password` `querySql`）。
+连接器的 `getConnectionData` 返回 `DataSourceParseResponse`。先检查 `success`，成功时从 `data` 取结果，失败时从 `message` 读取原因。
 
 ## 使用
 
 ```ts
+import process from 'node:process'
 import { VipMysql } from '@142vip/data-source'
 
 const mysql = new VipMysql()
@@ -38,7 +35,7 @@ const result = await mysql.getConnectionData({
   host: '127.0.0.1',
   port: 3306,
   username: 'root',
-  password: 'secret',
+  password: process.env.DB_PASSWORD ?? '',
   database: 'demo',
   querySql: 'SELECT 1 AS n',
 })
@@ -54,11 +51,6 @@ if (result.success) {
 # 依赖更新
 pnpm upgrade @142vip/data-source
 ```
-
-## 参考
-
-- [@142vip/axios](https://www.npmjs.com/package/@142vip/axios)
-- [@142vip/data-source](https://www.npmjs.com/package/@142vip/data-source)
 
 ## 证书
 

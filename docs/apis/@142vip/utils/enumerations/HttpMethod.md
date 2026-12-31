@@ -2,71 +2,71 @@
 
 # 枚举: HttpMethod
 
-定义于: [packages/utils/src/enums/http.enum.ts:59](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L59)
+定义于: [packages/utils/src/enums/http.enum.ts:59](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L59)
 
 路由类型枚举
 - 请求方法
 
 ## 枚举成员
 
-### ALL
+### ALL %{#all}%
 
 > **ALL**: `"ALL"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:67](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L67)
+定义于: [packages/utils/src/enums/http.enum.ts:67](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L67)
 
 ***
 
-### DELETE
+### DELETE %{#delete}%
 
 > **DELETE**: `"DELETE"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:63](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L63)
+定义于: [packages/utils/src/enums/http.enum.ts:63](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L63)
 
 ***
 
-### GET
+### GET %{#get}%
 
 > **GET**: `"GET"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:60](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L60)
+定义于: [packages/utils/src/enums/http.enum.ts:60](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L60)
 
 ***
 
-### HEAD
+### HEAD %{#head}%
 
 > **HEAD**: `"HEAD"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:66](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L66)
+定义于: [packages/utils/src/enums/http.enum.ts:66](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L66)
 
 ***
 
-### OPTIONS
+### OPTIONS %{#options}%
 
 > **OPTIONS**: `"OPTIONS"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:65](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L65)
+定义于: [packages/utils/src/enums/http.enum.ts:65](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L65)
 
 ***
 
-### PATCH
+### PATCH %{#patch}%
 
 > **PATCH**: `"PATCH"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:64](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L64)
+定义于: [packages/utils/src/enums/http.enum.ts:64](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L64)
 
 ***
 
-### POST
+### POST %{#post}%
 
 > **POST**: `"POST"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:61](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L61)
+定义于: [packages/utils/src/enums/http.enum.ts:61](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L61)
 
 ***
 
-### PUT
+### PUT %{#put}%
 
 > **PUT**: `"PUT"`
 
-定义于: [packages/utils/src/enums/http.enum.ts:62](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/enums/http.enum.ts#L62)
+定义于: [packages/utils/src/enums/http.enum.ts:62](https://github.com/142vip/core-x/blob/next/packages/utils/src/enums/http.enum.ts#L62)

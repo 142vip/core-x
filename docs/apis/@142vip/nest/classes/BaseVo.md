@@ -2,9 +2,9 @@
 
 # 类: BaseVo\<T\>
 
-定义于: [dtos/base.vo.ts:1](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base.vo.ts#L1)
+定义于: [dtos/base.vo.ts:1](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base.vo.ts#L1)
 
-## theme_extended_by
+## 派生类型
 
 - [`BaseEntityVo`](BaseEntityVo.md)
 - [`PaginationVo`](PaginationVo.md)
@@ -13,23 +13,23 @@
 
 ## 类型参数
 
-### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new BaseVo**\<`T`\>(`obj`): `BaseVo`\<`T`\>
 
-定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/dtos/base.vo.ts#L2)
+定义于: [dtos/base.vo.ts:2](https://github.com/142vip/core-x/blob/next/packages/nest/src/dtos/base.vo.ts#L2)
 
 #### 参数
 
-##### obj
-
-`T`
+| 参数 | 类型 |
+| ------ | ------ |
+| `obj` | `T` |
 
 #### 返回
 

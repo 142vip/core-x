@@ -13,7 +13,7 @@ import {
   VipNodeJS,
   VipPackageCliCommander,
 } from '@142vip/utils'
-import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 
 import { commitMain } from '../src/commands/commit'
 import * as commitUtil from '../src/utils/commit.util'
@@ -102,6 +102,10 @@ describe('commitMain', () => {
     commitLinterMock.mockClear()
   })
 
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   it('注册 commit 子命令', async () => {
     const program = new VipPackageCliCommander('fa', '1.0.0')
     await commitMain(program)
@@ -115,7 +119,9 @@ describe('commitMain', () => {
     expect(loadCommitLinterConfigForCli).toHaveBeenCalledWith('./commit-linter.config.js')
   })
 
-  it('--quiet --dry-run 打印生效 commitLinter，不执行校验', async () => {
+  it('Monorepo 下 --quiet --dry-run 打印生效的 scopeGlobs，不执行校验', async () => {
+    // Turbo 在包目录运行测试，不能依赖当前目录恰好存在工作区文件。
+    jest.spyOn(VipNodeJS, 'existPath').mockImplementation(path => path === 'pnpm-workspace.yaml')
     loadCommitLinterConfigForCli.mockReturnValueOnce({
       scopeGlobs: ['./packages/*'],
       scopes: ['README'],

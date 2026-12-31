@@ -54,7 +54,7 @@ pnpm build
 |------|------------|--------|
 | 改单包 | `packages/<pkg>` | 未牵连 demo 可不跑 demo |
 | 改 demo | `apps/<demo>` + 其 workspace 依赖（若需要） | — |
-| 改 vitepress | `packages/vuepress` + `apps/vuepress-demo` | 小改不加 `build:docs` |
+| 改 vitepress | `packages/vitepress` + `apps/vitepress-demo` | 小改不加 `build:docs` |
 | 改 exports / peerDeps | 该包 + **直接**引用方 | — |
 | 仅 rules / 纯问答 / 仅 `.md` | — | **跳过** |
 | 仍不明 | `pnpm build` | 最后手段 |
@@ -84,12 +84,12 @@ pnpm verify                 # 根脚本：npx fa lint + pnpm test + pnpm build:d
 完成 lint + build 后，**逐项对照 `09` 自检表**，确认文档与代码匹配。
 
 - [ ] 根 README / 包 README / FEATURES / demo README 与本次代码改动一致
-- [ ] **清单完整**：31 包 + 4 demo，无遗漏、无幽灵条目、无死链
+- [ ] **清单完整**：31 包 + 5 demo，无遗漏、无幽灵条目、无死链
 - [ ] `.vitepress/sidebar.ts` 与 `packages/`、`apps/` 一一对应
 - [ ] **`.vitepress/`** 已检查：`config.ts`（nav/版本）、`theme/` 首页数据与代码一致
-- [ ] **`docs/`** 与代码一致：`index.md` 仅首页；`tech.md`/`media.md` 手改内容已更新；`apis/` 已生成
-- [ ] API 变更已 `build:docs` 或 `typedoc:api`
-- [ ] 根 README 与 `07` **五段 Mermaid 同构**（`10` 变更对照表）；Markdown 符合 `17`
+- [ ] **`docs/`** 与代码一致：`README.md` 为首页；`tech.md`/`media.md` 手改内容已更新；`apis/` 已生成
+- [ ] API 变更已同步注释与示例，整体发版由 `version` 执行 `pnpm typedoc`，部署改动已验证 `build:pages`
+- [ ] 首页与部署说明中的图表和实际流程一致（`10` 变更对照表）；Markdown 符合 `17`
 - [ ] `TODO.md` 仅含未完成项；rules 外无 `.cursor/rules` 引用（`14`）
 
 ## F. 按域专项
@@ -97,11 +97,12 @@ pnpm verify                 # 根脚本：npx fa lint + pnpm test + pnpm build:d
 ### VitePress
 
 ```bash
-cd packages/vuepress && pnpm build && pnpm typecheck
-cd apps/vuepress-demo && pnpm build
+pnpm --dir packages/vitepress build
+pnpm --dir packages/vitepress typecheck
+pnpm --dir apps/vitepress-demo test
 ```
 
-- [ ] `defineVipVitepressConfig(config)` 单参原样返回
+- [ ] `defineVipVitepressConfig(config)` 单参合并主题默认配置
 - [ ] element-plus 保持 2.13.7（勿升 2.14）
 - [ ] 文档站、`.vitepress/` 与代码结构一致（`09` 自检表已全部勾选）
 

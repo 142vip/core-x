@@ -1,41 +1,32 @@
-# vip-dtstack-api
+# DTStack API
 
-## 安装
-
-```bash
-# npm
-npm install @142vip/data-source
-# pnpm
-pnpm i @142vip/data-source
-```
-
-## 使用
+把服务地址和请求路径分开填写。`apiId` 和 `appKey` 使用平台分配的数字编号。
 
 ```ts
 import type { DTStackAPIOptions } from '@142vip/data-source'
+import process from 'node:process'
 import { VipDtStackApi } from '@142vip/data-source'
 
 const options: DTStackAPIOptions = {
-  url: 'http://api.insight.dtstack.com',
-  // http://api.insight.dtstack.com/api/gateway/test/product_show/fq2?wd=1
+  url: 'https://api.example.com',
   method: 'GET',
-  apiId: 5398,
-  appKey: 27183282,
-  appSecret: '65d6491c74414cfea365d2de6287836f',
-  pathParams: 'api/gateway/test/product_show/fq2',
+  apiId: 1,
+  appKey: 2,
+  appSecret: process.env.DTSTACK_APP_SECRET ?? '',
+  pathParams: '/articles',
   headerParams: {},
-  queryParams: {
-    wd: 1,
-  },
+  queryParams: { page: 1 },
   bodyParams: {},
 }
-const vipDtStackApi = new VipDtStackApi()
-const data = await vipDtStackApi.getConnectionData(options)
-````
 
-## 单元测试
+const result = await new VipDtStackApi().getConnectionData(options)
+if (result.success)
+  console.log(result.data)
+else
+  console.error(result.message)
+```
 
-- [vip-dtstack-api.spec.ts](../../test/vip-dtstack-api.spec.ts)
+[返回安装说明](../../#安装) · [查看测试用例](https://github.com/142vip/core-x/blob/next/packages/data-source/test/vip-dtstack-api.spec.ts)
 
 ## 证书
 

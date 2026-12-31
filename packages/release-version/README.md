@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/release-version?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/release-version)
 
-通用型版本迭代 CLI 工具，支持版本迭代更新，Git 提交信息、打标记并推送到远程。
+用 `releasex` 更新包版本。可以在提交前生成 CHANGELOG、运行测试或构建文档。
 
 ## 安装
 
@@ -16,15 +16,15 @@ npm install @142vip/release-version
 pnpm add @142vip/release-version
 ```
 
-## 功能
+## 发版顺序
 
-- 交互式或编程式更新 `package.json` 版本
-- 可选生成 CHANGELOG、git commit / tag / push
-- `releaseApi`（`releaseVersion` / `releaseVersionDryRun` / `releaseVersionInfo`）
-- `ReleaseVersionOperation` 发版流程状态机（OOP 编排 commit / tag / CHANGELOG）
-- cosmiconfig 配置名 `releasex`
-- Monorepo `--scopeName` 与 `--vip` 专用能力
-- 基于 `VipCommander`，与 `fa` / `changelog` CLI 体验一致
+在目标包的 `package.json` 中配置生命周期脚本。命令按以下顺序执行：
+
+1. `preversion` → 写入新版本 → 生成可选的 CHANGELOG。
+2. 执行 `--execute` 指定的命令，再运行 `version`。需要随版本提交的新增文件，应在这一步明确暂存。
+3. 提交、打标签，运行 `postversion`，最后推送。
+
+生命周期脚本在目标包目录中执行。`version` 失败时不会继续提交和打标签，但已写入的版本号和 CHANGELOG 不会回滚。重试前请检查工作区。
 
 ## 配置
 
@@ -34,19 +34,20 @@ pnpm add @142vip/release-version
 
 ## 使用
 
-CLI（仓库根 `pnpm release` 封装 `fa release`，底层能力同源）：
+用 `--dry-run` 查看计划，不写入文件或执行脚本：
 
 ```shell
 npx releasex -h
 npx releasex --dry-run --yes
 ```
 
-API：
+`releaseVersionInfo` 只解析版本。注意：编程接口 `releaseVersionDryRun` 会写入版本并执行准备脚本，只跳过提交、打标签和推送。
 
 ```ts
-import { defineReleaseXConfig, releaseApi } from '@142vip/release-version'
+import { releaseApi } from '@142vip/release-version'
 
-await releaseApi.releaseVersionDryRun({ confirm: false, changelog: true })
+const operation = await releaseApi.releaseVersionInfo({ changelog: true })
+operation.printReleasePlan()
 ```
 
 ### CLI 主要参数（`releasex -h`）
@@ -63,9 +64,8 @@ await releaseApi.releaseVersionDryRun({ confirm: false, changelog: true })
 | `-x, --execute` | 升版本后执行命令 |
 | `--scopeName` | Monorepo 包名 |
 | `--dry-run` | 试运行 |
-| `--vip` | @142vip 组织专用功能 |
 | `--skip-git-verify` | 跳过 git 钩子 |
-| `--ignore-scripts` | 忽略 version 脚本 |
+| `--ignore-scripts` | 忽略三个生命周期脚本 |
 
 ## 升级
 

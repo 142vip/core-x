@@ -76,8 +76,10 @@ function tableNode(parent: MetadataTreeNodeData, table: { name: string, type: 't
 }
 
 function updateCacheHint(response: MetadataResponse<unknown>): void {
-  if (response.cachedAt == null)
+  if (response.cachedAt == null) {
+    cacheHint.value = '已加载'
     return
+  }
   cacheHint.value = response.cached
     ? `本地缓存 · ${response.cachedAt}`
     : `已加载 · ${response.cachedAt}`

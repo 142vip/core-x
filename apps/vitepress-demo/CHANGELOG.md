@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.10 (2026-12-31)
+
+### ✨ Features
+
+- 演示浮动外观开关和品牌页脚并校验子路径产物 &nbsp;-&nbsp; by **chufan** [<samp>(7b570)</samp>](https://github.com/142vip/core-x/commit/7b570e7f)
+
+**Release New Version v0.0.1-alpha.10 [👉 View New Package On NPM](https://www.npmjs.com/package/vitepress-demo)**
+
 ## v0.0.1-alpha.9 (2026-12-31)
 
 ### ✨ Features

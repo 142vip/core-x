@@ -100,7 +100,7 @@ releasex [options]   # 别名 release
 `releasePackage` 典型参数（`buildReleaseVersionOptions`）：
 
 - `preid: 'alpha'`、`changelog: true`、`confirm: false`
-- `commit: 'release(@pkg): publish \`v%s\`' | 'chore(release): publish v%s'`
+- ``commit: 'release(@pkg): publish `v%s`' | 'chore(release): publish v%s'``
 - `execute: 'git add CHANGELOG.md'`、`push: true`、`all: true`、`skipGitVerify: true`
 - 子包：`scopeName`、`tag: false`、`cwd`
 
@@ -117,10 +117,10 @@ releasex [options]   # 别名 release
 ## 最佳实践
 
 - 日常发版用 `pnpm release` / `fa release`
-- 子包与根版本分开发：`tag: false` 打包子包，`tag: true` 打根仓库
+- 单包发版时设置 `tag: false`，仓库整体发版时设置 `tag: true`，只给根版本打标签
 - `confirm: false` 或 CLI `-y` 用于 CI / `fa release` 无交互场景
 - `execute` 常与 `changelog: true` 联用：`git add CHANGELOG.md`
-- 试运行：`--dry-run` 或 `releasePackage({ dryRun: true })`
+- 只读预览用 `releasex --dry-run` 或 `releaseApi.releaseVersionInfo(options)`。`releaseVersionDryRun` 会写入版本号并执行准备阶段的脚本，不适合只读检查。
 - 需要细粒度控制时直接 `ReleaseVersionOperation.create()` 分步调用
 
 ## 构建

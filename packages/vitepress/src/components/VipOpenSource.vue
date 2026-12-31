@@ -53,7 +53,7 @@ const starHistorySrc = computed(() =>
         target="_blank"
       >
         <ElImage
-          :alt="item.alt"
+          :alt="item.title"
           :src="item.src"
           :preview="false"
           fit="cover"
@@ -61,7 +61,7 @@ const starHistorySrc = computed(() =>
           loading="lazy"
         >
           <template #error>
-            <span class="vip-open-source__initial" :aria-label="item.alt">{{ item.title[0] }}</span>
+            <span class="vip-open-source__initial" :aria-label="item.title">{{ item.title[0] }}</span>
           </template>
         </ElImage>
       </ElLink>
@@ -93,7 +93,7 @@ const starHistorySrc = computed(() =>
         loading="lazy"
       >
         <template #error>
-          <span class="vip-open-source__contrib-text">查看 GitHub 贡献者</span>
+          查看 GitHub 贡献者
         </template>
       </ElImage>
     </ElLink>
@@ -134,10 +134,9 @@ const starHistorySrc = computed(() =>
   display: inline-flex;
   line-height: 0;
   border-radius: 8px;
-  overflow: hidden;
   transition: box-shadow var(--vip-ease);
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
     box-shadow: 0 0 0 2px var(--vp-c-brand-1);
   }
 }
@@ -156,7 +155,6 @@ const starHistorySrc = computed(() =>
 }
 
 .vip-open-source__contrib-img {
-  width: 100%;
   max-width: 100%;
   border-radius: 8px;
 }
@@ -167,11 +165,6 @@ const starHistorySrc = computed(() =>
   height: 100%;
   background: var(--vp-c-brand-soft);
   font-weight: 600;
-}
-
-.vip-open-source__contrib-text {
-  display: block;
-  line-height: 1.6;
 }
 
 /* 按 SVG 原始比例展示，避免 ElImage / width:100% 放大 */
@@ -185,10 +178,6 @@ const starHistorySrc = computed(() =>
 }
 
 @media (max-width: 640px) {
-  .vip-open-source__sponsor-row {
-    justify-content: center;
-  }
-
   .vip-open-source__avatar {
     width: 44px;
     height: 44px;

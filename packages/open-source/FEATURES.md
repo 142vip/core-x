@@ -115,14 +115,11 @@
 
 - `SITE_DEPLOY_CDN_SERVICE_GITHUB = 'https://142vip.github.io/cdn_service'`
 - `SITE_DEPLOY_CORE_X_GITHUB = 'https://142vip.github.io/core-x'`
-- `SITE_DEPLOY_CORE_X_VERCEL = 'https://pkg-x.vercel.app'`
 - `SITE_DEPLOY_CORE_X_NETLIFY = 'https://pkg-x.netlify.app'`
 - `SITE_DEPLOY_JavaScriptCollection_GITHUB = 'https://142vip.github.io/JavaScriptCollection'`
-- `SITE_DEPLOY_JavaScriptCollection_VERCEL = 'https://js-collection.netlify.app'`
-- `SITE_DEPLOY_JavaScriptCollection_NETLIFY = 'https://js-collection.vercel.app'`
+- `SITE_DEPLOY_JavaScriptCollection_NETLIFY = 'https://js-collection.netlify.app'`
 - `SITE_DEPLOY_408CS_FAMILY_GITHUB = 'https://142vip.github.io/408CSFamily'`
-- `SITE_DEPLOY_408CS_FAMILY_VERCEL = 'https://408-family.netlify.app'`
-- `SITE_DEPLOY_408CS_FAMILY_NETLIFY = 'https://408-family.vercel.app'`
+- `SITE_DEPLOY_408CS_FAMILY_NETLIFY = 'https://408-family.netlify.app'`
 
 ## 配置
 

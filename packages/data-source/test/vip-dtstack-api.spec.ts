@@ -1,51 +1,40 @@
-import type { DTStackAPIOptions } from '@142vip/data-source'
-import { VipDtStackApi } from '@142vip/data-source'
-import { describe, expect, it } from '@jest/globals'
+import { VipDtStackApi, VipHttpApi } from '@142vip/data-source'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
 
 describe('vip-dtstack-api', () => {
-  const vipDtStackApi = new VipDtStackApi()
+  const api = new VipDtStackApi()
 
-  it('测试GET请求', async () => {
-    const options: DTStackAPIOptions = {
-      url: 'http://api.insight.dtstack.com',
-      // http://api.insight.dtstack.com/api/gateway/test/product_show/fq2?wd=1
-      method: 'GET',
-      apiId: 5398,
-      appKey: 27183282,
-      appSecret: '65d6491c74414cfea365d2de6287836f',
-      pathParams: 'api/gateway/test/product_show/fq2',
-      headerParams: {},
-      queryParams: {
-        wd: 1,
-      },
-      bodyParams: {},
-    }
-
-    const response = await vipDtStackApi.getConnectionData(options)
-
-    console.log('测试GET请求：', JSON.stringify(response))
-    expect(response.success).toBe(false)
+  afterEach(() => {
+    jest.restoreAllMocks()
   })
 
-  it('测试POST请求', async () => {
-    const options: DTStackAPIOptions = {
-      url: 'http://api.insight.dtstack.com',
-      method: 'POST',
-      apiId: 5527,
-      appKey: 27183292,
-      appSecret: '03d8dc90c19b45c4a9cea78bf83ef983',
-      pathParams: 'api/gateway/test/dtstack_pangu_api/demo/order',
-      headerParams: { },
-      queryParams: {},
-      bodyParams: {
-        pageNo: 1,
-        pageSize: 1,
-      },
-    }
+  it.each(['GET', 'POST'] as const)('%s 构造网关请求并透传响应', async (method) => {
+    const result = { success: true, data: [{ id: 1 }] }
+    const request = jest.spyOn(VipHttpApi.prototype, 'getConnectionData').mockResolvedValue(result)
+    const response = await api.getConnectionData({
+      url: 'https://gateway.invalid',
+      method,
+      apiId: 1,
+      appKey: 2,
+      appSecret: 'test-secret',
+      pathParams: '/items',
+      headerParams: { 'X-Request-Id': 'test' },
+      queryParams: { page: 1 },
+      bodyParams: method === 'POST' ? { size: 10 } : {},
+    })
 
-    const response = await vipDtStackApi.getConnectionData(options)
-
-    console.log('测试POST请求：', JSON.stringify(response))
-    expect(response.success).toBe(false)
+    expect(request).toHaveBeenCalledWith({
+      url: 'https://gateway.invalid/items',
+      method,
+      params: { page: 1 },
+      data: method === 'POST' ? { size: 10 } : {},
+      headers: expect.objectContaining({
+        'X-Request-Id': 'test',
+        'X-Auth-Key': 2,
+        'X-Auth-ActionId': 1,
+        'X-Auth-Signature': expect.stringMatching(/^[a-f0-9]{32}$/),
+      }),
+    })
+    expect(response).toEqual(result)
   })
 })

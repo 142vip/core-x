@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.37 (2026-12-31)
+
+### ✨ Features
+
+- 支持多级移动菜单、浮动明暗切换与自适应页脚 &nbsp;-&nbsp; by **chufan** [<samp>(ba37a)</samp>](https://github.com/142vip/core-x/commit/ba37a883)
+- 支持项目图标并改进团队和赞赏列表的图片回退 &nbsp;-&nbsp; by **chufan** [<samp>(480e7)</samp>](https://github.com/142vip/core-x/commit/480e7694)
+
+**Release New Version v0.0.1-alpha.37 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vitepress)**
+
 ## v0.0.1-alpha.36 (2026-12-31)
 
 ### ✨ Features

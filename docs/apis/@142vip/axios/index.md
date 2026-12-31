@@ -16,14 +16,6 @@
 
 ## 接口
 
-- [AxiosError](interfaces/AxiosError.md)
-- [AxiosHeaders](interfaces/AxiosHeaders.md)
-- [AxiosInstance](interfaces/AxiosInstance.md)
-- [AxiosRequestConfig](interfaces/AxiosRequestConfig.md)
-- [AxiosResponse](interfaces/AxiosResponse.md)
-- [CreateAxiosDefaults](interfaces/CreateAxiosDefaults.md)
-- [IAxiosRetryConfig](interfaces/IAxiosRetryConfig.md)
-- [InternalAxiosRequestConfig](interfaces/InternalAxiosRequestConfig.md)
 - [VipAxiosInstance](interfaces/VipAxiosInstance.md)
 
 ## 变量
@@ -46,6 +38,5 @@
 - [getRandomAcceptLanguage](functions/getRandomAcceptLanguage.md)
 - [getRandomSpiderHeaders](functions/getRandomSpiderHeaders.md)
 - [getRandomUserAgent](functions/getRandomUserAgent.md)
-- [isAxiosError](functions/isAxiosError.md)
 - [requestInterceptor](functions/requestInterceptor.md)
 - [responseInterceptor](functions/responseInterceptor.md)

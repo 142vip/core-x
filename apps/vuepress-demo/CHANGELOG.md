@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.11 (2026-12-31)
+
+### ✨ Features
+
+- 支持子路径部署并补充移动导航验证说明 &nbsp;-&nbsp; by **chufan** [<samp>(cf132)</samp>](https://github.com/142vip/core-x/commit/cf132e12)
+
+**Release New Version v0.0.1-alpha.11 [👉 View New Package On NPM](https://www.npmjs.com/package/vuepress-demo)**
+
 ## v0.0.1-alpha.10 (2026-12-31)
 
 ### ✨ Features

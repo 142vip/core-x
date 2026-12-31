@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 
+## v0.0.1-alpha.3 (2026-12-31)
+
+### ✨ Features
+
+- 为静态站提供只读的图书目录示例 &nbsp;-&nbsp; by **chufan** [<samp>(62160)</samp>](https://github.com/142vip/core-x/commit/62160e52)
+
+**Release New Version v0.0.1-alpha.3 [👉 View New Package On NPM](https://www.npmjs.com/package/data-source-demo)**
+
 ## v0.0.1-alpha.2 (2026-12-23)
 
 ### ✨ Features

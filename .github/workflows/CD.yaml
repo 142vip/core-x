@@ -1,7 +1,7 @@
 #
 # CD持续交付
-#  - 部署到Github Pages
-#  - 发布新的Github Release
+#  - 部署到 GitHub Pages 和 Wiki
+#  - 发布新的 GitHub Release
 # 参考
 #  - https://vitepress.dev/zh/guide/deploy#github-pages
 #
@@ -61,7 +61,7 @@ permissions:
 jobs:
   # 版本发布
   github-release:
-    name: 创建Github发布
+    name: 创建 GitHub Release
     runs-on: ubuntu-26.04
     # 主库next且执行release更新时执行
     if: github.event_name == 'push' && github.repository == '142vip/core-x' && startsWith(github.event.head_commit.message, 'chore(release):')
@@ -90,7 +90,7 @@ jobs:
       - name: Install Dependencies
         run: pnpm i --frozen-lockfile --force
 
-      # Github发布版本，并更新Release信息
+      # 在 GitHub 上发布版本并更新发布说明
       - name: Release New Version
         run: npx changelog
         env:
@@ -154,7 +154,7 @@ jobs:
 
   # 构建并部署Dist
   deploy-dist:
-    name: 部署到Github Pages
+    name: 部署到 GitHub Pages 和 Wiki
     runs-on: ubuntu-26.04
     # 同一环境只允许一次 Pages 部署。后来的 push 排队，避免 400「in progress deployment」
     concurrency:
@@ -170,7 +170,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0 # 如果未启用 lastUpdated，则不需要
+          persist-credentials: false
+          fetch-depth: 0 # 用于文档最近更新时间
 
       # 安装pnpm
       - name: PNPM Install
@@ -182,7 +183,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
-          node-version: 22.10.0
+          node-version: '>=22.22.0 <23'
           cache: pnpm
           package-manager-cache: false
 
@@ -192,12 +193,8 @@ jobs:
       - name: Install dependencies
         run: pnpm i --frozen-lockfile --force
 
-      # 编译文档站（代理 base），再生成 API 文档，最后才上传 dist
-      - name: Build with VitePress
-        run: pnpm build:docs-proxy
-
-      - name: Build Typedoc API
-        run: pnpm typedoc:api
+      - name: Build documentation, API and demos
+        run: pnpm build:pages
 
       # 产物名带上 run_attempt：重跑 job 会在同一次 run 里再上传一份。
       # deploy-pages 按名称精确匹配，固定名 github-pages 重名会直接失败
@@ -214,20 +211,8 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
 
-  # 部署Wiki
-  deploy-wiki:
-    name: 部署到Github Wiki
-    runs-on: ubuntu-26.04
-    # 主库next且执行release更新时执行
-    if: github.event_name == 'push' && github.repository == '142vip/core-x' && startsWith(github.event.head_commit.message, 'chore(release):')
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-
-      - name: Deploy Docs To Wiki
+      # 与 Pages 共用同一次构建和部署队列，部署失败时不更新 Wiki。
+      - name: Publish GitHub Wiki
         uses: SwiftDocOrg/github-wiki-publish-action@v1
         with:
           path: docs/wiki

@@ -5,7 +5,7 @@ icon: lucide:book-open-text
 
 # 搭建博客
 
-本站用 `docs/guide/` 写使用说明，用 `docs/posts/` 写博客。打开[文章列表](/article/)，可以看到三篇笔记。第一页显示两篇，剩下一篇在第二页。指南和示例不参与排序。
+本站用 `docs/guide/` 写使用说明，用 `docs/posts/` 写博客。打开<RouteLink to="/article/">文章列表</RouteLink>，可以看到三篇笔记。第一页显示两篇，剩下一篇在第二页。指南和示例不参与排序。
 
 ## 只收录文章目录
 
@@ -37,7 +37,7 @@ export default defineVipVuepressConfig({
 
 ## 写一篇文章
 
-新建 `docs/posts/cache.md`。在 `<!-- more -->` 前写一段摘要，读者不用点进正文就能判断是否值得读。`date` 用于排序，`category` 和 `tag` 分别出现在[分类](/category/)和[标签](/tag/)中。
+新建 `docs/posts/cache.md`。在 `<!-- more -->` 前写一段摘要，读者不用点进正文就能判断是否值得读。`date` 用于排序，`category` 和 `tag` 分别出现在<RouteLink to="/category/">分类</RouteLink>和<RouteLink to="/tag/">标签</RouteLink>中。
 
 ```md
 ---
@@ -58,7 +58,7 @@ tag: [缓存, 图片]
 
 在文章的 frontmatter 中加上 `star: true`，侧栏的「文章」就会列出这篇文章。没有星标时，侧栏展示列表前五篇。点下方的「文章列表」可打开完整列表。
 
-[时间轴](/timeline/)按年份分组，日期取自文章的 `date`。侧栏和归档页都保留完整标题链接，空间不足时只省略显示。要让一篇文章不参与归档，在 `plugins.blog.filter` 中排除它。
+<RouteLink to="/timeline/">时间轴</RouteLink>按年份分组，日期取自文章的 `date`。侧栏和归档页都保留完整标题链接，空间不足时只省略显示。要让一篇文章不参与归档，在 `plugins.blog.filter` 中排除它。
 
 ## 让博客成为首页
 

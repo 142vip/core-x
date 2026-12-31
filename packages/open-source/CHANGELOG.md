@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.5 (2026-12-31)
+
+### 🐛 Bug Fixes
+
+- 移除 `Vercel` 部署地址并修正备用站链接 &nbsp;-&nbsp; by **chufan** [<samp>(8283f)</samp>](https://github.com/142vip/core-x/commit/8283f894)
+
+### 📖 Documentation
+
+- 同步部署地址枚举的接口文档与源码链接 &nbsp;-&nbsp; by **chufan** [<samp>(39245)</samp>](https://github.com/142vip/core-x/commit/392453bf)
+
+**Release New Version v0.0.1-alpha.5 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/open-source)**
+
 ## v0.0.1-alpha.4 (2026-09-07)
 
 ### ✨ Features

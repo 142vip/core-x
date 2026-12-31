@@ -4,21 +4,21 @@
 
 > **ApiResponsePagination**\<`T`\>(`voClass`): \<`TFunction`, `Y`\>(`target`, `propertyKey?`, `descriptor?`) => `void`
 
-定义于: [decorators/swagger.decorator.ts:134](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/nest/src/decorators/swagger.decorator.ts#L134)
+定义于: [decorators/swagger.decorator.ts:134](https://github.com/142vip/core-x/blob/next/packages/nest/src/decorators/swagger.decorator.ts#L134)
 
 响应装饰器 - 分页
 
 ## 类型参数
 
-### T
-
-`T`
+| 类型参数 |
+| ------ |
+| `T` |
 
 ## 参数
 
-### voClass
-
-`ClassConstructor`\<`T`\>
+| 参数 | 类型 |
+| ------ | ------ |
+| `voClass` | `ClassConstructor`\<`T`\> |
 
 ## 返回
 

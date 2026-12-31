@@ -2,7 +2,7 @@
 
 # 类: VipDTableApi
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:48](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L48)
+定义于: [core/apis/vip-dtable-api.ts:48](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L48)
 
 DTable API
 
@@ -12,7 +12,7 @@ DTable API
 
 ## 构造函数
 
-### 构造函数
+### constructor
 
 > **new VipDTableApi**(): `VipDTableApi`
 
@@ -22,19 +22,19 @@ DTable API
 
 ## 方法
 
-### getConnectionData()
+### getConnectionData() %{#getconnectiondata}%
 
 > **getConnectionData**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`DTableRecords`\>\>
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:54](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L54)
+定义于: [core/apis/vip-dtable-api.ts:54](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L54)
 
 获取连接数据
 
 #### 参数
 
-##### options
-
-[`DTableApiOptions`](../interfaces/DTableApiOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`DTableApiOptions`](../interfaces/DTableApiOptions.md) |
 
 #### 返回
 
@@ -46,19 +46,19 @@ DTable API
 
 ***
 
-### getConnectionDataByConcurrency()
+### getConnectionDataByConcurrency() %{#getconnectiondatabyconcurrency}%
 
 > **getConnectionDataByConcurrency**(`options`): `Promise`\<[`DataSourceParseResponse`](../interfaces/DataSourceParseResponse.md)\<`DTableRecords`\>\>
 
-定义于: [packages/data-source/src/core/apis/vip-dtable-api.ts:68](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/data-source/src/core/apis/vip-dtable-api.ts#L68)
+定义于: [core/apis/vip-dtable-api.ts:68](https://github.com/142vip/core-x/blob/next/packages/data-source/src/core/apis/vip-dtable-api.ts#L68)
 
 并发获取所有记录，提高获取速度
 
 #### 参数
 
-##### options
-
-[`DTableApiOptions`](../interfaces/DTableApiOptions.md)
+| 参数 | 类型 |
+| ------ | ------ |
+| `options` | [`DTableApiOptions`](../interfaces/DTableApiOptions.md) |
 
 #### 返回
 

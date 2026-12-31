@@ -4,49 +4,49 @@
 
 > `const` **ChangelogDefaultConfig**: `object`
 
-定义于: [changelog/src/core/config.ts:15](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/changelog/src/core/config.ts#L15)
+定义于: [changelog/src/core/config.ts:15](https://github.com/142vip/core-x/blob/next/packages/changelog/src/core/config.ts#L15)
 
 默认生成配置（可被 changelog 配置文件与 CLI 覆盖）
 
 ## 类型声明
 
-### baseUrl
+### baseUrl %{#baseurl}%
 
 > **baseUrl**: `string` = `'github.com'`
 
-### baseUrlApi
+### baseUrlApi %{#baseurlapi}%
 
 > **baseUrlApi**: `string` = `'api.github.com'`
 
-### capitalize
+### capitalize %{#capitalize}%
 
 > **capitalize**: `boolean` = `true`
 
-### contributors
+### contributors %{#contributors}%
 
 > **contributors**: `boolean` = `true`
 
-### emoji
+### emoji %{#emoji}%
 
 > **emoji**: `boolean` = `true`
 
-### group
+### group %{#group}%
 
 > **group**: `boolean` = `true`
 
-### header
+### header %{#header}%
 
 > **header**: "# Changelog\n\nAll notable changes to this project will be documented in this file. See \[Conventional Commits\](https://conventionalcommits.org) for commit guidelines.\n\n" = `CONFIG_DEFAULT_HEADER`
 
-### prerelease
+### prerelease %{#prerelease}%
 
 > **prerelease**: `boolean` = `false`
 
-### scopeMap
+### scopeMap %{#scopemap}%
 
 > **scopeMap**: `object` = `{}`
 
-### titles
+### titles %{#titles}%
 
 > **titles**: `object`
 
@@ -54,7 +54,7 @@
 
 > **breakingChanges**: `string` = `'🚨 Breaking Changes'`
 
-### types
+### types %{#types}%
 
 > **types**: `object`
 

@@ -4,13 +4,13 @@
 
 > `const` **VipSemver**: `object`
 
-定义于: [packages/utils/src/pkgs/semver.ts:101](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/utils/src/pkgs/semver.ts#L101)
+定义于: [packages/utils/src/pkgs/semver.ts:101](https://github.com/142vip/core-x/blob/next/packages/utils/src/pkgs/semver.ts#L101)
 
 参考：https://www.npmjs.com/package/semver
 
 ## 类型声明
 
-### clean
+### clean %{#clean}%
 
 > **clean**: (`version`, `optionsOrLoose?`) => `string` \| `null`
 
@@ -18,19 +18,16 @@ Returns cleaned (removed leading/trailing whitespace, remove '=v' prefix) and pa
 
 #### 参数
 
-##### version
-
-`string`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
 `string` \| `null`
 
-### compare
+### compare %{#compare}%
 
 > **compare**: (`v1`, `v2`, `optionsOrLoose?`) => `-1` \| `0` \| `1`
 
@@ -40,17 +37,11 @@ Sorts in ascending order when passed to `Array.sort()`.
 
 #### 参数
 
-##### v1
-
-`string` \| `SemVer`
-
-##### v2
-
-`string` \| `SemVer`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `v1` | `string` \| `SemVer` |
+| `v2` | `string` \| `SemVer` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
@@ -60,7 +51,7 @@ Sorts in ascending order when passed to `Array.sort()`.
 - `1` if `v1` is greater
 - `-1` if `v2` is greater.
 
-### createSemver
+### createSemver %{#createsemver}%
 
 > **createSemver**: (`version`, `optionsOrLoose?`) => `SemVer`
 
@@ -68,19 +59,16 @@ Sorts in ascending order when passed to `Array.sort()`.
 
 #### 参数
 
-##### version
-
-`string` \| `SemVer`
-
-##### optionsOrLoose?
-
-`boolean` \| `RangeOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` |
+| `optionsOrLoose?` | `boolean` \| `RangeOptions` |
 
 #### 返回
 
 `SemVer`
 
-### eq
+### eq %{#eq}%
 
 > **eq**: (`v1`, `v2`, `optionsOrLoose?`) => `boolean`
 
@@ -88,23 +76,17 @@ v1 == v2 This is true if they're logically equivalent, even if they're not the e
 
 #### 参数
 
-##### v1
-
-`string` \| `SemVer`
-
-##### v2
-
-`string` \| `SemVer`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `v1` | `string` \| `SemVer` |
+| `v2` | `string` \| `SemVer` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
 `boolean`
 
-### getNextVersions
+### getNextVersions %{#getnextversions}%
 
 > **getNextVersions**: (`currentVersion`, `preid?`) => [`NextVersion`](../interfaces/NextVersion.md) \| `null`
 
@@ -112,19 +94,16 @@ v1 == v2 This is true if they're logically equivalent, even if they're not the e
 
 #### 参数
 
-##### currentVersion
-
-`string`
-
-##### preid?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `currentVersion` | `string` |
+| `preid?` | `string` |
 
 #### 返回
 
 [`NextVersion`](../interfaces/NextVersion.md) \| `null`
 
-### gt
+### gt %{#gt}%
 
 > **gt**: (`v1`, `v2`, `optionsOrLoose?`) => `boolean`
 
@@ -132,23 +111,17 @@ v1 \> v2
 
 #### 参数
 
-##### v1
-
-`string` \| `SemVer`
-
-##### v2
-
-`string` \| `SemVer`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `v1` | `string` \| `SemVer` |
+| `v2` | `string` \| `SemVer` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
 `boolean`
 
-### inc
+### inc %{#inc}%
 
 > **inc**: \{(`version`, `release`, `optionsOrLoose?`, `identifier?`): `string` \| `null`; (`version`, `release`, `identifier?`, `identifierBase?`): `string` \| `null`; \}
 
@@ -160,21 +133,12 @@ Return the version incremented by the release type (major, premajor, minor, prem
 
 ##### 参数
 
-###### version
-
-`string` \| `SemVer`
-
-###### release
-
-`ReleaseType`
-
-###### optionsOrLoose?
-
-`boolean` \| `Options`
-
-###### identifier?
-
-`string`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` |
+| `release` | `ReleaseType` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
+| `identifier?` | `string` |
 
 ##### 返回
 
@@ -188,27 +152,18 @@ Return the version incremented by the release type (major, premajor, minor, prem
 
 ##### 参数
 
-###### version
-
-`string` \| `SemVer`
-
-###### release
-
-`ReleaseType`
-
-###### identifier?
-
-`string`
-
-###### identifierBase?
-
-`false` \| `IdentifierBase`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` |
+| `release` | `ReleaseType` |
+| `identifier?` | `string` |
+| `identifierBase?` | `false` \| `IdentifierBase` |
 
 ##### 返回
 
 `string` \| `null`
 
-### isPrereleaseType
+### isPrereleaseType %{#isprereleasetype}%
 
 > **isPrereleaseType**: (`value`) => `boolean`
 
@@ -216,15 +171,15 @@ Determines whether the specified value is a pre-release.
 
 #### 参数
 
-##### value
-
-`ReleaseType`
+| 参数 | 类型 |
+| ------ | ------ |
+| `value` | `ReleaseType` |
 
 #### 返回
 
 `boolean`
 
-### isReleaseType
+### isReleaseType %{#isreleasetype}%
 
 > **isReleaseType**: (`value`) => `boolean`
 
@@ -232,15 +187,15 @@ Determines whether the specified value is a valid ReleaseType string.
 
 #### 参数
 
-##### value
-
-`ReleaseType`
+| 参数 | 类型 |
+| ------ | ------ |
+| `value` | `ReleaseType` |
 
 #### 返回
 
 `boolean`
 
-### lt
+### lt %{#lt}%
 
 > **lt**: (`v1`, `v2`, `optionsOrLoose?`) => `boolean`
 
@@ -248,27 +203,21 @@ v1 \< v2
 
 #### 参数
 
-##### v1
-
-`string` \| `SemVer`
-
-##### v2
-
-`string` \| `SemVer`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `v1` | `string` \| `SemVer` |
+| `v2` | `string` \| `SemVer` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
 `boolean`
 
-### originImportSemVer
+### originImportSemVer %{#originimportsemver}%
 
 > **originImportSemVer**: `__module`
 
-### parse
+### parse %{#parse}%
 
 > **parse**: (`version`, `optionsOrLoose?`) => `SemVer` \| `null`
 
@@ -276,19 +225,16 @@ Return the parsed version as a SemVer object, or null if it's not valid.
 
 #### 参数
 
-##### version
-
-`string` \| `SemVer` \| `null` \| `undefined`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` \| `null` \| `undefined` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
 `SemVer` \| `null`
 
-### prerelease
+### prerelease %{#prerelease}%
 
 > **prerelease**: (`version`, `optionsOrLoose?`) => readonly (`string` \| `number`)[] \| `null`
 
@@ -296,19 +242,16 @@ Returns an array of prerelease components, or null if none exist.
 
 #### 参数
 
-##### version
-
-`string` \| `SemVer`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 
 readonly (`string` \| `number`)[] \| `null`
 
-### satisfies
+### satisfies %{#satisfies}%
 
 > **satisfies**: (`version`, `range`, `optionsOrLoose?`) => `boolean`
 
@@ -316,23 +259,17 @@ Return true if the version satisfies the range.
 
 #### 参数
 
-##### version
-
-`string` \| `SemVer`
-
-##### range
-
-`string` \| `Range`
-
-##### optionsOrLoose?
-
-`boolean` \| `RangeOptions`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` |
+| `range` | `string` \| `Range` |
+| `optionsOrLoose?` | `boolean` \| `RangeOptions` |
 
 #### 返回
 
 `boolean`
 
-### valid
+### valid %{#valid}%
 
 > **valid**: (`version`, `optionsOrLoose?`) => `string` \| `null`
 
@@ -340,13 +277,10 @@ Return the parsed version as a string, or null if it's not valid.
 
 #### 参数
 
-##### version
-
-`string` \| `SemVer` \| `null` \| `undefined`
-
-##### optionsOrLoose?
-
-`boolean` \| `Options`
+| 参数 | 类型 |
+| ------ | ------ |
+| `version` | `string` \| `SemVer` \| `null` \| `undefined` |
+| `optionsOrLoose?` | `boolean` \| `Options` |
 
 #### 返回
 

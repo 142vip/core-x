@@ -2,7 +2,7 @@
   "name": "@142vip/commit-linter",
   "version": "0.0.1-alpha.4",
   "private": false,
-  "description": "Git Commit 信息校验工具",
+  "description": "按 Conventional Commits 规范检查 Git 提交信息",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/commit-linter/",

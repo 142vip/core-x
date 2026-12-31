@@ -26,7 +26,7 @@
 
 ### 导航和搜索
 
-`themeConfig.themeColor` 默认关闭。设为 `true` 后，读者可以在[导航栏色盘](./guide/theme.md#导航栏色盘)里选择配色。
+`themeConfig.floatingAppearance: true` 将[明暗切换](./guide/theme.md#右下角切换明暗)移到右下角，与 `backTop` 分别控制。`themeConfig.themeColor` 默认关闭。设为 `true` 后，读者可以在[导航栏色盘](./guide/theme.md#导航栏色盘)里选择配色。
 
 | 导出 | 作用 |
 | --- | --- |

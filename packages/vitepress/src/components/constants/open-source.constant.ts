@@ -3,13 +3,11 @@ export const VIP_OPEN_SOURCE_SPONSORS = [
   {
     href: 'https://github.com/ChiefPing',
     title: 'ChiefPing',
-    alt: 'ChiefPing',
     src: 'https://avatars2.githubusercontent.com/u/34122068?s=460&v=4',
   },
   {
     href: 'https://github.com/xiaoliuxin',
     title: 'xiaoliuxin',
-    alt: 'xiaoliuxin',
     src: 'https://avatars2.githubusercontent.com/u/60652527?s=460&v=4',
   },
 ] as const

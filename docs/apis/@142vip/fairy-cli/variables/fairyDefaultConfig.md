@@ -4,4 +4,4 @@
 
 > `const` **fairyDefaultConfig**: [`FairyConfig`](../interfaces/FairyConfig.md)
 
-定义于: [packages/fairy-cli/src/config.ts:137](https://github.com/142vip/core-x/blob/07b411873b9c06c2202845e56f8d11a93f1c33fe/packages/fairy-cli/src/config.ts#L137)
+定义于: [fairy-cli/src/config.ts:138](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/config.ts#L138)

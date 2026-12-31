@@ -45,7 +45,12 @@ export function useVipFooter() {
     return theme.value.backTop ?? (isVisible.value && resolvedConfig.value.showBackTop === true)
   })
   const backTopLabel = computed(() => resolvedConfig.value.labels?.backTop ?? '回到顶部')
-  const footerProps = computed(() => toVipFooterComponentProps(resolvedConfig.value))
+  // 默认徽章使用随主题打包的图标；自定义徽章仍交给 VipFooter 渲染。
+  const showBrandLinks = computed(() => resolvedConfig.value.showBadge === true)
+  const footerProps = computed(() => {
+    const props = toVipFooterComponentProps(resolvedConfig.value)
+    return showBrandLinks.value ? { ...props, showBadge: false } : props
+  })
 
   return {
     backTopLabel,
@@ -53,5 +58,6 @@ export function useVipFooter() {
     hasSidebar,
     isVisible,
     showBackTop,
+    showBrandLinks,
   }
 }
