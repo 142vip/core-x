@@ -11,13 +11,24 @@ function build(...args) {
   })
 }
 
+// 同一次构建生成站内 API 与 Wiki，不依赖上次发版提交的快照。
+build('typedoc:md')
+build('typedoc:wiki')
+for (const file of ['Home.md', '_Sidebar.md'])
+  assert.ok(readFileSync(join('docs/wiki', file), 'utf8').trim(), `Wiki 入口为空：${file}`)
+
 // 主站会清空 dist，必须先构建。各应用只复制 Web 产物，不发布服务端或本地数据。
 build('build:docs-proxy')
 build('typedoc:api')
 const home = readFileSync('dist/index.html', 'utf8')
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
+assert.ok(home.includes(`Release Version ${version}`), '首页页脚版本与根项目不一致')
+assert.match(home, /版权所有 © 2015–\d{4} 微信公众号：储凡 ✨/, '首页版权行缺失')
 // 图标名必须在构建时解析为 SVG，避免静态首屏出现英文占位符。
 const featureIcons = home.match(/<div class="icon"[^>]*><svg\b/g) ?? []
 assert.equal(featureIcons.length, 3, '首页特性图标渲染异常')
+assert.match(home, /<p class="details"[^>]*>[^<]*<code>/, '首页特性说明未解析 Markdown')
+assert.match(home, /<td class="description"[^>]*>[^<]*<code>/, '项目说明未解析 Markdown')
 assert.ok(existsSync('dist/core-x.svg') && home.includes('src="/core-x/core-x.svg"'), '首页标识缺失或路径错误')
 const menuLinks = home.match(/<a\b[^>]+target="_self"[^>]*>[\s\S]*?<\/a>/g) ?? []
 // 首页表格按包目录生成日志链接；核对真实产物，避免目录名与 npm 包名不一致导致 404。
@@ -67,3 +78,6 @@ for (const { name, output, page } of demos) {
     }
   }
 }
+
+// 主站导航同时引用独立 API 和示例站，等所有子目录就位后再检查。
+execFileSync(process.execPath, ['scripts/check-doc-links.mjs', '--pages'], { stdio: 'inherit' })

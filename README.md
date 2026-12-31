@@ -1,6 +1,6 @@
 # @142vip/core-x
 
-`core-x` 是 142VIP 的 TypeScript 工具库。每个 `@142vip/*` 包独立发布，`apps/` 中的示例直接使用工作区源码构建的包。
+`@142vip/core-x` 是 142VIP 的 `TypeScript` 工具库。`packages/` 下的模块独立发布，`apps/` 下的示例通过 `pnpm` 工作区使用本地包。
 
 [开发文档](https://142vip.github.io/core-x/) · [API 参考](https://142vip.github.io/core-x/docs/apis/) · [版本迭代](https://142vip.github.io/core-x/changelogs/core-x/changelog.html) · [Netlify 备用](https://pkg-x.netlify.app/)
 
@@ -8,11 +8,11 @@
 
 | 站点 | 可以查看的内容 | 本地运行 |
 | --- | --- | --- |
-| [VuePress](https://142vip.github.io/core-x/vuepress-demo/) | 博客、专栏、搜索、图表和外链确认 | [vuepress-demo](apps/vuepress-demo/README.md) |
-| [VitePress](https://142vip.github.io/core-x/vitepress-demo/) | 文档主题、表格、项目目录和代码示例 | [vitepress-demo](apps/vitepress-demo/README.md) |
-| [数据源控制台](https://142vip.github.io/core-x/data-source-demo/) | 只读示例，浏览表结构、字段与日志 | [data-source-demo](apps/data-source-demo/README.md) |
+| [VuePress](https://142vip.github.io/core-x/vuepress-demo/) | 博客、专栏、搜索、图表和外链确认 | [`vuepress-demo`](apps/vuepress-demo/README.md) |
+| [VitePress](https://142vip.github.io/core-x/vitepress-demo/) | 文档主题、表格、项目目录和代码示例 | [`vitepress-demo`](apps/vitepress-demo/README.md) |
+| [数据源控制台](https://142vip.github.io/core-x/data-source-demo/) | 只读示例，浏览表结构、字段与日志 | [`data-source-demo`](apps/data-source-demo/README.md) |
 
-[egg-demo](apps/egg-demo/README.md) 和 [nest-demo](apps/nest-demo/README.md) 需要 Node.js 服务，按各自的 README 在本机运行。
+[`egg-demo`](apps/egg-demo/README.md) 和 [`nest-demo`](apps/nest-demo/README.md) 需要 `Node.js` 服务，按各自的 `README.md` 在本机运行。
 
 ## 开源模块
 
@@ -50,14 +50,14 @@
 
 ## 本地开发
 
-使用 Node.js 22.22 或更新的 22.x 版本和 pnpm 9.6。在仓库根目录安装依赖，不要逐个进入示例目录安装。
+使用 `Node.js 22.22` 或更新的 `22.x` 版本，以及 `pnpm 9.6`。在仓库根目录安装依赖，不要逐个进入示例目录安装。
 
 ```bash
 npx fa ci
 pnpm dev                         # 主站，端口 8080
 ```
 
-站点首页在 [docs/README.md](docs/README.md)。修改模块源码后，先构建该包，再启动对应的示例。以文档主题为例，在仓库根目录执行：
+站点首页在 [`docs/README.md`](docs/README.md)。修改模块源码后，先构建该包，再启动对应的示例。以文档主题为例，在仓库根目录执行：
 
 ```bash
 pnpm --dir packages/vitepress build
@@ -72,8 +72,16 @@ pnpm --dir apps/vitepress-demo dev  # http://localhost:3080/
 | `npx fa lint` | 检查代码风格；加 `--fix` 应用自动修复 |
 | `pnpm test` / `pnpm test:coverage` | 运行工作区测试或生成覆盖率报告 |
 | `pnpm verify` | 依次检查代码、运行测试、构建主站 |
-| `pnpm typedoc:md` / `pnpm typedoc:wiki` | 更新 API 的 Markdown 和 Wiki |
+| `pnpm typedoc:md` | 从源码更新 API 页面和侧栏 |
+| `pnpm typedoc` | 生成 API、Wiki 和独立 HTML，构建主站并检查链接 |
 | `pnpm build:docs` / `pnpm build:docs-proxy` | 单独构建主站，分别挂载在 `/`、`/core-x/` |
+
+### 更新 API 文档
+
+- **修改接口**：同步修改源码注释和包内 `README.md` 的示例。用 `pnpm typedoc:md` 刷新 API 页面和侧栏。
+- **整体发版**：运行 `pnpm release` 并选择 `main`。提交前自动执行 `pnpm typedoc`，生成文档并检查链接。单包发版不刷新全仓文档。
+
+各命令的输出目录见 [TypeDoc 配置](.typedoc/README.md)。
 
 ## GitHub Pages
 
@@ -82,23 +90,19 @@ pnpm build:pages
 pnpm preview:pages
 ```
 
-打开 <http://localhost:8082/core-x/>。构建脚本先生成主站和独立的 TypeDoc，再把三个示例的静态文件放入 `dist/<应用名>/`。只上传 `dist/`，不上传数据库配置、日志或服务端代码。详见[目录映射与部署步骤](docs/tech.md)。
+打开 `http://localhost:8082/core-x/`。本地构建会重新生成 API 参考和 Wiki，并把主站、独立 API 和三个示例站写入 `dist/`。
+
+主仓库的 `next` 或 `fix/cd` 分支收到推送后，工作流将 `dist/` 部署到 GitHub Pages，成功后再同步 GitHub Wiki。详见[目录映射与部署步骤](docs/tech.md)。
 
 ## 趋势
 
-<a href="https://github.com/142vip/core-x" title="@142vip/core-x">
-  <picture>
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date" />
-  </picture>
-</a>
+[![开源项目 Star 趋势](https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date)](https://github.com/142vip/core-x)
 
 ## 贡献者
 
 **感谢所有向仓库贡献代码的开发者**
 
-<a href="https://github.com/142vip/core-x/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=142vip/core-x" alt="@142vip/core-x" title="@142vip/core-x" />
-</a>
+[![仓库贡献者](https://contrib.rocks/image?repo=142vip/core-x)](https://github.com/142vip/core-x/graphs/contributors)
 
 ## 联系作者
 
