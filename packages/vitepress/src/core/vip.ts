@@ -57,7 +57,7 @@ export type VipFooterLabels = VueVipFooterLabels & {
  */
 export interface VipFooterConfig extends VipFooterContent {
   labels?: Partial<VipFooterLabels>
-  /** 是否显示回到顶部（由 `defineVipExtendsTheme` 挂载 `@142vip/vue` `VipBackTop`） */
+  /** 随品牌页脚显示回顶按钮；全站回顶请使用 themeConfig.backTop。 */
   showBackTop?: boolean
   /** 仅 `getVipFooter` 使用；全局页脚请用 `VipFooter` */
   license?: string
@@ -88,7 +88,6 @@ export interface VipThemeFooterSlice {
  * @example
  * ```ts
  * enableVipFooter({
- *   showBackTop: true,
  *   showBadge: true,
  *   pkgName: pkg.name,
  *   pkgVersion: pkg.version,
@@ -143,6 +142,8 @@ export interface VipPackageJSON extends Record<string, unknown> {
  * 模块项目结构
  */
 export interface VipProject extends VipPackageJSON {
+  /** 单色图标 URL，按主题色绘制；未指定时保留原有 id 前缀。 */
+  icon?: string
   id?: string
   npm?: string
   changelog: string
