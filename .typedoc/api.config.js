@@ -4,5 +4,6 @@ import { defaultTypedocConfig, repoRoot } from './config.js'
 
 export default defineVipTypedocConfig({
   ...defaultTypedocConfig,
+  favicon: path.join(repoRoot, 'public/core-x.svg'),
   out: path.join(repoRoot, 'dist/apis'),
 })

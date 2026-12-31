@@ -27,13 +27,13 @@ export enum ProjectId {
  */
 export const rootSidebarConfig = defineVipSidebarConfig([
   {
-    text: `💵 ${ProjectId.BUSINESS}`,
+    text: ProjectId.BUSINESS,
     items: [
       { text: '@142vip/data-source', link: '/packages/data-source/index.md' },
     ],
   },
   {
-    text: `🎮 ${ProjectId.DEMO}`,
+    text: ProjectId.DEMO,
     items: [
       { text: 'data-source-demo', link: '/apps/data-source-demo/index.md' },
       { text: 'egg-demo', link: '/apps/egg-demo/index.md' },
@@ -43,7 +43,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
     ],
   },
   {
-    text: `🏆 ${ProjectId.INFRA}`,
+    text: ProjectId.INFRA,
     items: [
       { text: '@142vip/fairy-cli', link: '/packages/fairy-cli/index.md' },
       { text: '@142vip/agent-skills', link: '/packages/agent-skills/index.md' },
@@ -55,7 +55,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
     ],
   },
   {
-    text: `🛠 ${ProjectId.TOOLS}`,
+    text: ProjectId.TOOLS,
     items: [
       { text: '@142vip/utils', link: '/packages/utils/index.md' },
       { text: '@142vip/axios', link: '/packages/axios/index.md' },
@@ -67,7 +67,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
     ],
   },
   {
-    text: `🐣 ${ProjectId.EGG}`,
+    text: ProjectId.EGG,
     items: [
       { text: '@142vip/egg', link: '/packages/egg/index.md' },
       { text: '@142vip/egg-axios', link: '/packages/egg-axios/index.md' },
@@ -81,7 +81,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
     ],
   },
   {
-    text: `🦅 ${ProjectId.NEST}`,
+    text: ProjectId.NEST,
     items: [
       { text: '@142vip/nest', link: '/packages/nest/index.md' },
       { text: '@142vip/nest-logger', link: '/packages/nest-logger/index.md' },
@@ -91,7 +91,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
     ],
   },
   {
-    text: `💻 ${ProjectId.BLOG}`,
+    text: ProjectId.BLOG,
     items: [
       { text: '@142vip/vitepress', link: '/packages/vitepress/index.md' },
       { text: '@142vip/vuepress', link: '/packages/vuepress/index.md' },
@@ -100,7 +100,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
 ])
 
 /** 首页与更新日志按路由取目录，不假定 npm 包名与目录同名（如 oauth2.0）。 */
-export const workspaceProjects = rootSidebarConfig.flatMap(({ items = [], text = '' }) =>
+export const workspaceProjects = rootSidebarConfig.flatMap(({ items = [] }) =>
   items.flatMap(({ link = '', text: name }) => {
     const route = /^\/(apps|packages)\/([^/]+)\/index\.md$/.exec(link)
     if (!route)
@@ -108,8 +108,7 @@ export const workspaceProjects = rootSidebarConfig.flatMap(({ items = [], text =
 
     const [, scope, dir] = route
     return [{
-      id: text.split(/\s/)[0],
-      demo: text.includes(ProjectId.DEMO),
+      demo: scope === 'apps',
       name,
       dir,
       path: `${scope}/${dir}`,
@@ -128,27 +127,43 @@ function getChangelogsSidebar(demo: boolean): SidebarConfig {
 // API 文档侧边栏：`/docs/apis/`
 // ============================================================
 
-/**
- * 创建 API 文档侧边栏（`/docs/apis/`）
- * - 备用站点：GitHub Wiki 与独立 typedoc 站点
- * - 文档正文：typedoc 生成的侧边栏数据（由调用方读取注入，本文件保持纯数据以兼容浏览器端引用）
- * @param typedocSidebar TypeDoc 生成的侧边栏数据，见 config.ts 中 typedoc-sidebar.json 的读取
- */
-export function createDocApiSidebarConfig(typedocSidebar: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti[string] {
-  return {
-    base: '',
-    items: [
-      {
-        text: '备用站点',
-        items: [
-          { text: 'API - wiki', link: 'https://github.com/142vip/core-x/wiki' },
-          // 标记为外部链接
-          { text: 'API - typedoc', link: '/apis/', target: '_self' },
-        ],
-      },
-      { text: 'API - 文档', items: typedocSidebar },
-    ],
+/** 每页保留完整包目录，只加载当前包的成员。大型包按 TypeDoc 输出目录继续拆分。 */
+export function createDocApiSidebarConfig(packages: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
+  const root = '/docs/apis/'
+  const catalog = [
+    { text: '模块索引', link: root, items: packages.map(({ text, link }) => ({ text, link })) },
+    { text: '其他格式', items: [
+      { text: 'GitHub Wiki', link: 'https://github.com/142vip/core-x/wiki' },
+      { text: 'TypeDoc', link: '/apis/', target: '_self' },
+    ] },
+  ]
+  const sidebar: DefaultTheme.SidebarMulti = { [root]: catalog }
+  const categories = {
+    'classes': '类',
+    'enumerations': '枚举',
+    'functions': '函数',
+    'interfaces': '接口',
+    'namespaces': '命名空间',
+    'type-aliases': '类型别名',
+    'variables': '变量',
   }
+  for (const { link, text, items = [] } of packages) {
+    if (!link)
+      continue
+    if (items.length <= 100) {
+      sidebar[link] = [{ text, link, items }, ...catalog]
+      continue
+    }
+
+    // 大型包首页已有完整成员索引，详情页只需展示同类符号。
+    for (const [dir, label] of Object.entries(categories)) {
+      const path = `${link}${dir}/`
+      const members = items.filter(item => item.link?.startsWith(path))
+      if (members.length)
+        sidebar[path] = [{ text: `${text} · ${label}`, link, items: members }, ...catalog]
+    }
+  }
+  return sidebar
 }
 
 // ============================================================
@@ -164,7 +179,7 @@ export const changelogSidebarConfig: DefaultTheme.SidebarMulti[string] = {
   base: '',
   items: [
     { text: '@142vip/core-x', link: '/changelogs/core-x/changelog.html' },
-    { text: '✔️ 最佳实践', items: getChangelogsSidebar(true) },
-    { text: '🧰 开源模块', items: getChangelogsSidebar(false) },
+    { text: '示例项目', items: getChangelogsSidebar(true) },
+    { text: '开源模块', items: getChangelogsSidebar(false) },
   ],
 }

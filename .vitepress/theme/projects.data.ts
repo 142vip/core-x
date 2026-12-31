@@ -3,6 +3,7 @@ import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { VipJSON, VipNodeJS } from '@142vip/utils'
 import { resolveWorkspacePackageMaps } from '@142vip/vitepress/workspace'
 import { defineLoader } from 'vitepress'
+import { projectIcon } from '../icons'
 import { workspaceProjects } from '../sidebar'
 
 export declare const data: VipHomeTableConfig[]
@@ -20,22 +21,22 @@ export default defineLoader({
     }
     const { packagesByDir, appsByDir } = resolveWorkspacePackageMaps(packages, apps)
 
-    const examples: VipHomeTableConfig = { title: '最佳实践', data: [] }
-    const projects: VipHomeTableConfig = { title: '开源模块', data: [], searchable: true }
-    for (const { id, demo, dir, path, changelog } of workspaceProjects) {
+    const examples: VipHomeTableConfig = { title: '示例项目', data: [] }
+    const projects: VipHomeTableConfig = { title: '开源模块', data: [] }
+    for (const { demo, dir, path, changelog } of workspaceProjects) {
       const pkg = demo ? appsByDir[dir] : packagesByDir[dir]
       if (!pkg)
         throw new Error(`侧栏项目缺少清单：${path}/package.json`)
 
       const table = demo ? examples : projects
       table.data.push({
-        id,
+        icon: projectIcon(dir),
         name: pkg.name,
         version: pkg.version,
         description: pkg.description,
         private: demo || pkg.private,
-        changelog: `..${changelog.replace(/\.md$/, '.html')}`,
-        readme: `../${path}/index.html`,
+        changelog: `.${changelog.replace(/\.md$/, '.html')}`,
+        readme: `./${path}/`,
         sourceCode: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/tree/next/${path}/`,
       })
     }

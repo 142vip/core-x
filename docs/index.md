@@ -1,114 +1,53 @@
 ---
-layout: home
-
-hero:
-  name: "@142vip/core-x"
-  text: "X代表一切都有可能"
-  tagline: "易学易用、功能丰富、适用工程化的通用型工具包"
-  actions:
-    - theme: brand
-      text: 快速开始 🚀
-      link: /packages/fairy-cli/index.html
-    - theme: alt
-      text: 📙 408CSFamily
-      link: https://github.com/142vip/408CSFamily
-    - theme: alt
-      text: 📘 JavaScriptCollection
-      link: https://github.com/142vip/JavaScriptCollection
-features:
-  - title: 易学易用
-    details: 文档丰富、提供完整、丰富的入门方案
-    icon: 🛡️
-  - title: 功能丰富
-    details: 类型安全、基于TS编码、功能丰富的工具包
-    icon: 🚀
-  - title: 适用工程化
-    details: 适用工程化，可复用性极高，支持Monorepo模式
-    icon: 🧰
+title: 开发指南
+description: 在 core-x 工作区定位模块和示例，运行单包构建与测试，验证本地改动。
+sidebar: false
 ---
 
-## 仓库架构
+# 开发指南
 
-pnpm 9 + Turbo monorepo：`packages/` 含 31 个可发布 `@142vip/*` npm 包，`apps/` 含 4 个 `*-demo` 示例。
+只想在项目中使用某个包？打开[模块目录](/#project-table)，在对应项目下点「文档」，查看安装和配置。要修改模块源码，再按下面的步骤准备工作区。
 
-```mermaid
-flowchart TB
-  ROOT["core-x · pnpm workspace + turbo"]
+查找类型时，在导航栏搜索符号名，例如 `VipDayjs`。站内搜索收录使用文档和 API 标题，不重复收录 Wiki 和历史日志。
 
-  PKGS["packages/ · 31 × @142vip/*"]
-  APPS["apps/ · egg / nest / vitepress / vuepress demo"]
-  VP[".vitepress/ + docs/ · 根文档站 :8080"]
-  TDOC["docs/apis · docs/wiki · TypeDoc"]
-  SCR["scripts/ · CI / 发布 / commit 校验"]
-  GHA[".github/workflows · CI + CD"]
+## 先选对目录
 
-  ROOT --> PKGS
-  ROOT --> APPS
-  ROOT --> VP
-  ROOT --> SCR
-  ROOT --> GHA
-  APPS --> PKGS
-  VP --> PKGS
-  TDOC --> VP
-```
-
-## 技术分层
+`packages/` 放对外发布的包，`apps/` 放使用这些包的示例。下图的箭头表示「使用」，不是启动顺序。以文档主题为例，主站和示例站都用工作区里的 `@142vip/vitepress`，不必先发 npm 版本。
 
 ```mermaid
 flowchart LR
-  DEMO["apps/*-demo ×4"] --> PKG["@142vip/* ×30"]
-  PKG --> UTIL["utils · open-source"]
-  PKG --> CLI["fairy-cli · release-version · eslint-config"]
-  PKG --> FW["Nest · Egg · VitePress · VuePress"]
+  Main[主站] --> Vite["@142vip/vitepress"]
+  ViteDemo[vitepress-demo] --> Vite
+  VueDemo[vuepress-demo] --> Vue["@142vip/vuepress"]
+  DataDemo[data-source-demo] --> Data["@142vip/data-source"]
 ```
 
-## 模块发布
+| 要验证的内容 | 配置与启动说明 |
+| --- | --- |
+| 文档主题、搜索和图表 | [vitepress-demo](/apps/vitepress-demo/) |
+| 专栏导航、博客和外链 | [vuepress-demo](/apps/vuepress-demo/) |
+| 数据源接入与查询 | [data-source-demo](/apps/data-source-demo/) |
+| Egg 插件的单实例与多实例 | [egg-demo](/apps/egg-demo/) |
+| Nest 服务启动与模块注册 | [nest-demo](/apps/nest-demo/) |
 
-npm 包默认 **ESM** 交付，**同时提供 CJS** 以兼容 `require`（unbuild 双格式）；Nest 系为 CommonJS；Egg 子插件多为源码直发。
+## 修改一个包
 
-```mermaid
-flowchart LR
-  SRC["src/"] --> UB["unbuild · 17 包"]
-  SRC --> TSC["tsc · Nest 5 包"]
-  SRC --> EGG["Egg 插件 8 包 · 无 build 脚本"]
-  UB --> DIST["dist .mjs + .cjs"]
-  TSC --> DIST2["dist .js CJS"]
-  EGG --> NPM["npm @142vip/*"]
-  DIST --> EXP["exports"]
-  DIST2 --> EXP
-  EXP --> NPM
+使用 Node.js 22.22 或更高的 22.x 版本、pnpm 9.6。首次在仓库根目录安装依赖，随后只构建需要调试的包。
+
+```bash
+npx fa ci
+pnpm --dir packages/vitepress build
+pnpm --dir apps/vitepress-demo dev
 ```
 
-## 开发与发布流程
+打开 `http://localhost:3080/`。只改示例文章时，保存后即可预览。改了包的构建入口或主题源码，要重新构建这个包，再重启示例站。
 
-```mermaid
-sequenceDiagram
-  participant Dev as 开发者
-  participant Hook as git hooks
-  participant CI as GitHub CI
-  participant CD as GitHub CD
-  participant NPM as npm
+## 提交前验证
 
-  Dev->>Dev: build / test / fa lint --fix
-  Dev->>Hook: git commit
-  Hook->>Hook: fa lint --fix · check:commit
-  Dev->>CI: PR
-  CI->>CI: fa lint · test · build:docs
-  CI->>CD: merge next/main
-  CD->>NPM: release @142vip/*
-  CD->>CD: GitHub Pages
+```bash
+pnpm --dir packages/vitepress test
+pnpm --dir apps/vitepress-demo test
+pnpm build:docs
 ```
 
-## 本地开发流程
-
-```mermaid
-flowchart TD
-  A["pnpm i / npx fa ci / npx fa i -f"] --> B["改 packages / apps"]
-  B --> C["cd 模块 && pnpm build"]
-  C --> D["npx fa lint --fix"]
-  D --> E{"文档?"}
-  E -->|根站| F["pnpm dev :8080"]
-  E -->|demo| G["pnpm --filter vitepress-demo dev :3080"]
-  F --> H["pnpm build:docs"]
-  G --> H
-```
+第一条检查模块逻辑，第二条构建示例并检查生成的页面，第三条检查主站。涉及站点路径或静态资源时，继续按[构建与部署](./tech.md)验证完整产物。

@@ -1,17 +1,17 @@
 import type { DefaultTheme } from 'vitepress'
+import process from 'node:process'
 import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { VipJSON, VipNodeJS, VipPackageJSON } from '@142vip/utils'
 import {
   defineVipNavbarConfig,
   defineVipVitepressConfig,
   enableVipFooter,
-  getVipBrandCdnUrl,
   getVipThemeConfig,
-  zhSearch,
+  zhLocalSearch,
 } from '@142vip/vitepress'
 
-// 站点 SEO 与侧边栏配置已拆分至独立模块，本文件仅保留入口装配
-import { seoHead, SITE_DESCRIPTION, siteBase } from './seo'
+import { iconSvg, navLabel } from './icons'
+import { seoHead, SITE_DESCRIPTION, SITE_URL, siteBase, siteLogo, transformHead } from './seo'
 import { changelogSidebarConfig, createDocApiSidebarConfig, rootSidebarConfig } from './sidebar'
 
 // ============================================================
@@ -55,48 +55,26 @@ const typedocSidebar = VipJSON.parse<DefaultTheme.SidebarItem[]>(
 /** API 文档侧边栏（`/docs/apis/`）：备用站点 + typedoc 文档正文 */
 const docApiSidebarConfig = createDocApiSidebarConfig(typedocSidebar)
 
-// ============================================================
-// 导航栏
-// ============================================================
+const moduleLink = '/packages/fairy-cli/'
+const demoModules = ['vuepress', 'vitepress', 'data-source']
+const includeDemos = process.env.CORE_X_PAGES === 'true'
 
-/**
- * 顶部导航栏
- * - 首页 / 模块 / API / 迭代 / 版本下拉
- */
 const navbarConfig = defineVipNavbarConfig([
+  { text: navLabel('house', '首页'), link: '/' },
+  { text: navLabel('package', '模块'), link: moduleLink, activeMatch: '^/(packages|apps)/' },
+  { text: navLabel('braces', 'API 参考'), link: '/docs/apis/', activeMatch: '^/docs/apis/' },
   {
-    text: '🔥 首页',
-    link: '/docs/index.md',
+    text: navLabel('monitor-play', '示例项目'),
+    // 独立站点必须整页加载，不能交给主站的前端路由。
+    items: demoModules.map(name => ({
+      text: `${name}-demo`,
+      link: includeDemos ? `/${name}-demo/` : new URL(`${name}-demo/`, SITE_URL).href,
+      target: '_self',
+      noIcon: true,
+    })),
   },
-  {
-    text: '💡 模块',
-    link: '/packages/fairy-cli/',
-  },
-  {
-    text: '✨ API',
-    link: '/docs/apis/',
-  },
-  {
-    text: '🏴 󠁬󠁯󠁧󠁿迭代',
-    link: '/changelogs/core-x/changelog.md',
-  },
-  {
-    text: `⚡ ${pkg.version}`,
-    items: [
-      {
-        text: '🎉 历史版本',
-        link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/releases`,
-      },
-      {
-        text: '📄 更新日志',
-        link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/blob/main/CHANGELOG.md`,
-      },
-      {
-        text: '🎯 开发计划',
-        link: 'https://142vip-cn.feishu.cn/share/base/view/shrcnpwFKWmMu5zXE9WaxjuCYAg',
-      },
-    ],
-  },
+  { text: navLabel('file-clock', '版本迭代'), link: '/changelogs/core-x/changelog.md', activeMatch: '^/changelogs/' },
+  { text: navLabel('tag', pkg.version), link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/releases`, noIcon: true },
 ])
 
 // ============================================================
@@ -106,18 +84,21 @@ const navbarConfig = defineVipNavbarConfig([
 /**
  * vitepress 站点配置
  * - 通用项（lang / markdown / 目录等）由 `defaultVipThemeConfig` 合并，此处只写站点差异
- * - 品牌 favicon / og:image：见 `seo.ts`；导航 logo 见下方 `getVipBrandCdnUrl`
+ * - 站点标识、标签页图标和分享图片共用本地资源，见 `seo.ts`
  */
 export default defineVipVitepressConfig({
   base: siteBase,
-  title: '@142vip工程化',
-  titleTemplate: ':title - 等等我呀，还在努力',
+  title: 'core-x',
+  titleTemplate: ':title | 142VIP · core-x',
+  lastUpdated: true,
   description: SITE_DESCRIPTION,
   // typedoc-github-wiki-theme 的 `../wiki/` 链专为 GitHub Wiki 设计，站内无对应页
   ignoreDeadLinks: [/\.\.\/wiki\//],
   // 这里会覆盖包内默认排除项，所以 node_modules、scripts 要保留。
   // 技能 Markdown 里有示例标签，不是文档页；扫进来会按 Vue 模板编译失败。
   srcExclude: [
+    'README.md',
+    '**/AGENTS.md',
     'node_modules',
     'scripts',
     'packages/agent-skills/skills',
@@ -128,42 +109,68 @@ export default defineVipVitepressConfig({
     'shared/docs-examples',
   ],
   head: seoHead,
+  transformHead,
+  transformPageData(page) {
+    // 客户端和服务端构建共用 Markdown 缓存，不能把 SVG 写回原始图标名。
+    if (page.filePath === 'docs/home.md') {
+      const features: { icon: string }[] = page.frontmatter.features ?? []
+      page.frontmatter = {
+        ...page.frontmatter,
+        features: features.map(feature => ({ ...feature, icon: iconSvg(feature.icon) })),
+      }
+    }
+
+    if (!page.description && page.title) {
+      const pkg = page.relativePath.match(/^docs\/apis\/(@142vip\/[^/]+)\//)?.[1]
+      page.description = pkg ? `${page.title} · ${pkg} API 参考` : `${page.title} · core-x 开发文档`
+    }
+  },
+  sitemap: {
+    hostname: SITE_URL,
+    transformItems: items => items.filter(item => !item.url.startsWith('docs/wiki/')),
+  },
   themeConfig: getVipThemeConfig({
-    logo: getVipBrandCdnUrl('svg/x-logo.svg'),
+    logo: siteLogo,
+    // logoLink 不经过导航链接的路径转换，需要显式带上站点前缀。
+    logoLink: `${siteBase}${moduleLink.slice(1)}`,
     nav: navbarConfig,
     sidebar: {
       '/': rootSidebarConfig,
-      '/docs/apis/': docApiSidebarConfig,
+      ...docApiSidebarConfig,
       '/changelogs/': changelogSidebarConfig,
     },
-    // 仅补本仓库 github/gitee，其余 npm/csdn 等沿用包默认
-    socialLinks: {
-      github: OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X,
-      gitee: OPEN_SOURCE_ADDRESS.GITEE_REPO_CORE_X,
-    },
+    socialLinks: [],
+    floatingAppearance: true,
+    backTop: true,
     ...enableVipFooter({
-      showBackTop: true,
       showBadge: true,
-      license: OPEN_SOURCE_ADDRESS.LICENCE_CORE_X,
       pkgName: pkg.name,
       pkgVersion: pkg.version,
     }),
+    siteTitle: pkg.name,
     search: {
-      provider: 'algolia',
+      ...zhLocalSearch,
       options: {
-        appId: '69JA242WYX',
-        apiKey: 'dec73bdf3277684a92aaa734e3b776c0',
-        indexName: 'core-x',
-        locales: {
-          // 支持中文搜索
-          ...zhSearch,
+        ...zhLocalSearch.options,
+        _render(source, env, md) {
+          // Wiki 和变更记录重复正文；API 只索引符号名与包名，避免首次搜索下载整个类型库。
+          const path = env.relativePath
+          if (path.startsWith('docs/wiki/') || path.endsWith('CHANGELOG.md'))
+            return ''
+          if (path.startsWith('docs/apis/')) {
+            const heading = source.match(/^# .+$/m)?.[0]
+            const pkg = path.split('/').slice(2, 4).join('/')
+            return heading ? md.render(`${heading}\n\n${pkg}`, env) : ''
+          }
+          const html = md.render(source, env)
+          return env.frontmatter?.search === false ? '' : html
         },
       },
     },
     // 编辑链接：跳转 GitHub 对应源码文件
     editLink: {
       pattern: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/edit/next/:path`,
-      text: '在 Github 上对本页提出修改建议',
+      text: '在 GitHub 上对本页提出修改建议',
     },
   }),
   // 路径重写：README/CHANGELOG 统一映射
@@ -173,7 +180,7 @@ export default defineVipVitepressConfig({
     ':apps/:pkg/README.md': ':apps/:pkg/index.md',
     ':apps/:pkg/CHANGELOG.md': 'changelogs/:pkg/changelog.md',
     'CHANGELOG.md': 'changelogs/core-x/changelog.md',
-    'README.md': 'index.md',
+    'docs/home.md': 'index.md',
   },
   // 编译时路径别名
   vite: {
@@ -183,10 +190,6 @@ export default defineVipVitepressConfig({
         '@apps': resolveFromRoot('apps'),
       },
     },
-    plugins: [
-      // element-plus 自动导入，参考：https://element-plus.org/zh-CN/guide/quickstart.html
-      // ElementPlus(),
-    ],
   },
 }, {
   appBuildLog: { version: pkg.version },
