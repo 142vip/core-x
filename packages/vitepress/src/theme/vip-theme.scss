@@ -1,10 +1,496 @@
-/**
- * `defineVipExtendsTheme` 主题样式（与 `theme/index.ts` 同目录）。
- *
- * - `.vip-element-plus-vp-theme` / `.vip-doc-section`：首页与文档内 EP 组件对齐 VP `--vp-c-*`
- * - `.vip-footer-host`：文档站 admin 页脚外壳（`global-footer` 槽位 + 暗色 token；间距由 `VipFooter` 内置样式负责）
- * - `.vip-footer-floating-dock`：`showBackTop` 时 `VipBackTop` 定位与安全区
- */
+@use '../../../../shared/docs-theme/navigation.css';
+@use '../../../../shared/docs-theme/search.css';
+@use '../../../../shared/docs-theme/markdown.css';
+@use '../../../../shared/docs-theme/mermaid.css';
+@use '../../../../shared/docs-theme/scrollbar.css';
+
+/* 保留默认主题布局，组件和 Markdown 共用语义色与动效时长。 */
+:root {
+  --vp-c-brand-1: #155cca;
+  --vp-c-brand-2: #104dae;
+  --vp-c-brand-3: #1b62d9;
+  --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 9%, transparent);
+  --vp-c-text-1: #192941;
+  --vp-c-text-2: #52627a;
+  --vp-c-bg-soft: #f5f8fc;
+  --vp-c-bg-alt: #f8fafd;
+  --vp-c-divider: #e0e6ee;
+  --vp-c-gutter: var(--vp-c-divider);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-code-bg: var(--vp-c-bg-soft);
+  --vp-code-color: var(--vp-c-brand-1);
+  --vp-code-block-bg: var(--vp-c-bg-soft);
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vip-table-hover: color-mix(in srgb, var(--vp-c-brand-soft) 54%, var(--vp-c-bg));
+  --vip-radius: 10px;
+  --vip-link: var(--vp-c-brand-1);
+  --vip-menu-active: var(--vp-c-brand-soft);
+  --vip-nav-text: var(--vp-c-text-1);
+  --vip-muted: var(--vp-c-text-2);
+  --vp-font-family-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --vip-mono: var(--vp-font-family-mono);
+  --vp-nav-logo-height: 28px;
+  --vip-ease: 180ms cubic-bezier(.2, .65, .35, 1);
+}
+
+html.dark {
+  --vp-c-brand-1: #86baff;
+  --vp-c-brand-2: #adceff;
+  --vp-c-brand-3: #215cc9;
+  --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent);
+  --vp-c-text-1: #e4ebf6;
+  --vp-c-text-2: #abb8ce;
+  --vp-c-bg: #111722;
+  --vp-c-bg-soft: #1b2433;
+  --vp-c-bg-alt: #161e2a;
+  --vp-c-bg-elv: #1b2433;
+  --vp-c-divider: #2d394c;
+}
+
+/* 搜索和移动端菜单沿用默认主题。 */
+.VPNavBar .VPNavBarTitle .title {
+  letter-spacing: -0.01em;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.VPNavBarMenu {
+  gap: 4px;
+  align-items: center;
+}
+
+.VPNavBarMenuGroup .text-icon {
+  transform: rotate(90deg);
+  transition: transform var(--vip-ease);
+}
+
+.VPNavBarMenuGroup .button[aria-expanded="true"] .text-icon {
+  transform: rotate(270deg);
+}
+
+.VPNavScreen .VPNavScreenMenuGroup,
+.VPNavScreen .VPNavScreenMenuLink {
+  border-bottom: 0;
+}
+
+.VPNavScreen :is(.VPNavScreenMenuGroup > .button, .VPNavScreenMenuLink) {
+  padding-inline: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: color var(--vip-ease), background-color var(--vip-ease);
+}
+
+.VPNavScreen .VPNavScreenMenuGroup.open > .button {
+  color: var(--vip-link);
+  font-weight: 600;
+}
+
+.VPNavBar .DocSearch-Button,
+.VPNavScreen .VPMenu {
+  border-radius: var(--vip-radius);
+}
+
+/* 本地搜索：路径弱化，文章标题保留字重。摘要模式的渐变跟随选中行。 */
+html .VPLocalSearchBox {
+  --vp-local-search-result-bg: var(--vp-c-bg);
+
+  .results:empty, .title-icon {
+    display: none;
+  }
+
+  .search-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .result > div {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .result.selected {
+    --vp-local-search-result-bg: var(--vip-result-bg);
+  }
+
+  .titles {
+    align-items: center;
+    gap: 0.125rem 0.375rem;
+    padding: 0;
+  }
+
+  .title {
+    min-width: 0;
+    color: var(--vip-muted);
+    font-size: 0.875rem;
+  }
+
+  .title.main {
+    color: var(--vip-nav-text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .title .local-search-icon {
+    flex: none;
+    font-size: 0.875rem;
+    opacity: 0.65;
+  }
+
+  .excerpt .vp-doc > :first-child {
+    margin-top: 0;
+  }
+
+  .excerpt .vp-doc > :last-child {
+    margin-bottom: 0;
+  }
+
+  .excerpt {
+    opacity: 1;
+    max-height: 6rem;
+    color: var(--vip-muted);
+  }
+
+  .search-actions {
+    gap: 0.125rem;
+  }
+
+  .search-actions button {
+    display: inline-flex;
+  }
+}
+
+// 色盘和首屏脚本都以 html[data-vip-color] 为准，深色链接和实心按钮分别取色。
+[data-vip-color='blue'] {
+  --vip-day: #1b62d9;
+  --vip-night: #86baff;
+}
+[data-vip-color='teal'] {
+  --vip-day: #087969;
+  --vip-night: #55d3bc;
+}
+[data-vip-color='amber'] {
+  --vip-day: #b05214;
+  --vip-night: #ffb77a;
+}
+[data-vip-color='rose'] {
+  --vip-day: #b53758;
+  --vip-night: #ff9cb4;
+}
+
+html[data-vip-color]:not([data-vip-color='blue']) {
+  --vp-c-brand-1: color-mix(in srgb, var(--vip-day) 90%, #081b39);
+  --vp-c-brand-2: color-mix(in srgb, var(--vip-day) 78%, #081b39);
+  --vp-c-brand-3: var(--vip-day);
+
+  &.dark {
+    --vp-c-brand-1: var(--vip-night);
+    --vp-c-brand-2: color-mix(in srgb, var(--vip-night) 76%, white);
+  }
+}
+
+.vip-palette {
+  position: relative;
+  flex: none;
+  margin-left: 12px;
+  pointer-events: auto;
+
+  button:focus-visible {
+    outline: 2px solid var(--vip-link);
+  }
+
+  [role='group'] {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    display: flex;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      transition: background-color var(--vip-ease);
+      background: radial-gradient(circle, var(--vip-day) 11px, transparent 12px);
+      color: #fff;
+    }
+
+    button:hover {
+      background-color: var(--vp-c-bg-soft);
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &-enter-active, &-leave-active {
+    transition: opacity var(--vip-ease), transform var(--vip-ease);
+  }
+
+  &-enter-from, &-leave-to {
+    opacity: 0;
+    transform: translateY(-6px) scale(.96);
+  }
+}
+
+@media (max-width: 1120px) {
+  .VPNavBar .DocSearch-Button {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .VPNavBar .DocSearch-Button :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+    display: none;
+  }
+
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .VPNavBar .content-body {
+    column-gap: 0;
+  }
+
+  // 小屏留出搜索、色盘和菜单的点击区域。
+  .VPNavBar .wrapper {
+    padding-inline: 14px 6px;
+  }
+
+  .VPNavBar .container > .title,
+  .VPNavBarTitle {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .VPNavBar .VPNavBarTitle .title {
+    font-size: 15px;
+    letter-spacing: -.025em;
+  }
+
+  .VPNavBar .VPNavBarTitle .logo {
+    height: 24px;
+  }
+
+  .VPNavBar .VPNavBarHamburger {
+    width: 40px;
+  }
+
+  .VPNavBar .VPNavBarTitle .title > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vip-palette {
+    margin-left: 0;
+  }
+}
+
+.VPDocFooter .edit-info {
+  flex-wrap: wrap;
+}
+
+.VPDocFooter .last-updated {
+  margin-inline-start: auto;
+  text-align: end;
+
+  time {
+    white-space: nowrap;
+  }
+}
+
+.VPDocFooter .last-updated .VPLastUpdated {
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--vip-muted);
+}
+
+.VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 6px;
+}
+
+.VPSidebar .group + .group {
+  border: 0;
+  padding-top: 15px;
+}
+
+.VPSidebar .VPSidebarItem .link {
+  padding-inline: 8px;
+  border-radius: 7px;
+  transition: background-color var(--vip-ease), color var(--vip-ease);
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item .link {
+  > .text {
+    color: var(--vip-link);
+    font-weight: 600;
+  }
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item .text {
+  font-weight: 650;
+}
+
+.VPSidebar .VPSidebarItem .text {
+  padding-block: 6px;
+  transition: color var(--vip-ease);
+}
+
+.VPLocalNav .container,
+.VPSidebar .VPSidebarItem .item {
+  min-height: 36px;
+}
+
+.VPHome.VPHome {
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.VPHero .main .name,
+.VPHero .main .text {
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+
+.VPHero .main .tagline {
+  max-width: 26em;
+  font-size: clamp(16px, 1.55vw, 20px);
+  line-height: 1.75;
+  font-weight: 400;
+  padding-top: 18px;
+  text-wrap: balance;
+}
+
+.VPHero .main small {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--vp-c-text-2);
+  font: 13px var(--vp-font-family-mono);
+}
+
+.VPHero.has-image .image-container .image-src {
+  width: 100%;
+  max-width: min(100%, 480px);
+  max-height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .VPHero.has-image .image-container .image-src {
+    animation: vip-hero-enter 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @keyframes vip-hero-enter {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
+
+.VPHero .VPButton.medium {
+  border-radius: 8px;
+  padding-inline: 22px;
+  transition: background-color var(--vip-ease), transform var(--vip-ease);
+}
+
+.VPFeatures .VPFeature {
+  border-color: var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+  transition: border-color var(--vip-ease), transform var(--vip-ease), box-shadow var(--vip-ease);
+}
+
+.VPFeatures .VPFeature .icon {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border-radius: var(--vip-radius);
+}
+
+.VPFeature .icon svg:not([fill]) {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.VPFeature .box .title {
+  font-size: 18px;
+}
+
+.VPFeature .box .details {
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  .VPFeatures .VPFeature.link:hover {
+    border-color: var(--vp-c-brand-1);
+    box-shadow: 0 8px 24px var(--vp-c-brand-soft);
+    transform: translateY(-3px);
+  }
+
+  .VPSidebar .VPSidebarItem:not(.is-active) > .item .link:hover .text {
+    color: var(--vip-link);
+  }
+}
+
+@media (max-width: 959px) {
+  .VPHero.has-image .image {
+    max-width: 100%;
+    margin: 0 auto 20px;
+    height: auto;
+  }
+
+  .VPHero.has-image .image-container {
+    height: clamp(140px, 40vw, 220px);
+    width: min(78vw, 360px);
+    transform: none;
+  }
+}
+
+/* 不影响 vp-raw 内嵌组件及代码组的标签切换。 */
+.vp-doc {
+  :is(p, li) {
+    line-height: 1.85;
+  }
+
+  a:not(.header-anchor, .vp-raw *) {
+    text-decoration: none;
+    transition: color var(--vip-ease);
+  }
+
+  // 行高与顶部留白须同步，尤其是带高亮行的多行代码块。
+  div[class*='language-'] {
+    --vp-code-line-number-color: var(--vip-muted);
+
+    pre {
+      padding: 16px 0;
+    }
+
+    .line-numbers-wrapper {
+      padding-top: 16px;
+    }
+  }
+}
 
 /* Element Plus 令牌 → VitePress 主题变量（挂到有 EP 组件的根节点） */
 .vip-element-plus-vp-theme {
@@ -50,7 +536,7 @@
   color: var(--vp-c-text-1);
 }
 
-.vip-home-page .vip-doc-section h2,
+.vip-home-page .vip-doc-section > h2,
 :not(.vp-doc) > .vip-doc-section > h2 {
   margin: var(--vip-section-h2-margin-top) 0 var(--vip-section-h2-margin-bottom);
   padding-top: var(--vip-section-h2-padding-top);
@@ -81,8 +567,6 @@
 
 /* VitePress 文档站：`VipFooter` admin 变体固定暗色外壳（不随 VP 亮/暗切换） */
 .vip-footer-host {
-  position: relative;
-  z-index: var(--vp-z-index-footer);
   width: 100%;
 }
 
@@ -92,7 +576,7 @@ $vip-footer-dark-text: 235, 235, 245;
 /* 对齐 `@142vip/vue` admin 页脚槽位：`.global-footer` + `__surface`，不覆盖 `__inner` / 徽章区内边距 */
 .vip-footer-host .global-footer.vip-footer-host--dark {
   --base-text-color: #{$vip-footer-dark-text};
-  --primary-color: 60, 126, 109;
+  --primary-color: 33, 105, 219;
   color-scheme: dark;
 
   .global-footer__surface {
@@ -145,6 +629,40 @@ html.dark .vip-footer-floating-dock {
   --vip-fab-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
+@media (max-width: 768px) {
+  .vip-footer-host .global-footer__col {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .vip-footer-host .global-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .vip-footer-host .global-footer__inner {
+    padding: 36px 24px 108px;
+  }
+
+  .vip-footer-host .global-footer__list .el-link__inner {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .vip-footer-host .global-footer__sub {
+    display: none;
+  }
+
+  .vip-footer-host .global-footer__copyright,
+  .vip-footer-host .global-footer__list .el-link,
+  .vip-footer-host .global-footer__qrLabel,
+  .vip-footer-host .vip-footer-meta__release {
+    color: #b5bbc6;
+  }
+}
+
 @media (max-width: 640px) {
   .vip-footer-floating-dock {
     right: max(16px, env(safe-area-inset-right, 0px));
@@ -153,8 +671,16 @@ html.dark .vip-footer-floating-dock {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --vip-ease: 0s;
+  }
+
+  .VPFeatures .VPFeature.link,
+  .VPHero .VPButton.medium,
+  .VPSidebar .VPSidebarItem .link,
   .vip-footer-floating-dock .vip-back-top,
   .vip-footer-floating-dock .vip-back-top__icon {
     transition: none;
+    transform: none !important;
   }
 }

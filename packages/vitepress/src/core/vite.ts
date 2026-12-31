@@ -1,6 +1,4 @@
 import type { UserConfig } from 'vitepress'
-import { createVipAppBuildTime } from '@142vip/vue/vite'
-import { mergeVipBuildRollupOptions } from './vite-build'
 
 type ViteConfig = NonNullable<UserConfig['vite']>
 type ViteSsrNoExternal = NonNullable<NonNullable<ViteConfig['ssr']>['noExternal']>
@@ -16,14 +14,13 @@ const VIP_SASS_MODERN_API = 'modern' as const
 /**
  * 静态 import `@142vip/cdn` 的 svg/图片须走 Vite 资产管道打包进站点，
  * SSR 阶段不可让 Node 直接加载 `.svg`（`ERR_UNKNOWN_FILE_EXTENSION`）。
+ * 本地搜索依赖 mark.js 的无扩展名导入，同样需要 Vite 解析。
  */
-const VIP_SSR_NO_EXTERNAL_PACKAGES = ['@142vip/vue', '@142vip/cdn'] as const
+const VIP_SSR_NO_EXTERNAL_PACKAGES = ['@142vip/vue', '@142vip/cdn', 'mark.js'] as const
 
 export interface MergeVipViteConfigOptions {
   /** 合并 Sass modern API（启用 Mermaid 等 SCSS 主题样式时使用） */
   sass?: boolean
-  /** 注入 `BUILD_TIME` / `VIP_APP_VERSION` 并在主题启动时打印控制台版本信息 */
-  appBuildLog?: VipAppBuildLogOptions
 }
 
 function mergeSsrNoExternal(existing?: ViteSsrNoExternal): ViteSsrNoExternal {
@@ -31,17 +28,8 @@ function mergeSsrNoExternal(existing?: ViteSsrNoExternal): ViteSsrNoExternal {
     return true
   }
 
-  const extra: (string | RegExp)[] = [...VIP_SSR_NO_EXTERNAL_PACKAGES]
-
-  if (existing == null) {
-    return extra
-  }
-
-  if (Array.isArray(existing)) {
-    return [...existing, ...extra]
-  }
-
-  return [existing, ...extra]
+  const entries = existing == null ? [] : Array.isArray(existing) ? existing : [existing]
+  return [...new Set([...entries, ...VIP_SSR_NO_EXTERNAL_PACKAGES])]
 }
 
 function mergeSassModernApi(vite: ViteConfig): ViteConfig {
@@ -85,25 +73,6 @@ export function mergeVipViteConfig(
     },
   }
 
-  let merged = withSsr
-
-  if (options.appBuildLog != null) {
-    const appBuild = createVipAppBuildTime({
-      version: options.appBuildLog.version,
-      pluginName: 'vip-vitepress-html-build-time',
-    })
-    merged = {
-      ...merged,
-      define: { ...merged.define, ...appBuild.define },
-      plugins: [...(merged.plugins ?? []), appBuild.plugin],
-    }
-  }
-
-  const withChunks = mergeVipBuildRollupOptions(merged)
-
-  if (!options.sass) {
-    return withChunks
-  }
-
-  return mergeSassModernApi(withChunks)
+  // 不强拆 Vue 与主题依赖，避免覆盖 VitePress 自己的分包并引入循环初始化。
+  return options.sass ? mergeSassModernApi(withSsr) : withSsr
 }

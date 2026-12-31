@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.36 (2026-12-31)
+
+### ✨ Features
+
+- 增加通用中文站点配置并拆分品牌页脚与回顶开关 &nbsp;-&nbsp; by **chufan** [<samp>(b6273)</samp>](https://github.com/142vip/core-x/commit/b6273620)
+- 统一文档排版并支持响应式项目表筛选 &nbsp;-&nbsp; by **chufan** [<samp>(06b6a)</samp>](https://github.com/142vip/core-x/commit/06b6a58a)
+- 接入多级菜单、主题色盘和正文配置 &nbsp;-&nbsp; by **chufan** [<samp>(0f568)</samp>](https://github.com/142vip/core-x/commit/0f568f93)
+
+### 🐛 Bug Fixes
+
+- 移除趋势图固定凭据并补齐开源组件的图片回退 &nbsp;-&nbsp; by **chufan** [<samp>(3d7eb)</samp>](https://github.com/142vip/core-x/commit/3d7ebb45)
+- 改善窄屏图表适配和全屏缩放操作 &nbsp;-&nbsp; by **chufan** [<samp>(380cb)</samp>](https://github.com/142vip/core-x/commit/380cb7be)
+
+### 💅 Refactors
+
+- 复用图表、表格与仓库卡片组件 &nbsp;-&nbsp; by **chufan** [<samp>(480f3)</samp>](https://github.com/142vip/core-x/commit/480f3d49)
+
+### 📖 Documentation
+
+- 补齐主题配置、表格和图表使用说明 &nbsp;-&nbsp; by **chufan** [<samp>(699f7)</samp>](https://github.com/142vip/core-x/commit/699f77c8)
+
+**Release New Version v0.0.1-alpha.36 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vitepress)**
+
 ## v0.0.1-alpha.35 (2026-09-28)
 
 ### 🔥 Performance

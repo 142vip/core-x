@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import { ElImage, ElLink, ElSpace } from 'element-plus'
+import ElImage from 'element-plus/es/components/image/index.mjs'
+import ElLink from 'element-plus/es/components/link/index.mjs'
+import ElSpace from 'element-plus/es/components/space/index.mjs'
 import { VIP_CONTACT_PLATFORM_LINKS, VIP_CONTACT_QR_ITEMS } from './constants/contact-platforms.constant'
 import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/el-image.css'
@@ -25,7 +27,7 @@ withDefaults(
     <h2>联系作者</h2>
 
     <p>
-      若系列文章对你有所帮助，欢迎订阅微信公众号或微信”骚扰“，获取更多内容。<strong>商务合作请备注来意</strong>
+      关注公众号获取文章更新。通过微信交流时，请注明想讨论的问题。
     </p>
 
     <!-- 双列网格：亮/暗共用尺寸，切换主题不重排 -->
@@ -117,8 +119,8 @@ withDefaults(
   width: 100%;
   aspect-ratio: 1;
   padding: clamp(6px, 2vw, 10px);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: clamp(12px, 3.5vw, 16px);
+  border-radius: 8px;
+  color-scheme: light;
   background: #fff;
   overflow: hidden;
   box-sizing: border-box;
@@ -128,7 +130,7 @@ withDefaults(
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: clamp(6px, 2vw, 10px);
+  object-fit: contain;
 }
 
 .vip-contact-author__wechat-caption {

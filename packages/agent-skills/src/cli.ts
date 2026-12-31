@@ -76,7 +76,7 @@ export function runCli(argv: string[] = VipNodeJS.getProcessArgv().slice(2)): vo
     renderHelpHintLine: () => `  查看帮助：${formatVipCliHelpExample('vip-agent-skills -h')}`,
   })
 
-  program.bootstrapStandalone({
+  program.registerStandalone({
     summary: '同步 Agent Skills 到下游项目',
     description: [
       `将 ${packageName} 的通用 skills 写入下游项目 .agents/skills/。`,
@@ -121,5 +121,7 @@ export function runCli(argv: string[] = VipNodeJS.getProcessArgv().slice(2)): vo
         VipNodeJS.exitProcess(ProcessExitCodeEnum.FatalError)
       }
     },
-  }, argv)
+  })
+  // runCli 接收的已经是用户参数，不再让 Commander 跳过前两项。
+  program.parse(argv, { from: 'user' })
 }

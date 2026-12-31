@@ -8,7 +8,7 @@ const props = withDefaults(
   defineProps<{
     /** 一个或多个项目表格；按数组顺序渲染 */
     tables?: VipHomeTableConfig[]
-    /** 首个表格区块锚点 id */
+    /** 项目目录整体锚点，每张表可以另外设置 id。 */
     tableSectionId?: string
     showTeam?: boolean
     showOpenSource?: boolean
@@ -32,8 +32,7 @@ const props = withDefaults(
       <VipProjectTable
         v-for="(table, index) in tables"
         :key="table.id ?? `${table.title}-${index}`"
-        :data="table.data"
-        :title="table.title"
+        v-bind="table"
       />
     </section>
 
@@ -62,7 +61,7 @@ const props = withDefaults(
 
 <style lang="scss" scoped>
 .vip-home-page {
-  --vip-home-section-gap: clamp(48px, 7vw, 88px);
+  --vip-home-section-gap: clamp(32px, 4vw, 48px);
   --vip-home-block-gap: clamp(32px, 4vw, 48px);
 
   display: flex;
@@ -71,7 +70,7 @@ const props = withDefaults(
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(40px, 6vw, 72px) 24px clamp(56px, 8vw, 96px);
+  padding: 0 24px clamp(48px, 6vw, 72px);
   box-sizing: border-box;
 }
 

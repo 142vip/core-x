@@ -1,0 +1,577 @@
+/* 画布和原生对话框共享同一张 SVG，主题变量随站点色盘更新。 */
+.vip-mermaid {
+  --diagram-ink: var(--vip-nav-text);
+  --diagram-accent: var(--vip-link);
+  --diagram-paper: var(--vp-c-bg);
+  --diagram-node: color-mix(in srgb, var(--diagram-accent) 7%, var(--diagram-paper));
+  --diagram-bar: color-mix(in srgb, var(--diagram-accent) 52%, var(--diagram-paper));
+  --diagram-border: color-mix(in srgb, var(--diagram-accent) 38%, var(--vp-c-divider));
+  --diagram-line: color-mix(in srgb, var(--diagram-accent) 42%, var(--vip-muted));
+  --diagram-series: color-mix(in srgb, var(--diagram-accent) 62%, var(--diagram-paper));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vip-mermaid svg :is(rect, path, polygon, line, circle, text) {
+    transition: fill var(--vip-ease), stroke var(--vip-ease);
+  }
+}
+
+/* 保留单图配色的语义，深色下则以站点对比度为准。 */
+html:not(.dark) .vip-mermaid[data-diagram-theme="forest"] {
+  --diagram-accent: var(--vip-tip);
+}
+
+html:not(.dark) .vip-mermaid[data-diagram-theme="neutral"] {
+  --diagram-accent: var(--vip-muted);
+}
+
+/* 正文段落的行高不能传给 SVG：foreignObject 高度已由 Mermaid 在插入页面前测定。 */
+.vip-mermaid svg foreignObject :is(.nodeLabel, .edgeLabel, .label) p {
+  margin: 0;
+  line-height: inherit;
+  text-wrap: balance;
+}
+
+/* 形状区分判断与步骤，不用高亮描边暗示错误状态。保留作者指定的节点配色。 */
+.vip-mermaid svg[aria-roledescription^="flowchart"] .node.default > .label-container:not([style*="fill"], [style*="stroke"]),
+.vip-mermaid svg[aria-roledescription="sequence"] rect.actor {
+  fill: var(--diagram-node) !important;
+  stroke: var(--diagram-border) !important;
+  stroke-width: 1.25px !important;
+  stroke-linejoin: round;
+}
+
+.vip-mermaid svg[aria-roledescription^="flowchart"] .node.default > rect.label-container:not([rx]),
+.vip-mermaid svg[aria-roledescription="sequence"] rect.actor {
+  rx: 8px;
+  ry: 8px;
+}
+
+.vip-mermaid svg[aria-roledescription^="flowchart"] .node.default .nodeLabel:not([style*="color"]) {
+  color: var(--diagram-ink) !important;
+}
+
+.vip-mermaid svg[aria-roledescription^="flowchart"] :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+  color: var(--vip-muted) !important;
+  background-color: var(--diagram-paper) !important;
+}
+
+/* 标签的纸色留白遮住穿过分支文字的连线，不缩放已经测量好的字形。 */
+.vip-mermaid svg[aria-roledescription^="flowchart"] g.edgeLabel foreignObject {
+  overflow: visible;
+}
+
+.vip-mermaid svg[aria-roledescription^="flowchart"] .edgeLabel p {
+  box-shadow: 0 0 0 2px var(--diagram-paper);
+}
+
+.vip-mermaid svg[aria-roledescription^="flowchart"] path.flowchart-link:not([style*="stroke:"]),
+.vip-mermaid svg[aria-roledescription="sequence"] :is(.messageLine0, .messageLine1) {
+  stroke: var(--diagram-line) !important;
+  stroke-width: 1.4px !important;
+}
+
+.vip-mermaid svg:is([aria-roledescription^="flowchart"], [aria-roledescription="sequence"]) marker path {
+  fill: var(--diagram-line) !important;
+  stroke: var(--diagram-line) !important;
+}
+
+.vip-mermaid svg[aria-roledescription="sequence"] .actor-line {
+  stroke: var(--diagram-border) !important;
+  stroke-dasharray: 4 4;
+}
+
+.vip-mermaid svg[aria-roledescription="sequence"] {
+  :is(text.actor, .actor tspan, .messageText, .noteText, .loopText, .labelText) {
+    fill: var(--diagram-ink) !important;
+    font-size: 14px !important;
+    font-weight: 450 !important;
+  }
+
+  :is(text.actor, .actor tspan) {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+  }
+
+  /* 自调用消息居中跨过生命线。先描底色再填字，虚线不会穿过字形。 */
+  .messageText {
+    paint-order: stroke fill;
+    stroke: var(--diagram-paper) !important;
+    stroke-linejoin: round;
+    stroke-width: 5px !important;
+  }
+
+  :is(rect.note, .labelBox, [class^="activation"]) {
+    fill: var(--diagram-node) !important;
+    stroke: var(--diagram-border) !important;
+  }
+
+  .loopLine {
+    stroke: var(--diagram-border) !important;
+  }
+}
+
+/* 类图和 ER 表的外框由填充、描边两条路径组成，分开着色以免盖住字段行。 */
+.vip-mermaid svg:is([aria-roledescription="stateDiagram"], [aria-roledescription^="class"], [aria-roledescription="er"]) {
+  .node > rect.label-container:not([style*="fill"], [style*="stroke"]),
+  .outer-path > path[stroke="none"] {
+    fill: var(--diagram-node) !important;
+    stroke: var(--diagram-border) !important;
+  }
+
+  .row-rect-odd > path[stroke="none"] {
+    fill: var(--diagram-paper) !important;
+  }
+
+  .row-rect-even > path[stroke="none"] {
+    fill: var(--diagram-node) !important;
+  }
+
+  :is(.outer-path, .row-rect-even, .row-rect-odd, .divider) > path[fill="none"] {
+    stroke: var(--diagram-border) !important;
+  }
+
+  .edgePaths > path:not([style*="stroke:"]) {
+    stroke: var(--diagram-line) !important;
+  }
+
+  .node .nodeLabel:not([style*="color"]) {
+    color: var(--diagram-ink) !important;
+  }
+}
+
+.vip-mermaid svg[aria-roledescription="mindmap"] .edgePaths .edge {
+  stroke: var(--diagram-border) !important;
+  stroke-width: 2px !important;
+  stroke-linecap: round;
+}
+
+.vip-mermaid svg[aria-roledescription="mindmap"] .mindmap-node :is(.node-bkg, .label-container) {
+  fill: var(--diagram-node) !important;
+  stroke: var(--diagram-border) !important;
+  stroke-width: 1px !important;
+}
+
+.vip-mermaid svg[aria-roledescription="mindmap"] .mindmap-node.section-root .label-container {
+  fill: color-mix(in srgb, var(--diagram-accent) 17%, var(--diagram-paper)) !important;
+  stroke: var(--diagram-accent) !important;
+}
+
+.vip-mermaid svg[aria-roledescription="mindmap"] .mindmap-node :is(.nodeLabel, text, p, span) {
+  fill: var(--diagram-ink) !important;
+  color: var(--diagram-ink) !important;
+}
+
+.vip-mermaid svg[aria-roledescription="mindmap"] .mindmap-node line {
+  stroke: none !important;
+}
+
+.vip-mermaid svg[aria-roledescription="kanban"] {
+  .cluster > rect:not([style*="fill"]) {
+    fill: var(--diagram-node) !important;
+    stroke: var(--diagram-border) !important;
+  }
+
+  .node > rect.label-container:not([style*="fill"]) {
+    fill: var(--diagram-paper) !important;
+    stroke: var(--diagram-border) !important;
+  }
+}
+
+/* 日期、任务、事件与提交说明采用同一字号，不再继承各图表的默认衬线体或等宽体。 */
+.vip-mermaid svg:is([aria-roledescription="gantt"], [aria-roledescription="timeline"], [aria-roledescription="gitGraph"]) {
+  :is(text, tspan) {
+    font-family: var(--vp-font, var(--vp-font-family-base, sans-serif)) !important;
+    font-size: 14px !important;
+    font-weight: 450 !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(.titleText, .sectionTitle, .sectionTitle tspan) {
+    font-weight: 600 !important;
+  }
+}
+
+/* 甘特图只调整普通任务，进行中、已完成和关键路径仍使用 Mermaid 的标记色。 */
+.vip-mermaid svg[aria-roledescription="gantt"] {
+  .grid .tick text {
+    fill: var(--diagram-ink) !important;
+  }
+
+  .grid .tick line {
+    stroke: var(--diagram-line) !important;
+    stroke-opacity: 0.45;
+  }
+
+  .section {
+    fill: var(--diagram-node) !important;
+    opacity: 0.35;
+  }
+
+  .task:is(.task0, .task1, .task2, .task3) {
+    fill: color-mix(in srgb, var(--diagram-accent) 15%, var(--diagram-paper)) !important;
+    stroke: var(--diagram-border) !important;
+    rx: 4px;
+  }
+
+  .taskText:is(.taskText0, .taskText1, .taskText2, .taskText3) {
+    fill: var(--diagram-ink) !important;
+  }
+}
+
+/* 时间线默认用反色画分隔线，暗色主题下会出现黑底白边。 */
+.vip-mermaid svg[aria-roledescription="timeline"] {
+  .timeline-node .node-bkg {
+    fill: var(--diagram-node) !important;
+  }
+
+  .timeline-node text {
+    fill: var(--diagram-ink) !important;
+  }
+
+  .timeline-node line,
+  .lineWrapper line {
+    stroke: var(--diagram-border) !important;
+    stroke-width: 2px !important;
+  }
+
+  .taskWrapper .timeline-node line {
+    stroke: var(--diagram-accent) !important;
+  }
+}
+
+/* 基础主题会把多条曲线压成近似的黑色。图例和曲线必须共用同一色标。 */
+.vip-mermaid svg[aria-roledescription="radar"] {
+  .radarGraticule,
+  .radarAxisLine {
+    fill: none !important;
+    stroke: var(--diagram-border) !important;
+  }
+
+  :is(.radarCurve-0, .radarLegendBox-0) {
+    stroke: var(--diagram-accent) !important;
+    fill: var(--diagram-accent) !important;
+  }
+
+  :is(.radarCurve-1, .radarLegendBox-1) {
+    stroke: #19a58e !important;
+    fill: #19a58e !important;
+  }
+
+  :is(.radarCurve-2, .radarLegendBox-2) {
+    stroke: #e49539 !important;
+    fill: #e49539 !important;
+  }
+
+  :is(.radarCurve-3, .radarLegendBox-3) {
+    stroke: #ce6592 !important;
+    fill: #ce6592 !important;
+  }
+
+  [class^="radarCurve-"] {
+    fill-opacity: 0.18 !important;
+  }
+}
+
+.vip-mermaid svg[aria-roledescription="quadrantChart"] {
+  .quadrant rect {
+    stroke: var(--diagram-border);
+    fill: var(--diagram-node);
+  }
+
+  .quadrant:nth-child(odd) rect {
+    fill: var(--diagram-paper);
+  }
+
+  .data-point circle {
+    fill: var(--diagram-accent);
+  }
+
+  text {
+    fill: var(--diagram-ink) !important;
+  }
+}
+
+.vip-mermaid svg[aria-roledescription="journey"] {
+  rect:is(.journey-section, .task) {
+    fill: var(--diagram-node) !important;
+    stroke: var(--diagram-border) !important;
+  }
+
+  rect.journey-section {
+    fill: color-mix(in srgb, var(--diagram-accent) 15%, var(--diagram-paper)) !important;
+  }
+
+  text, tspan {
+    fill: var(--diagram-ink) !important;
+  }
+}
+
+.vip-mermaid svg[aria-roledescription="pie"] {
+  .pieCircle:nth-child(1 of .pieCircle),
+  .legend:nth-child(1 of .legend) rect {
+    fill: var(--diagram-series) !important;
+    stroke: var(--diagram-paper) !important;
+  }
+}
+
+.vip-mermaid svg[aria-roledescription="gitGraph"] {
+  /* 背景矩形由渲染器按旧字号测量，用字形描边为穿过标签的分支线留白。 */
+  .commit-label-bkg {
+    fill: none !important;
+    stroke: none !important;
+  }
+
+  .commit-label {
+    fill: var(--diagram-ink) !important;
+    paint-order: stroke fill;
+    stroke: var(--diagram-paper) !important;
+    stroke-linejoin: round;
+    stroke-width: 4px !important;
+  }
+
+  .commit0:not(.merge), .branchLabelBkg.label0 {
+    fill: var(--diagram-node) !important;
+    stroke: var(--diagram-accent) !important;
+  }
+
+  .branch-label0 {
+    fill: var(--diagram-ink) !important;
+  }
+
+  .arrow0 {
+    stroke: var(--diagram-accent) !important;
+  }
+}
+
+/* 单系列与柱线组合优先保证线条对比度，多系列图保留各自的色标。 */
+.vip-mermaid svg[aria-roledescription="xychart"] {
+  rect.background {
+    fill: transparent;
+  }
+
+  [class^="bar-plot-"] rect {
+    rx: 3px;
+  }
+
+  .bar-plot-0:is(:only-child, :has(+ .line-plot-1:last-child)) rect {
+    fill: var(--diagram-bar) !important;
+    stroke: none;
+  }
+
+  :is(.line-plot-0:only-child, .bar-plot-0 + .line-plot-1:last-child) path {
+    stroke: var(--diagram-accent) !important;
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+  }
+  :is(text, tspan) {
+    fill: var(--diagram-ink) !important;
+  }
+}
+
+/* 根节点用实色，细分支和浅底标签把视觉重心留给层级。 */
+.vip-mermaid svg.vip-mindmap {
+  .edgePaths .edge {
+    stroke-width: 1.5px !important;
+    fill: none !important;
+  }
+
+  .mindmap-node:not(.section-root) rect.label-container {
+    fill: var(--diagram-node) !important;
+    stroke: none !important;
+  }
+
+  .mindmap-node.section-root rect.label-container {
+    fill: color-mix(in srgb, var(--diagram-accent) 63%, #10213b) !important;
+    stroke: none !important;
+  }
+
+  .mindmap-node.section-root :is(.nodeLabel, text, p, span) {
+    color: white !important;
+    fill: white !important;
+    font-weight: 600;
+  }
+}
+
+.vip-mermaid {
+  max-width: 100%;
+  margin: 1.25rem auto;
+  color: var(--vip-muted);
+  font-size: 0.875rem;
+}
+
+.vip-diagram-view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  overflow: clip;
+  outline-offset: 2px;
+}
+
+.vip-diagram-view.interactive {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.vip-diagram-view.interactive:active {
+  cursor: grabbing;
+}
+
+.vip-diagram-view .vip-mermaid__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: 0 0;
+}
+
+.vip-diagram-view .vip-mermaid__content > svg {
+  display: block;
+  margin: 0;
+  background: transparent !important;
+}
+
+.vip-diagram-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-block: 0.125rem;
+  color: var(--vip-muted);
+  container-type: inline-size;
+}
+
+.vip-diagram-tools button {
+  display: inline-grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vip-muted);
+  cursor: pointer;
+  transition: color var(--vip-ease), background-color var(--vip-ease);
+}
+
+.vip-diagram-tools .vip-diagram-ratio {
+  letter-spacing: 0;
+  width: 3rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vip-diagram-tools button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--diagram-node);
+  color: var(--diagram-accent);
+}
+
+.vip-diagram-tools button:last-child {
+  color: var(--vip-nav-text);
+}
+
+.vip-diagram-tools button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.vip-diagram-tools svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.vip-diagram-view:focus-visible, .vip-diagram-tools button:focus-visible {
+  outline: 2px solid var(--diagram-accent);
+}
+
+html:has(.vip-diagram-dialog[open]) {
+  overflow: hidden;
+}
+
+.vip-diagram-dialog[open] {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  box-sizing: border-box;
+  background: var(--diagram-paper);
+  margin: 0;
+  border: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.vip-diagram-dialog .vip-diagram-view {
+  min-height: 0;
+  outline-offset: -2px;
+}
+
+.vip-diagram-dialog .vip-diagram-tools {
+  padding: 0.5rem clamp(0.25rem, 1.5vw, 1.25rem);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+@media (pointer: coarse), (max-width: 719px) {
+  .vip-diagram-tools {
+    gap: 0;
+  }
+
+  .vip-diagram-tools button {
+    width: clamp(2.125rem, 13cqw, 2.75rem);
+    height: 2.75rem;
+  }
+}
+
+@container (max-width: 270px) {
+  .vip-diagram-tools button,
+  .vip-diagram-tools .vip-diagram-ratio {
+    width: 14%;
+    font-size: 0.75rem;
+  }
+}
+
+@media print {
+  .vip-mermaid {
+    height: auto !important;
+  }
+
+  .vip-diagram-tools {
+    display: none;
+  }
+
+  .vip-diagram-view, .vip-diagram-dialog[open] {
+    position: static;
+    height: auto !important;
+    overflow: visible;
+    break-inside: avoid;
+  }
+
+  .vip-diagram-view .vip-mermaid__content {
+    position: relative;
+    width: 100%;
+    transform: none !important;
+  }
+
+  .vip-diagram-view .vip-mermaid__content > svg {
+    max-width: 100% !important;
+    height: auto !important;
+    margin: auto;
+  }
+}

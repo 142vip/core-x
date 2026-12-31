@@ -1,3 +1,4 @@
+import type { VipThemeConfig } from '../../core/config'
 import type { VipFooterConfig } from '../../core/vip'
 import { useData } from 'vitepress'
 import { useSidebar } from 'vitepress/theme'
@@ -15,19 +16,16 @@ import { toVipFooterComponentProps } from '../../core/vip'
  * - 其它页：无侧边栏时展示
  */
 export function useVipFooter() {
-  const { theme, frontmatter } = useData()
+  const { theme, frontmatter } = useData<VipThemeConfig>()
   const { hasSidebar } = useSidebar()
 
   const resolvedConfig = computed<VipFooterConfig>(() => {
     const fromTheme = theme.value.vipFooter
-    if (fromTheme === false) {
-      return {}
-    }
-    return fromTheme != null && typeof fromTheme === 'object' ? { ...fromTheme } : {}
+    return fromTheme || {}
   })
 
   const isVisible = computed(() => {
-    if (theme.value.vipFooter === false) {
+    if (theme.value.vipFooter === false || theme.value.footer) {
       return false
     }
     if (frontmatter.value.footer === false) {
@@ -39,7 +37,13 @@ export function useVipFooter() {
     return !hasSidebar.value
   })
 
-  const showBackTop = computed(() => resolvedConfig.value.showBackTop === true)
+  // 单页设置优先；旧版 showBackTop 仍只跟随品牌页脚显示。
+  const showBackTop = computed(() => {
+    const override = frontmatter.value.backTop
+    if (typeof override === 'boolean')
+      return override
+    return theme.value.backTop ?? (isVisible.value && resolvedConfig.value.showBackTop === true)
+  })
   const backTopLabel = computed(() => resolvedConfig.value.labels?.backTop ?? '回到顶部')
   const footerProps = computed(() => toVipFooterComponentProps(resolvedConfig.value))
 

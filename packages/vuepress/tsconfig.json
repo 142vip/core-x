@@ -1,7 +1,11 @@
 {
   "extends": "../../tsconfig.package.json",
   "compilerOptions": {
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "paths": {
+      "@theme-hope/*": ["packages/vuepress/node_modules/vuepress-theme-hope/dist/client/*"],
+      "@142vip/*": ["packages/*/src"]
+    }
   },
   "include": [
     "src/**/*"

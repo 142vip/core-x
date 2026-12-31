@@ -1,0 +1,543 @@
+:root {
+  --vip-tip: #08715f;
+  --vip-warning: #9b4a0e;
+  --vip-danger: #b53251;
+}
+
+html:is(.dark, [data-theme="dark"]) {
+  --vip-tip: #61d4b9;
+  --vip-warning: #ffb77a;
+  --vip-danger: #ff9cb4;
+}
+
+/* 只作用于正文，表格以 Markdown 渲染器生成的滚动层为边界。 */
+html :is([vp-content], .vp-doc) :not(pre) > code:not(.vp-raw *) {
+  padding: 0.12em 0.34em;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--vip-menu-active);
+  color: color-mix(in srgb, var(--vip-link) 80%, var(--vip-nav-text));
+  font: 0.89em/1.5 var(--vip-mono);
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  --table-rule: 1px solid var(--vip-table-border, var(--vp-c-divider));
+  border-bottom: var(--table-rule);
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll):focus-visible {
+  outline: 2px solid var(--vip-link);
+  outline-offset: 3px;
+}
+
+html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll) > table tr:nth-child(n) {
+  background: transparent;
+  border: none;
+  transition: background-color var(--vip-ease);
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll) > table :is(th, td) {
+  box-sizing: border-box;
+  padding: var(--table-block, 0.8125rem) var(--table-inline, 0.875rem);
+  border: 0;
+  text-align: var(--table-align, start);
+  line-height: 1.65;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll) > table thead th {
+  padding-block: var(--table-block, 0.6875rem);
+  background: var(--vip-table-head, var(--table-header-bg, transparent));
+  color: var(--vip-nav-text);
+  font-size: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll) > table tbody td {
+  border-top: var(--table-rule);
+  min-width: 4em;
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll) > table :is(th, td) code {
+  white-space: nowrap;
+}
+
+html :is(.vip-table-wrapper, .vip-table-scroll) > table td.vip-table-empty {
+  padding-block: 2rem;
+  color: var(--vip-muted);
+  text-align: center;
+}
+
+/* 边框放在已有的滚动区域，避免宽表滑到一半时左右边线消失。 */
+html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) {
+  &[data-vip-table~="border"] {
+    border: var(--table-rule);
+    border-radius: var(--vip-table-radius, 8px);
+  }
+
+  &[data-vip-table~="border"] > table :is(th, td) + :is(th, td) {
+    border-inline-start: var(--table-rule);
+  }
+
+  &[data-vip-table~="header"] {
+    --table-header-bg: var(--vp-c-bg-soft);
+  }
+
+  &[data-vip-table~="compact"] {
+    --table-block: 0.4375rem;
+    --table-inline: 0.625rem;
+  }
+
+  &[data-vip-table~="large"] {
+    --table-block: 1rem;
+    --table-inline: 1.125rem;
+  }
+
+  /* Markdown 冒号和组件列配置生成内联 text-align，优先于整表默认值。 */
+  &[data-vip-table~="align-left"] {
+    --table-align: left;
+  }
+
+  &[data-vip-table~="align-center"] {
+    --table-align: center;
+  }
+
+  &[data-vip-table~="align-right"] {
+    --table-align: right;
+  }
+
+  &[data-vip-table~="stripe"] > table tbody tr:where(:nth-child(even)) {
+    --table-row: var(--vip-table-stripe, color-mix(in srgb, var(--vp-c-bg-soft) 75%, var(--vp-c-bg)));
+    background-color: var(--table-row);
+  }
+
+  &:not([data-vip-table~="no-hover"]) > table tbody tr:focus-within {
+    --table-row: var(--vip-table-hover);
+    background-color: var(--table-row);
+  }
+}
+
+@media (hover: hover) {
+  html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll):not([data-vip-table~="no-hover"]) > table tbody tr:hover {
+    --table-row: var(--vip-table-hover);
+    background-color: var(--table-row);
+  }
+}
+
+/* 固定区域只在屏幕上生效。首列沿用行底色，横向滚动时不会透出后面的文字。 */
+@media screen {
+  html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) {
+    &[data-vip-table~="nowrap"] > table td {
+      white-space: nowrap;
+    }
+
+    &[data-vip-table~="sticky-header"] {
+      max-height: var(--vip-table-max-height, min(24rem, 60vh));
+      overflow-y: auto;
+      scroll-padding-block-start: 4rem;
+    }
+
+    &[data-vip-table~="sticky-header"] > table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      box-shadow: 0 1px var(--vip-table-border, var(--vp-c-divider));
+    }
+
+    /* 固定区需要不透明底色；不能给普通表头统一填色。 */
+    &[data-vip-table~="sticky-header"] > table thead th,
+    &[data-vip-table~="fixed-first"] > table thead th:first-child {
+      background-color: var(--vp-c-bg);
+      --table-fill: var(--vip-table-head, var(--table-header-bg, transparent));
+      background-image: linear-gradient(var(--table-fill), var(--table-fill));
+    }
+
+    &[data-vip-table~="fixed-first"] {
+      container-type: inline-size;
+      scroll-padding-inline-start: 40%;
+    }
+
+    &[data-vip-table~="fixed-first"] > table :is(td, th):first-child:not([colspan]) {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      max-width: 40cqw;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      box-shadow: 1px 0 var(--vip-table-border, var(--vp-c-divider));
+    }
+
+    &[data-vip-table~="fixed-first"] > table td:first-child:not([colspan]) {
+      /* 行高亮可能是半透明色，先铺页面底色再叠加，避免与行背景重复混色。 */
+      background-color: var(--vp-c-bg);
+      background-image: linear-gradient(var(--table-row, transparent), var(--table-row, transparent));
+    }
+
+    &[data-vip-table~="fixed-first"] > table :is(td, th):first-child code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    &[data-vip-table~="fixed-first"][data-vip-table~="sticky-header"] > table thead th:first-child {
+      z-index: 3;
+      box-shadow: 1px 1px var(--vip-table-border, var(--vp-c-divider));
+    }
+  }
+}
+
+@media screen and (max-width: 719px) {
+  html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) > table {
+    font-size: 0.875rem;
+  }
+
+  html :is(.vip-table-wrapper, .vip-table-scroll) > table :is(th, td) {
+    padding: var(--table-block, 0.5625rem) var(--table-inline, 0.75rem);
+  }
+
+  html :is(.vip-table-wrapper, .vip-table-scroll) > table td:last-child:not([style*="text-align"]) {
+    min-width: 9em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html :is(.vip-table-wrapper, .vip-table-scroll) > table tr:nth-child(n) {
+    transition: none;
+  }
+}
+
+/* 语义色只用于标题和低饱和底色，长段落保持正文对比度。 */
+html :is([vp-content] .hint-container, .vp-doc .custom-block) {
+  --vip-hint: var(--vip-link);
+  margin: 1.25rem 0;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: var(--vip-radius);
+  background: color-mix(in srgb, var(--vip-hint) 7%, var(--vp-c-bg));
+  color: var(--vip-nav-text);
+  font-size: 0.9375rem;
+}
+
+html :is([vp-content] .hint-container, .vp-doc .custom-block):is(.tip, .important) {
+  --vip-hint: var(--vip-tip);
+}
+
+html :is([vp-content] .hint-container, .vp-doc .custom-block).warning {
+  --vip-hint: var(--vip-warning);
+}
+
+html :is([vp-content] .hint-container, .vp-doc .custom-block):is(.danger, .caution) {
+  --vip-hint: var(--vip-danger);
+}
+
+html :is([vp-content] .hint-container, .vp-doc .custom-block) > :is(.hint-container-title, .custom-block-title) {
+  margin: 0 0 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--vip-hint);
+}
+
+html :is([vp-content] .hint-container, .vp-doc .custom-block) > :is(.hint-container-title, .custom-block-title) + p {
+  margin-top: 0;
+}
+
+html :is([vp-content] .hint-container, .vp-doc .custom-block):not(.details) > :last-child {
+  margin-bottom: 0;
+}
+
+html :is([vp-content] details.hint-container, .vp-doc details.custom-block) {
+  padding: 1rem;
+  border: 1px solid var(--vp-c-divider);
+  background: transparent;
+}
+
+html :is([vp-content] details.hint-container, .vp-doc details.custom-block) > summary {
+  margin: -1rem;
+  padding: 0.875rem 1rem;
+  color: var(--vip-nav-text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+html :is([vp-content] details.hint-container, .vp-doc details.custom-block)[open] > summary {
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+/* 标题栏与代码区分离，复制由各自的插件完成，不重排 Shiki 的行内节点。 */
+html :is([vp-content], .vp-doc) :is(div[class*="language-"], .vp-code-tabs, .vp-code-group, .code-block-with-title) {
+  --code-border-radius: var(--vip-radius);
+  --code-c-bg: var(--vp-c-bg-soft);
+  --code-font-size: 0.875rem;
+  --code-line-number-width: 2.625rem;
+  --vp-code-font-size: var(--code-font-size);
+  --vp-code-line-height: 1.6;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 1.25rem 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--vip-radius);
+  box-shadow: none;
+  background: var(--code-c-bg);
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] {
+  overflow: visible;
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] :is(.line-numbers, .line-numbers-wrapper) {
+  top: 0;
+  color: var(--vip-muted);
+}
+
+/* VuePress 用伪元素绘制行号分隔线，VitePress 则使用独立的行号列。 */
+html [vp-content] div[class*="language-"].line-numbers-mode::after {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  border-color: var(--vp-c-divider);
+}
+
+html .vp-doc div[class*="language-"].line-numbers-mode {
+  padding-left: var(--code-line-number-width);
+}
+
+html .vp-doc div[class*="language-"] .line-numbers-wrapper {
+  width: var(--code-line-number-width);
+  border-color: var(--vp-c-divider);
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] pre {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  overflow-wrap: normal;
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] pre > code {
+  font-family: var(--vip-mono);
+  font-size: var(--code-font-size);
+  line-height: 1.6;
+}
+
+/* 普通围栏不再占一行工具栏。给右上角留出固定位置，滚动长行时也不会盖住代码。 */
+html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) {
+  --vip-copy-opacity: 0;
+}
+
+@media screen {
+  html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) > pre {
+    margin-inline-end: 3rem;
+  }
+
+  html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) > pre > code {
+    padding-inline-end: 0.25rem;
+  }
+
+  /* 只有实际存在复制按钮时才替换语言名，触屏无需先点一次唤起。 */
+  html :is([vp-content], .vp-doc) div[class*="language-"]:has(> button:is(.vp-copy-code-button, .copy)):is(:hover, :has(> button:is(:focus-visible, .copied))) {
+    --vip-copy-opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  html :is([vp-content], .vp-doc) div[class*="language-"]:has(> button:is(.vp-copy-code-button, .copy)) {
+    --vip-copy-opacity: 1;
+  }
+}
+
+html body [vp-content] div[class*="language-"]:not(.vp-code-tab *, .code-block-with-title *)::before,
+html body .vp-doc div[class*="language-"]:not(.vp-code-group *) > button.copy + span.lang {
+  position: absolute;
+  inset: 0 0.375rem auto auto;
+  display: block;
+  max-width: 2.625rem;
+  min-width: 2.25rem;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--vip-muted);
+  font: 500 0.75rem/2.5rem var(--vip-mono);
+  pointer-events: none;
+  opacity: calc(1 - var(--vip-copy-opacity));
+  transition: opacity var(--vip-ease);
+}
+
+html :is([vp-content], .vp-doc) :is(.vp-code-tabs, .vp-code-group, .code-block-with-title) {
+  overflow: hidden;
+}
+
+html :is([vp-content], .vp-doc) :is(.vp-code-tab, .vp-code-group > .blocks, .code-block-with-title) > div[class*="language-"] {
+  margin: 0;
+  padding-top: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+html body [vp-content] :is(.vp-code-tab, .code-block-with-title) > div[class*="language-"]::before,
+html .vp-doc .vp-code-group > .blocks div[class*="language-"] > button.copy + span.lang {
+  display: none;
+}
+
+html :is([vp-content], .vp-doc) :is(.vp-code-tabs-nav, .vp-code-group > .tabs, .code-block-title-bar) {
+  display: flex;
+  margin: 0 2.875rem 0 0;
+  padding-inline: 0.5rem;
+  min-height: 2.625rem;
+  overflow-x: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+html :is([vp-content], .vp-doc) :is(.vp-code-tabs, .vp-code-group, .code-block-with-title) {
+  background: linear-gradient(var(--vp-c-divider), var(--vp-c-divider)) 0 2.5625rem / 100% 1px no-repeat var(--vp-c-bg-soft);
+}
+
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label) {
+  flex: none;
+  margin: 0;
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--vip-muted);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  transition: color var(--vip-ease);
+}
+
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label)::before,
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label)::after {
+  content: none;
+}
+
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label):hover {
+  color: var(--vip-nav-text);
+}
+
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav.active, .vp-doc .vp-code-group .tabs input:checked + label) {
+  box-shadow: none;
+  color: var(--vip-link);
+  font-weight: 600;
+}
+
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav:focus-visible, .vp-doc .vp-code-group .tabs input:focus-visible + label) {
+  outline: 2px solid var(--vip-link);
+  outline-offset: -3px;
+}
+
+/* 两个框架都在复制成功时给原按钮加上 copied。用同一枚勾替换图标，不遮挡标签。 */
+html :is([vp-content], .vp-doc) div[class*="language-"] > button:is(.vp-copy-code-button, .copy) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  top: 0.125rem;
+  right: 0.375rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  opacity: var(--vip-copy-opacity, 1);
+  color: var(--vip-muted);
+  cursor: pointer;
+  transition: opacity var(--vip-ease), color var(--vip-ease), background-color var(--vip-ease);
+}
+
+html :is([vp-content], .vp-doc) :is(.vp-code-tab, .vp-code-group > .blocks, .code-block-with-title) > div[class*="language-"] > button:is(.vp-copy-code-button, .copy) {
+  top: -2.5rem;
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] > button:is(.vp-copy-code-button, .copy):is(:hover, :focus-visible, .copied),
+html .vp-doc div[class*="language-"] > button.copy.copied:hover {
+  background: var(--vip-menu-active);
+  color: var(--vip-link);
+  border-radius: 7px;
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] > button:is(.vp-copy-code-button, .copy)::before,
+html .vp-doc div[class*="language-"] > button.copy.copied::before,
+html .vp-doc div[class*="language-"] > button.copy.copied:hover::before {
+  content: "";
+  display: block;
+  position: static;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  width: 18px;
+  height: 18px;
+  transform: none;
+  background: currentColor;
+  color: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html :is([vp-content], .vp-doc) div[class*="language-"] > button:is(.vp-copy-code-button, .copy).copied::before,
+html .vp-doc div[class*="language-"] > button.copy.copied:hover::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E");
+}
+
+html [vp-content] .vp-copy-code-button.copied::after {
+  content: none;
+}
+
+@media (max-width: 719px) {
+  html :is([vp-content], .vp-doc) div[class*="language-"] {
+    --code-line-number-width: 2.25rem;
+    --code-font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 419px) {
+  html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label) {
+    padding-inline: 0.4375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media print {
+  html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) {
+    overflow: visible;
+  }
+
+  html :is(.vip-table-wrapper, .vip-table-scroll) tr {
+    break-inside: avoid;
+  }
+
+  html :is(.vip-table-wrapper, .vip-table-scroll) > table :is(th, td, td code) {
+    /* 组件列宽仅用于屏幕，打印稿需要允许重新换行。 */
+    min-width: 0 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html :is([vp-content], .vp-doc) div[class*="language-"] > button:is(.vp-copy-code-button, .copy) {
+    display: none;
+  }
+}

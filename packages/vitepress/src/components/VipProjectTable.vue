@@ -1,320 +1,420 @@
 <script lang="ts" setup>
-import type { VipProject } from '../core/vip'
-import { ElImage, ElLink, ElTable, ElTableColumn } from 'element-plus'
-import { h } from 'vue'
-import 'element-plus/theme-chalk/base.css'
-import 'element-plus/theme-chalk/el-link.css'
-import 'element-plus/theme-chalk/el-table-column.css'
-import 'element-plus/theme-chalk/el-table.css'
-import 'element-plus/theme-chalk/el-tooltip.css'
-import 'element-plus/theme-chalk/el-popper.css'
+import type { VipProjectTableProps } from '../core/vip'
+import { computed, ref } from 'vue'
+import { tableAttributes } from '#markdown-table'
 
-defineProps<{
-  data: VipProject[]
-  title?: string
-}>()
+const props = withDefaults(defineProps<VipProjectTableProps>(), {
+  title: '项目目录',
+  hover: true,
+  emptyText: '暂无项目',
+})
 
-interface DocLinkItem {
-  href: string
-  label: string
-  icon: ReturnType<typeof h>
+const query = ref('')
+const search = ref<HTMLInputElement>()
+const keyword = computed(() => props.searchable ? query.value.trim().toLowerCase() : '')
+const rows = computed(() => {
+  if (!keyword.value)
+    return props.data
+  return props.data.filter(({ name, description, version }) =>
+    [name, description, version].some(value => value?.toLowerCase().includes(keyword.value)),
+  )
+})
+
+function resetSearch() {
+  query.value = ''
+  search.value?.focus()
 }
 
-/** 文档列：源码 / 日志 / 文档 三项外链 */
-function getDocLinks(row: VipProject): DocLinkItem[] {
-  return [
-    {
-      href: row.sourceCode,
-      label: '源码',
-      icon: h('svg', {
-        'fill': 'none',
-        'stroke': 'currentColor',
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
-        'stroke-width': '1.6',
-        'viewBox': '0 0 16 16',
-      }, [
-        h('path', { d: 'M5.5 3.5 2 8l3.5 4.5' }),
-        h('path', { d: 'M10.5 3.5 14 8l-3.5 4.5' }),
-      ]),
-    },
-    {
-      href: row.changelog,
-      label: '日志',
-      icon: h('svg', {
-        'fill': 'none',
-        'stroke': 'currentColor',
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
-        'stroke-width': '1.6',
-        'viewBox': '0 0 16 16',
-      }, [
-        h('circle', { cx: '8', cy: '8', r: '5.5' }),
-        h('path', { d: 'M8 5v3.2l2.2 1.3' }),
-      ]),
-    },
-    {
-      href: row.readme,
-      label: '文档',
-      icon: h('svg', {
-        'fill': 'none',
-        'stroke': 'currentColor',
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
-        'stroke-width': '1.6',
-        'viewBox': '0 0 16 16',
-      }, [
-        h('path', { d: 'M4 1.5h5l3 3v10H4z' }),
-        h('path', { d: 'M9 1.5v3h3' }),
-      ]),
-    },
-  ]
-}
-
-function npmPackageUrl(name: string) {
-  return `https://www.npmjs.com/package/${name}`
-}
-
-function privateBadgeUrl(version: string) {
-  return `https://img.shields.io/badge/私有-${version.replace('-', '--')}-blue?labelColor=0b3d52&color=1da469`
-}
-
-function npmVersionBadgeUrl(name: string) {
-  return `https://img.shields.io/npm/v/${name}?labelColor=0b3d52&color=1da469`
-}
+const links = [
+  { field: 'sourceCode', label: '源码' },
+  { field: 'changelog', label: '日志' },
+  { field: 'readme', label: '文档' },
+] as const
 </script>
 
 <template>
-  <section class="vip-project-table-block vip-doc-section vip-element-plus-vp-theme">
-    <h2>{{ title ?? '核心业务' }}</h2>
-    <!-- 外层横向滚动：对齐 EP 宽表常见写法，窄屏可滑动，宽屏表格仍 width:100% 填满 -->
-    <div
-      :aria-label="title ?? '项目列表表格'"
-      class="vip-project-table-scroll"
-      role="region"
-    >
-      <ElTable
-        :data="data"
-        :show-header="false"
-        border
-        class="vip-project-table"
-        stripe
-        style="width: 100%"
-      >
-        <ElTableColumn
-          header-align="center"
-          label="项目名称"
-          min-width="120"
-          prop="name"
-          show-overflow-tooltip
-        />
-        <ElTableColumn
-          align="center"
-          header-align="center"
-          label="项目代号"
-          prop="id"
-          width="48"
-        />
-        <ElTableColumn
-          header-align="center"
-          label="功能描述"
-          min-width="200"
-          prop="description"
-          show-overflow-tooltip
-        />
-        <ElTableColumn
-          align="center"
-          header-align="center"
-          label="当前版本"
-          width="150"
-        >
-          <template #default="{ row }">
-            <ElLink
-              v-if="!row.private"
-              :href="npmPackageUrl(row.name)"
-              :title="row.name"
-              underline="never"
-              class="vip-project-table__badge-link"
+  <section class="vip-project-table-block vip-doc-section vp-raw">
+    <header v-if="title || searchable">
+      <h2 v-if="title">
+        {{ title }}
+      </h2>
+      <template v-if="searchable">
+        <span role="status">{{ rows.length }} 个项目</span>
+        <label>
+          <span class="vpi-search" aria-hidden="true" />
+          <input
+            ref="search"
+            v-model="query"
+            type="search"
+            :aria-label="`筛选${title || '项目'}`"
+            placeholder="搜索名称、说明或版本"
+            @keydown.esc="resetSearch"
+          >
+        </label>
+      </template>
+    </header>
+    <table class="vip-project-table" :data-vip-table="tableAttributes(props) || undefined" :aria-label="title || '项目目录'">
+      <thead>
+        <tr>
+          <th scope="col">
+            项目
+          </th>
+          <th scope="col" class="description">
+            说明
+          </th>
+          <th scope="col" class="version">
+            版本
+          </th>
+          <th scope="col" class="links">
+            相关链接
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="row in rows" :key="row.name">
+          <th scope="row">
+            <span v-if="row.id">{{ row.id }} </span>{{ row.name }}
+          </th>
+          <td class="description">
+            {{ row.description }}
+          </td>
+          <td class="version">
+            <span v-if="row.private" title="私有包，不发布到 npm">{{ row.version }}</span>
+            <a v-else :href="row.npm || `https://www.npmjs.com/package/${row.name}`" :aria-label="`${row.name} ${row.version} npm`">{{ row.version }}</a>
+          </td>
+          <td class="links">
+            <a
+              v-for="{ field, label } in links"
+              :key="field"
+              :href="row[field]"
+              :aria-label="`${row.name} ${label}`"
               rel="noopener noreferrer"
               target="_blank"
-            >
-              <ElImage
-                :src="npmVersionBadgeUrl(row.name)"
-                :title="`${row.name} ${row.version}`"
-                :preview="false"
-              />
-            </ElLink>
-            <ElImage
-              v-else
-              :src="privateBadgeUrl(row.version)"
-              :title="`${row.name} ${row.version}`"
-              :preview="false"
-            />
-          </template>
-        </ElTableColumn>
-        <ElTableColumn
-          align="left"
-          header-align="center"
-          label="文档"
-          min-width="176"
-          width="200"
-        >
-          <template #default="{ row }">
-            <div class="vip-project-table__doc">
-              <template
-                v-for="(item, index) in getDocLinks(row)"
-                :key="item.href"
-              >
-                <span
-                  v-if="index > 0"
-                  aria-hidden="true"
-                  class="vip-project-table__doc-divider"
-                />
-                <!-- 原生 a：避免 ElLink underline ::after 在单元格内残留为尾点 -->
-                <a
-                  class="vip-project-table__doc-link"
-                  :href="item.href"
-                  :title="item.label"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <component
-                    :is="item.icon"
-                    class="vip-project-table__doc-icon"
-                    aria-hidden="true"
-                  />
-                  <span class="vip-project-table__doc-label">{{ item.label }}</span>
-                </a>
-              </template>
-            </div>
-          </template>
-        </ElTableColumn>
-      </ElTable>
-    </div>
+            >{{ label }}</a>
+          </td>
+        </tr>
+        <tr v-if="!rows.length">
+          <td class="empty" colspan="4">
+            <template v-if="keyword">
+              未找到匹配的项目。<button type="button" @click="resetSearch">
+                清空筛选
+              </button>
+            </template>
+            <template v-else>
+              {{ emptyText }}
+            </template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 </template>
 
-<style lang="scss" scoped>
-$vip-table-radius: 12px;
+<style scoped>
+.vip-project-table-block {
+  --row-pad: 14px;
+  container-type: inline-size;
+  scroll-margin-top: calc(var(--vp-nav-height) + 24px);
+}
 
-.vip-project-table-scroll {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  border-radius: $vip-table-radius;
-  scrollbar-width: thin;
+.vip-project-table[data-vip-table~="compact"] {
+  --row-pad: 8px;
+}
 
-  /* 抵消 VitePress `.vp-doc` 对表格的默认外边距 */
-  .vp-doc & {
-    margin: 0 !important;
+.vip-project-table[data-vip-table~="large"] {
+  --row-pad: 18px;
+}
 
-    .vip-project-table {
-      margin: 0 !important;
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
 
-      :deep(table) {
-        margin: 0 !important;
-      }
-    }
-  }
+.vip-project-table-block header h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 21px;
+  line-height: 32px;
+  letter-spacing: -.02em;
+}
+
+[role="status"], label, td.description, td.version {
+  color: var(--vp-c-text-2);
+}
+
+[role="status"] {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding-inline: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  transition: border-color var(--vip-ease), box-shadow var(--vip-ease);
+}
+
+input {
+  width: 196px;
+  min-width: 0;
+  height: 36px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  outline: none;
+}
+
+label:focus-within {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
 }
 
 .vip-project-table {
-  /* 保证窄屏可横向滚动：列宽合计不足视口时也不塌缩 */
-  min-width: 680px;
+  display: table;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  --table-rule: 1px solid var(--vip-table-border, var(--vp-c-divider));
+  border-bottom: var(--table-rule);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 
-  :deep(.el-table__cell) {
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
+.vip-project-table[data-vip-table~="border"] {
+  border: var(--table-rule);
+  border-radius: var(--vip-table-radius, 8px);
+}
 
-  .vip-project-table__badge-link {
-    display: inline-flex;
-    line-height: 0;
-    vertical-align: middle;
-  }
-
-  .vip-project-table__badge-link :deep(img),
-  :deep(.el-image__inner) {
-    display: block;
-    height: 20px;
-    width: auto;
-  }
-
-  .vip-project-table__doc {
-    display: inline-flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    max-width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .vip-project-table__doc-divider {
-    flex: 0 0 1px;
-    width: 1px;
-    height: 12px;
-    margin-inline: 6px;
-    background-color: var(--vp-c-divider);
-  }
-
-  .vip-project-table__doc-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 4px;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-    text-decoration: none !important;
-    color: var(--vp-c-brand-1);
-    border-radius: 6px;
-    transition:
-      color 0.2s,
-      background-color 0.2s;
-
-    /* 清除可能来自主题 / EP 的伪元素尾标 */
-    &::before,
-    &::after {
-      content: none !important;
-      display: none !important;
-    }
-
-    &:is(:hover, :focus-visible) {
-      color: var(--vp-c-brand-2);
-      background-color: var(--vp-c-brand-soft);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--vp-c-brand-1);
-      outline-offset: 1px;
-    }
-  }
-
-  .vip-project-table__doc-label {
-    display: inline;
-  }
-
-  .vip-project-table__doc-icon {
-    display: block;
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    overflow: hidden;
+/* 窄屏会把说明合并到项目名下，只有四列布局才绘制竖线。 */
+@container (min-width: 880px) {
+  .vip-project-table[data-vip-table~="border"] :is(th, td) + :is(th, td) {
+    border-inline-start: var(--table-rule);
   }
 }
 
-@media (max-width: 767px) {
-  /* 窄屏文档列省图标，只保留文字 */
-  .vip-project-table {
-    .vip-project-table__doc-icon {
-      display: none;
-    }
+.vip-project-table[data-vip-table~="header"] {
+  --table-header-bg: var(--vp-c-bg-soft);
+}
 
-    .vip-project-table__doc-link {
-      gap: 0;
-    }
+.vip-project-table thead tr {
+  background: var(--vip-table-head, var(--table-header-bg, transparent));
+  color: var(--vip-nav-text, var(--vp-c-text-1));
+}
+
+.vip-project-table tr {
+  border: 0;
+}
+
+.vip-project-table :is(th, td) {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+  padding: var(--row-pad) 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  font-weight: 600;
+}
+
+.vip-project-table thead th {
+  padding-block: 10px;
+}
+
+.vip-project-table tbody tr {
+  background: transparent;
+  transition: background-color var(--vip-ease);
+}
+
+.vip-project-table[data-vip-table~="stripe"] tbody tr:where(:nth-child(even)) {
+  background: var(--vip-table-stripe, color-mix(in srgb, var(--vp-c-bg-soft) 75%, var(--vp-c-bg)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-project-table tbody tr {
+    transition: none;
+  }
+}
+
+.vip-project-table:not([data-vip-table~="no-hover"]) tbody tr:focus-within {
+  background: var(--vip-table-hover);
+}
+
+.vip-project-table tbody :is(td, th) {
+  border-top: var(--table-rule);
+}
+
+.vip-project-table tbody td:not(.links) {
+  color: var(--vp-c-text-2);
+}
+
+tbody th {
+  width: 27%;
+}
+
+.links {
+  white-space: nowrap;
+  width: 144px;
+}
+
+.links a + a {
+  margin-left: 14px;
+}
+
+.version {
+  width: 162px;
+}
+
+td.version > * {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--vp-c-bg-soft);
+  font: 12px/1.5 var(--vp-font-family-mono);
+}
+
+td.version a {
+  background: var(--vp-c-brand-soft);
+}
+
+a, button {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--vip-ease), background-color var(--vip-ease);
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+.vip-project-table td.empty {
+  grid-column: 1 / -1;
+  padding: 32px 12px;
+  color: var(--vp-c-text-2);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .vip-project-table:not([data-vip-table~="no-hover"]) tbody tr:hover {
+    background: var(--vip-table-hover);
+  }
+
+  a:hover, button:hover {
+    color: var(--vp-c-brand-2);
+  }
+}
+
+/* 文档双侧栏下的正文通常只有 600px。合并项目与说明，保留版本和操作列对齐。 */
+@container (max-width: 879px) {
+  .vip-project-table, tbody, thead {
+    display: block;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 124px 116px;
+    align-items: center;
+    gap: 2px 14px;
+    padding: var(--row-pad) 14px;
+  }
+
+  thead tr {
+    padding-block: 10px;
+  }
+
+  thead .description {
+    display: none;
+  }
+
+  .vip-project-table tbody tr {
+    border-top: var(--table-rule);
+  }
+
+  .vip-project-table :is(th, td):not(.empty) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .vip-project-table td.description {
+    grid-area: 2 / 1;
+    font-size: 13px;
+  }
+
+  td.version {
+    grid-area: 1 / 2 / 3;
+  }
+
+  td.links {
+    grid-area: 1 / 3 / 3;
+  }
+}
+
+@container (max-width: 539px) {
+  label {
+    width: 100%;
+  }
+
+  input {
+    flex: 1;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+
+  tbody tr {
+    grid-template-columns: minmax(0, 1fr) fit-content(45%);
+    padding: var(--row-pad) 12px 2px;
+    row-gap: 6px;
+  }
+
+  .vip-project-table tbody tr:first-child {
+    border: 0;
+  }
+
+  td.version {
+    grid-area: 1 / 2;
+  }
+
+  .vip-project-table td.description, td.links {
+    grid-area: auto / 1 / auto / -1;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: 10px;
+    min-width: 42px;
+  }
+}
+/* 避免很窄的正文把包名和预发布版本各拆成两行。 */
+@container (max-width: 315px) {
+  tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  td.version {
+    grid-area: 2 / 1;
   }
 }
 </style>
