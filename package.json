@@ -42,13 +42,14 @@
     "check:commit": "npx fa commit",
     "check": "pnpm check:release && pnpm check:publish",
     "release": "npx fa release",
+    "version": "pnpm typedoc && git add -- docs/apis docs/wiki",
     "test": "npx turbo run test --color --only",
     "test:coverage": "npx turbo run test:coverage --color --only",
     "verify": "npx fa lint && pnpm test && pnpm build:docs",
-    "typedoc": "pnpm typedoc:md && pnpm typedoc:wiki && npx fa lint --fix && pnpm build",
-    "typedoc:api": "npx typedoc --options .typedoc/api.config.js",
-    "typedoc:md": "npx typedoc --options .typedoc/md.config.js",
-    "typedoc:wiki": "npx typedoc --options .typedoc/wiki.config.js",
+    "typedoc": "pnpm typedoc:md && pnpm typedoc:wiki && pnpm build:docs && pnpm typedoc:api && node scripts/check-doc-links.mjs",
+    "typedoc:api": "typedoc --options .typedoc/api.config.js",
+    "typedoc:md": "typedoc --options .typedoc/md.config.js",
+    "typedoc:wiki": "typedoc --options .typedoc/wiki.config.js",
     "sync:pkg": "npx fa run sync"
   },
   "devDependencies": {
