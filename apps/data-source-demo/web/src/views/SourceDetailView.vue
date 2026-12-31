@@ -8,6 +8,7 @@ import { api } from '../api'
 import LogTable from '../components/LogTable.vue'
 import PageHeader from '../components/PageHeader.vue'
 import TestResultCard from '../components/TestResultCard.vue'
+import { isPreview } from '../preview'
 import { sourceStatusTone } from '../utils'
 
 const route = useRoute()
@@ -142,10 +143,10 @@ onBeforeUnmount(() => {
           </el-descriptions-item>
         </el-descriptions>
         <div class="detail-actions">
-          <el-button type="primary" :loading="testing" @click="runTest">
+          <el-button v-if="!isPreview" type="primary" :loading="testing" @click="runTest">
             测试连接
           </el-button>
-          <el-button plain type="primary" @click="openPage('/query')">
+          <el-button v-if="!isPreview" plain type="primary" @click="openPage('/query')">
             查询分析
           </el-button>
           <el-button plain type="primary" @click="openPage('/metadata')">

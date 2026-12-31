@@ -2,7 +2,13 @@
 
 面向数据集成与数据开发场景的多数据源统一接入控制台，同时也是 `@142vip/data-source` 的端到端验证 Demo：通过同一套界面验证包内 14 类连接器的参数组装、调用、结果解析、异常处理与密码脱敏逻辑。
 
-## 功能
+## 数据源控制台在线示例
+
+[打开只读控制台](https://142vip.github.io/core-x/data-source-demo/)。点击「图书目录」，从「元信息浏览」展开 `library → public → books`，再打开日志中心筛选查询记录。示例数据由 `web/src/preview.ts` 提供，不连接数据库，也不保存输入。
+
+在仓库根目录运行 `pnpm build:pages`、`pnpm preview:pages`，访问 `http://localhost:8082/core-x/data-source-demo/`。此模式只发布 `dist/pages/`，不会覆盖本地服务使用的 `dist/web/`。
+
+## 本地完整版
 
 - **数据源列表**：卡片展示名称、类型、连接地址与运行状态（绿色正常 / 橙色维护中 / 红色异常），点击卡片进入详情页查看连接历史与最近查询日志。
 - **新建数据源**：按数据源类型动态渲染配置字段（如 MongoDB 只要求集合名，CSV 要求文件路径与编码），支持「测试连接」后再「保存」，密码保存后不回显明文。
@@ -51,7 +57,7 @@
 
 ```shell
 # 仓库根目录
-pnpm install
+npx fa ci
 
 # 启动控制台（默认 http://127.0.0.1:8080）
 cd apps/data-source-demo
