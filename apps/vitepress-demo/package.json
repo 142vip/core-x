@@ -1,7 +1,7 @@
 {
   "name": "vitepress-demo",
   "type": "module",
-  "version": "0.0.1-alpha.9",
+  "version": "0.0.1-alpha.10",
   "private": true,
   "packageManager": "pnpm@9.6.0",
   "description": "`@142vip/vitepress` 接入指南、组件示例与构建验证",
