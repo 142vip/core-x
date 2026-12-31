@@ -1,6 +1,6 @@
 import type { Theme } from '@vuepress/core'
-import type { ThemeBehaviorOptions, ThemeOptions } from 'vuepress-theme-hope'
-import { hopeTheme } from 'vuepress-theme-hope'
+import type { ThemeBehaviorOptions, ThemeOptions, ThemePluginsOptions } from 'vuepress-theme-hope'
+import { createThemeSidebarHelper, getSidebarScopes, getThemeData, getThemeStatus, hopeTheme } from 'vuepress-theme-hope'
 
 /**
  * 本包对上游主题行为的默认值。
@@ -37,5 +37,34 @@ export function createUpstreamTheme(
       .filter(([, value]) => value !== undefined),
   ) as ThemeBehaviorOptions
 
-  return hopeTheme(options, mergedBehavior)
+  return (app) => {
+    if (!app.env.isDev)
+      return hopeTheme(options, mergedBehavior)(app)
+
+    // 保留 Dock 设置的不可枚举 backToTop，避免开发预览多出一个回顶按钮。
+    const plugins: ThemePluginsOptions = Object.defineProperties({}, Object.getOwnPropertyDescriptors(options.plugins ?? {}))
+    const hotReload = options.hotReload ?? true
+    if (plugins.blog) {
+      const blog = plugins.blog === true ? {} : plugins.blog
+      plugins.blog = { ...blog, hotReload: blog.hotReload ?? hotReload }
+    }
+    if (plugins.slimsearch) {
+      const search = plugins.slimsearch === true ? {} : plugins.slimsearch
+      plugins.slimsearch = { ...search, hotReload: search.hotReload ?? hotReload }
+    }
+
+    // 上游的总开关还会启用 Git 和旧版的临时文件监听，开发时只更新实际启用的索引。
+    const theme = hopeTheme({ ...options, plugins, hotReload: false }, mergedBehavior)(app)
+    if (!hotReload || !getSidebarScopes(options).length)
+      return theme
+
+    // VuePress rc.33 直接加载 Markdown，不再为它生成临时 .vue 文件。
+    // 改用页面事件重算结构侧栏，沿用主题的分组与排序；内容未变时 writeTemp 不会写盘。
+    const data = getThemeData(app, options, getThemeStatus(app, options))
+    const sidebar = createThemeSidebarHelper(data, options.sidebarSorter)
+    return {
+      ...theme,
+      onPageUpdated: sidebar.prepare,
+    }
+  }
 }
