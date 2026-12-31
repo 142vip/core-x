@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/nest-typeorm?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-typeorm)
 
-Nest.js 框架下 TypeORM 的最佳实践
+在 NestJS 中配置 TypeORM 数据源并注册实体。
 
 ## 安装
 
@@ -74,7 +74,7 @@ pnpm upgrade @142vip/nest-typeorm
 ## 参考
 
 - [@142vip/nest-typeorm](https://www.npmjs.com/package/@142vip/nest-typeorm)
-- [Nest TypeORM](https://docs.nestjs.com/techniques/database)
+- [NestJS TypeORM](https://docs.nestjs.com/techniques/database)
 - [TypeORM 文档](https://typeorm.io/)
 
 ## 证书

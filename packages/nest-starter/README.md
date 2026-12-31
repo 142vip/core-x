@@ -2,7 +2,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/nest-starter?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-starter)
 
-Nest.js 启动器：多环境配置、Swagger、日志与子模块聚合
+NestJS 启动器，支持多环境配置、Swagger 和日志管理。
 
 ## 安装
 

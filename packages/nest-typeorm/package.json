@@ -2,7 +2,7 @@
   "name": "@142vip/nest-typeorm",
   "version": "0.0.1-alpha.10",
   "private": false,
-  "description": "Nest.js框架下Typeorm的最佳实践",
+  "description": "在 NestJS 中配置 TypeORM 数据源并注册实体",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/nest-typeorm/",
