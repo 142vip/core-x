@@ -63,6 +63,26 @@ export default defineVipVuepressConfig({
 
 导航栏与侧栏统一使用 `defineVipNavbarConfig` / `defineVipSidebarConfig`；`NavbarOptions`、`SidebarOptions` 等类型也由 `@142vip/vuepress` 统一导出，下游无需另装主题依赖。透传的 `navbar` / `sidebar` 仍保留可用。
 
+## 开发时热更新
+
+运行 `pnpm exec vuepress dev docs` 后保持终端开启。日常启动复用缓存，不需要 `--debug` 或 `--clean-cache`。
+
+- 保存 Markdown 正文、页面引用的 Vue 组件或 `docs/.vuepress/styles/index.scss` 后，当前页面会局部更新。
+- 新增、删除文章或修改标题时，按文件结构生成的侧栏、已启用的博客列表和本地搜索索引会重新计算。结构变化可能触发整页刷新。手写的导航和侧栏仍以配置为准。
+- 修改 `vuepress.config.ts` 或它静态导入的本地配置文件时，开发服务自动重启。若改了端口，请打开终端打印的新地址。
+
+文档很多、只想预览正文时，可以在 `getVipHopeTheme` 的第一个参数中设置 `hotReload: false`。这不会关闭正文和样式的热更新。博客和搜索也可以单独设置，例如只暂停搜索索引更新：
+
+```ts
+import { getVipHopeTheme } from '@142vip/vuepress'
+
+export const theme = getVipHopeTheme({
+  plugins: {
+    slimsearch: { hotReload: false },
+  },
+})
+```
+
 ## 默认配置
 
 `defineVipVuepressConfig` 会在不改动原对象的前提下补全：

@@ -1,3 +1,4 @@
+import type { ViteBundlerOptions } from '@vuepress/bundler-vite'
 import type { PluginObject, ThemeObject } from '@vuepress/core'
 import type { ThemeBehaviorOptions, ThemeOptions } from 'vuepress-theme-hope'
 import type { VipTableOptions } from '../../../../shared/docs-theme/markdown-table'
@@ -8,7 +9,7 @@ import { createRequire } from 'node:module'
 import { dirname } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { addViteOptimizeDepsInclude } from '@vuepress/helper'
+import { addViteConfig, addViteOptimizeDepsInclude } from '@vuepress/helper'
 import { applyVipMarkdownEnhance } from '../markdown'
 import {
   createVipClosedSourcePlugin,
@@ -228,9 +229,28 @@ export function getVipHopeTheme(
     name: '@142vip/vuepress',
     extends: createUpstreamTheme(options, hopeBehavior),
     extendsBundlerOptions(bundlerOptions, app) {
+      if (!app.env.isDev)
+        return
       // pnpm 工作区可能有多版 Mermaid。按本包的依赖路径预构建，避免浏览器直接加载 CommonJS 的 dayjs。
-      if (app.env.isDev && options.markdown?.mermaid) {
+      if (options.markdown?.mermaid) {
         addViteOptimizeDepsInclude(bundlerOptions, app, '@142vip/vuepress > mermaid')
+      }
+      if (options.plugins?.blog) {
+        // 博客列表和分类只保存编号。一起刷新路径表，避免新编号先到，旧表查不到文章路径。
+        const lists = new Set([app.dir.temp('blog/type.js'), app.dir.temp('blog/category.js')])
+        const store = app.dir.temp('blog/store.js')
+        addViteConfig(bundlerOptions, app, {
+          plugins: [{
+            name: 'vip-vuepress-blog-index',
+            hotUpdate({ file, modules }) {
+              if (lists.has(file)) {
+                const paths = this.environment.moduleGraph.getModulesByFile(store)
+                if (paths?.size)
+                  return [...modules, ...paths]
+              }
+            },
+          }],
+        } satisfies NonNullable<ViteBundlerOptions['viteOptions']>)
       }
     },
     plugins,

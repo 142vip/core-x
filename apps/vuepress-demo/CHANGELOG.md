@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.1-alpha.10 (2026-12-31)
+
+### ✨ Features
+
+- 接入主题指南与交互示例 &nbsp;-&nbsp; by **chufan** [<samp>(8cd7d)</samp>](https://github.com/142vip/core-x/commit/8cd7d4c9)
+- 增加广告、赞助位与图表预览示例 &nbsp;-&nbsp; by **chufan** [<samp>(07325)</samp>](https://github.com/142vip/core-x/commit/07325721)
+- 拆分普通站点、博客和品牌配置 &nbsp;-&nbsp; by **chufan** [<samp>(5036b)</samp>](https://github.com/142vip/core-x/commit/5036bc9c)
+- 组织分级指南并验证普通站点与品牌站点 &nbsp;-&nbsp; by **chufan** [<samp>(7ff3d)</samp>](https://github.com/142vip/core-x/commit/7ff3d231)
+
+### 💅 Refactors
+
+- 导航与侧栏配置改用 defineVip* 助手 &nbsp;-&nbsp; by **chufan** [<samp>(9c1d4)</samp>](https://github.com/142vip/core-x/commit/9c1d428c)
+
+### 📖 Documentation
+
+- 添加代码选项卡、长文目录和贡献者示例 &nbsp;-&nbsp; by **chufan** [<samp>(16f4a)</samp>](https://github.com/142vip/core-x/commit/16f4a414)
+- 补充站点接入、配色和导航配置指南 &nbsp;-&nbsp; by **chufan** [<samp>(fdac8)</samp>](https://github.com/142vip/core-x/commit/fdac8e58)
+- 增加图表、交互表格和品牌业务示例 &nbsp;-&nbsp; by **chufan** [<samp>(3ca44)</samp>](https://github.com/142vip/core-x/commit/3ca441b5)
+
+**Release New Version v0.0.1-alpha.10 [👉 View New Package On NPM](https://www.npmjs.com/package/vuepress-demo)**
+
 ## v0.0.1-alpha.9 (2026-12-26)
 
 ### ✨ Features

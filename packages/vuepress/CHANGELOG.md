@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.36 (2026-12-31)
+
+### ✨ Features
+
+- 开发时自动更新结构侧栏、博客与搜索索引 &nbsp;-&nbsp; by **chufan** [<samp>(29212)</samp>](https://github.com/142vip/core-x/commit/29212ad9)
+
+### 📖 Documentation
+
+- 补充热更新配置与下游接入说明 &nbsp;-&nbsp; by **chufan** [<samp>(69e07)</samp>](https://github.com/142vip/core-x/commit/69e07515)
+
+**Release New Version v0.0.1-alpha.36 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.35 (2026-12-31)
 
 ### ✨ Features
