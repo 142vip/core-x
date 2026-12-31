@@ -3,9 +3,10 @@ import type { DefaultTheme } from 'vitepress'
 import { useData } from 'vitepress'
 import { isActive } from 'vitepress/dist/client/shared.js'
 import VPMenuLink from 'vitepress/dist/client/theme-default/components/VPMenuLink.vue'
-import VPNavScreenMenuGroup from 'vitepress/dist/client/theme-default/components/VPNavScreenMenuGroup.vue'
+import VPNavScreenMenuGroupLink from 'vitepress/dist/client/theme-default/components/VPNavScreenMenuGroupLink.vue'
 import { computed, useTemplateRef, watch } from 'vue'
 import { useNavMenu } from './nav-menu'
+import VipMobileGroup from './VipMobileGroup.vue'
 
 const props = defineProps<{ item: DefaultTheme.NavItemWithChildren, screenMenu?: boolean }>()
 const { page } = useData()
@@ -27,7 +28,20 @@ watch(page, () => {
 </script>
 
 <template>
-  <VPNavScreenMenuGroup v-if="screenMenu" :text="item.text || ''" :items="item.items" />
+  <VipMobileGroup v-if="screenMenu" :title="item.text">
+    <template v-for="(entry, index) in item.items" :key="index">
+      <VPNavScreenMenuGroupLink v-if="'link' in entry" :item="entry" :aria-current="matches(entry) ? 'page' : undefined" />
+      <component :is="entry.component" v-else-if="'component' in entry" v-bind="entry.props" screen-menu />
+      <VipMobileGroup v-else :title="entry.text">
+        <VPNavScreenMenuGroupLink
+          v-for="link in entry.items"
+          :key="link.link"
+          :item="link"
+          :aria-current="matches(link) ? 'page' : undefined"
+        />
+      </VipMobileGroup>
+    </template>
+  </VipMobileGroup>
   <div v-else class="VPNavBarMenuGroup vip-nav-dropdown" :class="{ active }">
     <button
       ref="trigger"
@@ -38,7 +52,8 @@ watch(page, () => {
       @click="open = !open"
       @keydown="firstLink"
     >
-      {{ item.text }}
+      <!-- 与移动菜单、普通导航链接一致，标题来自站点配置，可包含内联图标。 -->
+      <span v-html="item.text" />
       <span class="vpi-chevron-right text-icon" />
     </button>
     <div :id="panelId" ref="panel" class="vip-menu-panel" :hidden="!open" @click="select">

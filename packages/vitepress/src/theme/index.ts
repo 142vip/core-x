@@ -8,6 +8,7 @@ import ElLink from 'element-plus/es/components/link/index.mjs'
 import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { computed, defineAsyncComponent, defineComponent, h, provide } from 'vue'
+import VipAppearance from '../components/VipAppearance.vue'
 import VipNavGroup from '../components/VipNavGroup.vue'
 import { useVipFooter } from './composables/use-vip-footer'
 import VipThemeColor from './VipThemeColor.vue'
@@ -22,6 +23,7 @@ import '../vip-theme.css'
 const VipHomePage = defineAsyncComponent(() => import('../components/VipHomePage.vue'))
 const VipMermaid = defineAsyncComponent(() => import('../components/VipMermaid.vue'))
 
+const VipFooterLinks = defineAsyncComponent(() => import('./VipFooterLinks.vue'))
 const VipFooter = defineAsyncComponent(async () => {
   const components = await import('@142vip/vue/components')
   return components.VipFooter
@@ -111,32 +113,37 @@ export default function defineVipExtendsTheme(
   const LayoutFooter = defineComponent({
     name: 'LayoutFooter',
     setup() {
-      const { backTopLabel, footerProps, isVisible, showBackTop } = useVipFooter()
+      const { theme } = useData<VipThemeConfig>()
+      const { backTopLabel, footerProps, isVisible, showBackTop, showBrandLinks } = useVipFooter()
 
       return () => {
-        if (!isVisible.value && !showBackTop.value) {
+        const appearance = theme.value.floatingAppearance
+        if (!isVisible.value && !showBackTop.value && !appearance) {
           return null
         }
 
         const nodes = []
 
-        // 回到顶部
-        if (showBackTop.value) {
+        if (appearance || showBackTop.value) {
           nodes.push(
             h('div', { class: 'vip-footer-floating-dock vip-element-plus-vp-theme' }, [
-              h(VipBackTop, {
-                class: 'vip-footer-floating-dock__back-top',
-                ariaLabel: backTopLabel.value,
-              }),
+              appearance ? h(VipAppearance) : null,
+              showBackTop.value
+                ? h(VipBackTop, {
+                    class: 'vip-footer-floating-dock__back-top',
+                    ariaLabel: backTopLabel.value,
+                  })
+                : null,
             ]),
           )
         }
 
         if (isVisible.value) {
           nodes.push(
-            h('footer', { class: 'global-footer vip-footer-host--dark' }, [
+            h('footer', { class: 'global-footer' }, [
               h('div', { class: 'global-footer__surface' }, [
                 h(VipFooter, footerProps.value),
+                showBrandLinks.value ? h(VipFooterLinks) : null,
               ]),
             ]),
           )
@@ -154,13 +161,22 @@ export default function defineVipExtendsTheme(
         // 只在扩展布局内替换导航分组；保留站点原始配置、语言切换和自定义导航组件。
         const data = useData<VipThemeConfig>()
         const siteTheme = data.theme
+        // 外观仍由 VitePress 的 isDark 管理。固定模式没有可切换的偏好，不生成浮动按钮。
+        const floating = computed(() => {
+          const mode = data.site.value.appearance
+          return !!siteTheme.value.floatingAppearance && !!mode && mode !== 'force-dark' && mode !== 'force-auto'
+        })
         const theme = computed(() => ({
           ...siteTheme.value,
+          floatingAppearance: floating.value,
+          socialLinks: siteTheme.value.socialLinks?.length ? siteTheme.value.socialLinks : undefined,
           nav: siteTheme.value.nav?.map(item => 'items' in item && item.items
             ? { component: 'VipNavGroup', props: { item } }
             : item),
         }))
-        provide(dataSymbol, { ...data, theme })
+        // 默认主题依据 site.appearance 决定是否渲染桌面、平板和手机的外观入口。
+        const site = computed(() => floating.value ? { ...data.site.value, appearance: false } : data.site.value)
+        provide(dataSymbol, { ...data, site, theme })
         return () => {
           const userSlots = { ...(options?.layoutSlots ?? {}) }
           const userNavAfter = userSlots['nav-bar-content-after']

@@ -4,6 +4,8 @@
 
 在 VitePress 默认主题上扩展中文导航、正文样式、图表和项目目录。普通文档站可以使用自己的名称和页脚，142VIP 项目可以复用品牌组件。
 
+[在线手册与交互示例](https://142vip.github.io/core-x/vitepress-demo/) · [在工作区运行](https://github.com/142vip/core-x/tree/next/apps/vitepress-demo)
+
 ## 快速开始
 
 在项目根目录创建 `package.json`，将 `type` 设为 `module`。选择一种包管理器安装依赖。已有项目先核对 Vue、VitePress 和本包的 peer 依赖。
@@ -55,12 +57,17 @@ export default defineVipVitepressConfig({
   srcDir: 'docs',
   themeConfig: getVipThemeConfig({
     search: zhLocalSearch,
-    socialLinks: { github: 'https://github.com/142vip' },
+    socialLinks: [],
+    floatingAppearance: true,
     backTop: true,
-    ...enableVipFooter({ pkgName: 'docs', pkgVersion: '1.0.0' }),
+    ...enableVipFooter({ showBadge: true, pkgName: 'docs', pkgVersion: '1.0.0' }),
   }),
 }, { mermaid: { theme: 'neutral' } })
 ```
+
+品牌页脚跟随页面切换深浅色。`enableVipFooter({ showBadge: true })` 在版权信息下方显示 142VIP、GitHub 和 NPM 图文链接。传入徽章数组时使用自定义链接和图片，不传则隐藏。
+
+`themeConfig.floatingAppearance: true` 将明暗按钮移到右下角，位于回顶按钮上方。默认保留导航栏入口。固定外观或强制跟随系统时，不显示切换按钮。`socialLinks: []` 可隐藏导航栏社交链接。
 
 原生 `footer` 和 VIP 页脚只显示一种。有侧栏时不显示品牌页脚。旧的 `showBackTop` 跟随页脚，新站可用 `themeConfig.backTop` 单独控制，单页 frontmatter 的 `backTop` 优先。
 
@@ -83,7 +90,7 @@ export default defineVipVitepressConfig({
 
 鼠标悬停或键盘聚焦站点名称时，左侧 Logo 逆时针旋转 8°。系统开启“减少动态效果”时保持静止。
 
-使用 `defineVipExtendsTheme()` 后，用 `items` 组织「栏目 → 分类 → 页面」。桌面端点击栏目，再点分类展开子菜单；手机上点栏目查看链接。键盘聚焦栏目后，按向下键进入第一项，向右键进入子菜单，向左键或 `Esc` 返回上一级。导航和代码组用主题色标出当前项。表格默认只显示横向分隔线。要给表头加底色，设置 `--vip-table-head`；要修改行悬停色，设置 `--vip-table-hover`。宽表格和长代码在正文内独立滚动。
+使用 `defineVipExtendsTheme()` 后，用 `items` 组织「栏目 → 分类 → 页面」。桌面端点击栏目，再点分类展开子菜单；手机上逐级展开栏目和分类，选中页面后自动关闭菜单。键盘聚焦栏目后，按向下键进入第一项，向右键进入子菜单，向左键或 `Esc` 返回上一级。导航和代码组用主题色标出当前项。表格默认只显示横向分隔线。要给表头加底色，设置 `--vip-table-head`；要修改行悬停色，设置 `--vip-table-hover`。宽表格和长代码在正文内独立滚动。
 
 代码块默认显示行号，使用 `one-light` 和 `one-dark-pro`。普通代码块右上角默认显示语言名。鼠标移入代码块或用 Tab 聚焦时，同一位置显示复制按钮；触屏上直接显示按钮。复制成功后显示对勾。可通过 `markdown.lineNumbers: false` 隐藏行号，通过 `markdown.theme` 修改高亮主题。
 
@@ -158,7 +165,7 @@ const rows = [{ name: '指南', count: 12 }, { name: '示例', count: 3 }]
 
 ### 项目目录
 
-项目清单用 `VipProjectTable`。下面的示例既可放在 Vue 文件中，也可把组件标签直接写在 Markdown 正文里。
+项目清单用 `VipProjectTable`。每行可传 `icon`（单色 SVG 的 URL），图标随主题色变化；不传时仍可用 `id` 显示文字前缀。下面的示例既可放在 Vue 文件中，也可把组件标签直接写在 Markdown 正文里。
 
 ```vue
 <script setup lang="ts">
