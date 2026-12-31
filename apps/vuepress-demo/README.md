@@ -16,7 +16,7 @@ pnpm --dir packages/vuepress build
 pnpm --dir apps/vuepress-demo dev
 ```
 
-打开 `http://localhost:3090/`。demo 通过 `workspace:*` 使用当前仓库里的包。改动主题代码后，重新构建包并重启预览。
+打开 `http://localhost:3090/`。保存正文或样式后查看当前页面即可，修改站点配置会自动重启预览。Demo 通过 `workspace:*` 使用当前仓库里的包。修改包内 Node 端代码后，仍需重新构建包并重启预览。
 
 ## 验证
 
@@ -43,7 +43,11 @@ pnpm --dir apps/vuepress-demo test
 
 ## 浏览器回归
 
-先运行 `pnpm --dir apps/vuepress-demo test` 生成页面。浏览器测试需要本机 Chrome 和可由 Node 加载的 `playwright-core`，不需要启动开发服务器。测试工具装在独立目录时，先将它所在的 `node_modules` 加入 `NODE_PATH`。
+浏览器测试需要本机 Chrome 和可由 Node 加载的 `playwright-core`。测试工具装在独立目录时，先将它所在的 `node_modules` 加入 `NODE_PATH`。
+
+`pnpm --dir apps/vuepress-demo test:dev` 自动在本机空闲端口启动临时站点，验证正文、样式、自动侧栏、博客、搜索和站点配置的更新。测试结束后关闭服务并删除临时站点，不改动示例文档。
+
+验证生产页面时，先运行 `pnpm --dir apps/vuepress-demo test` 生成构建产物，再执行：
 
 ```sh
 pnpm --dir apps/vuepress-demo test:browser

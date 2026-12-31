@@ -146,6 +146,12 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - `blog` / `copyright` 等上游默认关闭的插件不在默认配置中开启
 - `theme/merge.ts`：`mergeThemeOptions` 递归合并普通对象（用户值优先；数组、基本值、`false` 整体替换）；`markdown.highlighter` 为判别联合，用户显式配置时整体替换
 
+### 站点热更新
+
+- `vuepress dev` 默认开启主题的 `hotReload`。已启用的博客和本地搜索分别以 `plugins.blog.hotReload`、`plugins.slimsearch.hotReload` 为准，未设置则跟随主题。生产构建不启用开发监听。
+- VuePress rc.33 直接加载 Markdown。自动侧栏通过 `onPageUpdated` 处理页面增删和修改，沿用主题的目录范围、分组与排序。手写侧栏无需重新计算。
+- `pnpm --dir apps/vuepress-demo test:dev` 用一个临时站点验证开发预览。修改包本身的 Node 端代码时，仍需按下文的本地联调步骤重建包并重启站点。
+
 ### 业务组件与图表
 
 - `business.confirmExternal` 通过主题增强插件注入，默认关闭。`theme-components/Business.ts` 使用原生对话框和浏览器解析的地址，确认按钮保留原链接的打开方式，取消不离开当前页。

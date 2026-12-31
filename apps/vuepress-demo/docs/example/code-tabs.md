@@ -86,7 +86,7 @@ const anotherLine: boolean = true
 ```json
 {
   "scripts": {
-    "dev": "vuepress dev docs --clean-cache",
+    "dev": "vuepress dev docs",
     "build": "vuepress build docs"
   }
 }

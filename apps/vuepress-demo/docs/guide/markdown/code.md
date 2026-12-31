@@ -71,7 +71,7 @@ export const navbar = defineVipNavbarConfig([
   "name": "vuepress-demo",
   "private": true,
   "scripts": {
-    "dev": "vuepress dev docs --clean-cache",
+    "dev": "vuepress dev docs",
     "build": "vuepress build docs"
   }
 }
