@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.18 (2026-12-31)
+
+### 🐛 Bug Fixes
+
+- 隔离发版脚本目录并让命令行预览保持只读 &nbsp;-&nbsp; by **chufan** [<samp>(ca312)</samp>](https://github.com/142vip/core-x/commit/ca3126ef)
+
+**Release New Version v0.0.1-alpha.18 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/release-version)**
+
 ## v0.0.1-alpha.17 (2026-09-29)
 
 ### 💅 Refactors

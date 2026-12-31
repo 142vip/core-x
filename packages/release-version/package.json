@@ -1,6 +1,6 @@
 {
   "name": "@142vip/release-version",
-  "version": "0.0.1-alpha.17",
+  "version": "0.0.1-alpha.18",
   "description": "用 `releasex` 更新包版本、生成更新日志并创建 Git 标签",
   "author": {
     "name": "James Messinger",
