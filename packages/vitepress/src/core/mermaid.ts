@@ -1,5 +1,6 @@
 import type { MarkdownOptions, UserConfig } from 'vitepress'
-import { parseVipMermaidFenceInfo } from './mermaid-theme'
+import type { VipMermaidOptions } from './mermaid-theme'
+import { getVipMermaidOptions, isVipMermaidTheme, parseVipMermaidFenceInfo } from './mermaid-theme'
 
 /** 与 `markdown.config(md)` 回调参数类型保持一致，避免手写精简接口 */
 type MarkdownIt = Parameters<NonNullable<MarkdownOptions['config']>>[0]
@@ -8,7 +9,7 @@ type MarkdownIt = Parameters<NonNullable<MarkdownOptions['config']>>[0]
  * Markdown-it 插件：```mermaid / ```mmd → <VipMermaid>
  * 需配合主题注册 VipMermaid（defineVipExtendsTheme 已内置）
  */
-export function vipMermaidMarkdown(md: MarkdownIt): void {
+export function vipMermaidMarkdown(md: MarkdownIt, site: VipMermaidOptions = getVipMermaidOptions()): void {
   const defaultFence = md.renderer.rules.fence?.bind(md.renderer.rules)
 
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
@@ -17,7 +18,9 @@ export function vipMermaidMarkdown(md: MarkdownIt): void {
 
     if (parsed.isMermaid) {
       const code = encodeURIComponent(token.content.trimEnd())
-      const theme = parsed.theme != null ? ` theme="${parsed.theme}"` : ''
+      // 站点配置在 Node 执行，浏览器不能依赖它的模块变量。只写入白名单中的主题名。
+      const selected = parsed.theme === 'dark' ? site.theme : parsed.theme ?? site.theme
+      const theme = selected && isVipMermaidTheme(selected) ? ` theme="${selected}"` : ''
       return `<VipMermaid code="${code}"${theme}></VipMermaid>\n`
     }
 

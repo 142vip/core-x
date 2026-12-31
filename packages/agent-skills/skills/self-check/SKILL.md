@@ -27,13 +27,13 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 ## 全工具补充
 
 - 仅改 Agent 规范文档（`AGENTS.md`、`.agents/**`、工具薄入口、编辑器 rules）：可不跑应用 build，用 `git diff --check`
-- 本轮若启动了 dev / docs 长进程：回复前关闭并确认端口释放（若环境允许）
+- 本轮若启动了 dev / docs 长进程：回复前关闭并确认端口释放（若环境允许）。**只关「本轮自己启动且记录过 PID」的进程**，禁止按端口 `kill` / `pkill -f vite` 这类写法——端口是共享资源，会误伤开发者常驻实例。回收后 `curl` 原端口确认开发者实例仍正常响应。
 
 ### 通用 skill 维护
 
 #### A. 真源仓（维护 `@142vip/agent-skills` 的 monorepo）
 
-若本轮动过 `workflow` / `code-dev` / `self-check` / `commit`：
+若本轮动过 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable`：
 
 1. **只改**包内 `packages/agent-skills/skills/<name>/SKILL.md`（唯一真源）
 2. 若误改了 `.agents/skills/` 镜像 → **同一任务回写**包内文件，禁止只改镜像
@@ -45,7 +45,7 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 
 | 禁止 | 应做 |
 |------|------|
-| 手改已同步的 `workflow` / `code-dev` / `self-check` / `commit` 镜像并提交 | 通用约束变更 → 提 PR / 改动到 **真源仓**对应 skill 文档 |
+| 手改已同步的 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable` 镜像并提交 | 通用约束变更 → 提 PR / 改动到 **真源仓**对应 skill 文档 |
 | 用下游 commit「覆盖」包内容 | 下游 upgrade 包版本后执行 `pnpm exec vip-agent-skills --target .` |
 
 下游**仅可本地维护**：`AGENTS.md` · `.agents/README.md` · `business-map` · 工具薄入口（不被 sync 覆盖）。
@@ -55,6 +55,10 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 ---
 
 ## 日常迭代自检（默认）
+
+先查当前版本的命令帮助，确认路径参数与配置参数。若 `fa lint -f` 指定的是配置文件，局部检查应向 ESLint 传入项目配置和目标路径，不要把目录当配置或退回全仓自动修复。
+
+文档站先确认使用的是本地构建产物，再测生产页面。跨断点来回调整视口，检查菜单状态、横向溢出、键盘焦点及最后一行是否被遮挡。记录实际视口、主题和未覆盖设备，模拟视口不能等同真机验证。
 
 | 步骤 | 动作 | 要求 |
 |------|------|------|
@@ -186,8 +190,8 @@ npx eslint --fix --max-warnings 0 path/to/a.ts path/to/b.vue
 | Build | 交付脚本 exit 0 |
 | 注释 | 模块职责与复杂分支可读 |
 | TODO | 存在则已更新；无则跳过 |
-| 收尾 | 临时进程/文件清理；后台进程已 `TaskStop` / `pkill`；端口偏移后已同步 README |
-| 端口 | 复用已声明端口，未擅自偏移到 `+1`（vite / nest 等） |
+| 收尾 | 临时进程/文件清理；后台进程已 `TaskStop` / 按记录的 PID `kill`；端口偏移后已同步 README |
+| 端口 | 复用开发者已声明端口或起 `--strictPort` 并行实例（记录 PID，验完即关），未擅自偏移到失控的 `+1` |
 
 具体命令组写在 build-map 或 `AGENTS.md`，本 skill 只定义流程。
 
@@ -245,6 +249,9 @@ npx eslint --fix --max-warnings 0 path/to/a.ts path/to/b.vue
 ## TODO（若本轮维护了 TODO.md）
 - 移除：…
 - 新增/调整：…（优先级）
+
+## 未覆盖
+一两句：跳过或未检查的内容，以及用户必须知道的风险。没有则写「无」。
 ```
 
 > 提交：未获用户指令不 commit；**push 由用户手动操作**；用户要求提交时按 `commit` skill 执行。

@@ -1,116 +1,84 @@
 import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
-import { vipDocSite, VipPackageJSON } from '@142vip/utils'
+import { vipDocSite } from '@142vip/utils'
 import {
   defineVipNavbarConfig,
   defineVipSidebarConfig,
   defineVipVitepressConfig,
   enableVipFooter,
-  getVipBrandCdnUrl,
   getVipThemeConfig,
-  zhSearch,
+  zhLocalSearch,
 } from '@142vip/vitepress'
+import { name, version } from '../../../packages/vitepress/package.json'
+import { includeDocExamples } from '../../../shared/docs-examples/markdown'
 
-const pkg = VipPackageJSON.getPackageJSON<{ description: string }>()
+const base = vipDocSite.getBase('core-x')
+const guide = [
+  { text: '快速开始', link: '/guide/start' },
+  { text: '导航与搜索', link: '/guide/navigation' },
+  { text: '主题与插槽', link: '/guide/theme' },
+  { text: '构建与部署', link: '/guide/build' },
+]
+const writing = [
+  { text: '表格与代码块', link: '/example/markdown' },
+  { text: 'Mermaid 接入', link: '/example/mermaid' },
+  { text: 'Mermaid 图表示例', link: '/example/mermaid-examples' },
+]
+const projects = [
+  { text: '项目目录', link: '/example/projects' },
+  { text: 'GitHub 仓库卡片', link: '/example/open-source' },
+]
+const brand = [
+  { text: '品牌配置', link: '/example/brand' },
+  { text: '页脚预览', link: '/vip/footer' },
+  { text: '团队与开源项目', link: '/vip/community' },
+]
 
-// 站点的 base 路径
-const siteBase = vipDocSite.getBase('core-x')
-
-/**
- * 导航栏
- */
-const navbarConfig = defineVipNavbarConfig([
-  { text: '🔥 首页', link: '/docs/index.md' },
+// 保留原有示例地址。品牌配置虽在 /example/ 下，只归入 142VIP 专区。
+const sidebar = defineVipSidebarConfig([
+  { text: '接入指南', items: guide },
+  { text: '通用功能', items: [...writing, ...projects] },
+  { text: '配置参考', link: '/reference' },
+  { text: '142VIP 专区', items: brand },
+])
+const nav = defineVipNavbarConfig([
+  { text: '接入指南', link: guide[0].link, activeMatch: '^/guide/' },
   {
-    text: '💻 示例文档',
+    text: '通用功能',
+    // 每个链接只放在一个分组里，当前页由子链接决定，不再重复匹配目录。
     items: [
-      { text: '👩🏻‍💻 示例文档-1', link: '/docs/example/test-1.md' },
-      { text: '👨🏻‍💻 示例文档-2', link: '/docs/example/test-2.md' },
-      { text: '👨🏻 示例文档-3', link: '/docs/example/test-3.md' },
-      { text: '📐 Mermaid 架构图', link: '/docs/example/mermaid.md' },
+      { text: '正文排版', items: writing },
+      { text: '项目展示', items: projects },
     ],
   },
-  {
-    text: `⚡ ${pkg.version}`,
-    items: [
-      { text: '🎉 历史版本', link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/releases` },
-      { text: '📄 更新日志', link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/blob/main/CHANGELOG.md` },
-      {
-        text: '开源博客',
-        items: [
-          { text: '🤡 408CSFamily', link: 'https://142vip-cn.feishu.cn/share/base/view/shrcnuuRDWBoHLmYaknXWFuhR4d' },
-          { text: '📘 JavaScriptCollection', link: 'https://142vip.github.io/JavaScriptCollection/' },
-        ],
-      },
-    ],
-  },
+  { text: '配置参考', link: '/reference' },
+  { text: '142VIP 专区', items: brand },
 ])
 
-/**
- * 侧边栏
- */
-const sidebarConfig = defineVipSidebarConfig([
-  {
-    text: '示例文档',
-    collapsed: false,
-    items: [
-      { text: '示例文档-1', link: '/docs/example/test-1.md' },
-      { text: '示例文档-2', link: '/docs/example/test-2.md' },
-      { text: '示例文档-3', link: '/docs/example/test-3.md' },
-      { text: 'Mermaid 架构图', link: '/docs/example/mermaid.md' },
-    ],
-  },
-])
-
-/** Demo 站点配置：只写与包默认不同的品牌、导航与页脚 */
 export default defineVipVitepressConfig({
-  base: siteBase,
-  title: '@142vip/vitepress-demo',
-  titleTemplate: ':title - 等等我呀，还在努力',
-  description: '@142vip/vitepress模块包的使用Demo演示',
-  srcExclude: [],
-  head: [
-    ['link', { rel: 'icon', href: getVipBrandCdnUrl('icons/x-favicon.ico') }],
-    ['meta', { name: 'theme-color', content: '#3c8772' }],
-    ['meta', { property: 'og:url', content: 'https://github.com/142vip/core-x' }],
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: '@142vip/core-x' }],
-    ['meta', { property: 'og:description', content: `${pkg.name} - @142vip/vitepress-demo演示项目` }],
-  ],
-  themeConfig: getVipThemeConfig({
-    logo: getVipBrandCdnUrl('svg/x-logo.svg'),
-    nav: navbarConfig,
-    sidebar: { '/': sidebarConfig },
-    socialLinks: {
-      github: OPEN_SOURCE_ADDRESS.HOME_PAGE_GITHUB_VIP,
-      gitee: OPEN_SOURCE_ADDRESS.HOME_PAGE_GITEE_VIP,
+  base,
+  title: name,
+  description: '@142vip/vitepress 使用手册：接入中文搜索、Mermaid 图表、项目目录和 GitHub 仓库卡片。',
+  srcDir: 'docs',
+  markdown: {
+    config(md) {
+      md.core.ruler.before('block', 'demo-doc-examples', includeDocExamples)
     },
-    ...enableVipFooter({
-      showBackTop: true,
-      showBadge: true,
-      license: OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X,
-      pkgName: pkg.name,
-      pkgVersion: pkg.version,
-    }),
-    search: {
-      provider: 'algolia',
-      options: {
-        appId: '69JA242WYX',
-        apiKey: 'dec73bdf3277684a92aaa734e3b776c0',
-        indexName: 'core-x',
-        locales: { ...zhSearch },
-      },
-    },
-    editLink: {
-      pattern: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X}/edit/next/:path`,
-      text: '在 Github 上对本页提出修改建议',
-    },
-  }),
-  // 路径重写
-  rewrites: {
-    'CHANGELOG.md': 'changelog.md',
-    'README.md': 'index.md',
   },
+  lastUpdated: true,
+  head: [['link', { rel: 'icon', href: `${base}mark.svg` }]],
+  themeConfig: getVipThemeConfig({
+    logo: '/mark.svg',
+    themeColor: true,
+    nav,
+    sidebar,
+    search: zhLocalSearch,
+    socialLinks: [{ icon: 'github', link: OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X }],
+    outline: { label: '目录', level: [2, 3] },
+    backTop: true,
+    // 首页通过 frontmatter 关闭页脚，专区用无侧栏的预览页展示实际组件。
+    ...enableVipFooter({ pkgName: name, pkgVersion: version }),
+  }),
 }, {
-  appBuildLog: { version: pkg.version },
-  mermaid: { theme: 'default' },
+  appBuildLog: { version },
+  mermaid: true,
 })

@@ -1,8 +1,11 @@
 {
   "extends": "../../tsconfig.package.json",
   "compilerOptions": {
+    "rootDirs": ["src/components", "../../shared/docs-theme"],
     "moduleResolution": "bundler",
     "paths": {
+      "#mermaid-engine": ["shared/docs-theme/mermaid-engine.ts"],
+      "#markdown-table": ["shared/docs-theme/markdown-table.ts"],
       "typedoc": [
         "./node_modules/typedoc/dist/types/index.d.ts"
       ],

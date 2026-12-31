@@ -1,5 +1,6 @@
-import type { DefaultTheme } from 'vitepress/theme'
-import { defineVipSidebarConfig, SidebarConfig } from '@142vip/vitepress'
+import type { SidebarConfig } from '@142vip/vitepress'
+import type { DefaultTheme } from 'vitepress'
+import { defineVipSidebarConfig } from '@142vip/vitepress'
 
 // ============================================================
 // 项目分组标识（与导航栏 / 表格分组联动）
@@ -22,10 +23,7 @@ export enum ProjectId {
 /**
  * 根路径侧边栏（`/`）
  * - 按项目分组展示全部开源包与最佳实践 Demo 入口
- * - 分组顺序同时决定首页表格数据（`getTableData`）：
- *   - 「最佳实践」→ `getTableData('example')`
- *   - 其余开源分组 → `getTableData('project')`
- *   （见 `.vitepress/theme/components/project-data.ts`）
+ * - 分组顺序同时决定首页表格的顺序，见 theme/projects.data.ts。
  */
 export const rootSidebarConfig = defineVipSidebarConfig([
   {
@@ -37,6 +35,7 @@ export const rootSidebarConfig = defineVipSidebarConfig([
   {
     text: `🎮 ${ProjectId.DEMO}`,
     items: [
+      { text: 'data-source-demo', link: '/apps/data-source-demo/index.md' },
       { text: 'egg-demo', link: '/apps/egg-demo/index.md' },
       { text: 'nest-demo', link: '/apps/nest-demo/index.md' },
       { text: 'vitepress-demo', link: '/apps/vitepress-demo/index.md' },
@@ -100,36 +99,29 @@ export const rootSidebarConfig = defineVipSidebarConfig([
   },
 ])
 
-// ============================================================
-// changelog 侧边栏派生工具（供 changelogSidebarConfig 使用）
-// ============================================================
+/** 首页与更新日志按路由取目录，不假定 npm 包名与目录同名（如 oauth2.0）。 */
+export const workspaceProjects = rootSidebarConfig.flatMap(({ items = [], text = '' }) =>
+  items.flatMap(({ link = '', text: name }) => {
+    const route = /^\/(apps|packages)\/([^/]+)\/index\.md$/.exec(link)
+    if (!route)
+      return []
 
-/**
- * 根据根路径侧边栏派生各包的 changelog 侧边栏项
- * - 兼容 apps 目录（无 @142vip 前缀的 pkgName）
- */
-function getChangelogsSidebar(): SidebarConfig {
-  const changelogsSidebar: SidebarConfig = []
-  for (const { items = [] } of rootSidebarConfig) {
-    for (const { text: pkgName } of items) {
-      const pkgDirName = pkgName?.includes('@142vip') ? pkgName.split('@142vip/')[1] : pkgName
-      changelogsSidebar.push({
-        text: pkgName,
-        link: `/changelogs/${pkgDirName}/changelog.md`,
-      })
-    }
-  }
-  return changelogsSidebar
-}
+    const [, scope, dir] = route
+    return [{
+      id: text.split(/\s/)[0],
+      demo: text.includes(ProjectId.DEMO),
+      name,
+      dir,
+      path: `${scope}/${dir}`,
+      changelog: `/changelogs/${dir}/changelog.md`,
+    }]
+  }),
+)
 
-/** 获取 xxx-demo 相关左侧导航配置（changelog 页的「最佳实践」分组） */
-function getDemoSideBarConfig(): SidebarConfig {
-  return getChangelogsSidebar().filter(({ text = '' }) => text.includes('-demo'))
-}
-
-/** 获取 @142vip/xx 相关开源模块左侧导航配置（changelog 页的「开源模块」分组） */
-function getOpenSourcePkgSideBarConfig(): SidebarConfig {
-  return getChangelogsSidebar().filter(({ text = '' }) => !text.includes('-demo'))
+function getChangelogsSidebar(demo: boolean): SidebarConfig {
+  return workspaceProjects
+    .filter(project => project.demo === demo)
+    .map(({ name, changelog }) => ({ text: name, link: changelog }))
 }
 
 // ============================================================
@@ -142,9 +134,9 @@ function getOpenSourcePkgSideBarConfig(): SidebarConfig {
  * - 文档正文：typedoc 生成的侧边栏数据（由调用方读取注入，本文件保持纯数据以兼容浏览器端引用）
  * @param typedocSidebar TypeDoc 生成的侧边栏数据，见 config.ts 中 typedoc-sidebar.json 的读取
  */
-export function createDocApiSidebarConfig(typedocSidebar: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarItem {
+export function createDocApiSidebarConfig(typedocSidebar: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti[string] {
   return {
-    text: 'API',
+    base: '',
     items: [
       {
         text: '备用站点',
@@ -168,11 +160,11 @@ export function createDocApiSidebarConfig(typedocSidebar: DefaultTheme.SidebarIt
  * - 顶部固定展示 core-x 总变更日志
  * - 下方按「最佳实践」/「开源模块」分组派生自根路径侧边栏
  */
-export const changelogSidebarConfig: DefaultTheme.SidebarItem = {
+export const changelogSidebarConfig: DefaultTheme.SidebarMulti[string] = {
   base: '',
   items: [
     { text: '@142vip/core-x', link: '/changelogs/core-x/changelog.html' },
-    { text: '✔️ 最佳实践', items: getDemoSideBarConfig() },
-    { text: '🧰 开源模块', items: getOpenSourcePkgSideBarConfig() },
+    { text: '✔️ 最佳实践', items: getChangelogsSidebar(true) },
+    { text: '🧰 开源模块', items: getChangelogsSidebar(false) },
   ],
 }

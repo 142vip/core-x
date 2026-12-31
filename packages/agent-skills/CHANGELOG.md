@@ -2,6 +2,67 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## v0.0.1-alpha.15 (2026-12-31)
+
+### ✨ Features
+
+- 增加敏感信息处理和文档站开发规范 &nbsp;-&nbsp; by **chufan** [<samp>(007af)</samp>](https://github.com/142vip/core-x/commit/007af39b)
+- 增加 `Egg` 插件接入指南与健康检查模板 &nbsp;-&nbsp; by **chufan** [<samp>(c5311)</samp>](https://github.com/142vip/core-x/commit/c531137d)
+- 增加 `NestJS` 启动和分页接口模板 &nbsp;-&nbsp; by **chufan** [<samp>(34d73)</samp>](https://github.com/142vip/core-x/commit/34d73f81)
+- 增加 `VitePress` 博客起步模板与使用指南 &nbsp;-&nbsp; by **chufan** [<samp>(38045)</samp>](https://github.com/142vip/core-x/commit/3804581a)
+- 注册三套框架指南并检查模板清单与引用 &nbsp;-&nbsp; by **chufan** [<samp>(60000)</samp>](https://github.com/142vip/core-x/commit/60000210)
+
+### 🐛 Bug Fixes
+
+- 修复命令行忽略前两个用户参数的问题 &nbsp;-&nbsp; by **chufan** [<samp>(f332c)</samp>](https://github.com/142vip/core-x/commit/f332c893)
+
+### 📖 Documentation
+
+- 同步 `VuePress` 开发指南与验收步骤 &nbsp;-&nbsp; by **chufan** [<samp>(72670)</samp>](https://github.com/142vip/core-x/commit/72670e0b)
+- 同步两套文档主题的接入和验收规则 &nbsp;-&nbsp; by **chufan** [<samp>(c28c6)</samp>](https://github.com/142vip/core-x/commit/c28c651e)
+
+**Release New Version v0.0.1-alpha.15 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
+## v0.0.1-alpha.14 (2026-12-23)
+
+### ✨ Features
+
+- Taste 去除宿主绑定并新增通用执行协议 &nbsp;-&nbsp; by **chufan** [<samp>(7e823)</samp>](https://github.com/142vip/core-x/commit/7e82327d)
+- Impeccable 入口与评审生成流程改为跨 Agent 能力适配 &nbsp;-&nbsp; by **chufan** [<samp>(783eb)</samp>](https://github.com/142vip/core-x/commit/783eb1c5)
+- Impeccable 编排与素材代理说明改为宿主无关 &nbsp;-&nbsp; by **chufan** [<samp>(dddb1)</samp>](https://github.com/142vip/core-x/commit/dddb1564)
+
+### 💅 Refactors
+
+- Impeccable 审查与诊断参考文档改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(166ec)</samp>](https://github.com/142vip/core-x/commit/166ec54c)
+- Impeccable 文档与初始化参考改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(c99d6)</samp>](https://github.com/142vip/core-x/commit/c99d6a81)
+- Impeccable 视觉调整参考文档改用 skill-dir 路径 &nbsp;-&nbsp; by **chufan** [<samp>(e0a2e)</samp>](https://github.com/142vip/core-x/commit/e0a2ec08)
+
+### 📖 Documentation
+
+- 补充跨 Agent 复用约定与项目最佳实践 &nbsp;-&nbsp; by **chufan** [<samp>(ed9a5)</samp>](https://github.com/142vip/core-x/commit/ed9a5847)
+
+**Release New Version v0.0.1-alpha.14 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
+## v0.0.1-alpha.13 (2026-12-02)
+
+### ✨ Features
+
+- 接入 `taste` 与 `impeccable` &nbsp;-&nbsp; by **chufan** [<samp>(24540)</samp>](https://github.com/142vip/core-x/commit/2454003a)
+
+### 📖 Documentation
+
+- 写明 `taste` 与 `impeccable` 的用法 &nbsp;-&nbsp; by **chufan** [<samp>(72368)</samp>](https://github.com/142vip/core-x/commit/72368f7d)
+
+**Release New Version v0.0.1-alpha.13 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
+## v0.0.1-alpha.12 (2026-11-19)
+
+### ✨ Features
+
+- 写代码前先走最小完整改动 &nbsp;-&nbsp; by **chufan** [<samp>(8e805)</samp>](https://github.com/142vip/core-x/commit/8e8053bc)
+
+**Release New Version v0.0.1-alpha.12 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
 ## v0.0.1-alpha.11 (2026-10-08)
 
 ### ✨ Features

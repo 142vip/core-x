@@ -16,6 +16,9 @@ export default defineVipEslintConfig({
     '.vuepress/.cache/**',
     'vuepress.config.ts.*.mjs',
     '.agents/**',
+    // 随 @142vip/agent-skills 分发的第三方视觉技能（taste / impeccable）：脚本、素材与文档按其原始格式保留，不参与本仓 ESLint 校验与 --fix
+    'packages/agent-skills/skills/impeccable/**',
+    'packages/agent-skills/skills/taste/**',
   ],
   rules: {
     'antfu/no-import-dist': 0,

@@ -5,13 +5,14 @@
 ## 在线浏览
 
 - Github： <https://142vip.github.io/core-x>
-- Netlify： <https://pkg-x.netlify.app>
+- Netlify 备用： <https://pkg-x.netlify.app>
 - Vercel： <https://pkg-x.vercel.app>
 
 ## 我的开源
 
 ### 示例项目
 
+- [`data-source-demo`](https://github.com/142vip/core-x/tree/main/apps/data-source-demo)
 - [`egg-demo`](https://github.com/142vip/core-x/tree/main/apps/egg-demo)
 - [`nest-demo`](https://github.com/142vip/core-x/tree/main/apps/nest-demo)
 - [`vitepress-demo`](https://github.com/142vip/core-x/tree/main/apps/vitepress-demo)
@@ -90,14 +91,14 @@ npx fa run clean
 
 ## 仓库架构
 
-pnpm 9 + Turbo monorepo：`packages/` 含 31 个可发布 `@142vip/*` npm 包，`apps/` 含 4 个 `*-demo` 示例。
+pnpm 9 + Turbo monorepo：`packages/` 含 31 个可发布 `@142vip/*` npm 包，`apps/` 含 5 个 `*-demo` 示例。
 
 ```mermaid
 flowchart TB
   ROOT["core-x · pnpm9 + turbo"]
 
   PKGS["packages/ · 31 × @142vip/*"]
-  APPS["apps/ · 4 × *-demo"]
+  APPS["apps/ · 5 × *-demo"]
   VP[".vitepress/ · 根文档站 :8080"]
   DOCS["docs/ · index · apis · wiki"]
   SCR["scripts/ · ci · 发布 · commit"]
@@ -119,7 +120,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  DEMO["apps/*-demo ×4"] --> PKG["@142vip/* ×31"]
+  DEMO["apps/*-demo ×5"] --> PKG["@142vip/* ×31"]
   PKG --> UTIL["utils · open-source"]
   PKG --> CLI["fairy-cli · release-version · eslint-config"]
   PKG --> FW["Nest · Egg · VitePress · VuePress"]
@@ -182,7 +183,7 @@ flowchart TD
 
 <a href="https://github.com/142vip/core-x" title="@142vip/core-x">
   <picture>
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date&sealed_token=iaO-GLnvLpYHibmRk7lxdWHU5MRcN8yp072DbAkSuka6yVP87RCc245bDe_8qXluQuI-105rgdN5qw_G7omm8P05FDOB4ir6De_EdwCOyZUuxWCQE-LfbA" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=142vip%2Fcore-x%2C142vip%2F408csfamily%2C142vip%2Fjavascriptcollection&type=Date" />
   </picture>
 </a>
 
@@ -196,18 +197,12 @@ flowchart TD
 
 ## 联系作者
 
-若系列文章对你有所帮助，欢迎订阅公众号或微信”骚扰“，获取更多内容。**商务合作请备注来意**
+左侧为公众号，右侧为微信好友。添加好友时请备注来意。
 
-<div align="center" style="text-align: center;margin: 10px" id="we-media-container">
-    <div align="center" >
-            <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/media/main-code.png"
-                width="auto"
-                style="margin:5px;border-radius: 5px"
-                title="关注微信公众号或添加好友联系储凡" alt="关注微信公众号或添加好友联系储凡"/>
-    </div>
+<div align="center" id="we-media-container">
+    <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-code-450x450.webp" width="152" alt="关注公众号">
+    <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-443-450x450.jpg" width="152" alt="添加微信好友">
 </div>
-
-交流/加群/互看朋友圈、**聊天/提问/建议/提需求** 可以在公众号直接**私信**，有时间即会回复，偶尔的延迟和疏漏还请小伙伴们谅解，蟹蟹。
 
 <!-- #endregion we-media -->
 

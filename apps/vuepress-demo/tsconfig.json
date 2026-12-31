@@ -1,5 +1,9 @@
 {
   "extends": "../../tsconfig.package.json",
+  "compilerOptions": {
+    "moduleResolution": "bundler"
+  },
+  "include": ["vuepress.config.ts", "starter.ts"],
   "exclude": [
     "dist",
     "node_modules",

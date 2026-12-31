@@ -14,7 +14,7 @@ flowchart TB
   ROOT["core-x · pnpm9 + turbo"]
 
   PKGS["packages/ · 31 × @142vip/*"]
-  APPS["apps/ · 4 × *-demo"]
+  APPS["apps/ · 5 × *-demo"]
   VP[".vitepress/ · 根文档站 :8080"]
   DOCS["docs/ · index · apis · wiki"]
   SCR["scripts/ · ci · 发布 · commit"]
@@ -36,7 +36,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  DEMO["apps/*-demo ×4"] --> PKG["@142vip/* ×31"]
+  DEMO["apps/*-demo ×5"] --> PKG["@142vip/* ×31"]
   PKG --> UTIL["utils · open-source"]
   PKG --> CLI["fairy-cli · release-version · eslint-config"]
   PKG --> FW["Nest · Egg · VitePress · VuePress"]

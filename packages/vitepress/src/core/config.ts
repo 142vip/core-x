@@ -1,5 +1,4 @@
-import type { HeadConfig, MarkdownOptions, UserConfig } from 'vitepress'
-import type { DefaultTheme } from 'vitepress/types/default-theme'
+import type { DefaultTheme, HeadConfig, MarkdownOptions, UserConfig } from 'vitepress'
 import type { ZhSearchConfig } from './types'
 import type { VipFooterConfig } from './vip'
 import { getProductionCdnUrl } from '@142vip/cdn'
@@ -27,11 +26,8 @@ export const defaultVipFaviconHead: HeadConfig = [
  * @example getVipBrandCdnUrl('icons/x-favicon.ico')
  */
 export function getVipBrandCdnUrl(relativePath: string): string {
-  const normalized = relativePath.startsWith('media/')
-    ? relativePath
-    : `media/${relativePath.replace(/^\//, '')}`
-
-  return getProductionCdnUrl(normalized)
+  const path = relativePath.replace(/^\/+/, '')
+  return getProductionCdnUrl(path.startsWith('media/') ? path : `media/${path}`)
 }
 
 function headHasFavicon(head: HeadConfig[]): boolean {
@@ -211,9 +207,13 @@ export function resolveVipSocialLinks(
 }
 
 /** 扩展后的 VitePress 主题配置（含 `vipFooter`） */
-export type VipThemeConfig = DefaultTheme.Config & {
+export type VipThemeConfig = Omit<DefaultTheme.Config, 'footer'> & {
   footer?: DefaultTheme.Footer | false
   vipFooter?: false | VipFooterConfig
+  /** 独立于品牌页脚，带侧栏的文章也能返回顶部。 */
+  backTop?: boolean
+  /** 在导航栏显示预设配色。关闭时不读写颜色偏好，保留站点自己的 CSS 变量。 */
+  themeColor?: boolean
 }
 
 /** `getVipThemeConfig` 入参；`socialLinks` 支持数组或按 icon 名覆盖 */
@@ -223,9 +223,11 @@ export type VipThemeConfigInput = Omit<Partial<VipThemeConfig>, 'socialLinks'> &
 
 /** 默认 Markdown 配置（代码高亮主题、属性定界符） */
 export const defaultVipMarkdown: MarkdownOptions = {
+  codeCopyButtonTitle: '复制代码',
+  lineNumbers: true,
   theme: {
-    dark: 'dracula-soft',
-    light: 'vitesse-light',
+    dark: 'one-dark-pro',
+    light: 'one-light',
   },
   attrs: {
     leftDelimiter: '%{',
@@ -238,7 +240,7 @@ export const defaultVipMarkdown: MarkdownOptions = {
  * - favicon：经 `mergeVipDefaultHead` 注入；`head` 已配置 `rel="icon"` 时不覆盖
  * - logo / socialLinks：经 `getVipThemeConfig` 注入；传入字段可覆盖
  */
-export const defaultVipThemeConfig: UserConfig<DefaultTheme.Config> = {
+export const defaultVipThemeConfig: UserConfig<VipThemeConfig> = {
   lang: 'zh-CN',
   srcDir: './',
   srcExclude: ['node_modules', 'scripts'],
@@ -249,23 +251,26 @@ export const defaultVipThemeConfig: UserConfig<DefaultTheme.Config> = {
   markdown: defaultVipMarkdown,
 }
 
-/**
- * 获取主题配置
- * - 默认 `logo` / `socialLinks`；`socialLinks` 可传 `VipSocialLinkMap` 仅补 github/gitee 等
- * - `...enableVipFooter()` 返回值可直接展开入参
- * - https://vitepress.dev/zh/reference/default-theme-config
- */
-export function getVipThemeConfig(themeConfig: VipThemeConfigInput = {}): VipThemeConfig {
-  const { socialLinks, ...rest } = themeConfig
-
+/** 中文文档默认值不包含品牌、账号或第三方搜索服务。 */
+export function getDocsThemeConfig(theme: VipThemeConfig = {}): VipThemeConfig {
   return {
     aside: true,
+    vipFooter: false,
     lastUpdated: {
-      text: '最后更新于',
+      text: theme.lastUpdatedText ?? '最近更新',
+      formatOptions: {
+        forceLocale: true,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      },
     },
     notFound: {
-      title: '页面找不到啦',
-      quote: '但是，如果你不改变你的方向，如果你继续寻找，你最终可能会到达你要去的地方。',
+      title: '找不到这个页面',
+      quote: '链接可能已失效。请从首页或搜索框查找文档。',
       linkText: '返回首页',
     },
     docFooter: {
@@ -273,14 +278,42 @@ export function getVipThemeConfig(themeConfig: VipThemeConfigInput = {}): VipThe
       next: '下一篇',
     },
     outline: {
-      label: '本页内容',
+      label: '目录',
     },
     externalLinkIcon: false,
     returnToTopLabel: '返回顶部',
-    sidebarMenuLabel: '左侧菜单',
-    darkModeSwitchLabel: '切换主题',
-    logo: VIP_DEFAULT_LOGO,
-    socialLinks: resolveVipSocialLinks(socialLinks),
-    ...rest,
+    sidebarMenuLabel: '菜单',
+    darkModeSwitchLabel: '外观',
+    darkModeSwitchTitle: '切换到深色模式',
+    lightModeSwitchTitle: '切换到浅色模式',
+    ...theme,
   }
 }
+
+/** 兼容原有站点的品牌默认值。指定原生 footer 时不再重复挂载品牌页脚。 */
+export function getVipThemeConfig(themeConfig: VipThemeConfigInput = {}): VipThemeConfig {
+  const { socialLinks, ...rest } = themeConfig
+  return getDocsThemeConfig({
+    logo: VIP_DEFAULT_LOGO,
+    socialLinks: resolveVipSocialLinks(socialLinks),
+    vipFooter: rest.footer ? false : {},
+    ...rest,
+  })
+}
+
+/** 本地全文检索，无需申请 Algolia 账号。 */
+export const zhLocalSearch = {
+  provider: 'local',
+  options: {
+    translations: {
+      button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+      modal: {
+        displayDetails: '显示摘要',
+        resetButtonTitle: '清空搜索',
+        backButtonTitle: '返回',
+        noResultsText: '没有找到相关内容：',
+        footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
+      },
+    },
+  },
+} satisfies DefaultTheme.Config['search']

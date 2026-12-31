@@ -92,10 +92,11 @@ alwaysApply: true
 | 业务映射 | `business-map` 仅下游项目本地，永不进包 |
 | 维护规则 | 改 skills 真源 → 局部 build → 刷新镜像 → `--check` 防漂移（见 `self-check` skill §通用 skill 包维护） |
 
-## apps/ · 4 个 demo（均 `private`）
+## apps/ · 5 个 demo（均 `private`）
 
 | 目录 | 说明 | 常用命令 |
 |------|------|----------|
+| `data-source-demo` | `@142vip/data-source` 连接器验证 Demo（数据源管理控制台） | `cd apps/data-source-demo && pnpm build` / `pnpm test` |
 | `egg-demo` | Egg 插件集成演示 | `cd apps/egg-demo && pnpm test` |
 | `nest-demo` | Nest 启动演示 | `cd apps/nest-demo && pnpm start` |
 | `vitepress-demo` | VitePress 主题 demo | `cd apps/vitepress-demo && pnpm dev`（:3080）/ `build` |

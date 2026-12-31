@@ -1,9 +1,9 @@
 {
   "name": "@142vip/vuepress",
   "type": "module",
-  "version": "0.0.1-alpha.25",
+  "version": "0.0.1-alpha.36",
   "private": false,
-  "description": "VuePress使用的最佳实践，基于vuepress-theme-hope的封装",
+  "description": "面向文档与专栏的 VuePress 主题、站点配置和 Markdown 扩展",
   "author": "mmdapl <mmdapl@163.com>",
   "license": "MIT",
   "homepage": "https://142vip.github.io/core-x/packages/vuepress/",
@@ -42,6 +42,7 @@
   ],
   "scripts": {
     "build": "unbuild",
+    "dev": "VIP_BUILD_WATCH=1 unbuild --watch",
     "typecheck": "tsc --noEmit"
   },
   "authorInfo": {
@@ -51,20 +52,28 @@
     "homePage": "https://142vip.cn"
   },
   "dependencies": {
+    "@142vip/cdn": "0.0.1-alpha.3",
     "@142vip/open-source": "workspace:*",
-    "@142vip/vue": "0.1.6-alpha.35",
-    "@vue/repl": "4.7.0",
-    "@vuepress/bundler-vite": "2.0.0-rc.26",
-    "@vuepress/helper": "2.0.0-rc.120",
-    "@vuepress/plugin-slimsearch": "2.0.0-rc.120",
-    "@vuepress/plugin-watermark": "2.0.0-rc.120",
-    "@vueuse/core": "14.4.0",
-    "@vueuse/shared": "14.4.0",
-    "mermaid": "11.16.0",
-    "sass-embedded": "1.97.3",
-    "vue": "3.5.40",
-    "vuepress": "2.0.0-rc.26",
-    "vuepress-theme-hope": "2.0.0-rc.99"
+    "@142vip/vue": "0.1.6-alpha.38",
+    "@iconify-json/lucide": "1.2.169",
+    "@iconify-json/ri": "1.2.10",
+    "@vue/repl": "4.7.2",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/helper": "2.0.0-rc.144",
+    "@vuepress/plugin-git": "2.0.0-rc.144",
+    "@vuepress/plugin-markdown-chart": "2.0.0-rc.144",
+    "@vuepress/plugin-slimsearch": "2.0.0-rc.144",
+    "@vuepress/plugin-watermark": "2.0.0-rc.144",
+    "@vueuse/core": "15.1.0",
+    "@vueuse/shared": "15.1.0",
+    "echarts": "6.1.0",
+    "iconify-icon": "2.3.0",
+    "markdown-it": "15.2.1",
+    "mermaid": "12.4.1",
+    "sass-embedded": "1.109.0",
+    "vue": "3.5.48",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-theme-hope": "2.0.0-rc.112"
   },
   "publishConfig": {
     "access": "public",

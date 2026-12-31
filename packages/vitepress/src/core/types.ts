@@ -1,4 +1,4 @@
-import type { DefaultTheme } from 'vitepress/types/default-theme'
+import type { DefaultTheme } from 'vitepress'
 
 /**
  * 导航栏配置
@@ -21,6 +21,6 @@ export type SidebarConfigItem = DefaultTheme.SidebarItem
 export type SidebarConfig = SidebarConfigItem[]
 
 /**
- * 搜素-中文
+ * 搜索-中文
  */
 export type ZhSearchConfig = DefaultTheme.AlgoliaSearchOptions['locales']

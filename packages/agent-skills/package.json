@@ -1,9 +1,9 @@
 {
   "name": "@142vip/agent-skills",
   "type": "module",
-  "version": "0.0.1-alpha.11",
+  "version": "0.0.1-alpha.15",
   "private": false,
-  "description": "通用 Agent Skills 包：提供 workflow / code-dev / self-check / commit 等通用 skills 的同步工具",
+  "description": "通用开发、设计与敏感信息处理指南，含 VuePress、VitePress、Egg 和 NestJS 项目技能与示例",
   "author": {
     "name": "mmdapl",
     "email": "mmdapl@163.com"
