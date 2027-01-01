@@ -88,7 +88,11 @@ export function defineVipVitepressConfig(
   options: DefineVipVitepressConfigOptions = {},
 ): UserConfig<VipThemeConfig> {
   const { brand = true, mermaid, appBuildLog } = options
-  const vite = mergeVipViteConfig(userConfig.vite, { sass: true })
+  const theme = userConfig.themeConfig
+  const vite = mergeVipViteConfig(mermaid ? mergeVipMermaidViteConfig(userConfig.vite) : userConfig.vite, {
+    sass: true,
+    sharedComponents: Boolean(theme?.backTop || ((theme?.vipFooter ?? brand) && !theme?.footer)),
+  })
   let head = brand ? mergeVipDefaultHead(userConfig.head) : userConfig.head
 
   // 在加载样式前还原色盘，避免刷新后先出现默认蓝色。仅启用色盘的站点需要此脚本。
@@ -122,7 +126,7 @@ export function defineVipVitepressConfig(
     head,
     themeConfig,
     markdown: mergeVipMarkdownConfig(userConfig.markdown, mermaid === true ? {} : mermaid || undefined, options.table),
-    vite: mermaid ? mergeVipMermaidViteConfig(vite) : vite,
+    vite,
   }
 }
 

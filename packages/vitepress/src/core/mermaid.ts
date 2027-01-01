@@ -1,6 +1,7 @@
 import type { MarkdownOptions, UserConfig } from 'vitepress'
 import type { VipMermaidOptions } from './mermaid-theme'
 import { getVipMermaidOptions, isVipMermaidTheme, parseVipMermaidFenceInfo } from './mermaid-theme'
+import { mergeOptimizeDeps } from './vite'
 
 /** 与 `markdown.config(md)` 回调参数类型保持一致，避免手写精简接口 */
 type MarkdownIt = Parameters<NonNullable<MarkdownOptions['config']>>[0]
@@ -34,34 +35,11 @@ export function vipMermaidMarkdown(md: MarkdownIt, site: VipMermaidOptions = get
 
 const MERMAID_OPTIMIZE_DEPS = ['mermaid', '@braintree/sanitize-url', 'copy-to-clipboard'] as const
 
-function mergeOptimizeDepsInclude(
-  existing: string | string[] | undefined,
-): string[] {
-  const base = existing == null
-    ? []
-    : Array.isArray(existing)
-      ? [...existing]
-      : [existing]
-
-  for (const dep of MERMAID_OPTIMIZE_DEPS) {
-    if (!base.includes(dep)) {
-      base.push(dep)
-    }
-  }
-  return base
-}
-
 /** 启用 Mermaid 时合并 Vite 预构建配置，修复 sanitize-url 等依赖的 CJS/ESM 互操作问题 */
 export function mergeVipMermaidViteConfig(
   vite: UserConfig['vite'] = {},
 ): NonNullable<UserConfig['vite']> {
-  return {
-    ...vite,
-    optimizeDeps: {
-      ...vite.optimizeDeps,
-      include: mergeOptimizeDepsInclude(vite.optimizeDeps?.include),
-    },
-  }
+  return mergeOptimizeDeps(vite, MERMAID_OPTIMIZE_DEPS)
 }
 
 export type { VipMermaidOptions, VipMermaidTheme } from './mermaid-theme'

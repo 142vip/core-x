@@ -67,6 +67,58 @@ describe('站点默认值', () => {
     expect(getVipThemeConfig().logo).toBeTruthy()
   })
 
+  it('仅启用页脚或回顶时，才从共享组件的依赖链预构建所需包', () => {
+    for (const themeConfig of [undefined, getVipThemeConfig(), { vipFooter: false as const, backTop: true }]) {
+      const config = defineVipVitepressConfig({ themeConfig })
+      expect(config.vite?.optimizeDeps?.include).toEqual(expect.arrayContaining([
+        '@142vip/vitepress/theme',
+        '@142vip/vitepress > @142vip/vue/constants',
+        '@142vip/vitepress > element-plus/es/components/space/index.mjs',
+        '@142vip/vitepress > @142vip/vue > @142vip/open-source',
+        '@142vip/vitepress > @142vip/vue > element-plus',
+        '@142vip/vitepress > @142vip/vue > @element-plus/icons-vue',
+      ]))
+    }
+    expect(defineVipVitepressConfig({}, { brand: false }).vite?.optimizeDeps).toBeUndefined()
+    const themeConfig = getVipThemeConfig({ footer: { message: 'Notes' } })
+    expect(defineVipVitepressConfig({ themeConfig }).vite?.optimizeDeps).toBeUndefined()
+  })
+
+  it('尊重站点显式的预构建、排除和禁用配置，不修改原数组', () => {
+    const themeConfig = getVipThemeConfig()
+    const include = ['custom', 'element-plus', '@142vip/vitepress/theme']
+    const exclude = ['@element-plus/icons-vue']
+    const vite = { resolve: { dedupe: ['vue'] }, optimizeDeps: { include, exclude } }
+    const config = defineVipVitepressConfig({ themeConfig, vite }, { mermaid: true })
+    expect(config.vite?.resolve).toEqual(vite.resolve)
+    const optimized = config.vite?.optimizeDeps?.include ?? []
+    expect(optimized).toEqual(expect.arrayContaining([
+      ...include,
+      '@142vip/vitepress > @142vip/vue > @142vip/open-source',
+      'mermaid',
+      '@braintree/sanitize-url',
+      'copy-to-clipboard',
+    ]))
+    expect(optimized).not.toContain('@142vip/vitepress > @142vip/vue > @element-plus/icons-vue')
+    expect(optimized).not.toContain('@142vip/vitepress > @142vip/vue > element-plus')
+    expect(optimized).not.toContain('@142vip/vitepress > mermaid')
+    expect(optimized).not.toContain('@142vip/vitepress > copy-to-clipboard')
+    expect(config.vite?.optimizeDeps?.exclude).toEqual(exclude)
+    expect(include).toHaveLength(3)
+
+    for (const optimizeDeps of [{ noDiscovery: true }, { disabled: true }, { disabled: 'dev' as const }]) {
+      expect(defineVipVitepressConfig({ themeConfig, vite: { optimizeDeps } }, { mermaid: true }).vite?.optimizeDeps).toEqual(optimizeDeps)
+    }
+  })
+
+  it('同时启用图表和页脚时不重新引入被排除的包和子路径', () => {
+    const exclude = ['mermaid', 'element-plus', 'copy-to-clipboard']
+    const config = defineVipVitepressConfig({ vite: { optimizeDeps: { exclude } } }, { mermaid: true })
+    const include = config.vite?.optimizeDeps?.include ?? []
+    expect(include).toContain('@braintree/sanitize-url')
+    expect(include.some(entry => /(?:^|> )(?:mermaid|element-plus|copy-to-clipboard)(?:\/|$)/.test(entry))).toBe(false)
+  })
+
   it('不覆盖用户的代码主题、分包、SSR 和预构建配置', () => {
     const manualChunks = () => 'custom'
     const build = { rollupOptions: { output: { manualChunks } } }
