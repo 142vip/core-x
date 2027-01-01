@@ -341,14 +341,16 @@ html :is([vp-content], .vp-doc) div[class*="language-"] pre > code {
   line-height: 1.6;
 }
 
-/* 普通围栏不再占一行工具栏。给右上角留出固定位置，滚动长行时也不会盖住代码。 */
+/* 普通围栏的语言名和复制按钮共用右上角。 */
 html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) {
   --vip-copy-opacity: 0;
 }
 
 @media screen {
+  /* 让原生横轨占满代码区。只在右上角避开按钮，横向滚动时首行不会与图标重叠。 */
   html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) > pre {
-    margin-inline-end: 3rem;
+    padding-inline-end: 3rem;
+    clip-path: polygon(0 0, calc(100% - 3rem) 0, calc(100% - 3rem) 2.5rem, 100% 2.5rem, 100% 100%, 0 100%);
   }
 
   html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) > pre > code {

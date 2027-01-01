@@ -52,9 +52,19 @@ html:is(.dark, [data-theme="dark"]) {
     height: 8px;
   }
 
+  /* 行号列在滚动区外，轨道两端仅避开圆角。 */
+  html:root div[class*="language-"] pre::-webkit-scrollbar-track:horizontal {
+    margin: 0 4px;
+  }
+
   html:root div[class*="language-"] pre::-webkit-scrollbar-thumb:horizontal {
     border-block: 3px solid transparent;
+    border-bottom-width: 4px;
     background-clip: padding-box;
+  }
+
+  html:root div[class*="language-"] pre::-webkit-scrollbar-thumb:horizontal:hover {
+    border-bottom-width: 3px;
   }
 
   html:root *::-webkit-scrollbar-track:vertical {
