@@ -1,6 +1,7 @@
 import type { Theme } from 'vitepress'
 import type { VNode } from 'vue'
 import type { VipHomeTableConfig, VipThemeConfig } from '../core'
+import { VIP_CONTACT_QR_ITEMS } from '@142vip/vue/constants'
 import { setupVipAppBuildLog } from '@142vip/vue/utils'
 import ElIcon from 'element-plus/es/components/icon/index.mjs'
 import ElImage from 'element-plus/es/components/image/index.mjs'
@@ -22,6 +23,12 @@ import '../vip-theme.css'
 
 const VipHomePage = defineAsyncComponent(() => import('../components/VipHomePage.vue'))
 const VipMermaid = defineAsyncComponent(() => import('../components/VipMermaid.vue'))
+
+// 旧版 VipFooter 直接渲染 ElImage。只为默认顺序的两张联系码提供原色图层。
+const contactImages = {
+  '--vip-qr-author': `url('${VIP_CONTACT_QR_ITEMS[0].src}')`,
+  '--vip-qr-friend': `url('${VIP_CONTACT_QR_ITEMS[1].src}')`,
+}
 
 const VipFooterLinks = defineAsyncComponent(() => import('./VipFooterLinks.vue'))
 const VipFooter = defineAsyncComponent(async () => {
@@ -166,10 +173,13 @@ export default function defineVipExtendsTheme(
 
         if (isVisible.value) {
           // 只提供版本号时由主题排版；传入包名的站点继续使用组件的完整版本行。
-          const { pkgName, pkgVersion } = footerProps.value
+          const { pkgName, pkgVersion, contactQrItems } = footerProps.value
           nodes.push(
             h('footer', { class: 'global-footer' }, [
-              h('div', { class: 'global-footer__surface' }, [
+              h('div', {
+                class: ['global-footer__surface', { 'vip-default-contact': !contactQrItems }],
+                style: contactQrItems ? undefined : contactImages,
+              }, [
                 h(VipFooter, footerProps.value),
                 !pkgName && pkgVersion ? h('p', { class: 'vip-footer-version' }, `Release Version ${pkgVersion}`) : null,
                 showBrandLinks.value ? h(VipFooterLinks) : null,

@@ -9,7 +9,11 @@ declare const __VIP_SPONSORS__: VipSponsor[]
 /** 正文和 Dock 共享本地图片。关闭品牌入口时移除动态导入，避免普通站点产出二维码。 */
 export const VipContact = __VIP_CONTACT__
   ? defineAsyncComponent(async () => {
-      const { VIP_CONTACT_QR_ITEMS } = await import('@142vip/vue/constants')
+      const [{ VIP_CONTACT_QR_ITEMS }, { default: VipContactQr }] = await Promise.all([
+        import('@142vip/vue/constants'),
+        // Business 随 client-theme 打包，SFC 由 mkdist 输出到入口旁的 components 目录。
+        import('../components/VipContactQr.vue'),
+      ])
       return defineComponent({
         name: 'VipContact',
         render() {
@@ -17,15 +21,7 @@ export const VipContact = __VIP_CONTACT__
             'div',
             { 'class': 'vip-contact', 'aria-label': '联系作者' },
             VIP_CONTACT_QR_ITEMS.map(item => h('figure', { key: item.caption }, [
-              h('img', {
-                'src': item.src,
-                'alt': item.alt,
-                'width': 450,
-                'height': 450,
-                'no-view': '',
-                'loading': 'lazy',
-                'draggable': false,
-              }),
+              h(VipContactQr, { src: item.src, alt: item.alt, title: item.caption }),
               h('figcaption', item.caption),
             ])),
           )

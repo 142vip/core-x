@@ -192,6 +192,27 @@ test('明暗按钮：连续切换后不残留上一轮快照的裁剪动画', as
   }
 })
 
+test('联系作者：两张二维码随主题切换，中心图标保持原色', async (t) => {
+  const page = await visit(t, vite ? '/vip/community.html' : '/vip/index.html')
+  const codes = page.locator('.vip-contact-qr:visible')
+  await codes.first().waitFor()
+  assert.equal(await codes.count(), 2)
+  for (const code of await codes.all()) {
+    await code.scrollIntoViewIfNeeded()
+    await code.locator('img').evaluate(async img => await img.decode())
+  }
+  for (const blend of ['multiply', 'screen']) {
+    if (blend === 'screen')
+      await page.locator(vite ? '.vip-appearance' : '.vip-floating-dock-theme').first().click()
+    await page.waitForFunction(mode => getComputedStyle(document.querySelector('.vip-contact-qr__image')).mixBlendMode === mode, blend)
+    for (const code of await codes.all()) {
+      const logo = code.locator('.vip-contact-qr__logo')
+      assert.equal(await logo.evaluate(el => getComputedStyle(el).filter), 'none')
+      assert.notEqual(await logo.evaluate(el => getComputedStyle(el).backgroundImage), 'none')
+    }
+  }
+})
+
 const tablePage = vite ? '/example/markdown.html' : '/guide/markdown/tables.html'
 
 test('表格：按数字排序、恢复原顺序，修改密度和对齐，切换空数据', async (t) => {

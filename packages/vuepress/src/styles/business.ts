@@ -15,24 +15,6 @@ html .vip-contact figure {
   text-align: center;
 }
 
-html .vip-contact figure img {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: clamp(4px, 1vw, 7px);
-  aspect-ratio: 1;
-  object-fit: contain;
-  background: white;
-  color-scheme: light;
-  filter: none;
-  opacity: 1;
-  /* 扫码留白由图片自身提供，浅色背景上不再叠加卡片边线。 */
-  border: 0;
-  border-radius: 0.5rem;
-  box-shadow: none;
-}
-
 html .vip-contact figcaption {
   margin: 0.5rem 0 0;
   color: var(--vp-c-text-mute);

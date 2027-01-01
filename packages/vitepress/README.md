@@ -81,6 +81,8 @@ export default defineVipVitepressConfig({
 
 原生 `footer` 和 VIP 页脚只显示一种。有侧栏时不显示品牌页脚。旧的 `showBackTop` 跟随页脚，新站可用 `themeConfig.backTop` 单独控制，单页 frontmatter 的 `backTop` 优先。
 
+品牌页脚使用内置二维码时，码点随明暗模式切换，中心图标保持原色。传入 `vipFooter.contactQrItems` 后，主题不会反转自定义图片。正文中可单独使用 `VipContactAuthor`，传入 `:show-media="false"` 只显示联系说明。
+
 ## 主题和组件
 
 | 入口 | 用法 |

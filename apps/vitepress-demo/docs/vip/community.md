@@ -41,7 +41,9 @@ import { VipContactAuthor, VipOpenSource, VipTeam } from '@142vip/vitepress/comp
 </template>
 ```
 
-`showMedia` 决定是否显示二维码和平台链接。`repoNames` 只更改趋势图中的仓库，不会替换赞赏列表和贡献者。文章里已经放了仓库卡片时，把 `showPins` 设为 `false` 就能避免重复。
+勾选下方的「显示二维码和平台链接」，再切换深浅色模式。二维码的码点随背景切换，中心图标保留原色。取消勾选后，`VipContactAuthor` 只显示联系说明。
+
+`repoNames` 只更改趋势图中的仓库，不会替换赞赏列表和贡献者。文章里已经放了仓库卡片时，把 `showPins` 设为 `false` 就能避免重复。
 
 ## 组件预览
 

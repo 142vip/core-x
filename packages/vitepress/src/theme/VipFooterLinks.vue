@@ -16,7 +16,7 @@ import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <rect width="16" height="16" rx="1" fill="#e23434" />
         <path fill="#fff" d="M3 3h10v10h-3V6H6v7H3z" />
-      </svg>npm
+      </svg>NPM
     </a>
   </nav>
 </template>

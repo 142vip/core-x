@@ -1,8 +1,10 @@
 <script lang="ts" setup>
+import { VIP_CONTACT_QR_ITEMS } from '@142vip/vue/constants'
 import ElImage from 'element-plus/es/components/image/index.mjs'
 import ElLink from 'element-plus/es/components/link/index.mjs'
 import ElSpace from 'element-plus/es/components/space/index.mjs'
-import { VIP_CONTACT_PLATFORM_LINKS, VIP_CONTACT_QR_ITEMS } from './constants/contact-platforms.constant'
+import { VIP_CONTACT_PLATFORM_LINKS } from './constants/contact-platforms.constant'
+import VipContactQr from './VipContactQr.vue'
 import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/el-image.css'
 import 'element-plus/theme-chalk/el-link.css'
@@ -40,17 +42,7 @@ withDefaults(
         :key="qrItem.caption"
         class="vip-contact-author__wechat-item"
       >
-        <div class="vip-contact-author__wechat-card">
-          <ElImage
-            :src="qrItem.src"
-            :alt="qrItem.alt"
-            :title="qrItem.caption"
-            :preview="false"
-            class="vip-contact-author__wechat-img"
-            fit="contain"
-            loading="lazy"
-          />
-        </div>
+        <VipContactQr :src="qrItem.src" :alt="qrItem.alt" :title="qrItem.caption" />
         <p class="vip-contact-author__wechat-caption">
           {{ qrItem.caption }}
         </p>
@@ -109,24 +101,6 @@ withDefaults(
   gap: 8px;
   min-width: 0;
   text-align: center;
-}
-
-.vip-contact-author__wechat-card {
-  width: 100%;
-  aspect-ratio: 1;
-  padding: clamp(6px, 2vw, 10px);
-  border-radius: 8px;
-  color-scheme: light;
-  background: #fff;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.vip-contact-author__wechat-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .vip-contact-author__wechat-caption {

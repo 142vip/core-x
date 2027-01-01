@@ -627,9 +627,42 @@ html[data-vip-color]:not([data-vip-color='blue']) {
     }
   }
 
-  .global-footer__qrImage {
+  /* 文档站的窄屏页脚跟随站点主题，覆盖后台组件固定深底的默认值。 */
+  html:not(.dark) & .vip-contact-qr {
+    --vip-qr-blend: multiply;
+    --vip-qr-filter: none;
+  }
+
+  /* @142vip/vue 旧版页脚没有 VipContactQr。兼容默认两张码，不修改站点自定义图片。 */
+  .vip-default-contact .el-image.global-footer__qrImage {
+    padding: 0;
+    border-radius: 0;
+    background: none;
     box-shadow: none;
-    border-radius: var(--vip-radius);
+
+    img {
+      mix-blend-mode: multiply;
+
+      html.dark & {
+        filter: invert(1);
+        mix-blend-mode: screen;
+      }
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 39%;
+      border-radius: 14%;
+      background: var(--vip-qr-friend) center / 550% no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  .vip-default-contact .global-footer__qrItem:first-child .el-image.global-footer__qrImage::after {
+    inset: 37.8% 37.8% 38.2% 38.2%;
+    border-radius: 16%;
+    background-image: var(--vip-qr-author);
   }
 
   .global-footer__title {

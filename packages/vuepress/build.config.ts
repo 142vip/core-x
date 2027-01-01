@@ -10,7 +10,7 @@ export default defineBuildConfig({
     {
       builder: 'mkdist',
       input: '../../shared/docs-theme',
-      pattern: ['VipGithubPins.vue', 'VipSelect.vue', 'VipDiagram.vue', 'VipTable.vue', 'markdown-table.ts', 'mermaid-*.ts'],
+      pattern: ['VipContactQr.vue', 'VipGithubPins.vue', 'VipSelect.vue', 'VipDiagram.vue', 'VipTable.vue', 'markdown-table.ts', 'mermaid-*.ts'],
       outDir: 'dist/components',
       loaders: ['vue', 'js'],
     },
@@ -44,6 +44,7 @@ export default defineBuildConfig({
   clean: !isWatchMode,
   // VuePress 生态由 dependencies 提供，构建产物仅包含本包封装逻辑
   externals: [
+    '../components/VipContactQr.vue',
     './components/VipGithubPins.vue',
     './components/VipSelect.vue',
     './components/VipTable.vue',
