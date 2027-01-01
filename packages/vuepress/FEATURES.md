@@ -58,7 +58,7 @@ src/
 
 ## 继承与扩展维护
 
-`shared/docs-theme/` 中的 `navigation.css`、`markdown.css`、`scrollbar.css` 分别对应 `enhance.navbar`、`enhance.content`、`enhance.scrollbar`。`mermaid.css` 随 `enhance.content` 加载，正文和预览共用节点与连线样式。`search.css` 随 `enhance.search` 加载，负责搜索面板、结果和快捷键。`VipGithubPins.vue`、`VipSelect.vue` 由两个包各自编译到 `dist/components/`，VuePress 在 `client-theme.ts` 中按需注册。改公共样式后，同时构建两个包和示例站，核对导航选中、代码复制、容器与表格。
+`shared/docs-theme/` 中的 `navigation.css`、`markdown.css`、`scrollbar.css` 分别对应 `enhance.navbar`、`enhance.content`、`enhance.scrollbar`。`mermaid.css` 随 `enhance.content` 加载，正文和预览共用节点与连线样式。`search.css` 随 `enhance.search` 加载，负责搜索面板、结果和快捷键。`VipGithubPins.vue`、`VipSelect.vue`、`VipContactQr.vue` 由两个包各自编译到 `dist/components/`，其中 `VipContactQr` 由 `VipContact` 异步加载。改公共样式后，同时构建两个包和示例站，核对导航选中、代码复制、容器与表格。
 
 按功能定位维护入口：
 
@@ -155,7 +155,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 ### 业务组件与图表
 
 - `business.confirmExternal` 通过主题增强插件注入，默认关闭。`theme-components/Business.ts` 使用原生对话框和浏览器解析的地址，确认按钮保留原链接的打开方式，取消不离开当前页。
-- `VipContact` 复用本地二维码资源。`business.sponsors` 仅接收公开展示信息，由 `VipSponsors` 决定位置，支持网格和 `compact` 横排。`VipAd` 按 `placement` 读取 `business.ads`，未配置的版位不渲染。广告与赞助位共享链接校验和渲染，打印时均隐藏。
+- 正文和 Dock 共用 `VipContact`。图片取自 `@142vip/vue/constants`，两套文档主题共用 `shared/docs-theme/VipContactQr.vue`。切换 `html[data-theme="dark"]` 后核对头像颜色与四周码点。
+- `business.sponsors` 仅接收公开展示信息，由 `VipSponsors` 决定位置，支持网格和 `compact` 横排。`VipAd` 按 `placement` 读取 `business.ads`，未配置的版位不渲染。广告与赞助位共享链接校验和渲染，打印时均隐藏。
 - `styles/business.ts` 与 Dock 开关独立。`styles/content.ts` 管理图片查看器、图表、表格、提示和公式。「查看日志」入口靠右，提交摘要保留一行。
 - `markdown.echarts`、`markdown.mermaid` 和 `markdown.mark` 默认开启。图表在客户端按需渲染，切换明暗模式时更新 ECharts 实例和 Mermaid 主题。`applyVipMarkdownEnhance` 只在注册了 Mermaid 渲染器时将 `mmd` 围栏改写为 `mermaid`。
 - `client-theme.ts` 仅在正文增强开启且图表插件已注册 `Mermaid` 时注册 `VipMermaid`。传入 `source` 原文，由 `encodeData` 转为插件的 `code`，不另建渲染器。动态示例与页面源码共用 `CacheSequence.vue`。
@@ -197,12 +198,12 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
   - 悬浮提示文案清理：底层主题页面元信息会在 `aria-label` 末尾拼装饰 emoji（如 `写作日期📅`、`作者🖊`）；`client-theme.ts` 在 `enhance.tooltip` 开启时用 `MutationObserver` 持续清理 `[data-balloon-pos]` 元素的末尾 emoji（正则 `[\uFE0F\u200D\p{Extended_Pictographic}]+$`），仅在文案变化时写回避免循环；补充 `.page-info` 提示目标为默认光标而非手型
   - 组件覆盖：`enhance.navbar` 开启时，`getVipHopeTheme()` 在主题 `alias` 中精确替换 `@theme-hope/components/navbar/` 下的 `NavbarLinks`、`NavScreenLinks`、`NavbarDropdown` 与 `NavScreenMenu`；`enhance.sidebar` 开启时精确替换 `@theme-hope/components/sidebar/SidebarLinks` 与 `SidebarGroup`（用户 `alias` 优先）；产物位于 `dist/theme-components/`，`build.config.ts` 的 entries 需包含对应入口文件
   - 导航栏多级配置：`defineVipNavbarConfig([{ text, children: [{ text, link }, { text, children: [...] }] }])`，桌面点击栏目后按配置顺序展示链接和分类，点箭头展开子菜单，空间不足时在原列表展开，移动端初始只显示一级，点击后逐级展开；选中态用主题色和字重，不用底部下划线
-  - 滚动条：WebKit 伪元素使用透明轨道，纵向 4px、横向 3px。代码块横向滑块的可见部分为 2px，拖动区高 8px。桌面端悬停或聚焦时显示。支持伪元素时必须让 `scrollbar-width` 与 `scrollbar-color` 保持 `auto`，否则浏览器会忽略尺寸。其他浏览器用 `thin`。
+  - 滚动条：WebKit 伪元素使用透明轨道，纵向 4px、横向 3px。代码块的横轨两端各留 4px，行号列单独占位。用 `pre` 的内边距给复制按钮留位，避免轨道右端出现空白。滑块高 1px，指针移至滑块上时为 2px，拖动区保持 8px。桌面端悬停或聚焦代码块时显示。支持伪元素时必须让 `scrollbar-width` 与 `scrollbar-color` 保持 `auto`，否则浏览器会忽略尺寸。其他浏览器用 `thin`。
   - 目录：`metaLocales.toc` 默认「目录」。`toc.ts` 在 1280px 以下使用左下角浮层，宽屏在正文右侧常驻。
   - 更新日志与贡献者：`GitChangelog.ts` 复用 `useChangelog`、`useGitLocale` 与 `VPHeader`，与 `DateInfo.ts` 共用北京时间 `YYYY-MM-DD` 格式。每页最多显示 10 条，窄屏保留日期和编号，过长的摘要以省略号结尾。贡献者由 `GitContributors.ts` 渲染为上下排列的 `ul.vp-contributors > li.vp-contributor` 无序列表且不带链接（`display: block` 覆盖上游 flex 横向布局），默认最多展示 5 位，超出时在列表下方追加「展开全部（N 位）」/「收起」按钮并在路由切换后重置折叠状态；支持 frontmatter `contributors: [{ name, email?, avatar? }]` 显式指定（无提交历史的页面与演示页可用），`contributors: false` 隐藏区块；依赖 plugin-git 的 DOM 类名（`.vp-changelog-header`、`.vp-changelog-menu-icon`、`.vp-changelog-list`、`.vp-changelog-item-commit`、`.vp-changelog-message`、`.vp-changelog-hash`、`.vp-changelog-tag`、`.vp-contributors`、`.vp-contributor-avatar`、`.vp-contributor-name`）与全局组件名 `GitContributors`，升级 `@vuepress/plugin-git` 时需核对
   - 正文：`content.ts` 区分行内代码、代码块与代码组。引用只留左边线，表头默认无底色，行间用横线分隔；宽表格与代码块独立滚动。普通围栏的语言名和复制按钮共用右上角；触屏直接显示复制按钮。表格容器支持键盘聚焦，`--vip-table-head` 和 `--vip-table-hover` 可定制颜色。链接悬停不用下划线，键盘焦点可见。
   - 侧栏：`SidebarLinks.ts` 在挂载后监听 `max-width: 719px`。桌面隐藏整栏折叠按钮，直接渲染所有分组，手机按 `collapsible` / `expanded` 控制开合，进入子页时展开当前组。
-  - 配色：`.vuepress/styles/config.scss` 中的 `$theme-color` 为单个色值时不生成调色盘，为列表时提供选色菜单。JSC 与 408 用单色，演示站保留多色。二维码使用原图和白底，面板、图注与按钮跟随明暗模式。
+  - 配色：`.vuepress/styles/config.scss` 中的 `$theme-color` 为单个色值时不生成调色盘，为列表时提供选色菜单。JSC 与 408 用单色，演示站保留多色。二维码的码点随明暗模式切换，中心图标保留原色。
   - Dock：`FloatingDock.ts` 按 `links`、`columns`、`contact`、外观、回顶排序。宽度 < 1280px 或高度 ≤ 520px 时横排，多个快捷入口合并，单入口直达。JSC、408 传 `{ dock: { columns: false } }`，demo 保留专栏以验证站点 Logo 和链接。
   - 首页 Hero：`home.ts` 顶部以全局规则将 `#main-title.vp-hero-title` 覆盖为实心文字（覆盖上游渐变裁剪）；`max-width: 959px` 调整 `.vp-hero-info-wrapper` / `.vp-hero-infos` / `#main-title` / `#main-description` / `.vp-hero-actions` 间距与排版；`540px` 以下操作按钮弹性等宽，空间不足时换行
   - 导航栏与移动端：`navbar.ts` 桌面高度 `3.875rem`、移动端 `3.25rem`，收窄 `.vp-navbar-start` / `.vp-nav-center` / `.vp-nav-end` 间距与侧栏按钮外边距；`max-width: 959px` 调整三段式弹性布局并在 Logo 右侧展示 `.vp-site-name`（覆盖上游 `hide-in-pad`），左上角仅保留 Logo 与站点名；`719px` 以下重绘 `.vp-toggle-navbar-button`（右侧三横线 ↔ X），旧 `.vp-toggle-sidebar-button` 在启用操作组（`html.vip-mobile-actions-sidebar`）时由 `styles/mobile-actions.ts` 隐藏，由左下悬浮操作组接管

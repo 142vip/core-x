@@ -59,6 +59,8 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 - `getVipFooter(params)`：VitePress 默认单行 footer 文案
 - `enableVipFooter(params?)`：返回 `{ footer: false, vipFooter }`
 - `toVipFooterComponentProps(config)`：只传 `pkgVersion` 时显示 `Release Version` 和版本号，同时传入 `pkgName` 时保留包名。
+- 品牌页脚和独立回顶按钮会异步加载组件。开发时提前解析这些依赖，避免首次打开页面后 Vite 再次预构建。Mermaid 共用同一套合并规则：保留 `optimizeDeps.include`，跳过 `exclude` 中的包及其子路径，关闭自动发现或开发预构建时不追加依赖。
+- `VipFooter` 用 `ElImage` 显示二维码。仅内置图片应用 `vip-default-contact` 样式，站点传入的 `contactQrItems` 保持原样。
 - `VipFooterConfig`、`VipFooterLabels`、`VipThemeFooterSlice`
 - `vipTeamMembers`
 - `VipPackageJSON`、`VipProject`、`VipProjectTableProps`、`VipHomeTableConfig`
@@ -82,7 +84,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ### Vue 组件（`@142vip/vitepress/components`）
 
-- `VipContactAuthor`
+- `VipContactAuthor` 使用 `@142vip/vue/constants` 的联系码，与 VuePress 共用 `shared/docs-theme/VipContactQr.vue`。更换图片后检查明暗两种背景和扫码结果。
 - `VipGithubPins`：`items`、`title`、`layout`、`theme`；源码在 `shared/docs-theme/VipGithubPins.vue`，构建时输出到 `dist/components/`。卡片按容器宽度排列，图片高度取决于原始比例。统计图加载失败时显示链接。
 - `VipHomePage`
 - `VipMermaid`
@@ -97,7 +99,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 - 站点开启 `lastUpdated: true` 后，页脚右侧显示文章提交时间；`themeConfig.lastUpdated` 可替换默认文案和格式。
 - `defineVipExtendsTheme()` 在布局内将 `nav` 分组交给 `VipNavGroup.vue`。桌面点击分类展开下一级，手机沿用原生导航屏；普通链接和自定义组件不变。
 - `themeConfig.themeColor: true` 启用导航色盘，默认关闭。首屏脚本和 `VipThemeColor.vue` 共用 `core/theme-color.ts` 的颜色编号与存储键，站点自定义的 `nav-bar-content-after` 插槽仍保留。
-- `src/theme/vip-theme.scss` 在构建时引入 `shared/docs-theme/` 中的导航、本地搜索、Markdown、Mermaid 和滚动条样式。`search.css` 只匹配本地搜索，路径与摘要样式由 `vip-theme.scss` 补充。普通围栏在右上角切换语言名与复制图标。两套主题各自处理选中状态和剪贴板；公共样式只负责显示。修改后同时构建两个包，检查普通围栏和代码组的复制、行号及移动端滚动。
+- `src/theme/vip-theme.scss` 在构建时引入 `shared/docs-theme/` 中的导航、本地搜索、Markdown、Mermaid 和滚动条样式。`search.css` 只匹配本地搜索，路径与摘要样式由 `vip-theme.scss` 补充。普通围栏在右上角切换语言名与复制图标。两套主题各自处理选中状态和剪贴板；公共样式只负责显示。行号列在滚动区之外，横向轨道两端各留 4px。用 `pre` 的内边距给复制按钮留位，外边距会缩短轨道。修改后同时构建两个包，检查普通围栏和代码组的复制、行号及移动端滚动。
 - `VipExtendsThemeOptions`：`layoutSlots?`、`homePage?`（`false` | `VipHomePageThemeOptions` | 自定义 VNode 函数）
 - `VipHomePageThemeOptions`：`tables?`、`tableSectionId?`、`showTeam?`、`showOpenSource?`、`defaultSlot?`
 - 行为：extends VitePress DefaultTheme；注册 Element Plus 基础组件 + `VipMermaid`；`layout-bottom` 注入首页块 + 用户插槽 + `VipFooter` / `VipBackTop`；`setupVipAppBuildLog`（`@142vip/vue/utils`）
