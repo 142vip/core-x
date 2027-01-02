@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 
+## v0.0.1-alpha.16 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 正确解析下载接口返回的 `JSON` 错误信息 &nbsp;-&nbsp; by **chufan** [<samp>(9855e)</samp>](https://github.com/142vip/core-x/commit/9855ee47)
+
+**Release New Version v0.0.1-alpha.16 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/axios)**
+
 ## v0.0.1-alpha.15 (2027-01-02)
 
 ### ✨ Features
