@@ -10,7 +10,10 @@ export function iconSvg(name: string): string {
   if (!icon?.body)
     throw new Error(`找不到 Lucide 图标：${name}`)
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">${icon.body}</svg>`
+  // 个别图标（如 search-large）使用独立画布，不能套用图标集的默认尺寸。
+  const width = icon.width ?? icons.width ?? 24
+  const height = icon.height ?? icons.height ?? 24
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" aria-hidden="true">${icon.body}</svg>`
 }
 
 /** 用于图片地址或项目表的 icon 字段。 */

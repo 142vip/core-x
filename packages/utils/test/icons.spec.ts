@@ -10,6 +10,11 @@ describe('VipIcons', () => {
     expect(iconSvg('alert-circle')).toBe(iconSvg('circle-exclamation-point'))
   })
 
+  it('使用单个图标的画布尺寸，未指定时沿用图标集的默认值', () => {
+    expect(iconSvg('search-large')).toContain('viewBox="0 0 32 32"')
+    expect(iconSvg('house')).toContain('viewBox="0 0 24 24"')
+  })
+
   it.each(['', 'unknown-icon-name', '__proto__', 'constructor', 'ri:house'])('构建时拒绝无效名称 %s', (name) => {
     expect(() => VipIcons.svg(name)).toThrow('找不到 Lucide 图标')
   })
