@@ -1,7 +1,7 @@
 {
   "name": "@142vip/vitepress",
   "type": "module",
-  "version": "0.0.1-alpha.39",
+  "version": "0.0.1-alpha.40",
   "private": false,
   "description": "VitePress 中文文档主题与站点配置，提供本地搜索、Mermaid、项目目录和可选的 142VIP 品牌组件",
   "author": "mmdapl <mmdapl@163.com>",

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.40 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 兼容 `Windows` 工作区清单路径 &nbsp;-&nbsp; by **chufan** [<samp>(90b78)</samp>](https://github.com/142vip/core-x/commit/90b782f2)
+
+**Release New Version v0.0.1-alpha.40 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vitepress)**
+
 ## v0.0.1-alpha.39 (2027-01-02)
 
 ### ✨ Features
