@@ -16,7 +16,7 @@ pnpm add -D @142vip/vuepress
 
 ## 快速开始
 
-普通站点在项目根目录新建 `vuepress.config.ts`：
+在项目根目录新建 `vuepress.config.ts`。下面的配置使用自己的站点名称和作者。
 
 ```ts
 import { defineVipVuepressConfig, getVipHopeTheme } from '@142vip/vuepress'
@@ -37,7 +37,7 @@ export default defineVipVuepressConfig({
 
 ### 导航与侧栏
 
-`brand: false` 关闭预设的品牌信息，保留自己配置的作者和导航。新增 `docs/guide/README.md` 与 `docs/guide/start.md` 后，可将上面的配置替换为：
+`brand: false` 关闭预设的品牌信息，保留自己配置的作者和导航。新增 `docs/guide/README.md` 与 `docs/guide/start.md` 后，可以这样配置导航和侧栏。
 
 ```ts
 import {

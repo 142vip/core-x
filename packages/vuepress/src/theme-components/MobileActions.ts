@@ -1,51 +1,14 @@
 import type { ComponentPublicInstance, VNode } from 'vue'
+import type { VipVuepressThemeEnhanceFlags } from '../plugins/plugin-theme-enhance'
 import { defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { onContentUpdated } from 'vuepress/client'
 import { VIP_COMPACT_TOC_QUERY } from '../constants'
 import { VIP_THEME_RUNTIME_ICONS } from '../theme/icons'
 import { renderVipIcon } from './icon'
 
-/**
- * 左下角移动端悬浮操作组：侧边栏展开 / 收起与文章目录快速切换。
- *
- * 窄屏下文章目录改为左下角浮层面板（见 `src/styles/toc.ts`），只在滚动到顶部时
- * 展示目录入口会很别扭，这里将目录入口与侧边栏控制收敛到左下角，与右下角 Dock 形成
- * 对角平衡；按钮视觉与动效复用 Dock 的悬浮按钮样式。
- * - 不直接改上游状态：通过点击上游 `ToggleSidebarButton` 与 TOC 的 `.vp-toc-toggle`
- *   驱动 MainLayout / TOC 内部状态，路由切换、点击遮罩等上游行为保持一致
- * - 侧边栏打开时隐藏操作组（见 `src/styles/surface.ts`），点击侧栏与遮罩以外的区域或按 Escape 自动收起
- * - 目录面板展开时点击外部或按 Escape 自动收起
- *
- * 依赖的上游类名（升级 theme-hope 时需核对）：
- * `.theme-container.sidebar-open`、`.no-sidebar`、`#sidebar`、`.vp-toggle-sidebar-button`、
- * `#toc`、`#toc-content`、`.vp-toc-wrapper.open`、`.vp-toc-toggle`。
- */
-
-declare const __VIP_VUEPRESS_THEME_ENHANCE__: {
-  navbar: boolean
-  search: boolean
-  scrollbar: boolean
-  toc: boolean
-  sidebar: boolean
-  content: boolean
-  home: boolean
-  tooltip: boolean
-}
-
-const DEFAULT_FLAGS = {
-  toc: true,
-  sidebar: true,
-}
-
-function resolveFlags(): typeof DEFAULT_FLAGS {
-  if (typeof __VIP_VUEPRESS_THEME_ENHANCE__ === 'undefined') {
-    return DEFAULT_FLAGS
-  }
-  return {
-    toc: __VIP_VUEPRESS_THEME_ENHANCE__.toc !== false,
-    sidebar: __VIP_VUEPRESS_THEME_ENHANCE__.sidebar !== false,
-  }
-}
+// 按钮只触发 Hope 原有的切换操作，面板状态和遮罩仍由主题管理。
+// 升级主题时核对 .vp-toggle-sidebar-button、#toc-content 和 .vp-toc-toggle。
+declare const __VIP_VUEPRESS_THEME_ENHANCE__: VipVuepressThemeEnhanceFlags
 
 function renderSidebarIcon(): VNode | null {
   return renderVipIcon(VIP_THEME_RUNTIME_ICONS.mobileSidebar, {
@@ -90,7 +53,10 @@ function setTocExpanded(expanded: boolean): void {
 export default defineComponent({
   name: 'VipMobileActions',
   setup() {
-    const flags = resolveFlags()
+    // 组件单独加载时可能没有注入插件配置，沿用默认开启的行为。
+    const flags = typeof __VIP_VUEPRESS_THEME_ENHANCE__ === 'undefined' ? undefined : __VIP_VUEPRESS_THEME_ENHANCE__
+    const enableSidebar = flags?.sidebar !== false
+    const enableToc = flags?.toc !== false
     const sidebarOpen = ref(false)
     const tocOpen = ref(false)
     const hasSidebar = ref(true)
@@ -212,7 +178,7 @@ export default defineComponent({
     }
 
     onMounted(() => {
-      if (flags.toc) {
+      if (enableToc) {
         compactToc = window.matchMedia(VIP_COMPACT_TOC_QUERY)
         compactToc.addEventListener('change', closeTocOnResize)
       }
@@ -250,11 +216,11 @@ export default defineComponent({
     })
 
     return () => {
-      if (!flags.sidebar && !flags.toc) {
+      if (!enableSidebar && !enableToc) {
         return null
       }
       const buttons: VNode[] = []
-      if (flags.sidebar && hasSidebar.value) {
+      if (enableSidebar && hasSidebar.value) {
         buttons.push(h('button', {
           'ref': setSidebarTrigger,
           'type': 'button',
@@ -265,7 +231,7 @@ export default defineComponent({
           'onClick': toggleSidebar,
         }, [renderSidebarIcon()]))
       }
-      if (flags.toc && hasToc.value) {
+      if (enableToc && hasToc.value) {
         buttons.push(h('button', {
           'ref': setTocTrigger,
           'type': 'button',
