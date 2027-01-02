@@ -36,7 +36,7 @@ console.log(data) // { name: 'Ada', age: 0 }
 
 ### 为页面生成图标
 
-在站点配置或数据加载器中调用 `@142vip/utils/icons`。使用 Element Plus 的页面优先使用 `ElIcon` 和 `@element-plus/icons-vue`，其他页面可在构建时选取 Lucide 图标。
+在站点配置或数据加载器中调用 `@142vip/utils/icons`。如果页面已用 Element Plus，优先选用 `ElIcon` 和 `@element-plus/icons-vue`。其他页面可在构建时选取 Lucide 图标。
 
 ```ts
 import { VipIcons } from '@142vip/utils/icons'
@@ -59,6 +59,20 @@ VipNpm.isBarePackageName('@142vip/utils') // true
 VipNpm.isBarePackageName('vue@latest') // false
 VipNpm.isBarePackageName('../utils') // false
 ```
+
+### 查看本地工具和工作区
+
+在仓库根目录运行以下脚本，列出当前项目的 `package.json` 文件。
+
+```ts
+import { VipMonorepo, VipNpm } from '@142vip/utils'
+
+const version = await VipNpm.getPnpmVersion()
+console.log(version ?? '未检测到 pnpm')
+console.log(VipMonorepo.getPackageJSONPathList())
+```
+
+单包项目返回 `['package.json']`。如果根目录有 `pnpm-workspace.yaml`，还会调用 `pnpm ls` 查询子包。返回路径相对于当前目录，例如 `packages/utils/package.json`。如果 pnpm 不可用，只列出当前目录中已有的清单。
 
 ## 许可证
 

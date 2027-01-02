@@ -18,12 +18,13 @@ core-x 通用工具层：Node 文件/进程/Git/Docker/执行器、CLI（Command
 - `@142vip/utils/browser` → `src/browser.ts`（安全子集）
 - `@142vip/utils/node` → `src/node.ts`（re-export 主入口）
 - `@142vip/utils/enums` → `src/enums/index.ts`
+- `@142vip/utils/icons` → `src/icons.ts`（构建时生成 SVG）
 
 ### 构建时图标
 
-`@142vip/utils/icons` 单独编译 `src/icons.ts`，提供 `VipIcons` 和两个文档主题共同导出的 `iconSvg`、`iconDataUrl`、`navLabel`。图标取自 `@iconify-json/lucide`，支持当前集合中只改名称的别名。标题按文本转义，品牌标识保留原图。不要在默认入口或浏览器入口重新导出图标集。
+`@142vip/utils/icons` 单独编译 `src/icons.ts`，提供 `VipIcons` 和两个文档主题共同导出的 `iconSvg`、`iconDataUrl`、`navLabel`。图标取自 `@iconify-json/lucide`，支持当前集合中只改名称的别名。`viewBox` 优先使用单个图标的宽高，例如 `search-large` 为 32 × 32，未指定时沿用集合默认值。标题按文本转义，品牌标识保留原图。不要在默认入口或浏览器入口重新导出图标集。
 
-`test/icons.spec.ts` 覆盖名称、别名、无效输入和标题转义。更新图标集时，检查别名是否引入了旋转或翻转，并确认浏览器产物中没有 Lucide 数据。
+`test/icons.spec.ts` 覆盖名称、别名、画布尺寸、无效输入和标题转义。更新图标集时，检查别名是否引入了旋转或翻转，并确认浏览器产物中没有 Lucide 数据。
 
 ### browser 包含 / 排除
 
@@ -68,7 +69,8 @@ commandStandardExecutor(options): StandardExecutorResponse
 #### `VipMonorepo` / `VipNpm` / `VipPackageJSON`
 
 - `VipMonorepo.getPkgNames(globs)` / `getReleasePkgJSON(globs)`：按 glob 扫 workspace
-- `VipNpm`：检测本机 npm、pnpm、Turbo，封装依赖安装。`isBarePackageName` 判断输入是否为不带版本的包名，不发起网络请求。
+- `VipMonorepo.getPackageJSONPathList()`：返回相对于当前工作目录的清单路径。若有 `pnpm-workspace.yaml`，复用 `getReleasePkgJSON('./**', { rootFallback: false })` 展开子包。根清单按实际存在情况加入，结果去重。单包目录不执行 pnpm。见 `test/monorepo.spec.ts`。
+- `VipNpm`：检测本机 npm、pnpm、Turbo，封装依赖安装。版本查询直接读取命令结果，成功时加 `v` 前缀，失败或输出为空时返回 `null`。验证见 `test/npm.spec.ts`。`isBarePackageName` 判断输入是否为不带版本的包名，不发起网络请求。
 - `VipPackageJSON`：读改 `package.json`、版本与 `runScript`
 
 #### `VipDocSite` / `VipLogger`
@@ -169,7 +171,7 @@ vipConfig.mergeCommanderConfig(cliConfig, commanderConfig) // 后者覆盖前者
 ### `enums/`（`@142vip/utils/enums`）
 
 ```text
-HttpStatus // 100～505，与 axios 包状态集合对齐
+HttpStatus // 100～505，axios 包另有 506、507、508、510、511
 HttpMethod // GET | POST | PUT | DELETE | PATCH | …
 TimeDurationMs // ONE_SECOND … ONE_MONTH …
 TimeDurationSec // 同名成员，单位秒
@@ -199,7 +201,7 @@ CliCommandBaseOptions // dryRun? / vip? / logger?
 
 ## 构建
 
-`unbuild` 多入口（`index` / `browser` / `node` / `enums`）：
+`unbuild` 多入口（`index` / `browser` / `node` / `enums` / `icons`）：
 
 ```shell
 pnpm --dir packages/utils build
