@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 
+## v0.0.1-alpha.15 (2027-01-02)
+
+### ✨ Features
+
+- 增加可取消的请求防抖与队列节流 &nbsp;-&nbsp; by **chufan** [<samp>(2f5f2)</samp>](https://github.com/142vip/core-x/commit/2f5f25e0)
+
+**Release New Version v0.0.1-alpha.15 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/axios)**
+
 ## v0.0.1-alpha.14 (2026-12-31)
 
 **No Significant Changes**
