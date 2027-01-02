@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.39 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 让移动端菜单遵循侧边栏和目录开关 &nbsp;-&nbsp; by **chufan** [<samp>(79f82)</samp>](https://github.com/142vip/core-x/commit/79f82dea)
+
+**Release New Version v0.0.1-alpha.39 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.38 (2027-01-02)
 
 ### ✨ Features
