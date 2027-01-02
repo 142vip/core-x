@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.68 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 按图标的实际尺寸生成 `SVG` 画布 &nbsp;-&nbsp; by **chufan** [<samp>(c7f39)</samp>](https://github.com/142vip/core-x/commit/c7f39396)
+- 修复工具版本误判和工作区清单漏项 &nbsp;-&nbsp; by **chufan** [<samp>(3b810)</samp>](https://github.com/142vip/core-x/commit/3b8101a4)
+
+### 📖 Documentation
+
+- 补充图标入口、工具检测和工作区查询示例 &nbsp;-&nbsp; by **chufan** [<samp>(1857a)</samp>](https://github.com/142vip/core-x/commit/1857a4f6)
+
+**Release New Version v0.0.1-alpha.68 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/utils)**
+
 ## v0.0.1-alpha.67 (2027-01-02)
 
 ### ✨ Features
