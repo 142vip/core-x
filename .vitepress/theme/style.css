@@ -44,18 +44,6 @@
   content: none;
 }
 
-.core-nav-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  vertical-align: middle;
-}
-
-.core-nav-label svg {
-  width: 16px;
-  height: 16px;
-}
-
 @media (min-width: 768px) and (max-width: 1199px) {
   .VPNavBar .VPNavBarMenu {
     gap: 0;
@@ -68,7 +56,7 @@
 
 /* 平板横屏保留完整标题；宽度不足时先收起装饰图标。 */
 @media (min-width: 768px) and (max-width: 899px) {
-  .core-nav-label svg {
+  .vip-nav-label svg {
     display: none;
   }
 }

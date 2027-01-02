@@ -7,11 +7,12 @@ import {
   defineVipVitepressConfig,
   enableVipFooter,
   getVipThemeConfig,
+  iconSvg,
+  navLabel,
   renderVipInlineMarkdown,
   zhLocalSearch,
 } from '@142vip/vitepress'
 
-import { iconSvg, navLabel } from './icons'
 import { seoHead, SITE_DESCRIPTION, SITE_URL, siteBase, siteLogo, transformHead } from './seo'
 import { changelogSidebarConfig, createDocApiSidebarConfig, rootSidebarConfig } from './sidebar'
 

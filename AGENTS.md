@@ -66,6 +66,10 @@
 | 有限集合判别 | TypeScript `enum` |
 | ESM / 模块发布 | ESM 优先 + CJS 兼容（`business/ESM与模块发布`） |
 
+## 图标选用
+
+带 Element Plus 的页面优先用框架组件和 `@element-plus/icons-vue`。其他界面统一用 Lucide，品牌标识保留原图。站点配置和数据加载器从 `@142vip/utils/icons` 使用 `VipIcons`，两套文档主题的入口也提供相同的函数。按需生成 SVG，避免将整套图标数据打入客户端。
+
 ## 验证与构建
 
 - **工程基座**：`@142vip/fairy-cli`。克隆后安装任选 `pnpm i`、`npx fa ci`、`npx fa i -f`（都会触发包内 postinstall 编译）。`hooks` 见根 `fairy.config.ts`（根 `package.json` 不写 lifecycle `postinstall`）
