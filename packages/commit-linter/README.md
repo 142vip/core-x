@@ -26,7 +26,9 @@ const message = commitLinter({
 console.log(message.scope) // utils
 ```
 
-校验不通过时会打印格式说明，并以退出码 `1` 结束进程。只传 `commit` 时仅解析格式；传入 `types`、`scopes` 或 `verify` 后才会执行附加校验。
+只传 `commit` 时仅检查提交格式。传入 `types`、`scopes` 或 `verify` 中的任一项后，还会检查类型、作用域和标题长度（5–100 个字符）。自定义类型和作用域会追加到默认列表中。
+
+校验失败时进程以退出码 `1` 结束。自定义 `verify` 返回 `false` 或抛出异常也会导致校验失败。
 
 ## 常用配置
 
