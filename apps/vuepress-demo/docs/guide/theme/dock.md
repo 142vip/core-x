@@ -33,6 +33,8 @@ export const theme = getVipHopeTheme({}, {
 | `links` | 自定义链接，按照数组顺序显示 |
 | `contact`、`columns` | [联系作者与专栏](../../vip/README.md) |
 
+在正文或首页底部插入 `<VipContact />` 后，当前页只保留正文中的二维码，其他页面照常显示联系按钮。
+
 `dock: false` 关闭整组快捷操作，恢复主题原有的外观和回顶入口。需要固定的浅色站点时，同时设置主题的 `darkmode: 'disable'` 和 `dock.appearance: false`。
 
 ## 在小屏幕上试用

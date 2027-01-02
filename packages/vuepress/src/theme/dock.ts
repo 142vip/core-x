@@ -50,7 +50,7 @@ export type VipVuepressDockColumnsBehavior = boolean | VipVuepressDockColumnsOpt
 export interface VipVuepressDockOptions {
   /** 附加快捷链接，按配置顺序排列在外观切换与回到顶部按钮上方 */
   links?: VipVuepressDockLink[]
-  /** 是否显示 VIP 联系作者入口（微信 / 各平台主页），默认开启 */
+  /** 默认显示联系作者入口，正文已有 VipContact 时自动隐藏 */
   contact?: boolean
   /** VIP 专栏外链开关（142vip 官网 / 408 / code），默认全部开启 */
   columns?: VipVuepressDockColumnsBehavior

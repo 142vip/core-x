@@ -95,6 +95,7 @@ test('表格能聚焦并保留每列对齐，公式、图表和代码组选项�
   const tables = read('guide/markdown/tables.html')
   assert.equal(tables.match(/data-vip-table="border stripe compact header fixed-first align-center"/g)?.length, 1)
   assert.match(tables, /aria-label="按文章数排序"/)
+  assert.doesNotMatch(tables, /class="vip-table-search"/)
   assert.equal(tables.match(/class="vip-table-wrapper" tabindex="0"/g)?.length, 2)
   for (const align of ['left', 'center', 'right']) {
     assert.ok(tables.includes(`<td style="text-align:${align};"`))
@@ -138,8 +139,16 @@ test('文章可关闭目录与贡献者，长名单初始折叠', () => {
   assert.doesNotMatch(read('example/test-3.html'), /id="toc"|id="doc-changelog"/)
 })
 
-test('联系组件、外链确认、广告与两种赞助布局独立生效，空版位不占空间', () => {
-  assert.match(read('vip/index.html'), /class="vip-contact"/)
+test('正文已有二维码时隐藏悬浮联系入口，首页和仅有代码示例的页面保留入口', () => {
+  const contact = read('vip/index.html')
+  assert.equal(contact.match(/class="vip-contact"/g)?.length, 1)
+  assert.doesNotMatch(contact, /vip-floating-dock-cluster-contact/)
+  assert.match(contact, /vip-floating-dock-cluster-columns/)
+  assert.match(home, /vip-floating-dock-cluster-contact/)
+  assert.match(read('guide/theme/dock.html'), /vip-floating-dock-cluster-contact/)
+})
+
+test('外链确认、广告与两种赞助布局独立生效，空版位不占空间', () => {
   assert.match(read('vip/outbound.html'), /<dialog[^>]+vip-outbound/)
   const placements = read('example/placements.html')
   assert.equal(placements.match(/<aside class="vip-sponsors/g)?.length, 3)

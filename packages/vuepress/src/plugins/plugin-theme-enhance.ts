@@ -136,6 +136,12 @@ export function createVipThemeEnhancePlugin(
   }
   return {
     name: '@142vip/vuepress/theme-enhance',
+    extendsPage(page) {
+      // Markdown 已转义代码示例，再跳过注释掉的组件，避免误隐藏联系入口。
+      if (dockOptions?.contact && /<(?:VipContact|vip-contact)(?=[\s/>])/.test(page.contentRendered.replaceAll(/<!--[\s\S]*?-->/g, ''))) {
+        page.data.vipInlineContact = true
+      }
+    },
     async clientConfigFile(app) {
       // 临时入口与主题配置同生命周期，切换开关后不会沿用上一次构建的样式。
       await app.writeTemp('vip-theme/theme.css', buildThemeStyles(flags, dockOptions != null))

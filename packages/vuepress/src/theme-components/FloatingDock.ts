@@ -1,7 +1,7 @@
 import type { ComponentPublicInstance, PropType, VNode } from 'vue'
 import type { ResolvedVipDockOptions, VipVuepressDockLink, VipVuepressDockPresetItem } from '../theme/dock'
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, Transition } from 'vue'
-import { AutoLink, onContentUpdated } from 'vuepress/client'
+import { AutoLink, onContentUpdated, usePageData } from 'vuepress/client'
 import { switchAppearance } from '../../../../shared/docs-theme/theme-transition'
 import { VIP_COMPACT_DOCK_QUERY } from '../constants'
 import { VIP_DOCK_DEFAULTS, VipVuepressDockColumn, VipVuepressDockGraphic } from '../theme/dock'
@@ -202,6 +202,7 @@ export default defineComponent({
     },
   },
   setup(props) {
+    const page = usePageData<{ vipInlineContact?: boolean }>()
     const options = computed<ResolvedVipDockOptions | null>(() => props.options ?? resolveInjectedDockOptions())
     const showBackToTop = ref(false)
     // 小屏只折叠次要操作，主题切换和回到顶部仍可一步触达。
@@ -565,7 +566,7 @@ export default defineComponent({
       }
 
       const columnItems = typeof __VIP_DOCK_COLUMNS__ === 'undefined' ? [] : __VIP_DOCK_COLUMNS__
-      const hasContact = current.contact
+      const hasContact = current.contact && !page.value.vipInlineContact
       if (!current.appearance && !current.backToTop && !hasContact && columnItems.length === 0 && current.links.length === 0) {
         return null
       }
