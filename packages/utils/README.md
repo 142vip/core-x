@@ -1,8 +1,8 @@
 # @142vip/utils
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/utils?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/utils)
+[![npm version](https://img.shields.io/npm/v/@142vip/utils?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/utils)
 
-供 Node.js 和浏览器使用的日期、对象和字符串工具。
+在 Node.js 和浏览器中处理日期、对象和字符串。命令行、文件系统和 Git 工具仅在 Node.js 中提供。
 
 ## 安装
 
@@ -14,57 +14,39 @@ npm install @142vip/utils
 pnpm add @142vip/utils
 ```
 
-## 功能
-
-- Node.js：`VipNodeJS`、`VipGit`、`VipDocker`、`VipExecutor`、`VipMonorepo`、`VipNpm`、`VipPackageJSON`
-- 封装：`vipDayjs`、`vipLodash`、`VipSemver`、`VipCommander`、`vipConfig`、`VipInquirer`（Ctrl+C 一次即结束整段交互）
-- `@142vip/utils/enums`：`HttpStatus`、`TimeDurationMs`、`HttpMethod`、`ProcessExitCodeEnum`
-- 浏览器与 Node.js 使用同一句 `import … from '@142vip/utils'`；打包器命中 `exports.browser` 时加载不含 Node.js API 的构建
-- `@142vip/utils/node`：Node.js 专用入口
-
-## 配置
-
-`vipConfig.loadCliConfig(name, defaults)` 按模块名走 cosmiconfig（如 `changelog`、`commit-linter`、`releasex`）。`vipConfig.loadConfigAtPath(name, filepath)` 供 `fa lint -f` / `fa commit -f` 等显式路径加载。
-
-## 使用
+## 快速开始
 
 ```ts
-import { vipDayjs, VipGit, vipLodash, vipLogger } from '@142vip/utils'
-import { HttpStatus, TimeDurationMs } from '@142vip/utils/enums'
+import { vipLodash } from '@142vip/utils'
 
-vipDayjs.formatCurrentDateToYMD()
-vipLodash.compactMap([1, 0, 2], n => n || undefined)
-VipGit.parseCommitMsg('feat(utils): 示例')
-vipLogger.log('ok')
-
-if (code === HttpStatus.OK) {
-  // …
-}
+const data = vipLodash.omitUndefined({ name: 'Ada', age: 0, city: undefined })
+console.log(data) // { name: 'Ada', age: 0 }
 ```
 
-浏览器项目同样写 `@142vip/utils`。Vite 等打包器会按 `exports.browser` 解析到不含 Node.js API 的构建，`vipDayjs`、`vipLodash`、`vipNanoId`、`DateFormatTemplate`、`TimeDurationMs` 都从这里导出。
+只会移除值为 `undefined` 的字段，`null`、`false` 和 `0` 都会保留。
 
-CLI：
+## 常用配置
+
+### 选择入口
+
+- `@142vip/utils`：在支持 `browser` 条件的打包器中自动使用浏览器版本。
+- `@142vip/utils/browser`：显式使用浏览器入口，可调用 `vipDayjs`、`vipLodash` 和 `vipNanoId`。
+- `@142vip/utils/node`：用于脚本和服务端，提供 `VipGit`、`VipNpm`、`VipNodeJS` 和 `VipMonorepo`。
+- `@142vip/utils/enums`：直接导入 `TimeDurationMs`、`HttpStatus` 等枚举。
+
+### 判断 npm 包名
+
+在 Node.js 脚本里拼接仓库地址前，用 `VipNpm.isBarePackageName` 区分包名和安装参数。它只检查格式，不查询 npm，也不判断名称是否可注册。
 
 ```ts
-import { VipCommander } from '@142vip/utils'
+import { VipNpm } from '@142vip/utils'
 
-const program = new VipCommander('my-cli', '1.0.0', '描述')
-program.init({ summary: '...' }).parse(process.argv)
+VipNpm.isBarePackageName('@142vip/utils') // true
+VipNpm.isBarePackageName('vue@latest') // false
+VipNpm.isBarePackageName('../utils') // false
 ```
 
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/utils
-```
-
-## 参考
-
-- [@142vip/utils](https://www.npmjs.com/package/@142vip/utils)
-
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

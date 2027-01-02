@@ -6,6 +6,11 @@ import { vipLogger } from './logger'
 import { VipNodeJS } from './nodejs'
 import { VipPackageJSON } from './package-json'
 
+/** 只接受裸包名或 @scope/name，排除路径、版本和标签；不检查包是否已发布。 */
+function isBarePackageName(name: string): boolean {
+  return /^(?:@[a-z\d~-][\w.~-]*\/)?[a-z\d~-][\w.~-]*$/i.test(name)
+}
+
 /**
  * 接受版本字符串模板（例如“release v”或“This is the %s release”）。
  * - 如果模板包含任何“%s”占位符，则它们将替换为版本号;
@@ -356,6 +361,7 @@ async function userLogin(args: { registry: string }): Promise<void> {
 }
 
 export const VipNpm = {
+  isBarePackageName,
   formatVersionStr,
   getNpmVersion,
   getNodeVersion,

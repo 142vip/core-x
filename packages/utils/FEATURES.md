@@ -8,6 +8,8 @@ core-x 通用工具层：Node 文件/进程/Git/Docker/执行器、CLI（Command
 
 浏览器项目与 Node 一样写 `import … from '@142vip/utils'`。`exports` 的 `browser` 条件指向 `src/browser.ts` 的构建，把 Node API 留在 Node 入口。
 
+维护入口：`src/browser.ts` 和 `src/node.ts` 分别组织浏览器与 Node.js 导出。新增工具先检查依赖能否在浏览器加载，不把文件、进程或命令执行模块引入浏览器入口。
+
 ## 功能
 
 ### 子路径（`package.json` exports）
@@ -60,7 +62,7 @@ commandStandardExecutor(options): StandardExecutorResponse
 #### `VipMonorepo` / `VipNpm` / `VipPackageJSON`
 
 - `VipMonorepo.getPkgNames(globs)` / `getReleasePkgJSON(globs)`：按 glob 扫 workspace
-- `VipNpm`：本机 npm/pnpm/turbo 探测与安装封装
+- `VipNpm`：检测本机 npm、pnpm、Turbo，封装依赖安装。`isBarePackageName` 判断输入是否为不带版本的包名，不发起网络请求。
 - `VipPackageJSON`：读改 `package.json`、版本与 `runScript`
 
 #### `VipDocSite` / `VipLogger`
@@ -194,15 +196,16 @@ CliCommandBaseOptions // dryRun? / vip? / logger?
 `unbuild` 多入口（`index` / `browser` / `node` / `enums`）：
 
 ```shell
-cd packages/utils && pnpm build
+pnpm --dir packages/utils build
 ```
 
 ## 验证
 
 ```shell
-cd packages/utils && pnpm test
-cd packages/utils && pnpm test:coverage
-cd packages/utils && pnpm build && pnpm typecheck
+pnpm --dir packages/utils test
+pnpm --dir packages/utils test:coverage
+pnpm --dir packages/utils build
+pnpm --dir packages/utils typecheck
 ```
 
 ## 演示
