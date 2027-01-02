@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 
+## v0.0.3-alpha.48 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 校正指定包发版的目录、预览和推送行为 &nbsp;-&nbsp; by **chufan** [<samp>(1baf2)</samp>](https://github.com/142vip/core-x/commit/1baf2567)
+
+**Release New Version v0.0.3-alpha.48 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/fairy-cli)**
+
 ## v0.0.3-alpha.47 (2027-01-02)
 
 ### 🐛 Bug Fixes
