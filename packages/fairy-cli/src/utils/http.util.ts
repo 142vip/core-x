@@ -1,5 +1,5 @@
 /**
- * fairy-cli 内置 HTTP（Node 18+ `fetch`），避免额外依赖 `@142vip/axios`。
+ * 保留公开的 fetchJson / fetchText 接口，调用方可继续传入原生 RequestInit。
  */
 
 /** 非 2xx 响应时抛出，携带 status / url / 响应体摘要 */
@@ -8,7 +8,9 @@ export class FairyHttpError extends Error {
   readonly url: string
 
   constructor(status: number, url: string, body?: string) {
-    const detail = body != null && body.length > 0 ? `: ${body}` : ''
+    // 网关错误页可能包含 IP、脚本和诊断信息，不能把原文交给终端反复渲染。
+    const summary = body?.trim().replace(/\s+/g, ' ').slice(0, 200)
+    const detail = summary && !summary.startsWith('<') ? `: ${summary}` : ''
     super(`HTTP ${status} ${url}${detail}`)
     this.name = 'FairyHttpError'
     this.status = status
@@ -19,6 +21,10 @@ export class FairyHttpError extends Error {
 /** 读取失败响应体；网络异常时回落空串，避免掩盖原始 HTTP 错误 */
 async function readErrorBody(response: Response): Promise<string> {
   try {
+    if (response.headers?.get('content-type')?.includes('text/html')) {
+      await response.body?.cancel()
+      return ''
+    }
     return await response.text()
   }
   catch {

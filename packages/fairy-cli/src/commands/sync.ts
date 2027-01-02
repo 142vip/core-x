@@ -1,27 +1,20 @@
 import type { VipCommanderOptions, VipPackageCliCommander } from '@142vip/utils'
+import { setTimeout as delay } from 'node:timers/promises'
+import { createDebouncedRequest, createVipAxios, HttpStatus, isAxiosError, isCancel } from '@142vip/axios'
 import {
+  RegistryAddressEnum,
+  TimeDurationMs,
   VipColor,
   VipConsole,
   VipInquirer,
   vipLogger,
   VipMonorepo,
   VipNodeJS,
+  VipNpm,
 } from '@142vip/utils'
 import { name as fairyCliPackageName } from '../../package.json'
 import { CommandEnum } from '../constant'
-import {
-  fetchJson,
-  fetchText,
-  logDryRunSteps,
-  registerFairySubcommand,
-  runOrDryRun,
-} from '../utils'
-
-enum CNPMPackageState {
-  Waiting = 'waiting',
-  Processing = 'processing',
-  Success = 'success',
-}
+import { registerFairySubcommand, runOrDryRun } from '../utils'
 
 interface RequestSync {
   ok: boolean
@@ -30,99 +23,95 @@ interface RequestSync {
 
 interface SyncState {
   ok: boolean
-  id: string
-  type: string
-  state: CNPMPackageState
-  logUrl: string
+  logUrl?: string
 }
 
-function NPMSYNC_PUT(packageName: string) {
-  return `https://registry-direct.npmmirror.com/-/package/${packageName}/syncs`
+interface NpmSearchResult {
+  objects: {
+    package: { name: string, description?: string }
+  }[]
 }
 
-function NPMSYNC_STATE(packageName: string, logId: string) {
-  return `https://registry.npmmirror.com/-/package/${packageName}/syncs/${logId}`
-}
-
-function NPM_SEARCH(keyword: string) {
-  return `https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(keyword)}&size=20`
-}
+// 交互停留时间不定，使用 Node HTTP/1.1 适配器，避免保留空闲的 HTTP/2 会话。
+const registry = createVipAxios({
+  adapter: 'http',
+  httpVersion: 1,
+  timeout: 10 * TimeDurationMs.ONE_SECOND,
+})
 
 /** 发起 cnpm 同步 */
 async function requestSync(packageName: string, dryRun?: boolean): Promise<void> {
-  const syncUrl = NPMSYNC_PUT(packageName)
+  const path = `/-/package/${packageName}/syncs`
+  const syncUrl = `${RegistryAddressEnum.NPM_ALIBABA_DIRECT}${path}`
+  const stateUrl = `${RegistryAddressEnum.NPM_ALIBABA}${path}`
 
   await runOrDryRun(dryRun, 'sync', [
     `PUT ${syncUrl}`,
-    `GET ${NPMSYNC_STATE(packageName, '{id}')}（约 2s 后轮询）`,
+    `GET ${stateUrl}/{id}（约 2s 后查询）`,
     `GET {logUrl}（拉取同步日志）`,
   ], async () => {
-    const responseJSON = await fetchJson<RequestSync>(syncUrl, { method: 'PUT' })
+    vipLogger.logByBlank(`【${fairyCliPackageName}】开始同步 ${VipColor.green(packageName)}`)
+    const { data: task } = await registry.put<RequestSync>(syncUrl)
+    if (!task.ok || !task.id)
+      throw new Error('镜像站未返回同步任务编号')
 
-    if (!responseJSON.ok) {
-      VipConsole.log(`requestSync--json : ${JSON.stringify(responseJSON)}`)
-      VipNodeJS.existErrorProcess()
+    // 等待镜像站生成日志，查询失败也应由当前命令处理。
+    await delay(2 * TimeDurationMs.ONE_SECOND)
+    const { data: state } = await registry.get<SyncState>(`${stateUrl}/${task.id}`)
+    if (!state.ok)
+      throw new Error(`无法查询同步任务 ${task.id}`)
+    if (!state.logUrl) {
+      VipConsole.log(`已提交同步任务 ${task.id}，暂未生成日志`)
+      return
     }
-
-    setTimeout(async () => {
-      const logUrl = await getPackageSyncLogUrl(packageName, responseJSON.id)
-      if (logUrl != null) {
-        await getPackageSyncLog(logUrl)
-      }
-    }, 2000)
+    const { data: log } = await registry.get<string>(state.logUrl, { responseType: 'text' })
+    VipConsole.log(log)
   })
 }
 
-async function getPackageSyncLogUrl(packageName: string, logId: string): Promise<string | null> {
-  const stateUrl = NPMSYNC_STATE(packageName, logId)
-  const stateRes = await fetchJson<SyncState>(stateUrl)
+/** 限流只影响本次选包。继续编辑时直接更新本地候选，不再向 npm 重试。 */
+function createPackageSearch() {
+  const search = createDebouncedRequest(async (keyword: string, signal) => {
+    const { data } = await registry.get<NpmSearchResult>(`${RegistryAddressEnum.NPM}/-/v1/search`, {
+      params: { text: keyword, size: 20 },
+      signal,
+      timeout: 5 * TimeDurationMs.ONE_SECOND,
+    })
+    return data.objects.map(({ package: pkg }) => ({
+      name: pkg.name,
+      value: pkg.name,
+      description: pkg.description,
+    }))
+  }, 400)
 
-  if (stateRes.ok) {
-    return stateRes.logUrl
-  }
-  vipLogger.error(`getPackageSyncState-->err:${JSON.stringify(stateRes)}`)
-  VipNodeJS.existErrorProcess()
-  return null
-}
+  let offlineReason = ''
+  return async (input: string | undefined, { signal }: { signal: AbortSignal }) => {
+    const keyword = input?.trim()
+    if (!keyword || signal.aborted)
+      return []
 
-async function getPackageSyncLog(logUrl: string): Promise<void> {
-  const syncLog = await fetchText(logUrl)
-  VipConsole.log(`getPackageSyncLog: ${syncLog}`)
-}
-
-async function execSync(packageName: string, dryRun?: boolean): Promise<void> {
-  if (dryRun) {
-    logDryRunSteps('sync', [`延迟 1s 后执行同步流程`, `包名: ${packageName}`])
-    await requestSync(packageName, true)
-    return
-  }
-
-  setTimeout(async () => {
-    vipLogger.logByBlank(`---------【${fairyCliPackageName}】模块：${VipColor.green(packageName)}，开始同步 ------- `)
-    await requestSync(packageName, false)
-  }, 1000)
-}
-
-/** npm 在线搜索（供 Inquirer promptSearch 使用） */
-async function searchNpmPkgOnline(input: string | undefined, options: { signal: AbortSignal }) {
-  if (input == null) {
-    return []
-  }
-
-  const data = await fetchJson<{
-    objects: ReadonlyArray<{
-      package: {
-        name: string
-        description: string
+    if (!offlineReason && keyword.length >= 2 && (!keyword.startsWith('@') || /\/.+/.test(keyword))) {
+      try {
+        const choices = await search(keyword, signal)
+        if (signal.aborted)
+          return []
+        if (choices.length)
+          return choices
       }
-    }>
-  }>(NPM_SEARCH(input), { signal: options.signal })
+      catch (error) {
+        if (signal.aborted || isCancel(error))
+          return []
+        offlineReason = isAxiosError(error) && error.response?.status === HttpStatus.TOO_MANY_REQUESTS
+          ? 'npm 搜索已限流（HTTP 429）'
+          : 'npm 搜索暂不可用'
+      }
+    }
 
-  return data.objects.map(pkg => ({
-    name: pkg.package.name,
-    value: pkg.package.name,
-    description: pkg.package.description,
-  }))
+    if (!VipNpm.isBarePackageName(keyword))
+      return []
+    const description = offlineReason ? `${offlineReason}，请确认完整包名后回车` : '按输入的完整包名同步'
+    return [{ name: keyword, value: keyword, description }]
+  }
 }
 
 /**
@@ -133,16 +122,26 @@ async function searchNpmPkgOnline(input: string | undefined, options: { signal: 
 export async function syncMain(program: VipPackageCliCommander): Promise<void> {
   registerFairySubcommand<[string | undefined, VipCommanderOptions]>(program, CommandEnum.SYNC, async (packageName, options) => {
     if (packageName == null && options.vip) {
-      const pkgJSON = VipMonorepo.getReleasePkgJSON('./packages/*')
-      const packageNames = pkgJSON.map(pkg => pkg.name)
+      const packageNames = VipMonorepo.getPkgNames('./packages/*')
       packageName = await VipInquirer.promptSearch('请选择需要同步的模块包名称：', VipInquirer.handleSimpleSearchSource(packageNames))
     }
     else if (packageName == null) {
-      packageName = await VipInquirer.promptSearch('请输入需要同步的模块包名称：', searchNpmPkgOnline)
+      packageName = await VipInquirer.promptSearch('请输入需要同步的模块包名称：', createPackageSearch())
     }
 
-    if (packageName != null) {
-      await execSync(packageName, options.dryRun)
+    if (packageName == null)
+      return
+    try {
+      if (!VipNpm.isBarePackageName(packageName))
+        throw new Error('请提供完整包名，例如 @142vip/utils')
+      await requestSync(packageName, options.dryRun)
+    }
+    catch (error) {
+      // 不输出响应体或日志签名地址。
+      const status = isAxiosError(error) && error.response?.status
+      const reason = status ? `HTTP ${status}` : error instanceof Error ? error.message : '请求异常'
+      VipConsole.error(`同步失败：${reason}`)
+      VipNodeJS.existErrorProcess()
     }
   }, (command) => {
     command.argument('[packageName]', '需要同步的模块包名称')

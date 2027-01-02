@@ -139,12 +139,14 @@ src/
 - `-r, --registry`：默认 `RegistryAddressEnum.NPM`
 - 交互确认 dry-run 后执行 `npm publish --access public --registry=...`
 
-**`sync`**（aliases: `s`, `sy`, `syn`）— 默认 `vip: true`
+**`sync [packageName]`**（别名：`s`、`sy`、`syn`）
 
-- 参数 `[packageName]`
-- `vip` 且无包名：从 `VipMonorepo.getReleasePkgJSON('./packages/*')` 选择
-- 否则：npm 在线搜索选包
-- 调用 npmmirror `PUT .../-/package/{name}/syncs` 触发 CNPM 同步
+- `fa sync @142vip/utils`：直接同步指定包，不查询 npm。包名不带版本号。
+- `fa sync`：停止输入 400 毫秒后搜索 npm。遇到限流或网络错误，本次选包不再联网搜索。补全包名，核对后按回车即可。
+- `fa sync --vip`：通过 `VipMonorepo.getPkgNames` 列出当前仓库 `packages/*` 下的包，不查询 npm。
+- 选定包后向 npmmirror 提交同步任务，约 2 秒后查询任务并读取日志。`--dry-run` 只预览这些步骤，不提交任务。
+
+搜索和同步共用 `@142vip/axios` 的 HTTP/1.1 客户端。每次选包创建一个 `createDebouncedRequest` 搜索函数，取消旧输入不会触发离线模式。搜索超时为 5 秒，提交任务、查询状态和读取日志各为 10 秒。提交任务不做防抖，也不自动重试。
 
 **`deploy`**（aliases: `de`, `dep`）
 
@@ -227,15 +229,16 @@ src/
 ## 构建
 
 ```shell
-cd packages/fairy-cli && pnpm build
+pnpm --dir packages/fairy-cli build
 ```
 
 ## 验证
 
 ```shell
-cd packages/fairy-cli && pnpm test
-cd packages/fairy-cli && pnpm test:coverage
-cd packages/fairy-cli && pnpm build && pnpm typecheck
+pnpm --dir packages/fairy-cli test
+pnpm --dir packages/fairy-cli test:coverage
+pnpm --dir packages/fairy-cli build
+pnpm --dir packages/fairy-cli typecheck
 ```
 
 测试与源码对应（`test/helpers/command-runner.ts` 提供 `runCliArgv` / `findCommand`）：
