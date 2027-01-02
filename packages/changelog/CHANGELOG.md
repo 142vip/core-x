@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.28 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 优先使用 `--github` 指定的目标仓库 &nbsp;-&nbsp; by **chufan** [<samp>(91bb0)</samp>](https://github.com/142vip/core-x/commit/91bb0899)
+
+**Release New Version v0.0.1-alpha.28 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/changelog)**
+
 ## v0.0.1-alpha.27 (2026-10-08)
 
 ### 📖 Documentation
