@@ -69,12 +69,13 @@ flowchart LR
 用下方配置替换上例的站点配置。默认品牌图标可由 `head` 中的 `rel="icon"` 覆盖。`socialLinks` 传对象补充同名平台，传数组则完整替换。
 
 ```ts
-import { defineVipVitepressConfig, enableVipFooter, getVipThemeConfig, zhLocalSearch } from '@142vip/vitepress'
+import { defineVipVitepressConfig, enableVipFooter, getVipThemeConfig, navLabel, zhLocalSearch } from '@142vip/vitepress'
 
 export default defineVipVitepressConfig({
   title: '项目文档',
   srcDir: 'docs',
   themeConfig: getVipThemeConfig({
+    nav: [{ text: navLabel('house', '首页'), link: '/' }],
     search: zhLocalSearch,
     socialLinks: [],
     floatingAppearance: true,
@@ -100,6 +101,8 @@ export default defineVipVitepressConfig({
 `themeConfig.floatingAppearance: true` 将明暗按钮移到右下角，桌面端位于回顶按钮上方，手机端与回顶按钮并排。从深色切到浅色时，浅色从点击位置展开；用键盘操作时，从按钮中心展开。系统开启「减少动态效果」或浏览器不支持视图过渡时直接切换。默认保留导航栏入口。固定外观或强制跟随系统时，不显示切换按钮。`socialLinks: []` 可隐藏导航栏社交链接。
 
 原生 `footer` 和 VIP 页脚只显示一种。有侧栏时不显示品牌页脚。旧的 `showBackTop` 跟随页脚，新站可用 `themeConfig.backTop` 单独控制，单页 frontmatter 的 `backTop` 优先。
+
+导航和侧栏标题用 `navLabel('house', '首页')`。首页卡片需要内联图标时用 `iconSvg('package')`，表格图片用 `iconDataUrl('package')`。三个函数都从 `@142vip/vitepress` 导入，在站点配置或数据加载器中调用。
 
 开启 `floatingContact` 后，没有品牌页脚的页面会在右下角显示「联系作者」。如果正文已使用 `VipContactAuthor`，可在该页的 frontmatter 中设置 `floatingContact: false`，避免重复显示。
 

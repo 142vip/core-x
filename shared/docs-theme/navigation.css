@@ -1,3 +1,16 @@
+.vip-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  vertical-align: middle;
+}
+
+.vip-nav-label > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
 /* 外观入口共用一个线框图标。按钮名称和打开状态沿用各框架的无障碍属性。 */
 html :is(.vp-navbar .vp-appearance-button, .vip-palette-trigger) {
   display: grid;

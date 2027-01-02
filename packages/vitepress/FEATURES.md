@@ -2,6 +2,8 @@
 
 技术说明。不随 npm 发布。
 
+配置入口从 `@142vip/utils/icons` 导出 `VipIcons`、`navLabel`、`iconSvg` 和 `iconDataUrl`。仅在构建端调用。主题用 `ChatDotRound` 渲染联系按钮。`floatingContact` 与品牌页脚互斥，下游不需要覆盖布局。
+
 ## 定位
 
 VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plus 组件、全局页脚、TypeDoc 默认项、workspace 包索引。core-x 根文档站（`.vitepress/`）与 `apps/vitepress-demo` 都通过包导出使用它。
