@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.67 (2027-01-02)
+
+### ✨ Features
+
+- 校验裸包名并补充镜像同步地址 &nbsp;-&nbsp; by **chufan** [<samp>(6126c)</samp>](https://github.com/142vip/core-x/commit/6126c080)
+- 新增构建时图标入口 `VipIcons` &nbsp;-&nbsp; by **chufan** [<samp>(ac519)</samp>](https://github.com/142vip/core-x/commit/ac519af8)
+
+**Release New Version v0.0.1-alpha.67 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/utils)**
+
 ## v0.0.1-alpha.66 (2026-11-19)
 
 ### ✨ Features
