@@ -4,55 +4,29 @@
 
 ## 定位
 
-`@142vip/_example` 是 unbuild 包的最小母版（`private: true`），供 `./scripts/npm-pkg` 复制后改写为可发布包，本身不计入 31 个可发布包。
+<!-- package-description -->私有模板，供 `./scripts/npm-pkg` 生成新包。
 
 ## 功能
 
-### 子路径
-
-- `@142vip/_example`：主入口（`src/index.ts` → `src/core`）
-
-### 导出符号
-
-- `createExampleMessage(name: string): string`：示例函数，返回问候字符串（见 `src/core/example.ts`）
-
-### 目录结构
-
-```
-packages/_example/
-├── src/
-│   ├── core/
-│   │   ├── example.ts   # 核心逻辑
-│   │   └── index.ts
-│   └── index.ts         # 包入口 re-export
-├── build.config.ts
-├── package.json
-└── tsconfig.json
-```
+- 入口：`src/index.ts` 通过 `src/core/index.ts` 导出 `src/core/example.ts`。
+- `createExampleMessage(name: string): string` 返回包含包名和输入名字的字符串，不读写文件。
 
 ## 配置
 
-无
+无运行时配置。发布入口和文件范围见 `package.json` 的 `exports`、`files`。
 
 ## 最佳实践
 
-- 新包优先用 `./scripts/npm-pkg <名>` 从此目录复制，勿手建目录
-- 复制后替换 `createExampleMessage` 为实际 API，并更新 `package.json` 的 `name` / `description`
-- 保持 `src/core/` + 根 `index.ts` re-export 结构
-- `private` 包勿写入根 README 可发布包列表
-- 改母版后跑 `pnpm build && pnpm typecheck` 确保脚手架可用
-- README / FEATURES 章节顺序遵循 npm 包规范
+替换示例函数时同步修改入口、README 的调用示例和测试。新增 Node.js 依赖前确认是否需要浏览器入口。
 
 ## 构建
 
-`unbuild` → `cd packages/_example && pnpm build`
+`pnpm --dir packages/_example build` 使用 unbuild 输出 ESM、CommonJS 和类型声明。
 
 ## 验证
 
 ```shell
-cd packages/_example && pnpm build && pnpm typecheck
+pnpm --dir packages/_example typecheck
+pnpm --dir packages/_example build
+npm pack ./packages/_example --dry-run --ignore-scripts
 ```
-
-## 演示
-
-无

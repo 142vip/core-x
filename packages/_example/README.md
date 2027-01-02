@@ -2,54 +2,29 @@
 
 [![NPM version](https://img.shields.io/npm/v/@142vip/_example?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/_example)
 
-新建 `@142vip/*` 包的最小脚手架（`private: true`，不发布 npm）。
+<!-- package-description -->这是创建新包用的私有模板，不发布到 npm。下方命令适用于生成并发布后的包。
 
 ## 安装
 
-仓库内使用，不安装到 npm。本地验证：
-
 ```shell
-cd packages/_example && pnpm build && pnpm typecheck
+# npm
+npm install @142vip/_example
+
+# pnpm
+pnpm add @142vip/_example
 ```
 
-## 功能
-
-- `unbuild` 双格式（`.mjs` + `.cjs`）骨架
-- `exports` 与 `src/core` 目录约定
-- 示例导出 `createExampleMessage`
-- 由 `./scripts/npm-pkg` 复制创建新包
-
-## 配置
-
-无
-
-## 使用
+## 快速开始
 
 ```ts
 import { createExampleMessage } from '@142vip/_example'
 
-createExampleMessage('world') // => 'Hello from @142vip/_example: world'
+console.log(createExampleMessage('Ada'))
+// Hello from @142vip/_example: Ada
 ```
 
-新建包：
-
-```shell
-./scripts/npm-pkg <包目录名>
-```
-
-## 升级
-
-无（private，不经 npm 发布）
-
-## 参考
-
-- [142vip Monorepo](https://github.com/142vip/core-x)
-- [unbuild](https://github.com/unjs/unbuild)
-
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 
 Copyright (c) 2019-present, @142vip 储凡
-
-**仅供学习参考，商业使用请保留作者版权信息，作者不保证也不承担任何软件的使用风险。**

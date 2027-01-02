@@ -92,7 +92,7 @@ function toPascal(name: string): string {
 function copyDir(from: string, to: string): void {
   VipNodeJS.mkdirSync(to)
   for (const name of VipNodeJS.readdirSync(from)) {
-    if (name === 'dist' || name === 'node_modules') {
+    if (name === 'dist' || name === 'node_modules' || name === 'coverage' || name.startsWith('.')) {
       continue
     }
     const src = VipNodeJS.pathJoin(from, name)
@@ -105,11 +105,11 @@ function copyDir(from: string, to: string): void {
   }
 }
 
-function walkReplace(dir: string, pairs: Array<[string, string]>): void {
+function walkReplace(dir: string, pairs: Array<[string, string]>, summary: string): void {
   for (const name of VipNodeJS.readdirSync(dir)) {
     const full = VipNodeJS.pathJoin(dir, name)
     if (VipNodeJS.isDirectory(full)) {
-      walkReplace(full, pairs)
+      walkReplace(full, pairs, summary)
       continue
     }
     if (!/\.(?:json|md|ts|js|mjs|cjs)$/.test(name)) {
@@ -119,101 +119,11 @@ function walkReplace(dir: string, pairs: Array<[string, string]>): void {
     for (const [from, to] of pairs) {
       text = text.split(from).join(to)
     }
+    // 只替换标记所在行，模板改写说明文字时不需要同步改脚本。
+    if (name.endsWith('.md'))
+      text = text.replace(/^<!-- package-description -->.*$/m, () => summary)
     VipNodeJS.writeFileByUTF8(full, text)
   }
-}
-
-function writeFeatures(dir: string, pkgDir: string, pkgName: string, exportFn: string, description: string): void {
-  const summary = description.length > 0 ? description : `${pkgName} 模块`
-  VipNodeJS.writeFileByUTF8(VipNodeJS.pathJoin(dir, 'FEATURES.md'), `# ${pkgName}
-
-技术说明。不随 npm 发布。
-
-## 定位
-
-${summary}
-
-## 功能
-
-- \`${exportFn}\` — 主入口导出
-- 子路径与更多符号见源码 \`src/\` 与 package.json \`exports\`
-
-## 配置
-
-无
-
-## 最佳实践
-
-1. 新建后先补全 README「功能 / 使用」；本文件用源码片段 + 列表写清签名与边界，勿堆无信息量的方法名清单。
-2. 公开 API 变更时同步更新 README 与 FEATURES。
-3. 发版走 \`pnpm release\`，勿手改 version / CHANGELOG 发版节。
-
-## 构建
-
-\`unbuild\` → \`cd packages/${pkgDir} && pnpm build\`
-
-## 验证
-
-\`cd packages/${pkgDir} && pnpm build && pnpm typecheck\`
-
-## 演示
-
-无
-`)
-}
-
-function writeReadme(dir: string, pkgName: string, summary: string, exportFn: string): void {
-  VipNodeJS.writeFileByUTF8(VipNodeJS.pathJoin(dir, 'README.md'), `# ${pkgName}
-
-[![NPM version](https://img.shields.io/npm/v/${pkgName}?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/${pkgName})
-
-${summary}
-
-## 安装
-
-\`\`\`shell
-# npm
-npm install ${pkgName}
-
-# pnpm
-pnpm add ${pkgName}
-\`\`\`
-
-## 功能
-
-- 待补充
-
-## 配置
-
-无
-
-## 使用
-
-\`\`\`ts
-import { ${exportFn} } from '${pkgName}'
-
-${exportFn}('core-x')
-\`\`\`
-
-## 升级
-
-\`\`\`shell
-# 依赖更新
-pnpm upgrade ${pkgName}
-\`\`\`
-
-## 参考
-
-- [${pkgName}](https://www.npmjs.com/package/${pkgName})
-
-## 证书
-
-[MIT](https://opensource.org/license/MIT)
-
-Copyright (c) 2019-present, @142vip 储凡
-
-**仅供学习参考，商业使用请保留作者版权信息，作者不保证也不承担任何软件的使用风险。**
-`)
 }
 
 function patchJson(dir: string, pkgDir: string, pkgName: string, description: string): void {
@@ -223,7 +133,7 @@ function patchJson(dir: string, pkgDir: string, pkgName: string, description: st
   pkg.name = pkgName
   pkg.version = '0.0.1-alpha.0'
   pkg.private = false
-  pkg.description = description.length > 0 ? description : `${pkgName} 模块`
+  pkg.description = description
   pkg.homepage = `https://142vip.github.io/core-x/packages/${pkgDir}/`
   pkg.repository = {
     type: 'git',
@@ -291,7 +201,7 @@ async function createPackage({ pkgDir, description, group }: Options): Promise<v
   const pkgName = `@142vip/${pkgDir}`
   const target = VipNodeJS.pathJoin(PACKAGES, pkgDir)
   const exportFn = `create${toPascal(pkgDir)}Message`
-  const summary = description.length > 0 ? description : `${pkgName} 模块`
+  const summary = description.trim() || `调用 ${exportFn} 生成问候语。`
 
   if (!VipNodeJS.existPath(SCAFFOLD) || !VipNodeJS.isDirectory(SCAFFOLD)) {
     throw new Error('未找到母版: packages/_example')
@@ -308,11 +218,10 @@ async function createPackage({ pkgDir, description, group }: Options): Promise<v
     ['@142vip/_example', pkgName],
     ['createExampleMessage', exportFn],
     ['packages/_example', `packages/${pkgDir}`],
-  ])
+    ['src/core/example.ts', `src/core/${pkgDir}.ts`],
+  ], summary)
 
-  patchJson(target, pkgDir, pkgName, description)
-  writeReadme(target, pkgName, summary, exportFn)
-  writeFeatures(target, pkgDir, pkgName, exportFn, description)
+  patchJson(target, pkgDir, pkgName, summary)
   syncDocs(pkgName, pkgDir, group)
   await verify(target, pkgDir)
 
