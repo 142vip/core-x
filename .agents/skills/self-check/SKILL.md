@@ -33,7 +33,7 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 
 #### A. 真源仓（维护 `@142vip/agent-skills` 的 monorepo）
 
-若本轮动过 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `taste` / `impeccable`：
+若本轮改动了包内的通用技能：
 
 1. **只改**包内 `packages/agent-skills/skills/<name>/SKILL.md`（唯一真源）
 2. 若误改了 `.agents/skills/` 镜像 → **同一任务回写**包内文件，禁止只改镜像
@@ -66,8 +66,10 @@ description: 代码修改后的质量验证与 TODO 迭代流程（跨项目）�
 | 2 · 死代码清理 | 删未使用 import / 变量 / 函数 / 类型 | 必做（有 `// keep:` 除外） |
 | 3 · 局部 Lint | 本仓 lint 命令 + 改动路径 | 路径内零 error；warning 策略从本仓 |
 | 4 · 受影响 Build | 只编波及的 app / package | 无编译错误 |
-| 5 · 文档同步 | 改了 README / docs 时同步 | 开发中可只局部 lint |
+| 5 · 文档同步 | 公开用法变更同步 README，维护入口和行为边界同步 FEATURES（如有） | 开发中可只局部 lint |
 | 6 · TODO 维护 | 见下文「TODO.md 工作流」 | **仅当根目录存在 `TODO.md`** |
+
+检查 npm 包时，以安装后的目录为准：核对 README 里的包名、命令、导入路径和示例结果。发布范围有变化时，在包目录运行 `npm pack --dry-run --ignore-scripts`，确认构建产物与必要的许可声明齐全，内部维护文档没有被打包。
 
 ### 局部 Lint（常见写法，以本仓为准）
 
@@ -221,6 +223,13 @@ npx eslint --fix --max-warnings 0 path/to/a.ts path/to/b.vue
 | 日志 | error 含业务上下文，禁止空 `xxx error` |
 
 ---
+
+### 公共包与异步请求
+
+- 改公共 API：核对源码出口、声明文件和消费方的依赖声明。先构建提供方，再从消费方的实际入口调用，防止旧产物掩盖问题。声明兼容 ESM 和 CommonJS 时，分别用 `import` 和 `require` 验证。
+- 防抖：用模拟时钟验证最后一次输入重新计时；分别取消等待中的调用和已发出的请求。旧调用必须结束，旧响应不能覆盖新结果，两个输入框互不影响。
+- 节流：验证窗口边界、调用次数、每项返回值、单项失败和整批取消。取消队列时还要检查传给在途请求的信号。
+- 网络故障：用本地 HTTP 服务或测试适配器模拟超时、限流和错误页。断言请求次数、用户提示和退出状态；测试不得触发真实发布或同步。
 
 ## 失败处理
 

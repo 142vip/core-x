@@ -27,6 +27,12 @@
 - 公共能力优先复用 `@142vip/*` 生态：日期 `vipDayjs`（`@142vip/utils`）、HTTP `@142vip/axios`、Nest `@142vip/nest`、Redis `@142vip/redis` 等，禁止在应用内复制同等能力
 - `@142vip/agent-skills` 是通用 AI Agent Skills 真源包（无业务），Skill 维护规范见 `.agents/README.md`
 
+### 模块文档与目录
+
+- 新包用 `./scripts/npm-pkg <目录名>` 从 `packages/_example` 创建。包根目录保留 `package.json`、`README.md`、`FEATURES.md` 和 `CHANGELOG.md`。TypeScript 包从 `src/index.ts` 组织导出，Egg 插件保留框架加载目录，不为统一外观移动入口。
+- `README.md` 是 npm 用户的使用说明。包名、用途、安装、快速开始在前，按需补充配置和参考，末尾放许可证。示例只用已发布的入口，写清前提、操作与结果，不列空章节。
+- `FEATURES.md` 供模型定位实现，不随 npm 发布。记录入口、配置默认值、依赖、行为边界、测试和示例位置。改公开行为时同时检查两份文档，执行 `pnpm check:package-docs`。版本记录由发版工具生成。
+
 ## 通用编码规范
 
 1. **正确优先**：逻辑清晰、类型准确、边界合理
@@ -159,7 +165,7 @@ packages/agent-skills/skills/**   ← 唯一真源（发 npm）
 
 1. 本文件 `AGENTS.md`
 2. 按意图加载上表 Skill
-3. 目标包 / demo `README` + 同模块 3～5 个现有文件（对齐风格）
+3. 目标包的 `FEATURES.md` 定位源码，`README.md` 核对用户用法，再读同模块 3～5 个现有文件
 4. （可选）本工具薄入口：`.codex/README.md` / `.workbuddy/README.md` / `.cursor/README.md`
 5. （Cursor 专属）`.cursor/rules/**` 细粒度规则
 

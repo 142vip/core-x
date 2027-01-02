@@ -4,7 +4,9 @@
 
 ## 定位
 
-通用 Agent Skills 真源包：维护 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress`，以及页面视觉技能 `taste` / `impeccable`。提供 API 与 CLI 将包内 `skills/` 同步到下游项目 `.agents/skills/`。永不创建、覆盖或删除下游本地的 `business-map` skill。
+通用 Agent Skills 真源包：维护 `workflow` / `code-dev` / `self-check` / `commit` / `sensitive-info` / `vuepress` / `vitepress` / `egg` / `nest`，以及页面视觉技能 `taste` / `impeccable`。提供 API 与 CLI 将包内 `skills/` 同步到下游项目 `.agents/skills/`。永不创建、覆盖或删除下游本地的 `business-map` skill。
+
+维护入口：`src/core/constants.ts` 定义同步清单，`src/core/sync.ts` 负责写入和校验。编辑 `skills/` 源文件后运行 `pnpm exec vip-agent-skills --target .`，再加 `--check` 验证镜像。
 
 ## 功能
 
@@ -22,9 +24,12 @@
 - `taste/`：从零新建对外落地页（含检查脚本与素材）。已有产品界面不要用它
 - `impeccable/`：已有界面的打磨、评审和视觉修正
 - `sensitive-info/SKILL.md`：读取前限制范围，凭证整体替换，校验工具与附件边界、静态产物和交付内容；包含扫描与泄露处置。
+- `vitepress/`：文档站配置、主题、搜索和图表。
+- `egg/`：插件加载、实例管理与进程挂载。
+- `nest/`：启动器、日志、数据模块和接口示例。
 - `vuepress/`：`@142vip/vuepress` 配置与开发。`references/theme-reference.md` 对照开关、组件和样式；`references/recipes.md` 提供多主题色、Dock、闭源配置及断点验收步骤。
 
-页面与视觉的选型写在 `workflow` 的「页面与视觉」。这两个目录随包同步；选型约束只改 `workflow`，不要为了某一个仓库改它们的正文。
+`taste` 和 `impeccable` 的选型写在 `workflow` 的「页面与视觉」。这两个目录随包同步；选型约束只改 `workflow`，不要为了某一个仓库改它们的正文。
 
 #### 跨 Agent / 模型通用化约定
 
@@ -120,15 +125,16 @@ vip-agent-skills [options]
 `unbuild` 双格式（`.mjs` + `.cjs`）
 
 ```shell
-cd packages/agent-skills && pnpm build
+pnpm --dir packages/agent-skills build
 ```
 
 ## 验证
 
 ```shell
-cd packages/agent-skills && pnpm build && pnpm typecheck
-cd packages/agent-skills && pnpm test
-cd packages/agent-skills && pnpm test:coverage
+pnpm --dir packages/agent-skills build
+pnpm --dir packages/agent-skills typecheck
+pnpm --dir packages/agent-skills test
+pnpm --dir packages/agent-skills test:coverage
 ```
 
 覆盖率报告写在包目录 `coverage/`（`lcov.info` 与 `lcov-report/index.html`）。`src/index.ts` 只做 re-export，`src/core/paths.ts` 使用 `import.meta`，这两处不纳入 CommonJS Jest 插桩。`runCli` 用 commander 替身覆盖参数优先级与退出码；`syncAgentSkills` 用路径替身覆盖同步与漂移。

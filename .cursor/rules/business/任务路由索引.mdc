@@ -18,16 +18,19 @@ alwaysApply: true
 | Nest 启动/配置 | `@142vip/nest-starter` | `packages/nest-starter/src/` | `cd packages/nest-starter && pnpm test`；`cd apps/nest-demo && pnpm start` |
 | Nest 日志/Redis/ORM | `nest-logger` 等 | `packages/nest-*/` | `cd packages/nest-<name> && pnpm test` |
 | Egg 插件 | `@142vip/egg-*` | `packages/egg-*/src/` | `cd packages/egg && pnpm test`；`cd apps/egg-demo && pnpm test` |
-| HTTP 客户端 | `@142vip/axios` | `packages/axios/src/` | `cd packages/axios && pnpm test build` |
+| HTTP 客户端、防抖与节流 | `@142vip/axios` | `packages/axios/src/core/`，调度见 `request-scheduling.ts` | `pnpm --dir packages/axios build` 后执行 `pnpm --dir packages/axios test` |
+| npm 包名、工作区查询 | `@142vip/utils` | `packages/utils/src/core/npm.ts`、`monorepo.ts` | `pnpm --dir packages/utils build`、`pnpm --dir packages/utils test` |
 | gRPC | `@142vip/grpc` | `packages/grpc/src/` | `cd packages/grpc && pnpm test build` |
 | 数据源 | `@142vip/data-source` | `packages/data-source/src/` | `cd packages/data-source && pnpm test build` |
-| CLI 工具 | `@142vip/fairy-cli` | `packages/fairy-cli/src/` | `cd packages/fairy-cli && pnpm test build` |
+| CLI 工具、镜像同步 | `@142vip/fairy-cli` | `packages/fairy-cli/src/commands/`；同步见 `sync.ts` | `pnpm --dir packages/fairy-cli build` 后执行 `pnpm --dir packages/fairy-cli test` |
 | 版本发布 | `@142vip/release-version` | `packages/release-version/` | `cd packages/release-version && pnpm test` |
 | ESLint 规则 | `@142vip/eslint-config` | `packages/eslint-config/` | 根 `npx fa lint --fix` |
 | 开源链接/常量 | `@142vip/open-source` | `packages/open-source/src/constants/` | `cd packages/open-source && pnpm build` |
 | VuePress | `@142vip/vuepress` | `packages/vuepress/` | `cd apps/vuepress-demo && pnpm build` |
 
 ## 跨包改动判断
+
+以 `fa sync` 为例：改了依赖包时，在根目录用 `pnpm --filter @142vip/fairy-cli... build` 按依赖顺序构建。用 `node packages/fairy-cli/bin/fa.cjs sync @142vip/utils --dry-run` 检查本地入口，不向镜像站提交任务。无包名时仍可能联网搜索，限流和取消用 `test/sync.spec.ts` 验证。下游 `npx fa` 可能使用已发布的版本，先核对解析路径和版本。
 
 ```
 只改一个包？     → cd 该包目录 build/test

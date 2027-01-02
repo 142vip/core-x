@@ -9,20 +9,20 @@ alwaysApply: true
 
 | 包 | 用途 |
 |----|------|
-| `@142vip/fairy-cli` | CLI：`fa`/`fairy` |
+| `@142vip/fairy-cli` | 命令注册、交互、预览和退出状态。子命令复用 `registerFairySubcommand`、`runOrDryRun` |
 | `@142vip/agent-skills` | 通用 Agent Skills（`workflow`/`code-dev`/`self-check`/`commit`）真源与 `syncAgentSkills` API；`fa ai` 集成；发版流程留本仓 `05` 不进包 |
 | `@142vip/eslint-config` | `defineVipEslintConfig` |
 | `@142vip/commit-linter` | Commit 校验 |
 | `@142vip/changelog` | CHANGELOG 生成 |
 | `@142vip/release-version` | 版本与 tag |
-| `@142vip/utils` | 通用工具 |
+| `@142vip/utils` | Node.js：`VipNpm.isBarePackageName`、`VipMonorepo.getPkgNames`、`VipInquirer`；跨端：`vipDayjs`、`vipLodash`、`TimeDurationMs`、`RegistryAddressEnum` |
 | `@142vip/open-source` | 开源常量 `OPEN_SOURCE_ADDRESS` |
 
 ## 数据与网络
 
 | 包 | 用途 |
 |----|------|
-| `@142vip/axios` | HTTP |
+| `@142vip/axios` | HTTP：`createVipAxios`、`isAxiosError`、`isCancel`；搜索防抖用 `createDebouncedRequest`，批量限速用 `createThrottledRequest`，重试另看 `createAxiosRetry` |
 | `@142vip/grpc` | gRPC |
 | `@142vip/redis` | Redis |
 | `@142vip/data-source` | 多数据源 |
@@ -45,6 +45,8 @@ alwaysApply: true
 - `packages/*`：只依赖必要 `@142vip/*`
 - 常量只在定义包内维护，**不跨包 re-export**
 - workspace 内：`"workspace:*"`；发布：`"access": "public"`
+- 改公共能力先查包入口和现有调用，再决定补在哪个包。只从公开入口引用；不要复制实现、跨包引用 `src` 或依赖根目录提升的模块。
+- 例：`fa sync` 的包名判断和镜像地址归 `utils`，请求调度归 `axios`。400 毫秒的等待、限流后手动输入、同步日志和提示归 CLI。不要给所有 HTTP 请求套用搜索策略。
 
 ## 文档
 

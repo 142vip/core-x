@@ -17,8 +17,8 @@ alwaysApply: true
 | **`docs/media.md`** | 联系作者 | 复用 `VipContactAuthor` |
 | **`docs/apis/`** | API 参考 | `pnpm typedoc:md` 生成，**勿手改** |
 | **`docs/wiki/`** | Wiki | `pnpm typedoc:wiki` 生成，**勿手改** |
-| **`packages/*/README.md`** | 对外使用说明 → `/packages/:pkg/` | 怎么装、怎么配、怎么用；固定 H2；少堆符号表（见 `npm包规范`） |
-| **`packages/*/FEATURES.md`** | 对内技术说明，**不**进 npm `files` | 源码片段 + 列表；少用表；禁无意义罗列（见 `npm包规范`） |
+| **`packages/*/README.md`** | npm 使用说明 → `/packages/:pkg/` | 安装、快速开始，按需补充配置与参考，末尾放许可证 |
+| **`packages/*/FEATURES.md`** | 供模型检索，不进 npm `files` | 对照实现记录入口、默认值、边界和验证方法；结构检查用 `pnpm check:package-docs` |
 | **`apps/*/README.md`** | demo 文档 → `/apps/:pkg/` | 改 demo 时手改 |
 | **`.vitepress/`** | 导航、侧栏、首页主题 | 见下表 |
 
