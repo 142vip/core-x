@@ -2,6 +2,8 @@
 
 技术说明。不随 npm 发布。
 
+配置入口从 `@142vip/utils/icons` 导出 `VipIcons`、`navLabel`、`iconSvg` 和 `iconDataUrl`。仅在构建端调用。导航和侧栏使用 `icon` 字段。离线扫描需要直接解析图标集，保留 `ri:*` 兼容已有配置。
+
 ## 定位
 
 `@142vip/vuepress` 统一提供站点配置、阅读布局和交互。`getVipHopeTheme` 用 `ThemeObject.extends` 复用底层主题，站点只需声明差异项。

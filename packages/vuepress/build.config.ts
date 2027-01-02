@@ -49,6 +49,7 @@ export default defineBuildConfig({
     './components/VipSelect.vue',
     './components/VipTable.vue',
     '@142vip/open-source',
+    '@142vip/utils/icons',
     '@142vip/vue',
     '@142vip/vue/constants',
     '@142vip/vue/vite',

@@ -25,7 +25,7 @@ export default defineVipVuepressConfig({
   title: '我的笔记',
   description: '记录开发中的常见问题。',
   theme: getVipHopeTheme({
-    navbar: [{ text: '首页', link: '/' }],
+    navbar: [{ text: '首页', icon: 'lucide:house', link: '/' }],
     author: '编辑部',
   }, { brand: false }),
 })
@@ -51,8 +51,8 @@ export default defineVipVuepressConfig({
   title: '我的文档',
   theme: getVipHopeTheme({
     navbar: defineVipNavbarConfig([
-      { text: '首页', link: '/' },
-      { text: '指南', link: '/guide/' },
+      { text: '首页', icon: 'lucide:house', link: '/' },
+      { text: '指南', icon: 'lucide:book-open', link: '/guide/' },
     ]),
     sidebar: defineVipSidebarConfig({
       '/guide/': ['README.md', 'start.md'],
@@ -60,6 +60,8 @@ export default defineVipVuepressConfig({
   }, { brand: false }),
 })
 ```
+
+导航文字写在 `text`，图标名写在 `icon`。主题离线打包用到的 Lucide 图标。自定义卡片需要 SVG 或图片地址时，可在站点配置中从 `@142vip/vuepress` 导入 `iconSvg` 或 `iconDataUrl`。
 
 ### 开发时热更新
 

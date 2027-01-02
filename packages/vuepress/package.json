@@ -54,6 +54,7 @@
   "dependencies": {
     "@142vip/cdn": "0.0.1-alpha.3",
     "@142vip/open-source": "workspace:*",
+    "@142vip/utils": "workspace:*",
     "@142vip/vue": "0.1.6-alpha.38",
     "@iconify-json/lucide": "1.2.169",
     "@iconify-json/ri": "1.2.10",

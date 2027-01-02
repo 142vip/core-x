@@ -44,7 +44,7 @@ export const baseThemePluginOptions: ThemePluginsOptions = {
   },
   // 图标离线打包：把站点实际使用的 Iconify 图标内联进构建产物，
   // 避免运行时依赖 jsDelivr / Iconify API，弱网或受限网络下导航栏、侧栏与首页图标也能稳定显示。
-  // 包内功能图标使用 Iconify 的 Lucide 和 Remix Icon，已声明 `iconify-icon` 与
+  // 内置功能图标统一使用 Lucide，保留使用 ri:* 的站点配置。离线扫描需要直接解析
   // `@iconify-json/ri`、`@iconify-json/lucide`；站点若使用其他图标集前缀（如 `mdi:`），
   // 需要自行安装对应的 `@iconify-json/<prefix>`；
   // 想恢复上游运行时加载方式可配置 `plugins: { icon: { offline: false } }`

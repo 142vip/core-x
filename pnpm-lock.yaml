@@ -691,6 +691,9 @@ importers:
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../open-source
+      '@142vip/utils':
+        specifier: workspace:*
+        version: link:../utils
       '@142vip/vue':
         specifier: 0.1.6-alpha.38
         version: 0.1.6-alpha.38(@142vip/axios@0.0.1-alpha.13)(@element-plus/icons-vue@2.3.2(vue@3.5.48(typescript@5.9.2)))(element-plus@2.13.7(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(pinia@3.0.4(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))

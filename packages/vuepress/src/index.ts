@@ -3,6 +3,7 @@ export * from './helpers'
 export * from './plugins'
 export * from './sidebar'
 export * from './theme'
+export { iconDataUrl, iconSvg, navLabel, VipIcons } from '@142vip/utils/icons'
 
 /**
  * 透传 theme-hope 的导航 / 侧栏助手与常用类型，下游无需直接依赖 `vuepress-theme-hope`。
