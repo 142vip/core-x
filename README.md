@@ -1,6 +1,6 @@
 # @142vip/core-x
 
-`@142vip/core-x` 是 142VIP 的 `TypeScript` 工具库。`packages/` 下的模块独立发布，`apps/` 下的示例通过 `pnpm` 工作区使用本地包。
+`core-x` 收录了 142VIP 的 TypeScript 工具库、Node.js 框架扩展和文档主题。各模块独立发布到 npm，安装和用法见 [`packages/`](packages/) 下各包的 README。[`apps/`](apps/) 下的示例通过 pnpm 工作区使用本地包。
 
 [开发文档](https://142vip.github.io/core-x/) · [API 参考](https://142vip.github.io/core-x/docs/apis/) · [版本迭代](https://142vip.github.io/core-x/changelogs/core-x/changelog.html) · [Netlify 备用](https://pkg-x.netlify.app/)
 
@@ -50,14 +50,14 @@
 
 ## 本地开发
 
-使用 `Node.js 22.22` 或更新的 `22.x` 版本，以及 `pnpm 9.6`。在仓库根目录安装依赖，不要逐个进入示例目录安装。
+开发环境建议与 CI 保持一致，使用 Node.js 22.22 或更新的 22.x 版本和 pnpm 9.6。首次克隆后，在仓库根目录安装依赖。安装脚本会编译 `@142vip/fairy-cli`，再按 [`fairy.config.ts`](fairy.config.ts) 构建工作区的包。
 
 ```bash
-npx fa ci
-pnpm dev                         # 主站，端口 8080
+pnpm install --frozen-lockfile
+pnpm dev  # http://localhost:8080/
 ```
 
-站点首页在 [`docs/README.md`](docs/README.md)。修改模块源码后，先构建该包，再启动对应的示例。以文档主题为例，在仓库根目录执行：
+站点首页在 [`docs/README.md`](docs/README.md)。修改模块源码后，先构建该包，再启动对应的示例。下面以 VitePress 主题为例。
 
 ```bash
 pnpm --dir packages/vitepress build
@@ -69,7 +69,8 @@ pnpm --dir apps/vitepress-demo dev  # http://localhost:3080/
 | 命令 | 用途 |
 | --- | --- |
 | `pnpm build:packages` / `pnpm build:apps` | 分别构建可发布模块和示例 |
-| `npx fa lint` | 检查代码风格；加 `--fix` 应用自动修复 |
+| `npx fa lint` | 检查代码风格，加 `--fix` 可自动修复部分问题 |
+| `pnpm check:package-docs` | 检查每个包的 README 和 FEATURES 是否齐全、章节是否完整 |
 | `pnpm test` / `pnpm test:coverage` | 运行工作区测试或生成覆盖率报告 |
 | `pnpm verify` | 依次检查代码、运行测试、构建主站 |
 | `pnpm typedoc:md` | 从源码更新 API 页面和侧栏 |
@@ -106,14 +107,14 @@ pnpm preview:pages
 
 ## 联系作者
 
-如果这些文章对你有帮助，欢迎关注公众号，或加微信交流。**商务合作请备注来意**
+欢迎关注公众号，或加微信交流使用中遇到的问题。**商务合作请备注来意。**
 
 <div align="center" id="we-media-container">
     <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-code-450x450.webp" width="152" alt="关注公众号">
     <img src="https://cdn.statically.io/gh/142vip/cdn_service@main/apps/media/wechat/chu-fan-443-450x450.jpg" width="152" alt="添加微信好友">
 </div>
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 
