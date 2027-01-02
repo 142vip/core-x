@@ -1,8 +1,8 @@
 # @142vip/nest-logger
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/nest-logger?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-logger)
+[![npm version](https://img.shields.io/npm/v/@142vip/nest-logger?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-logger)
 
-将 NestJS 日志输出到终端或写入文件。
+在 NestJS 中使用 Pino 记录请求和业务日志。
 
 ## 安装
 
@@ -14,70 +14,50 @@ npm install @142vip/nest-logger @142vip/nest
 pnpm add @142vip/nest-logger @142vip/nest
 ```
 
-## 功能
+## 快速开始
 
-- 基于 `nestjs-pino` + `pino` 的 NestJS 日志模块
-- `NestLoggerModule.register` 注册多路输出（终端 / 文件）
-- `NestLoggerModule.useLogger` 替换 NestJS 内置 Logger
-- `@InjectLogger()` 注入 `PinoLogger`（封装 `InjectPinoLogger`）
-- 终端美化输出 `ConsoleLogger`（`pino-pretty`）
-- HTTP 请求 `x-request-id` 作为 `genReqId`
-
-## 配置
-
-通过 `NestLoggerConfig` 传入 `register`：
+在根模块注册终端输出：
 
 ```ts
 import { LoggerLevelEnum, NestLoggerModule } from '@142vip/nest-logger'
+import { Module } from '@nestjs/common'
 
-NestLoggerModule.register({
-  consoleLogger: { level: LoggerLevelEnum.info },
-  // fileLogger: pino destination stream（可选）
+@Module({
+  imports: [
+    NestLoggerModule.register({
+      consoleLogger: { level: LoggerLevelEnum.info },
+    }),
+  ],
 })
+export class AppModule {}
 ```
 
-`@142vip/nest-starter` 在 `enableLogger: true` 时自动注册，默认终端级别 `trace`。
-
-## 使用
-
-服务内注入日志：
+在服务中注入日志实例。调用 `list()` 时，终端会输出一条带服务名称的日志。
 
 ```ts
-import { InjectLogger } from '@142vip/nest-logger'
+import { InjectLogger, NestLogger } from '@142vip/nest-logger'
 import { Injectable } from '@nestjs/common'
-import { PinoLogger } from 'nestjs-pino'
 
 @Injectable()
-export class AppService {
-  constructor(@InjectLogger(AppService.name) private readonly logger: PinoLogger) {}
+export class ArticleService {
+  constructor(@InjectLogger(ArticleService.name) private readonly logger: NestLogger) {}
 
-  demo() {
-    this.logger.info('hello')
+  list() {
+    this.logger.info('查询文章列表')
+    return []
   }
 }
 ```
 
-应用启动后启用框架日志：
+## 常用配置
 
-```ts
-import { NestLoggerModule } from '@142vip/nest-logger'
-
-NestLoggerModule.useLogger(app)
-```
-
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/nest-logger
-```
+如需同时记录框架日志，在 `NestFactory.create()` 返回应用实例后调用 `NestLoggerModule.useLogger(app)`。使用 `@142vip/nest-starter` 时，可设置 `starter.enableLogger: true`，不必重复注册。
 
 ## 参考
 
-- [@142vip/nest-logger](https://www.npmjs.com/package/@142vip/nest-logger)
 - [nestjs-pino](https://github.com/iamolegga/nestjs-pino)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

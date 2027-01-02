@@ -8,6 +8,8 @@
 
 由 `@142vip/nest-starter` 在 `starter.redis` 存在时调用 `NestRedisModule.register`；也可在自定义应用中单独注册。
 
+维护入口：`src/core/redis.module.ts` 注册连接，`src/core/redis.service.ts` 负责序列化和过期时间。修改缓存格式时检查已写入的值能否继续读取。
+
 ## 功能
 
 入口 `src/index.ts` 导出：
@@ -34,7 +36,7 @@
 构造时用 `RedisFactory` 创建并缓存 `client`。`register` 注入的 token 与 `getClient()` 是同一实例。
 
 - `getClient(): RedisClient` — 返回缓存实例，不会每次新建连接
-- `setEx<T>(key, data, expiredTime): Promise<void>` — `JSON.stringify(data)` + `client.set(key, json, 'EX', expiredTime)`；**`expiredTime` 单位为秒**（JSDoc 写「分钟」与实现不一致，以 `EX` 为准）
+- `setEx<T>(key, data, expiredTime): Promise<void>` — `JSON.stringify(data)` + `client.set(key, json, 'EX', expiredTime)`；**`expiredTime` 单位为秒**
 - `getEx<T>(key): Promise<T | null>` — `GET` + `JSON.parse`；`null` 或解析失败返回 `null`
 - `del(key): Promise<void>` — 立即 `del`，`setTimeout` 1s 后再 `del` 一次（延迟双删）
 
@@ -102,13 +104,15 @@ module.exports = {
 `tsc` → CommonJS
 
 ```shell
-cd packages/nest-redis && pnpm build
+pnpm --dir packages/nest-redis build
 ```
 
 ## 验证
 
 ```shell
-cd packages/nest-redis && pnpm build && pnpm typecheck && pnpm test
+pnpm --dir packages/nest-redis build
+pnpm --dir packages/nest-redis typecheck
+pnpm --dir packages/nest-redis test
 ```
 
 集成测连 `127.0.0.1:6379`；未启动 Redis 时对应用例自动跳过（CI 通过 `services.redis` 提供实例）。

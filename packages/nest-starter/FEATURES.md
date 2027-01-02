@@ -10,6 +10,8 @@ Nest 应用**启动与配置中枢**：解析 `config/` 下 JS 配置、`nest-ty
 
 **不导出**（内部实现）：`NestRootModule`、`NestUtil`、`SwaggerManager`、`nestProcess`、`nest-exit.util`。
 
+维护入口：`src/config.module.ts` 加载配置，`src/nest-app.module.ts` 组织模块。调试启动顺序时从 `apps/nest-demo/src/main.ts` 的调用开始。
+
 ## 功能
 
 入口 `src/index.ts` 导出：
@@ -252,13 +254,15 @@ module.exports = {
 `tsc` → CommonJS
 
 ```shell
-cd packages/nest-starter && pnpm build
+pnpm --dir packages/nest-starter build
 ```
 
 ## 验证
 
 ```shell
-cd packages/nest-starter && pnpm build && pnpm typecheck && pnpm test
+pnpm --dir packages/nest-starter build
+pnpm --dir packages/nest-starter typecheck
+pnpm --dir packages/nest-starter test
 ```
 
 ## 演示

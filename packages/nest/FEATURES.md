@@ -10,6 +10,8 @@ Nest 应用**基础层**：统一 HTTP 响应体、全局异常过滤、Swagger 
 
 编译为 **CommonJS**（`tsc`），勿单独改为 ESM。
 
+维护入口：`src/app.module.ts` 注册应用组件，`src/decorators/swagger.decorator.ts` 描述响应。改响应结构时对照 `apps/nest-demo` 的实际 HTTP 响应和 OpenAPI 定义。
+
 ## 功能
 
 入口 `src/index.ts` 再导出：
@@ -151,13 +153,15 @@ Nest 应用**基础层**：统一 HTTP 响应体、全局异常过滤、Swagger 
 `tsc` → `dist/*.js`（CommonJS）
 
 ```shell
-cd packages/nest && pnpm build
+pnpm --dir packages/nest build
 ```
 
 ## 验证
 
 ```shell
-cd packages/nest && pnpm build && pnpm typecheck && pnpm test
+pnpm --dir packages/nest build
+pnpm --dir packages/nest typecheck
+pnpm --dir packages/nest test
 ```
 
 ## 演示

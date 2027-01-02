@@ -30,7 +30,7 @@ export class RedisService {
 
   /**
    * 存储
-   * - 单位：分钟
+   * - 过期时间按秒传给 Redis 的 EX 参数。
    * @param key
    * @param data
    * @param expiredTime

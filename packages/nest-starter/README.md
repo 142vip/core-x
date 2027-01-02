@@ -1,8 +1,8 @@
 # @142vip/nest-starter
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/nest-starter?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-starter)
+[![npm version](https://img.shields.io/npm/v/@142vip/nest-starter?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest-starter)
 
-NestJS 启动器，支持多环境配置、Swagger 和日志管理。
+用一份配置启动 NestJS 应用，按需接入日志、Swagger、Redis 和 TypeORM。
 
 ## 安装
 
@@ -14,88 +14,50 @@ npm install @142vip/nest-starter @142vip/nest @142vip/nest-logger @142vip/nest-r
 pnpm add @142vip/nest-starter @142vip/nest @142vip/nest-logger @142vip/nest-redis @142vip/nest-typeorm @142vip/utils
 ```
 
-## 功能
+## 快速开始
 
-- `NestStarter` 单例启动：解析配置、创建应用、注册全局模块、监听端口
-- 多环境配置：`config/config.js`（生产）与 `config/*.config.js`（开发，如 `local.config.js`）
-- 开发模式（`NODE_ENV=local`）交互选择配置文件，热重载复用缓存
-- 聚合日志、Redis、TypeORM、Swagger（按配置开关）
-- 全局拦截器/过滤器（来自 `@142vip/nest`）
-- 配置访问：`nestStaterConfig`、`nestAppConfig`、`getConfig`
-
-## 配置
-
-配置文件放在项目根 `config/`：
-
-- `config.js` — 生产（`NODE_ENV !== local` 时**必须**存在）
-- `local.config.js` — 开发示例（`NODE_ENV=local` 时可选之一）
-- `xxx.config.js` — 任意环境名，例如 `staging.config.js`
-
-配置文件导出对象须含 `starter` 字段（对应 `StarterConfig`），例如：
+在已有 NestJS 项目的根目录创建 `config/config.js`。只启动 HTTP 服务时，先配置端口即可。
 
 ```js
 module.exports = {
-  starter: {
-    port: 3000,
-    enableLogger: true,
-    enableSwagger: true,
-    swagger: { docPath: 'doc' },
-    redis: { url: 'redis://127.0.0.1:6379' },
-    typeorm: { type: 'postgres', url: 'postgres://...' },
-  },
+  starter: { port: 3000 },
 }
 ```
 
-跳过开发交互的环境变量（任选）：`RUN_ENV`、`DEV_CONFIG`、`NEST_DEV_CONFIG`（值为环境名，如 `local` → `local.config.js`）。
-
-## 使用
-
-定义根配置 Schema 与业务模块后，在 `main.ts` 启动：
+在 `src/main.ts` 中传入项目的根模块和配置类：
 
 ```ts
-import { NestStarter } from '@142vip/nest-starter'
+import { NestAppConfig, NestStarter } from '@142vip/nest-starter'
 import { AppModule } from './app.module'
-import { Config } from './config'
 
-void NestStarter.getInstance().start(AppModule, Config)
+void NestStarter.getInstance().start(AppModule, NestAppConfig)
 ```
 
-`Config` 为 extends `NestAppConfig` 的 class-validator 类；`AppModule` 可实现静态 `register()` 按配置组装子模块。
+按原项目的启动方式运行。未设置 `NODE_ENV=local` 时，启动器读取 `config/config.js` 并监听配置的端口。
 
-启动后读取配置：
+## 常用配置
 
-```ts
-import { getConfig, nestStaterConfig, StarterConfig } from '@142vip/nest-starter'
+### 本地开发
 
-const port = nestStaterConfig.port
-const starter = getConfig(StarterConfig)
-```
-
-开发：
+在 `config/local.config.js` 中导出相同结构的对象。编译项目后，可以指定环境并跳过交互选择：
 
 ```shell
-NODE_ENV=local node dist/main.js
+NODE_ENV=local RUN_ENV=local node dist/main.js
 ```
 
-生产加载 `config/config.js`：
+### 可选模块
 
-```shell
-NODE_ENV=production node dist/main.js
-```
+- `starter.enableLogger`：启用日志。
+- `starter.enableSwagger` 和 `starter.swagger`：开启并配置接口文档。
+- `starter.redis` 和 `starter.typeorm`：配置后自动注册相应模块。连接信息从环境变量读取。
 
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/nest-starter
-```
+如果业务模块要根据配置决定加载哪些子模块，可在 `AppModule` 上实现静态方法 `register()`。启动器会先加载配置，再调用该方法。
 
 ## 参考
 
-- [@142vip/nest-starter](https://www.npmjs.com/package/@142vip/nest-starter)
 - [@142vip/nest](https://www.npmjs.com/package/@142vip/nest)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

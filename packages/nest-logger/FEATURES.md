@@ -8,6 +8,8 @@ Nest 与 **Pino** 的桥接层：动态模块注册、`nestjs-pino` HTTP 请求�
 
 供 `@142vip/nest-starter` 在 `enableLogger` 时挂载；也可在自定义 Nest 应用中单独 `NestLoggerModule.register` + `useLogger`。
 
+维护入口：`src/core/logger.module.ts` 注册模块，`src/core/logger.decorator.ts` 提供注入装饰器。日志配置与类型分别见 `src/core/logger.config.ts` 和 `src/core/logger.interface.ts`。
+
 ## 功能
 
 入口 `src/index.ts` 导出：
@@ -101,13 +103,15 @@ Nest 与 **Pino** 的桥接层：动态模块注册、`nestjs-pino` HTTP 请求�
 `tsc` → CommonJS
 
 ```shell
-cd packages/nest-logger && pnpm build
+pnpm --dir packages/nest-logger build
 ```
 
 ## 验证
 
 ```shell
-cd packages/nest-logger && pnpm build && pnpm typecheck && pnpm test
+pnpm --dir packages/nest-logger build
+pnpm --dir packages/nest-logger typecheck
+pnpm --dir packages/nest-logger test
 ```
 
 ## 演示

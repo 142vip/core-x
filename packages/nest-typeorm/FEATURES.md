@@ -10,6 +10,8 @@ Nest + TypeORM 的薄封装：`@Global()` 模块直接委托 `@nestjs/typeorm` �
 
 通过 `pkgs.ts` 再导出 `@nestjs/typeorm` 与 `typeorm` 全量符号，便于业务单一入口 import。
 
+维护入口：`src/core/typeorm.module.ts` 处理注册，`src/core/data-type.ts` 定义类型。排查连接选项时先区分本包的参数和 `@nestjs/typeorm` 接收的参数。
+
 ## 功能
 
 入口 `src/index.ts` 导出：
@@ -100,13 +102,15 @@ NestTypeOrmModule.forRoot(nestStaterConfig.typeorm)
 `tsc` → CommonJS
 
 ```shell
-cd packages/nest-typeorm && pnpm build
+pnpm --dir packages/nest-typeorm build
 ```
 
 ## 验证
 
 ```shell
-cd packages/nest-typeorm && pnpm build && pnpm typecheck && pnpm test
+pnpm --dir packages/nest-typeorm build
+pnpm --dir packages/nest-typeorm typecheck
+pnpm --dir packages/nest-typeorm test
 ```
 
 ## 演示

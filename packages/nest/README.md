@@ -1,12 +1,10 @@
 # @142vip/nest
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/nest?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest)
+[![npm version](https://img.shields.io/npm/v/@142vip/nest?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/nest)
 
-为 NestJS 提供响应拦截器、请求上下文和全局异常过滤器。
+为 NestJS 接口提供分页参数、Swagger 响应说明、请求上下文和异常处理。
 
 ## 安装
-
-须同时安装 `peerDependencies`（版本见本包 `package.json`：`@nestjs/common`、`@nestjs/core`、`class-validator`）。
 
 ```shell
 # npm
@@ -16,33 +14,17 @@ npm install @142vip/nest
 pnpm add @142vip/nest
 ```
 
-## 功能
+## 快速开始
 
-- 统一响应拦截器 `ResponseInterceptor`（`{ success, data }`）
-- 请求头传播 `PropagationInterceptor` 与 `propagationContext`
-- 全局异常过滤器 `GlobalFilter`
-- Swagger 响应装饰器：`ApiResponseObject` / `ApiResponseList` / `ApiResponsePagination` / `ApiResponseNull` / `ApiResponseSkip`
-- DTO / VO 基类与分页：`PaginationDto`、`PaginationVo`、`BaseEntityVo`
-- 属性转换装饰器：`TransformToBoolean`、`Trim`、`StrDesensitize`（完整列表见 `FEATURES.md`）
-- 模块类型别名 `NestModule`
-
-## 配置
-
-本包无独立配置文件。全局拦截器 / 过滤器由应用自行注册，或使用 `@142vip/nest-starter` 统一挂载。
-
-## 使用
+在已有 NestJS 项目中，给用户列表接口添加分页参数和响应说明。
 
 ```ts
-import {
-  ApiResponseObject,
-  ApiResponsePagination,
-  PaginationDto,
-} from '@142vip/nest'
+import { ApiResponsePagination, PaginationDto } from '@142vip/nest'
 import { Controller, Get, Query } from '@nestjs/common'
+import { ApiProperty } from '@nestjs/swagger'
 
-/** 业务侧 VO，非本包导出 */
 class UserVo {
-  id!: number
+  @ApiProperty()
   name!: string
 }
 
@@ -51,18 +33,17 @@ export class UserController {
   @Get()
   @ApiResponsePagination(UserVo)
   list(@Query() query: PaginationDto) {
-    return { records: [], pageNum: 1, pageSize: 10, total: 0 }
-  }
-
-  @Get(':id')
-  @ApiResponseObject(UserVo)
-  detail() {
-    return { id: 1, name: 'demo' }
+    const { pageNum = 1, pageSize = 10 } = query
+    return { records: [], pageNum, pageSize, pageCount: 0, total: 0 }
   }
 }
 ```
 
-DTO 字段转换：
+将 `UserController` 注册到模块的 `controllers` 中。访问 `GET /users` 时，示例返回第 1 页的空列表。`@ApiResponsePagination` 描述文档中的响应格式，不负责查询数据库。
+
+## 常用配置
+
+需要转换查询参数时，在应用中启用 NestJS 的 `ValidationPipe` 和 `transform`。例如，使用 `@Trim()` 去掉首尾空白：
 
 ```ts
 import { TransformToBoolean, Trim } from '@142vip/nest'
@@ -76,22 +57,14 @@ export class QueryDto {
 }
 ```
 
-在 `NestStarter` 中全局注册拦截器与过滤器见 `@142vip/nest-starter`。
-
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/nest
-```
+统一响应和异常处理需要注册 `ResponseInterceptor` 与 `GlobalFilter`。使用 `@142vip/nest-starter` 时由启动器注册。
 
 ## 参考
 
-- [@142vip/nest](https://www.npmjs.com/package/@142vip/nest)
 - [@142vip/nest-starter](https://www.npmjs.com/package/@142vip/nest-starter)
 - [NestJS 文档](https://docs.nestjs.com/)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 
