@@ -1,8 +1,8 @@
 # @142vip/egg-redis
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/egg-redis?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-redis)
+[![npm version](https://img.shields.io/npm/v/@142vip/egg-redis?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-redis)
 
-Egg.js 框架下使用 Redis 的插件，基于 ioredis，支持单机、集群与哨兵模式。
+为 Egg.js 应用创建 ioredis 客户端，支持单机、哨兵和集群。
 
 ## 安装
 
@@ -14,17 +14,9 @@ npm install @142vip/egg-redis @142vip/egg ioredis
 pnpm add @142vip/egg-redis @142vip/egg ioredis
 ```
 
-## 功能
+## 快速开始
 
-- ioredis 客户端（可配置 `Redis` 构造器覆盖）
-- `RedisMode`：`standard`（默认）、`cluster`、`sentinel`
-- 单实例 / 多实例挂载
-- `app.redis.getInstance()` 返回 ioredis 客户端
-- `EggRedisAppBoot` / `EggRedisAgentBoot`
-
-## 配置
-
-`config/plugin.js`：
+在 Egg.js 应用的 `config/plugin.js` 中启用插件：
 
 ```js
 module.exports = {
@@ -35,7 +27,7 @@ module.exports = {
 }
 ```
 
-`config/config.default.js`（单机）：
+在 `config/config.default.js` 中配置：
 
 ```js
 module.exports = {
@@ -50,32 +42,26 @@ module.exports = {
 }
 ```
 
-集群：`client.mode` 为 `@142vip/egg` 的 `RedisMode.CLUSTER`（`'cluster'`），并配置 `nodes: [{ host, port }, ...]`。
-
-哨兵：`mode: 'sentinel'`，`sentinels: [{ host, port }, ...]`，其余字段传入 ioredis。
-
-## 使用
+示例连接本机未设置密码的 Redis。在 Controller 的异步方法中执行：
 
 ```js
 const redis = this.app.redis.getInstance()
-await redis.set('key', 'value')
-const val = await redis.get('key')
+this.ctx.body = await redis.ping() // PONG
 ```
 
-## 升级
+## 常用配置
 
-```shell
-# 依赖更新
-pnpm upgrade @142vip/egg-redis
-```
+- 集群：设置 `mode: 'cluster'`，用 `nodes` 指定节点地址。
+- 哨兵：设置 `mode: 'sentinel'`，提供 `sentinels` 和主节点名称 `name`。
+
+当前版本在同一进程中复用首个客户端，不要用多个实例名区分不同的 Redis 服务。
 
 ## 参考
 
-- [@142vip/egg-redis](https://www.npmjs.com/package/@142vip/egg-redis)
 - [@142vip/egg](https://www.npmjs.com/package/@142vip/egg)
 - [ioredis](https://www.npmjs.com/package/ioredis)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

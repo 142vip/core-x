@@ -37,8 +37,8 @@ Egg 插件：通过 `@142vip/egg` 的 `VipMySQLPool` 创建 mysql2 连接池，�
 
 ### 挂载 API（`app.mysql`）
 
-- `getInstance(name?)` → mysql2 `Pool`
-- `getInstances()` → `Record<string, Pool>`
+- `getInstance(name?)` → `Promise<Pool | undefined>`，工厂捕获建库或连接错误后可能返回 `undefined`。
+- `getInstances()` → `Record<string, Promise<Pool | undefined>>`
 - `getInstanceNames()` → `['default']` 或 `clients` key 列表
 
 ### `config/config.default.js` 默认
@@ -73,7 +73,7 @@ mysql: defaultPluginConfig('@142vip/egg-mysql', {
 
 - 连接账号字段在 `client` / `clients` 中写 **`userName`**（与 `core/mysql.js` 一致），不要仅写 `username`。
 - 生产环境在 `client` / `clients` 中显式填写 `host`、`port`、`password`。
-- 多库场景用 `clients`，Service 内 `app.mysql.getInstance('逻辑名')` 取池。
+- 多库场景用 `clients`，Service 内 `await app.mysql.getInstance('逻辑名')` 取池。
 - 连接失败时查看 `coreLogger` 中 `[pkgName]` 前缀错误日志（`dataBase create failed`）。
 - Agent 进程需要访问 MySQL 时将 `loaders` 包含 `'agent'`。
 
@@ -84,7 +84,7 @@ mysql: defaultPluginConfig('@142vip/egg-mysql', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 # EGG_SERVER_ENV=mysql          → config/config.mysql.js
 # EGG_SERVER_ENV=mysql-multiple → config/config.mysql-multiple.js
 ```

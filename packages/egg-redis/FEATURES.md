@@ -59,7 +59,7 @@ redis: defaultPluginConfig('@142vip/egg-redis', {
 })
 ```
 
-文件内注释块展示三种模式示例配置（单机 / 哨兵 `mode: 'sentinels'` / 集群 `mode: 'cluster'`）。
+`config.default.js` 的历史注释与实现有差异。哨兵配置按 `core/redis.js` 读取的 `mode: 'sentinel'` 和 `sentinels` 填写。
 
 ## 配置
 
@@ -67,12 +67,12 @@ redis: defaultPluginConfig('@142vip/egg-redis', {
 
 - `default`
   - `pkgName`：由 `defaultPluginConfig` 注入
-  - `mode`：`'standard'` | `'cluster'` | `'sentinel'` | 其他（含 `'default'`）均走单机分支
+  - `mode`：`'cluster'` 走集群，`'sentinel'` 走哨兵，其他值走单机
 - `client`：单实例 ioredis 选项（与 `default` 合并后为 `pluginConfig`）
   - 单机常用：`host`、`port`、`password`（可为 `''`）、`db`、`path`
-  - 集群：`mode: 'cluster'`、`nodes: [{ host, port }, ...]`、`options`（传给 `Cluster` 构造函数第二参）
+  - 集群：`mode: 'cluster'`、`nodes: [{ host, port }, ...]`、合并后的配置整体传给 `Cluster` 构造函数第二参
   - 哨兵：`mode: 'sentinel'`、`sentinels: [{ host, port }, ...]`，其余 ioredis 哨兵选项展开到构造参数
-- `clients`：多 Redis 多实例
+- `clients`：管理器可以登记多个名称，但工厂只创建一个客户端
 - `Redis`：可选，替换 ioredis 构造器（`require('ioredis')` 或自定义模块）
 - `loaders`：默认 `['app']`
 
@@ -81,9 +81,8 @@ redis: defaultPluginConfig('@142vip/egg-redis', {
 - 单机必须提供 `host`、`port`、`password`（可为空字符串）、`db`，或提供 `path`；否则 `assert` 失败。
 - 集群、哨兵模式按 `core/redis.js` 与 `config/config.default.js` 注释块配置 `nodes` / `sentinels`。
 - `mode` 建议使用 `RedisMode` 枚举值（`'standard'` / `'cluster'` / `'sentinel'`），避免依赖 `'default'` 隐式分支。
-- 多 Redis 用 `clients` + `getInstance(name)`。
 - Agent 需 Redis 时在 `loaders` 中加入 `'agent'`。
-- `EggRedis.getInstance` 为进程内单例；多实例场景依赖 `EggPluginManager` 的 `clients` 分别构造，而非 `EggRedis` 静态单例（当前实现下多实例各调一次 `createRedisInstance`）。
+- `core/redis.js` 用静态字段保存第一个客户端。同一进程中的其他实例名仍取到它，不能用来隔离不同服务。
 
 ## 构建
 
@@ -92,11 +91,7 @@ redis: defaultPluginConfig('@142vip/egg-redis', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 ```
 
 `apps/egg-demo/config/plugin.js` **未**默认启用 `redis` 插件；需自行在业务项目 `config/plugin.js` 与 `config/config.*.js` 中配置后测试。
-
-## 演示
-
-无（`egg-demo` 未集成 `egg-redis`；可按需在 `apps/egg-demo` 或业务项目中参照 `config/config.default.js` 注释启用）。

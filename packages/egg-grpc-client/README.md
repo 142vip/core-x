@@ -1,8 +1,8 @@
 # @142vip/egg-grpc-client
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/egg-grpc-client?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-grpc-client)
+[![npm version](https://img.shields.io/npm/v/@142vip/egg-grpc-client?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-grpc-client)
 
-Egg.js 框架下 gRPC 客户端插件，基于 `@142vip/grpc` 的 `GrpcClient` 与 `GrpcProtoLoader`。
+在 Egg.js 中加载 `.proto` 文件并调用 gRPC 服务。下面的示例连接本机的 [示例服务](https://www.npmjs.com/package/@142vip/egg-grpc-server)。
 
 ## 安装
 
@@ -14,17 +14,9 @@ npm install @142vip/egg-grpc-client @142vip/grpc @142vip/egg
 pnpm add @142vip/egg-grpc-client @142vip/grpc @142vip/egg
 ```
 
-## 功能
+## 快速开始
 
-- 按 `protoPaths` 加载 proto 并 `registerService`
-- 单实例 / 多实例挂载到 `app.grpcClient`
-- `app.grpcClient.getInstance()` 返回 `GrpcClient`
-- 通过 `grpcClient.getService(servicePath)` 获取 RPC 客户端
-- `EggGrpcClientAppBoot` / `EggGrpcClientAgentBoot`
-
-## 配置
-
-`config/plugin.js`：
+在 Egg.js 应用的 `config/plugin.js` 中启用插件：
 
 ```js
 module.exports = {
@@ -35,55 +27,43 @@ module.exports = {
 }
 ```
 
-`config/config.default.js`：
+在 `config/config.default.js` 中配置：
 
 ```js
-const { exampleProto } = require('@142vip/egg-grpc-server/example/example-grpc')
-const { GrpcConnectURI } = require('@142vip/grpc')
+const { exampleProto, GrpcConnectURI } = require('@142vip/grpc')
 
 module.exports = {
   grpcClient: {
     client: {
-      connectUri: GrpcConnectURI.PORT_50003,
+      connectUri: GrpcConnectURI.PORT_50001,
       protoPaths: [exampleProto],
-      loaderOptions: {}, // 可选，传给 GrpcProtoLoader
     },
   },
 }
 ```
 
-插件默认（包内 `config/config.default.js`）使用 `GrpcConnectURI.PORT_50001` 与 `@142vip/grpc` 的 `exampleProto`。
-
-## 使用
+启动服务端后，在 Controller 的异步方法中调用一元 RPC：
 
 ```js
-const { exampleProtoServicePath, sendGrpcRequest, GrpcExampleServiceMethod } = require('@142vip/grpc')
+const { exampleProtoServicePath, GrpcExampleServiceMethod, sendGrpcRequest } = require('@142vip/grpc')
 
-const grpcClient = this.app.grpcClient.getInstance()
-const serviceClient = grpcClient.getService(exampleProtoServicePath)
-// sendGrpcRequest(serviceClient, GrpcExampleServiceMethod.ClientToServer, { name: '...' })
+const client = this.app.grpcClient.getInstance()
+const service = client.getService(exampleProtoServicePath)
+this.ctx.body = await sendGrpcRequest(service, GrpcExampleServiceMethod.ClientToServer, {
+  serviceName: 'demo',
+})
 ```
 
-多实例：
+## 常用配置
 
-```js
-const client = this.app.grpcClient.getInstance('example1')
-```
-
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/egg-grpc-client
-```
+将 `connectUri` 换成服务地址，`protoPaths` 换成协议文件路径数组。调用 `getService` 时使用完整服务路径。配置多个服务端时使用 `clients` 和 `getInstance('名称')`。
 
 ## 参考
 
-- [@142vip/egg-grpc-client](https://www.npmjs.com/package/@142vip/egg-grpc-client)
 - [@142vip/grpc](https://www.npmjs.com/package/@142vip/grpc)
 - [@142vip/egg-grpc-server](https://www.npmjs.com/package/@142vip/egg-grpc-server)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

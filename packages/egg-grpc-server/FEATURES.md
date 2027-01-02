@@ -112,7 +112,7 @@ grpcServer: defaultPluginConfig('@142vip/egg-grpc-server', {
 - RPC 实现类放在 `app/grpc/`（或 `grpcServicePath` 指定目录），**文件名 / 导出类名**须与 proto `service` 名对应（如 `Example.js` → `serviceName: 'Example'`）。
 - 方法名与 proto RPC 一致；`bindServiceMethod` 支持首字母大小写映射。
 - 客户端联调使用 `@142vip/egg-grpc-client`：`getInstance()` + `getService(exampleProtoServicePath)`。
-- 示例 proto 与工具从 `@142vip/egg-grpc-server/example/example-grpc` 或 `@142vip/grpc` 引入，避免手写路径错误。
+- 示例协议与方法从 `@142vip/grpc` 导入。本包的 `example/` 目录不在 npm 发布清单中。
 - 应用关闭依赖 `beforeClose` 中 `forceShutdown()`，避免端口占用。
 
 ## 构建
@@ -122,7 +122,7 @@ grpcServer: defaultPluginConfig('@142vip/egg-grpc-server', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 # EGG_SERVER_ENV=grpc-server          → config/config.grpc-server.js
 # EGG_SERVER_ENV=grpc-server-multiple → config/config.grpc-server-multiple.js
 ```

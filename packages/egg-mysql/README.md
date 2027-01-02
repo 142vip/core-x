@@ -1,8 +1,8 @@
 # @142vip/egg-mysql
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/egg-mysql?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-mysql)
+[![npm version](https://img.shields.io/npm/v/@142vip/egg-mysql?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-mysql)
 
-Egg.js 框架下使用 MySQL 的插件，基于 `@142vip/egg` 的 `VipMySQLPool` 简化连接池配置。
+在 Egg.js 中使用 mysql2 连接池。示例连接本地 MySQL，从环境变量读取用户名和密码。
 
 ## 安装
 
@@ -14,17 +14,9 @@ npm install @142vip/egg-mysql @142vip/egg
 pnpm add @142vip/egg-mysql @142vip/egg
 ```
 
-## 功能
+## 快速开始
 
-- mysql2 连接池创建与挂载
-- 可选自动 `CREATE DATABASE`（`database` 非空时）
-- 单实例（`client`）与多实例（`clients`）
-- `app.mysql.getInstance()` 返回 mysql2 `Pool`
-- `app.js` / `agent.js` 双 Boot（`EggMysqlAppBoot` / `EggMysqlAgentBoot`）
-
-## 配置
-
-`config/plugin.js`：
+在 Egg.js 应用的 `config/plugin.js` 中启用插件：
 
 ```js
 module.exports = {
@@ -35,7 +27,7 @@ module.exports = {
 }
 ```
 
-`config/config.default.js`（单实例）：
+在 `config/config.default.js` 中配置：
 
 ```js
 module.exports = {
@@ -43,42 +35,35 @@ module.exports = {
     client: {
       host: 'localhost',
       port: 3306,
-      userName: 'root',
-      password: '123456',
+      userName: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
       database: 'my_db',
     },
   },
 }
 ```
 
-插件默认（`config/config.default.js`）：`default.database: null`、`default.connectionLimit: 5`、`client.username: 'root'`（实例创建读取的是 `userName` 字段，应用配置请使用 `userName`）。
-
-多实例示例：`clients: { db1: { host, port, userName, password, database }, db2: { ... } }`。
-
-## 使用
+先设置 `DB_USER` 和 `DB_PASSWORD`。在 Controller 的异步方法中验证连接：
 
 ```js
-const pool = this.app.mysql.getInstance()
-const [rows] = await pool.query('SELECT 1')
+const pool = await this.app.mysql.getInstance()
+if (!pool)
+  throw new Error('MySQL 连接池未初始化')
 
-// 多实例
-const pool2 = this.app.mysql.getInstance('db2')
+const [rows] = await pool.query('SELECT 1 AS n')
+this.ctx.body = rows
 ```
 
-## 升级
+## 常用配置
 
-```shell
-# 依赖更新
-pnpm upgrade @142vip/egg-mysql
-```
+用户名字段是 `userName`，不是 `username`。指定 `database` 时插件会尝试执行 `CREATE DATABASE IF NOT EXISTS`，请检查账号权限。多库使用 `clients`，按名称调用 `await this.app.mysql.getInstance('reports')`。
 
 ## 参考
 
-- [@142vip/egg-mysql](https://www.npmjs.com/package/@142vip/egg-mysql)
 - [@142vip/egg](https://www.npmjs.com/package/@142vip/egg)
 - [mysql2 文档](https://sidorares.github.io/node-mysql2/zh-CN/docs)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

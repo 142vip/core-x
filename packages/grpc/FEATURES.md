@@ -6,6 +6,8 @@
 
 Node.js gRPC 封装：proto 加载、`GrpcClient` / `GrpcServer`、一元与流式 handler 包装、统一 `{ data, error }` 响应与健康检查。供 `@142vip/egg-grpc-client`、`@142vip/egg-grpc-server` 与业务服务使用。
 
+维护入口：`src/core/grpc-proto-loader.ts` 解析协议，`src/core/grpc-client.ts` 负责客户端，`src/example.manager.ts` 提供示例。修改服务名时同步检查协议文件和两个 Egg 插件的绑定。
+
 ## 功能
 
 ### 子路径
@@ -154,14 +156,15 @@ Node.js gRPC 封装：proto 加载、`GrpcClient` / `GrpcServer`、一元与流�
 `unbuild` 双格式；proto 文件随包发布（`src/protos/`）
 
 ```shell
-cd packages/grpc && pnpm build
+pnpm --dir packages/grpc build
 ```
 
 ## 验证
 
 ```shell
-cd packages/grpc && pnpm build && pnpm typecheck
-cd packages/grpc && pnpm test
+pnpm --dir packages/grpc build
+pnpm --dir packages/grpc typecheck
+pnpm --dir packages/grpc test
 ```
 
 ## 演示

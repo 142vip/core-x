@@ -1,8 +1,8 @@
 # @142vip/grpc
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/grpc?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/grpc)
+[![npm version](https://img.shields.io/npm/v/@142vip/grpc?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/grpc)
 
-加载 `.proto` 文件，创建 gRPC 客户端和服务端，支持健康检查。
+从 `.proto` 文件加载服务定义，在 Node.js 中启动 gRPC 服务或调用远程方法。
 
 ## 安装
 
@@ -14,63 +14,54 @@ npm install @142vip/grpc
 pnpm add @142vip/grpc
 ```
 
-## 功能
+## 快速开始
 
-- `GrpcProtoLoader` 加载 proto 并解析 service
-- `GrpcClient` 注册/获取 gRPC 服务客户端
-- `GrpcServer` 注册服务、监听端口、内置健康检查
-- `grpcSimpleHandler` / `grpcStreamHandler` 服务端方法包装
-- 示例：`GrpcExampleService` `GrpcExampleServerManager`
-- 包内 `pnpm dev:client` / `dev:server` 示例脚本
-
-## 配置
-
-`GrpcProtoLoader` 默认 `DEFAULT_LOADER_OPTIONS`（`keepCase`、`longs: String`、`enums: String`）；可传入 `VipProtoLoaderOptions` 覆盖。
-
-## 使用
+下面的示例在本机端口 `50001` 启动服务，调用一次 `ClientToServer`，然后关闭客户端和服务端。
 
 ```ts
 import {
-  exampleProto,
-  exampleProtoServicePath,
-  GrpcClient,
-  GrpcProtoLoader,
-  GrpcServer,
-  grpcSimpleHandler,
+  GrpcConnectURI,
+  GrpcExampleServerManager,
+  GrpcExampleServiceMethod,
+  sendGrpcRequest,
 } from '@142vip/grpc'
 
+const server = new GrpcExampleServerManager()
+const address = GrpcConnectURI.PORT_50001
+await server.listen(address)
+const client = server.getServiceClient(address)
+
+try {
+  const result = await sendGrpcRequest(client, GrpcExampleServiceMethod.ClientToServer, {
+    serviceName: 'demo',
+  })
+  console.log(result)
+}
+finally {
+  client.close()
+  server.shutdown()
+}
+```
+
+## 常用配置
+
+用 `GrpcProtoLoader` 读取自己的协议文件。服务路径由包名和服务名组成，例如 `vip.grpc.example.v1.Example`。
+
+```ts
+import { exampleProto, GrpcProtoLoader } from '@142vip/grpc'
+
 const loader = new GrpcProtoLoader(exampleProto)
-const ServiceCtor = loader.getClientServiceConstructor(exampleProtoServicePath)
-
-const client = new GrpcClient('localhost:50051')
-client.registerService(exampleProtoServicePath, ServiceCtor)
-
-const server = new GrpcServer()
-// server.addService(...) 见包内 example
-await server.listen('0.0.0.0:50051')
+console.log(loader.getServicePaths())
 ```
 
-本地示例：
-
-```shell
-cd packages/grpc && pnpm dev:server
-cd packages/grpc && pnpm dev:client
-```
-
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/grpc
-```
+服务端用 `getServerServiceDefinition` 取得服务定义，客户端用 `getClientServiceConstructor` 取得构造函数。
 
 ## 参考
 
-- [@142vip/grpc](https://www.npmjs.com/package/@142vip/grpc)
 - [@grpc/grpc-js](https://www.npmjs.com/package/@grpc/grpc-js)
 - [@142vip/egg-grpc-client](https://www.npmjs.com/package/@142vip/egg-grpc-client) / [egg-grpc-server](https://www.npmjs.com/package/@142vip/egg-grpc-server)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

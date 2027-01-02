@@ -87,7 +87,7 @@ axios: defaultPluginConfig('@142vip/egg-axios', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 # EGG_SERVER_ENV=axios        → config/config.axios.js
 # EGG_SERVER_ENV=axios-multiple → config/config.axios-multiple.js
 ```

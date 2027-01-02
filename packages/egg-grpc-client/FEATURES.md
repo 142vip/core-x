@@ -102,7 +102,7 @@ grpcClient: defaultPluginConfig('@142vip/egg-grpc-client', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 # EGG_SERVER_ENV=grpc-client          → config/config.grpc-client.js
 # EGG_SERVER_ENV=grpc-client-multiple → config/config.grpc-client-multiple.js
 ```

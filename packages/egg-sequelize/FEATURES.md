@@ -29,8 +29,8 @@ Egg 插件：通过 `@142vip/egg` 的 `SequelizeORM` 创建 Sequelize 连接实�
 2. `new SequelizeORM(pluginConfig)` → `getConnect()` 得到 `sequelize` 实例
 3. `authenticateRetry(sequelize, Max_Retry_Count)`，`Max_Retry_Count = 3`
    - 成功：`pluginLogger.log('连接成功！！！')`
-   - `SequelizeConnectionRefusedError`：递减计数、`warn` 后递归重试
-   - 其他错误或重试耗尽：`pluginLogger.error` / `throw`
+   - `SequelizeConnectionRefusedError`：递减计数后立即递归重试。日志提到等待 2 秒，代码没有延时
+   - 其他错误或重试耗尽：外层捕获并记录错误，仍返回实例
 4. 返回 `sequelize`（Sequelize 实例）
 5. 源码注释 `todo 基于Sequelize对象，自动加载entity`（未实现）
 
@@ -51,7 +51,7 @@ Egg 插件：通过 `@142vip/egg` 的 `SequelizeORM` 创建 Sequelize 连接实�
 
 ### 挂载 API（`app.sequelize`）
 
-- `getInstance(name?)` → Sequelize 实例
+- `getInstance(name?)` → `Promise<Sequelize>`；等待实例后仍需确认数据库可用。
 - `getInstances()` / `getInstanceNames()`
 
 ### 遗留文件 `core/sequelize-plus.js`（未接入主插件）
@@ -92,11 +92,11 @@ sequelize: defaultPluginConfig('@142vip/egg-sequelize', {
 
 ## 最佳实践
 
-- 使用 `app.sequelize.getInstance()` 获取 Sequelize；连接参数放在 `client` / `clients`。
+- 使用 `await app.sequelize.getInstance()` 获取 Sequelize；连接参数放在 `client` / `clients`。
 - 实体字段约定引用 `@142vip/egg` 的 `VipSequelize.BaseEntity` / `BaseOptions` / `createEntity`，不要从本包 import。
 - 启动期连接失败会重试并写 `VipEggPluginLogger` 日志，仍须保证数据库可达。
 - 不要依赖 `sequelize-plus.js`，除非在应用中自行 `require` 并配置 `sequelizePlus`。
-- 多库用 `clients` + `getInstance('name')`。
+- 多库用 `clients` + `await app.sequelize.getInstance('name')`。
 
 ## 构建
 
@@ -105,11 +105,7 @@ sequelize: defaultPluginConfig('@142vip/egg-sequelize', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 ```
 
 `apps/egg-demo/config/plugin.js` **未**默认启用 `sequelize` 插件。
-
-## 演示
-
-无（`egg-demo` 未集成；可按需在业务项目配置 `sequelize` 顶层键）。
