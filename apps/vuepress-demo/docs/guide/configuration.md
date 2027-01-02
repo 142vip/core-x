@@ -71,6 +71,8 @@ getVipHopeTheme({ editLink: false }, { closedSource: true })
 
 ## 首页入口
 
+标题下的按钮写在 `actions` 中，顺序与配置一致。带图标的按钮会按图标和文字的总宽度排布。缩窄窗口时，放不下的按钮会移到下一行，不需要手动插入换行符。
+
 [首页](../README.md)的四个入口来自 `highlights[].features`。每个入口设置 `title`、`details` 和 `link`，图标可选。四项或八项时，窄屏单列、平板两列、宽屏四列，不用为不同设备写多份内容。
 
 把下面这段写在 `docs/README.md` 开头。删除 `heroImage` 时标题居中；保留图片时桌面左文右图，窄屏先显示图片。正文接在第二个 `---` 分隔符之后。

@@ -89,6 +89,26 @@ html.dark {
 
 `--vip-radius` 也会影响代码块和提示框。表格、导航和首页按钮共用 `--vip-ease`。系统启用减少动态效果时，主题会关闭入场动画和悬停位移。
 
+## 首页按钮
+
+在首页的 `hero.actions` 中按显示顺序填写链接。只配一个主按钮时，它会保持内容宽度。多个按钮放不下时，后面的按钮会移到下一行。可以缩窄[首页](../index.md)查看效果。
+
+```yaml
+layout: home
+hero:
+  name: 开发笔记
+  actions:
+    - theme: brand
+      text: 快速开始
+      link: /guide/start
+    - theme: alt
+      text: 配置参考
+      link: /reference
+    - theme: alt
+      text: 图表与思维导图
+      link: /example/mermaid-examples
+```
+
 ## 在首页显示版本
 
 [首页](../index.md)标题上方的版本号来自 `home-hero-info-before`。下面把版本写在首页标题前，在文章末尾加一行说明。

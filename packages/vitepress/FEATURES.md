@@ -6,6 +6,8 @@
 
 VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plus 组件、全局页脚、TypeDoc 默认项、workspace 包索引。core-x 根文档站（`.vitepress/`）与 `apps/vitepress-demo` 都通过包导出使用它。
 
+维护入口：`src/core/config.ts` 处理站点配置，`src/theme/` 提供主题，`src/core/mermaid-theme.ts` 处理图表配色。文档示例在 `apps/vitepress-demo`，工作区索引还需用根文档站验证。
+
 ## 功能
 
 ### 子路径（`package.json` exports）
@@ -24,7 +26,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 - `defineVipMarkdownConfig(markdown?, mermaid?, table?): MarkdownOptions`。独立调用时开启图表。两种配置入口都为 Markdown 表格生成可聚焦的滚动区域，最后执行站点的 `markdown.config`。
 - `defineVipVitepressConfig` 的第二个参数可传 `table`。`border`、`stripe`、`compact`、`header` 默认关闭，`hover` 默认开启。表格前写 `<!-- vip-table border no-hover -->` 可单独覆盖，规则与 VuePress 共用。
 - `table` 可设置 `size`、`align`、`stickyHeader`、`fixedFirst` 和 `nowrap`。单表可写 `<!-- vip-table size=small sticky-header fixed-first -->`；列对齐以 Markdown 冒号为准。打印时取消固定和高度限制。
-- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持三态排序、列宽、单元格插槽及空状态。列配置 `markdown: true` 时，字符串按行内 Markdown 渲染，不解析图片或原始 HTML。`#cell-列名` 插槽优先。从 `@142vip/vitepress/components` 按需导入。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
+- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持可选筛选（`searchable`，默认关闭）、三态排序、列宽、单元格插槽及空状态。列配置 `markdown: true` 时，字符串按行内 Markdown 渲染，不解析图片或原始 HTML。`#cell-列名` 插槽优先。从 `@142vip/vitepress/components` 按需导入。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
 - `defineVipNavbarConfig(options): NavbarConfig`
 - `defineVipSidebarConfig(options): SidebarConfig`
 - `getDocsThemeConfig(theme?)` 提供通用中文配置；`getVipThemeConfig(themeConfig?)` 叠加品牌预设。
@@ -95,6 +97,8 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ### 主题（`@142vip/vitepress/theme`）
 
+- 首页 `hero.actions` 的布局与 VuePress 共用 `shared/docs-theme/hero-actions.css`。VitePress 以 `.action` 为换行单元，按钮宽度由内容决定。
+
 - `defineVipExtendsTheme(theme?, options?)`（default export）
 - 站点开启 `lastUpdated: true` 后，页脚右侧显示文章提交时间；`themeConfig.lastUpdated` 可替换默认文案和格式。
 - `defineVipExtendsTheme()` 在布局内将 `nav` 分组交给 `VipNavGroup.vue`。桌面点击分类展开下一级，手机沿用原生导航屏；普通链接和自定义组件不变。
@@ -122,6 +126,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 ### `getVipThemeConfig` / `VipThemeConfig`
 
 - 标准 VitePress `themeConfig` 字段。原生 `footer` 优先，避免出现两个页脚。
+- `floatingContact: true` 复用 `VipContactAuthor`。由 `LayoutFooter` 判断品牌页脚显隐，切页时重置浮层。正文已展示联系方式的页面可设置 `floatingContact: false`。
 - `floatingAppearance: true` 将明暗切换放在右下角。宽度小于 960px 时，底栏左侧按当前页面的侧栏与大纲配置显示菜单和目录。
 - `backTop?: boolean` 独立于页脚，单页 frontmatter 优先，未配置时回退到 `vipFooter.showBackTop`。
 - `vipFooter?: false | VipFooterConfig`（配合 `enableVipFooter`）
@@ -147,7 +152,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 `unbuild` 生成 ESM、CJS 和类型声明。根配置入口的 `require` 使用支持同步加载 ESM 的 Node.js；组件和主题交由 Vite 处理。`sideEffects` 含 `**/*.css`、`dist/theme/**`
 
 ```shell
-cd packages/vitepress && pnpm build
+pnpm --dir packages/vitepress build
 ```
 
 ## 验证

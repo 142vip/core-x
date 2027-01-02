@@ -204,8 +204,8 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
   - 正文：`content.ts` 区分行内代码、代码块与代码组。引用只留左边线，表头默认无底色，行间用横线分隔；宽表格与代码块独立滚动。普通围栏的语言名和复制按钮共用右上角；触屏直接显示复制按钮。表格容器支持键盘聚焦，`--vip-table-head` 和 `--vip-table-hover` 可定制颜色。链接悬停不用下划线，键盘焦点可见。
   - 侧栏：`SidebarLinks.ts` 在挂载后监听 `max-width: 719px`。桌面隐藏整栏折叠按钮，直接渲染所有分组，手机按 `collapsible` / `expanded` 控制开合，进入子页时展开当前组。
   - 配色：`.vuepress/styles/config.scss` 中的 `$theme-color` 为单个色值时不生成调色盘，为列表时提供选色菜单。JSC 与 408 用单色，演示站保留多色。二维码的码点随明暗模式切换，中心图标保留原色。
-  - Dock：`FloatingDock.ts` 按 `links`、`columns`、`contact`、外观、回顶排序。宽度 < 1280px 或高度 ≤ 520px 时横排，多个快捷入口合并，单入口直达。JSC、408 传 `{ dock: { columns: false } }`，demo 保留专栏以验证站点 Logo 和链接。
-  - 首页 Hero：`home.ts` 顶部以全局规则将 `#main-title.vp-hero-title` 覆盖为实心文字（覆盖上游渐变裁剪）；`max-width: 959px` 调整 `.vp-hero-info-wrapper` / `.vp-hero-infos` / `#main-title` / `#main-description` / `.vp-hero-actions` 间距与排版；`540px` 以下操作按钮弹性等宽，空间不足时换行
+  - Dock：`FloatingDock.ts` 按 `links`、`columns`、`contact`、外观、回顶排序。宽度 < 1280px 或高度 ≤ 520px 时横排，多个快捷入口合并，单入口直达。`plugin-theme-enhance.ts` 在 `extendsPage` 中从渲染后的 Markdown 识别 `<VipContact />`，设置 `page.data.vipInlineContact`。Dock 根据当前页标记隐藏重复入口，不依赖首页路径或浏览器测量。JSC、408 传 `{ dock: { columns: false } }`，demo 保留专栏以验证站点 Logo 和链接。
+  - 首页 Hero：`home.ts` 控制实色标题、插图和小屏排版。`flags.home` 开启时加载 `shared/docs-theme/hero-actions.css`，按按钮的图标和文字总宽度换行，不给小屏按钮分配固定列宽。
   - 导航栏与移动端：`navbar.ts` 桌面高度 `3.875rem`、移动端 `3.25rem`，收窄 `.vp-navbar-start` / `.vp-nav-center` / `.vp-nav-end` 间距与侧栏按钮外边距；`max-width: 959px` 调整三段式弹性布局并在 Logo 右侧展示 `.vp-site-name`（覆盖上游 `hide-in-pad`），左上角仅保留 Logo 与站点名；`719px` 以下重绘 `.vp-toggle-navbar-button`（右侧三横线 ↔ X），旧 `.vp-toggle-sidebar-button` 在启用操作组（`html.vip-mobile-actions-sidebar`）时由 `styles/mobile-actions.ts` 隐藏，由左下悬浮操作组接管
   - `MobileActions.ts` 通过现有侧栏和目录按钮同步状态。手机两组工具共用底栏，打开抽屉、导航或搜索时隐藏。
   - 上一页 / 下一页（`styles/pagenav.ts`）：`nav.vp-page-nav > a.auto-link.prev/.next` 改为等宽双列卡片，悬停轻浮并切换强调色描边、箭头统一重绘为线条 chevron 并随方向滑动，`focus-visible` 显示外描边，仅剩一项时占满整行且左对齐；`<= 959.98px` 与 `<= 419.98px` 收敛间距与内边距
@@ -318,7 +318,7 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - 桌面和手机共用导航匹配结果：先选当前页，再看 `activeMatch`，最后取最长的目录前缀。悬停和展开不修改选中项。
 - 正文表格：`getVipHopeTheme` 的第二个参数接受 `table`。`shared/docs-theme/markdown-table.ts` 解析前一行的 `<!-- vip-table border stripe compact header no-hover -->`，只影响紧随其后的表格。关闭 `enhance.content` 后不添加滚动区。
 - `table` 可设置 `size`、`align`、`stickyHeader`、`fixedFirst` 和 `nowrap`。单表可写 `<!-- vip-table size=small sticky-header fixed-first -->`；列对齐以 Markdown 冒号为准。打印时取消固定和高度限制。
-- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持三态排序、列宽、单元格插槽及空状态。列配置 `markdown: true` 时，字符串按行内 Markdown 渲染，不解析图片或原始 HTML。`#cell-列名` 插槽优先。在正文增强开启时按需注册。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
+- `VipTable` 与 Markdown 共用 `shared/docs-theme/markdown-table.ts` 和 `markdown.css`，支持三态排序、列宽、单元格插槽及空状态。`searchable` 默认关闭，开启后对已配置的列先筛选再排序。列配置 `markdown: true` 时，字符串按行内 Markdown 渲染，不解析图片或原始 HTML。`#cell-列名` 插槽优先。在正文增强开启时按需注册。两个 Demo 复用 `shared/docs-examples/table.md`，交互检查见 `verify-browser.mjs`。
 - 导航栏多级菜单直接使用 `children` 嵌套，无需额外配置；不需要包内增强样式时传 `enhance: false` 或按项关闭
 - 右下角快捷入口（如主题源码）放到 `getVipHopeTheme(theme, { dock: { links: [...] } })`，不要占首页 Hero 操作按钮；窄屏下按钮会按可用空间换行
 - 联系作者与专栏外链（142vip 官网 / 408 / JSC）为 Dock 默认预设，下游零配置即可使用；按需用 `dock.contact` 与 `dock.columns` 关闭或逐项开关，不必自写链接
@@ -354,14 +354,15 @@ pnpm install --frozen-lockfile
 ## 构建
 
 ```shell
-cd packages/vuepress && pnpm build
+pnpm --dir packages/vuepress build
 ```
 
 ## 验证
 
 ```shell
-cd packages/vuepress && pnpm build && pnpm typecheck
-cd apps/vuepress-demo && pnpm build
+pnpm --dir packages/vuepress build
+pnpm --dir packages/vuepress typecheck
+pnpm --dir apps/vuepress-demo build
 ```
 
 ## 演示

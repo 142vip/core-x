@@ -60,6 +60,29 @@ function button(root, name) {
   return root.getByRole('button', { name, exact: true })
 }
 
+test('首页按钮：按整项换行，放宽后恢复单行', async (t) => {
+  const page = await visit(t, '/index.html', true)
+  const actions = page.locator(vite ? '.VPHero .actions .VPButton' : '.vp-hero-actions .vp-hero-action')
+  await actions.nth(2).waitFor()
+  for (const width of [320, 375, 430, 768, 960, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    const boxes = await actions.evaluateAll(links => links.map((link) => {
+      const { top, height, left, right } = link.getBoundingClientRect()
+      return { top: Math.round(top), height, left, right, overflow: link.scrollWidth > link.clientWidth }
+    }))
+    assert.equal(boxes.length, 3)
+    for (const box of boxes) {
+      assert.ok(box.left >= 0 && box.right <= width && !box.overflow, `${width}px：按钮超出可用宽度`)
+      assert.equal(box.height, boxes[0].height, `${width}px：标题被挤成多行`)
+    }
+    const rows = new Set(boxes.map(box => box.top))
+    if (width <= 375)
+      assert.equal(rows.size, 2, `${width}px：三个按钮应分两行`)
+    if (width >= 768)
+      assert.equal(rows.size, 1, `${width}px：三个按钮应在同一行`)
+  }
+})
+
 test('首页 Logo：悬停时加大倾角，减少动态效果时保持静止', async (t) => {
   const page = await visit(t, '/index.html')
   const logo = page.locator(vite ? '.VPNavBarTitle .logo' : '.vp-navbar .vp-nav-logo').first()
@@ -214,6 +237,25 @@ test('联系作者：两张二维码随主题切换，中心图标保持原色',
 })
 
 const tablePage = vite ? '/example/markdown.html' : '/guide/markdown/tables.html'
+
+test('表内搜索默认关闭，开启后只筛选当前表，清空或关闭时恢复全部行', async (t) => {
+  const page = await visit(t, tablePage)
+  const toggle = page.getByRole('checkbox', { name: '表内搜索' })
+  const input = page.getByRole('searchbox', { name: '筛选文档发布记录' })
+  const rows = page.getByRole('table', { name: '文档发布记录' }).locator('tbody tr')
+  assert.equal(await input.count(), 0)
+  const total = await rows.count()
+  await toggle.check()
+  await input.fill(' PNPM ')
+  await rows.getByText('指南', { exact: true }).waitFor()
+  assert.equal(await rows.count(), 1)
+  await input.press('Escape')
+  assert.equal(await rows.count(), total)
+  await input.fill('暂无匹配项')
+  await rows.getByText('未找到匹配的数据').waitFor()
+  await toggle.uncheck()
+  assert.equal(await rows.count(), total)
+})
 
 test('表格：按数字排序、恢复原顺序，修改密度和对齐，切换空数据', async (t) => {
   const page = await visit(t, tablePage)

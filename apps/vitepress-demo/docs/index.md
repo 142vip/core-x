@@ -14,6 +14,9 @@ hero:
     - theme: alt
       text: 配置参考
       link: /reference
+    - theme: alt
+      text: 图表与思维导图
+      link: /example/mermaid-examples
 features:
   - title: 导航与搜索
     icon: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/></svg>'

@@ -7,10 +7,16 @@ heroAlt: 文档页、代码示例与阅读书签
 tagline: 用 Markdown 搭建文档站和博客。内置中文搜索、文章目录、代码示例和交互图表。
 actions:
   - text: 快速开始
+    icon: lucide:zap
     link: /guide/getting-started.md
     type: primary
   - text: 查看示例
+    icon: lucide:book-open
     link: /example/test-1.md
+    type: secondary
+  - text: 图表与思维导图
+    icon: lucide:workflow
+    link: /example/mermaid-examples.md
     type: secondary
 highlights:
   - features:
