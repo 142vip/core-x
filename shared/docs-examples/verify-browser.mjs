@@ -301,6 +301,40 @@ test('窄屏表格：同时滚动两轴，表头和首列不动，打印时展�
   assert.ok(expanded)
 })
 
+test('普通围栏：复制按钮只占首行，横向滚动保留原生行程', async (t) => {
+  const page = await visit(t, vite ? '/example/markdown.html' : '/example/code-tabs.html')
+  const pre = page.locator('div[class*="language-"]:not(.vp-code-group *, .vp-code-tab *, .code-block-with-title *) > pre:visible').first()
+  // 用同一段代码复现首行较短、第二行刚好放得下的情况，不依赖测试机的字体。
+  const extra = await pre.evaluate((el) => {
+    const code = el.querySelector('code')
+    const lines = ['npx changelog -h', 'npx changelog --from v1.0.0 --to v1.1.0 --output CHANGELOG.md --dry-run'].map((text) => {
+      const span = document.createElement('span')
+      span.className = 'line'
+      span.textContent = text
+      return span
+    })
+    code.replaceChildren(lines[0], '\n', lines[1])
+    const right = lines[1].getBoundingClientRect().right - el.getBoundingClientRect().left
+    el.style.maxWidth = 'none'
+    el.style.width = `${Math.ceil(right) + 20}px`
+    return el.scrollWidth - el.clientWidth
+  })
+  assert.equal(extra, 0)
+  const travel = await pre.evaluate((el) => {
+    el.style.width = '320px'
+    const max = el.scrollWidth - el.clientWidth
+    const points = [0, 12, Math.round(max / 2), max]
+    const offsets = points.map((x) => {
+      el.scrollLeft = x
+      return el.scrollLeft
+    })
+    return { max, points, offsets, animation: getComputedStyle(el).animationName }
+  })
+  assert.ok(travel.max > 24)
+  assert.deepEqual(travel.offsets, travel.points)
+  assert.equal(travel.animation, 'none')
+})
+
 async function preview(page, chart, escape) {
   const view = chart.locator('.vip-diagram-view')
   const open = button(chart, '全屏查看')

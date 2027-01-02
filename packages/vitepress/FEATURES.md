@@ -105,7 +105,8 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 - 站点开启 `lastUpdated: true` 后，页脚右侧显示文章提交时间；`themeConfig.lastUpdated` 可替换默认文案和格式。
 - `defineVipExtendsTheme()` 在布局内将 `nav` 分组交给 `VipNavGroup.vue`。桌面点击分类展开下一级，手机沿用原生导航屏；普通链接和自定义组件不变。
 - `themeConfig.themeColor: true` 启用导航色盘，默认关闭。首屏脚本和 `VipThemeColor.vue` 共用 `core/theme-color.ts` 的颜色编号与存储键，站点自定义的 `nav-bar-content-after` 插槽仍保留。
-- `src/theme/vip-theme.scss` 在构建时引入 `shared/docs-theme/` 中的导航、本地搜索、Markdown、Mermaid 和滚动条样式。`search.css` 只匹配本地搜索，路径与摘要样式由 `vip-theme.scss` 补充。普通围栏在右上角切换语言名与复制图标。两套主题各自处理选中状态和剪贴板；公共样式只负责显示。行号列在滚动区之外，横向轨道两端各留 4px。用 `pre` 的内边距给复制按钮留位，外边距会缩短轨道。修改后同时构建两个包，检查普通围栏和代码组的复制、行号及移动端滚动。
+- `src/theme/vip-theme.scss` 在构建时引入 `shared/docs-theme/` 中的导航、本地搜索、Markdown、Mermaid 和滚动条样式。`search.css` 只匹配本地搜索，路径与摘要样式由 `vip-theme.scss` 补充。
+- Shiki 普通围栏只在首行预留复制按钮的宽度。行号列在滚动区外，`scrollbar.css` 按原生比例显示滑块，横轨两端各留 4px。修改后用两个示例站检查长行滚动和代码组切换。
 - `VipExtendsThemeOptions`：`layoutSlots?`、`homePage?`（`false` | `VipHomePageThemeOptions` | 自定义 VNode 函数）
 - `VipHomePageThemeOptions`：`tables?`、`tableSectionId?`、`showTeam?`、`showOpenSource?`、`defaultSlot?`
 - 行为：extends VitePress DefaultTheme；注册 Element Plus 基础组件 + `VipMermaid`；`layout-bottom` 注入首页块 + 用户插槽 + `VipFooter` / `VipBackTop`；`setupVipAppBuildLog`（`@142vip/vue/utils`）

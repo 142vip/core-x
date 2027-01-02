@@ -349,6 +349,7 @@ html :is([vp-content], .vp-doc) :is(div[class*="language-"], .vp-code-tabs, .vp-
   --code-border-radius: var(--vip-radius);
   --code-c-bg: var(--vp-c-bg-soft);
   --code-font-size: 0.875rem;
+  --vip-code-inset: 1rem;
   --code-line-number-width: 2.625rem;
   --vp-code-font-size: var(--code-font-size);
   --vp-code-line-height: 1.6;
@@ -393,10 +394,21 @@ html :is([vp-content], .vp-doc) div[class*="language-"] pre {
   overflow-wrap: normal;
 }
 
+html :is([vp-content], .vp-doc) div[class*="language-"] pre:focus-visible {
+  outline: 2px solid var(--vip-link);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
 html :is([vp-content], .vp-doc) div[class*="language-"] pre > code {
   font-family: var(--vip-mono);
   font-size: var(--code-font-size);
   line-height: 1.6;
+}
+
+/* 高亮行和 diff 标记依赖各框架成对的负外边距与内边距。 */
+html :is([vp-content], .vp-doc) div[class*="language-"] pre > code:where(:not(:has(> .line:is(.highlighted, .diff)))) {
+  padding-inline: var(--vip-code-inset);
 }
 
 /* 普通围栏的语言名和复制按钮共用右上角。 */
@@ -405,14 +417,25 @@ html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-
 }
 
 @media screen {
-  /* 让原生横轨占满代码区。只在右上角避开按钮，横向滚动时首行不会与图标重叠。 */
+  /* 复制按钮只占右上角。没有分行标记的高亮器沿用整段留白。 */
   html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) > pre {
     padding-inline-end: 3rem;
     clip-path: polygon(0 0, calc(100% - 3rem) 0, calc(100% - 3rem) 2.5rem, 100% 2.5rem, 100% 100%, 0 100%);
-  }
 
-  html :is([vp-content], .vp-doc) div[class*="language-"]:not(.vp-code-tab *, .vp-code-group *, .code-block-with-title *) > pre > code {
-    padding-inline-end: 0.25rem;
+    & > code {
+      padding-inline-end: 0.25rem;
+    }
+
+    /* Shiki 只需在首行避让按钮，后面的长行可以用满代码区。 */
+    &:has(> code > .line:first-child) {
+      padding-inline-end: 0.75rem;
+
+      & > code > .line:first-child::after {
+        content: "";
+        display: inline-block;
+        width: 2.25rem;
+      }
+    }
   }
 
   /* 只有实际存在复制按钮时才替换语言名，触屏无需先点一次唤起。 */
@@ -575,6 +598,10 @@ html [vp-content] .vp-copy-code-button.copied::after {
 }
 
 @media (max-width: 419px) {
+  html :is([vp-content], .vp-doc) div[class*="language-"] {
+    --vip-code-inset: 0.5rem;
+  }
+
   html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label) {
     padding-inline: 0.4375rem;
     font-size: 0.8125rem;
