@@ -12,11 +12,11 @@ export interface VipAppBuildLogOptions {
 const VIP_SASS_MODERN_API = 'modern' as const
 
 /**
- * 静态 import `@142vip/cdn` 的 svg/图片须走 Vite 资产管道打包进站点，
+ * 主题组件及其引用的本地图片、`@142vip/cdn` 资源统一交给 Vite 打包，
  * SSR 阶段不可让 Node 直接加载 `.svg`（`ERR_UNKNOWN_FILE_EXTENSION`）。
  * 本地搜索依赖 mark.js 的无扩展名导入，同样需要 Vite 解析。
  */
-const VIP_SSR_NO_EXTERNAL_PACKAGES = ['@142vip/vue', '@142vip/cdn', 'mark.js'] as const
+const VIP_SSR_NO_EXTERNAL_PACKAGES = ['@142vip/vue', '@142vip/cdn', 'mark.js', '@142vip/vitepress'] as const
 
 export interface MergeVipViteConfigOptions {
   /** 合并 Sass modern API（启用 Mermaid 等 SCSS 主题样式时使用） */
@@ -96,7 +96,7 @@ function mergeSassModernApi(vite: ViteConfig): ViteConfig {
 /**
  * 合并 `@142vip/vitepress` 站点的 Vite 增量配置（不覆盖用户已显式设置的项）。
  *
- * - 始终：`ssr.noExternal` 包含 `@142vip/vue`、`@142vip/cdn`，本地打包 cdn 静态资源
+ * - 始终：`ssr.noExternal` 包含主题及其静态资源依赖，兼容从 npm 安装的主题
  * - `sharedComponents: true`：提前解析异步组件所用的依赖
  * - `sass: true`：为 scss/sass 预处理器启用 modern API
  */

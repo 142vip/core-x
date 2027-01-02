@@ -128,7 +128,7 @@ describe('站点默认值', () => {
     }, { mermaid: true })
     expect(config.markdown?.theme).toBe('github-light')
     expect(config.vite?.build).toEqual(build)
-    expect(config.vite?.ssr?.noExternal).toEqual(['custom', 'mark.js', '@142vip/vue', '@142vip/cdn'])
+    expect(config.vite?.ssr?.noExternal).toEqual(['custom', 'mark.js', '@142vip/vue', '@142vip/cdn', '@142vip/vitepress'])
     expect(config.vite?.optimizeDeps?.include?.filter(name => name === 'mermaid')).toHaveLength(1)
     expect(defineVipVitepressConfig().vite?.build).toBeUndefined()
     expect(defineVipVitepressConfig({ vite: { ssr: { noExternal: true } } }).vite?.ssr?.noExternal).toBe(true)

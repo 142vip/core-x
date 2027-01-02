@@ -54,7 +54,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ### Vite 合并（`src/core/vite.ts`）
 
-- `mergeVipViteConfig` 保留用户分包和预处理器配置。SSR 时由 Vite 解析 `@142vip/vue`、`@142vip/cdn`、`mark.js`，数组去重，`noExternal: true` 保持原值。
+- `mergeVipViteConfig` 保留用户分包和预处理器配置。SSR 时由 Vite 解析 `@142vip/vitepress`、`@142vip/vue`、`@142vip/cdn`、`mark.js`，数组去重，`noExternal: true` 保持原值。
 - VitePress 自行管理 Vue 运行时与主题分包，不强制指定 `manualChunks`。Element Plus 使用组件子路径，Mermaid 在浏览器首次渲染图表时加载。
 - 围栏插件把选定的主题名写入组件属性，不依赖构建进程和客户端共享模块变量。按 SVG 的 viewBox 尺寸适配视口，窄屏允许初始缩放小于 25%。
 
