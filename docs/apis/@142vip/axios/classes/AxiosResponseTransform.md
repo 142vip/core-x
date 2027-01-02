@@ -2,10 +2,9 @@
 
 # 类: AxiosResponseTransform
 
-定义于: [packages/axios/src/core/axios-response.transform.ts:7](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L7)
+定义于: [packages/axios/src/core/axios-response.transform.ts:10](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L10)
 
-响应体形态转换。
-当 `responseType` 不是 json、但响应 `Content-Type` 仍是 JSON 时，把 blob / arraybuffer 解析回对象，供上层按业务信封读取。
+下载接口有时会用 JSON 返回错误信息，保留正常下载的文件内容。
 
 ## 构造函数
 
@@ -23,7 +22,7 @@
 
 > **isJson**(`response`): `boolean`
 
-定义于: [packages/axios/src/core/axios-response.transform.ts:13](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L13)
+定义于: [packages/axios/src/core/axios-response.transform.ts:16](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L16)
 
 #### 参数
 
@@ -41,7 +40,7 @@
 
 > **isSuccess**(`status`): `boolean`
 
-定义于: [packages/axios/src/core/axios-response.transform.ts:9](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L9)
+定义于: [packages/axios/src/core/axios-response.transform.ts:12](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L12)
 
 HTTP 状态是否视为成功（含 304）
 
@@ -61,7 +60,7 @@ HTTP 状态是否视为成功（含 304）
 
 > **transform**(`response`): `Promise`\<`void`\>
 
-定义于: [packages/axios/src/core/axios-response.transform.ts:58](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L58)
+定义于: [packages/axios/src/core/axios-response.transform.ts:21](https://github.com/142vip/core-x/blob/next/packages/axios/src/core/axios-response.transform.ts#L21)
 
 #### 参数
 

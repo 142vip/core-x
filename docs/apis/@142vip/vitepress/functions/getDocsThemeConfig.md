@@ -4,7 +4,7 @@
 
 > **getDocsThemeConfig**(`theme?`): [`VipThemeConfig`](../type-aliases/VipThemeConfig.md)
 
-定义于: [packages/vitepress/src/core/config.ts:257](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L257)
+定义于: [packages/vitepress/src/core/config.ts:259](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L259)
 
 中文文档默认值不包含品牌、账号或第三方搜索服务。
 

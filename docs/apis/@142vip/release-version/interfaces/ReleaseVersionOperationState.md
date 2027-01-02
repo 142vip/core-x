@@ -2,7 +2,7 @@
 
 # 接口: ReleaseVersionOperationState
 
-定义于: [release-version/src/releasex.interface.ts:116](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L116)
+定义于: [release-version/src/releasex.interface.ts:118](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L118)
 
 `ReleaseVersionOperation` 内部状态
 
@@ -12,7 +12,7 @@
 
 > **commitMessage**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:121](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L121)
+定义于: [release-version/src/releasex.interface.ts:123](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L123)
 
 ***
 
@@ -20,7 +20,7 @@
 
 > **currentVersion**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:119](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L119)
+定义于: [release-version/src/releasex.interface.ts:121](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L121)
 
 ***
 
@@ -28,7 +28,7 @@
 
 > **currentVersionSource**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:118](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L118)
+定义于: [release-version/src/releasex.interface.ts:120](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L120)
 
 ***
 
@@ -36,7 +36,7 @@
 
 > **newVersion**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:120](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L120)
+定义于: [release-version/src/releasex.interface.ts:122](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L122)
 
 ***
 
@@ -44,7 +44,7 @@
 
 > **release**: [`VipReleaseType`](../../utils/type-aliases/VipReleaseType.md) \| `undefined`
 
-定义于: [release-version/src/releasex.interface.ts:117](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L117)
+定义于: [release-version/src/releasex.interface.ts:119](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L119)
 
 ***
 
@@ -52,4 +52,4 @@
 
 > **tagName**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:122](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L122)
+定义于: [release-version/src/releasex.interface.ts:124](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L124)

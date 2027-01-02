@@ -4,7 +4,7 @@
 
 > `const` **VipNpm**: `object`
 
-定义于: [packages/utils/src/core/npm.ts:358](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/npm.ts#L358)
+定义于: [packages/utils/src/core/npm.ts:359](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/npm.ts#L359)
 
 ## 类型声明
 
@@ -68,8 +68,6 @@
 ### getNpmVersion %{#getnpmversion}%
 
 > **getNpmVersion**: () => `Promise`\<`string` \| `null`\>
-
-获取npm版本
 
 #### 返回
 
@@ -173,6 +171,22 @@
 #### 返回
 
 `Promise`\<`void`\>
+
+### isBarePackageName %{#isbarepackagename}%
+
+> **isBarePackageName**: (`name`) => `boolean`
+
+只接受裸包名或 @scope/name，排除路径、版本和标签；不检查包是否已发布。
+
+#### 参数
+
+| 参数 | 类型 |
+| ------ | ------ |
+| `name` | `string` |
+
+#### 返回
+
+`boolean`
 
 ### isExistNodeJs %{#isexistnodejs}%
 

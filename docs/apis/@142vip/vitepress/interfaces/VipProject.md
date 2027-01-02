@@ -2,7 +2,7 @@
 
 # 接口: VipProject
 
-定义于: [packages/vitepress/src/core/vip.ts:150](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L150)
+定义于: [packages/vitepress/src/core/vip.ts:148](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L148)
 
 模块项目结构
 
@@ -20,7 +20,7 @@
 
 > **changelog**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:155](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L155)
+定义于: [packages/vitepress/src/core/vip.ts:153](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L153)
 
 ***
 
@@ -28,7 +28,7 @@
 
 > **description**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:143](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L143)
+定义于: [packages/vitepress/src/core/vip.ts:141](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L141)
 
 #### 继承自
 
@@ -40,7 +40,7 @@
 
 > `optional` **icon?**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:152](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L152)
+定义于: [packages/vitepress/src/core/vip.ts:150](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L150)
 
 单色图标 URL，按主题色绘制；未指定时保留原有 id 前缀。
 
@@ -50,7 +50,7 @@
 
 > `optional` **id?**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:153](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L153)
+定义于: [packages/vitepress/src/core/vip.ts:151](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L151)
 
 ***
 
@@ -58,7 +58,7 @@
 
 > **name**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:141](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L141)
+定义于: [packages/vitepress/src/core/vip.ts:139](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L139)
 
 #### 继承自
 
@@ -70,7 +70,7 @@
 
 > `optional` **npm?**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:154](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L154)
+定义于: [packages/vitepress/src/core/vip.ts:152](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L152)
 
 ***
 
@@ -78,7 +78,7 @@
 
 > `optional` **private?**: `boolean`
 
-定义于: [packages/vitepress/src/core/vip.ts:144](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L144)
+定义于: [packages/vitepress/src/core/vip.ts:142](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L142)
 
 #### 继承自
 
@@ -90,7 +90,7 @@
 
 > **readme**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:156](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L156)
+定义于: [packages/vitepress/src/core/vip.ts:154](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L154)
 
 ***
 
@@ -98,7 +98,7 @@
 
 > **sourceCode**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:157](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L157)
+定义于: [packages/vitepress/src/core/vip.ts:155](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L155)
 
 ***
 
@@ -106,7 +106,7 @@
 
 > **version**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:142](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L142)
+定义于: [packages/vitepress/src/core/vip.ts:140](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L140)
 
 #### 继承自
 

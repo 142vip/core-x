@@ -48,6 +48,7 @@
 - [VIP\_VUEPRESS\_DEFAULT\_DOCS\_BRANCH](variables/VIP_VUEPRESS_DEFAULT_DOCS_BRANCH.md)
 - [VIP\_VUEPRESS\_SSR\_NO\_EXTERNAL\_PACKAGES](variables/VIP_VUEPRESS_SSR_NO_EXTERNAL_PACKAGES.md)
 - [VIP\_WECHAT\_MP\_SVG](variables/VIP_WECHAT_MP_SVG.md)
+- [VipIcons](variables/VipIcons.md)
 - [VUEPRESS\_DEFAULT\_DOCS\_DIR](variables/VUEPRESS_DEFAULT_DOCS_DIR.md)
 
 ## 函数
@@ -65,4 +66,7 @@
 - [getVipHopeTheme](functions/getVipHopeTheme.md)
 - [getVuepressDefaultViteBundler](functions/getVuepressDefaultViteBundler.md)
 - [handleImportCodePath](functions/handleImportCodePath.md)
+- [iconDataUrl](functions/iconDataUrl.md)
+- [iconSvg](functions/iconSvg.md)
+- [navLabel](functions/navLabel.md)
 - [resolveVipVuepressLocales](functions/resolveVipVuepressLocales.md)

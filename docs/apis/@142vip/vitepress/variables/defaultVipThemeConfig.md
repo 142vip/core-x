@@ -4,7 +4,7 @@
 
 > `const` **defaultVipThemeConfig**: `UserConfig`\<[`VipThemeConfig`](../type-aliases/VipThemeConfig.md)\>
 
-定义于: [packages/vitepress/src/core/config.ts:245](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L245)
+定义于: [packages/vitepress/src/core/config.ts:247](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L247)
 
 站点级默认配置（`defineVipVitepressConfig` 自动合并）
 - favicon：经 `mergeVipDefaultHead` 注入；`head` 已配置 `rel="icon"` 时不覆盖

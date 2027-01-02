@@ -22,6 +22,12 @@
 
 将明暗切换从导航栏移到右下角，不改变站点的外观偏好与存储。
 
+### floatingContact?
+
+> `optional` **floatingContact?**: `boolean`
+
+无品牌页脚时显示联系作者。页面可通过同名 frontmatter 单独调整。
+
 ### footer?
 
 > `optional` **footer?**: `DefaultTheme.Footer` \| `false`

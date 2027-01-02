@@ -93,7 +93,7 @@
 定义于: [core/redis.service.ts:38](https://github.com/142vip/core-x/blob/next/packages/nest-redis/src/core/redis.service.ts#L38)
 
 存储
-- 单位：分钟
+- 过期时间按秒传给 Redis 的 EX 参数。
 
 #### 类型参数
 

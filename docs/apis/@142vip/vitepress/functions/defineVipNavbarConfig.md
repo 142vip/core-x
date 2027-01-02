@@ -4,7 +4,7 @@
 
 > **defineVipNavbarConfig**(`options`): [`NavbarConfig`](../type-aliases/NavbarConfig.md)
 
-定义于: [packages/vitepress/src/core/vitepress.ts:144](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vitepress.ts#L144)
+定义于: [packages/vitepress/src/core/vitepress.ts:148](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vitepress.ts#L148)
 
 导航栏
 

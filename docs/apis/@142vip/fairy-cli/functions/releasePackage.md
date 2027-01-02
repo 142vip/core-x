@@ -4,7 +4,7 @@
 
 > **releasePackage**(`pkg?`, `options?`): `Promise`\<`void`\>
 
-定义于: [fairy-cli/src/utils/pkg.util.ts:163](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/pkg.util.ts#L163)
+定义于: [fairy-cli/src/utils/pkg.util.ts:165](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/pkg.util.ts#L165)
 
 Monorepo 发版编排入口：升版本 → CHANGELOG → git commit / tag → push。
 `dryRun` 时仅走预览分支。

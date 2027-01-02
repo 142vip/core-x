@@ -4,7 +4,7 @@
 
 > **defineVipSidebarConfig**(`options`): [`SidebarConfig`](../type-aliases/SidebarConfig.md)
 
-定义于: [packages/vitepress/src/core/vitepress.ts:152](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vitepress.ts#L152)
+定义于: [packages/vitepress/src/core/vitepress.ts:156](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vitepress.ts#L156)
 
 侧边栏
 

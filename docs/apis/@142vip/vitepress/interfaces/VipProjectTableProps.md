@@ -2,7 +2,7 @@
 
 # 接口: VipProjectTableProps
 
-定义于: [packages/vitepress/src/core/vip.ts:161](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L161)
+定义于: [packages/vitepress/src/core/vip.ts:159](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L159)
 
 首页、独立正文共用。默认不显示工具栏，避免给小型目录增加操作负担。
 
@@ -46,7 +46,7 @@
 
 > **data**: [`VipProject`](VipProject.md)[]
 
-定义于: [packages/vitepress/src/core/vip.ts:163](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L163)
+定义于: [packages/vitepress/src/core/vip.ts:161](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L161)
 
 ***
 
@@ -54,7 +54,7 @@
 
 > `optional` **emptyText?**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:165](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L165)
+定义于: [packages/vitepress/src/core/vip.ts:163](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L163)
 
 ***
 
@@ -88,7 +88,7 @@
 
 > `optional` **searchable?**: `boolean`
 
-定义于: [packages/vitepress/src/core/vip.ts:164](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L164)
+定义于: [packages/vitepress/src/core/vip.ts:162](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L162)
 
 ***
 
@@ -120,4 +120,4 @@
 
 > `optional` **title?**: `string`
 
-定义于: [packages/vitepress/src/core/vip.ts:162](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L162)
+定义于: [packages/vitepress/src/core/vip.ts:160](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/vip.ts#L160)

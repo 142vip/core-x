@@ -4,7 +4,7 @@
 
 > `const` **VipMonorepo**: `object`
 
-定义于: [packages/utils/src/core/monorepo.ts:118](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/monorepo.ts#L118)
+定义于: [packages/utils/src/core/monorepo.ts:97](https://github.com/142vip/core-x/blob/next/packages/utils/src/core/monorepo.ts#L97)
 
 ## 类型声明
 
@@ -12,7 +12,7 @@
 
 > **getPackageJSONPathList**: () => `string`[]
 
-获取monorepo下所有包的package.json，返回所有包的路径列表
+从仓库根目录获取清单的相对路径。由 pnpm 展开工作区通配符并应用排除规则。
 
 #### 返回
 

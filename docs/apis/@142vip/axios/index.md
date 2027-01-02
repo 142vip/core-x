@@ -16,6 +16,7 @@
 
 ## 接口
 
+- [RequestThrottleOptions](interfaces/RequestThrottleOptions.md)
 - [VipAxiosInstance](interfaces/VipAxiosInstance.md)
 
 ## 变量
@@ -30,6 +31,8 @@
 
 - [createAxiosConfig](functions/createAxiosConfig.md)
 - [createAxiosRetry](functions/createAxiosRetry.md)
+- [createDebouncedRequest](functions/createDebouncedRequest.md)
+- [createThrottledRequest](functions/createThrottledRequest.md)
 - [createVipAxios](functions/createVipAxios.md)
 - [defaultRequestInterceptor](functions/defaultRequestInterceptor.md)
 - [defaultResponseInterceptor](functions/defaultResponseInterceptor.md)

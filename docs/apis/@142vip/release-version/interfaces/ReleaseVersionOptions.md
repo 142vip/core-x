@@ -49,11 +49,21 @@
 
 ***
 
+### commitPackageOnly? %{#commitpackageonly}%
+
+> `optional` **commitPackageOnly?**: `boolean`
+
+定义于: [release-version/src/releasex.interface.ts:42](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L42)
+
+只提交 cwd 中的 package.json，保留其他已暂存文件。
+
+***
+
 ### confirm? %{#confirm}%
 
 > `optional` **confirm?**: `boolean`
 
-定义于: [release-version/src/releasex.interface.ts:42](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L42)
+定义于: [release-version/src/releasex.interface.ts:44](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L44)
 
 `true` 时发版前交互确认，默认 `true`
 
@@ -73,7 +83,7 @@
 
 > `optional` **cwd?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:46](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L46)
+定义于: [release-version/src/releasex.interface.ts:48](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L48)
 
 工作目录，默认 `process.cwd()`
 
@@ -83,7 +93,7 @@
 
 > `optional` **execute?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:50](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L50)
+定义于: [release-version/src/releasex.interface.ts:52](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L52)
 
 写入新版本号后、git commit 前执行的 shell 命令
 
@@ -93,7 +103,7 @@
 
 > `optional` **ignoreScripts?**: `boolean`
 
-定义于: [release-version/src/releasex.interface.ts:48](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L48)
+定义于: [release-version/src/releasex.interface.ts:50](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L50)
 
 忽略 `preversion` / `version` / `postversion` 脚本
 
@@ -123,7 +133,7 @@
 
 > `optional` **recursive?**: `boolean`
 
-定义于: [release-version/src/releasex.interface.ts:54](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L54)
+定义于: [release-version/src/releasex.interface.ts:56](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L56)
 
 递归处理子目录 `package.json`（根发版场景）
 
@@ -133,7 +143,7 @@
 
 > `optional` **scopeName?**: `string`
 
-定义于: [release-version/src/releasex.interface.ts:52](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L52)
+定义于: [release-version/src/releasex.interface.ts:54](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L54)
 
 Monorepo 子包 npm 名（CHANGELOG scope 过滤）
 
@@ -143,7 +153,7 @@ Monorepo 子包 npm 名（CHANGELOG scope 过滤）
 
 > `optional` **skipGitVerify?**: `boolean`
 
-定义于: [release-version/src/releasex.interface.ts:44](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L44)
+定义于: [release-version/src/releasex.interface.ts:46](https://github.com/142vip/core-x/blob/next/packages/release-version/src/releasex.interface.ts#L46)
 
 `git commit --no-verify`
 

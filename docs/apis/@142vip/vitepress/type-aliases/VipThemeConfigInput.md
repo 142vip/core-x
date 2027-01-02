@@ -4,7 +4,7 @@
 
 > **VipThemeConfigInput** = `Omit`\<`Partial`\<[`VipThemeConfig`](VipThemeConfig.md)\>, `"socialLinks"`\> & `object`
 
-定义于: [packages/vitepress/src/core/config.ts:222](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L222)
+定义于: [packages/vitepress/src/core/config.ts:224](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L224)
 
 `getVipThemeConfig` 入参；`socialLinks` 支持数组或按 icon 名覆盖
 

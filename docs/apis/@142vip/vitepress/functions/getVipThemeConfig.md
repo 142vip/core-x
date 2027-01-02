@@ -4,7 +4,7 @@
 
 > **getVipThemeConfig**(`themeConfig?`): [`VipThemeConfig`](../type-aliases/VipThemeConfig.md)
 
-定义于: [packages/vitepress/src/core/config.ts:296](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L296)
+定义于: [packages/vitepress/src/core/config.ts:298](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L298)
 
 兼容原有站点的品牌默认值。指定原生 footer 时不再重复挂载品牌页脚。
 

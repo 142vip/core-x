@@ -4,7 +4,7 @@
 
 > **buildReleaseVersionOptions**(`pkg?`, `options?`): [`ReleaseVersionOptions`](../../release-version/interfaces/ReleaseVersionOptions.md)
 
-定义于: [fairy-cli/src/utils/pkg.util.ts:84](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/pkg.util.ts#L84)
+定义于: [fairy-cli/src/utils/pkg.util.ts:86](https://github.com/142vip/core-x/blob/next/packages/fairy-cli/src/utils/pkg.util.ts#L86)
 
 组装 `fa release` 传入 `@142vip/release-version` 的选项。
 - 根仓库：`chore(release)` + 打 tag

@@ -4,7 +4,7 @@
 
 > `const` **zhLocalSearch**: `object`
 
-定义于: [packages/vitepress/src/core/config.ts:307](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L307)
+定义于: [packages/vitepress/src/core/config.ts:309](https://github.com/142vip/core-x/blob/next/packages/vitepress/src/core/config.ts#L309)
 
 本地全文检索，无需申请 Algolia 账号。
 
