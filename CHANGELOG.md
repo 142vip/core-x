@@ -2,6 +2,108 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.50 (2027-01-02)
+
+### ✨ Features
+
+- 两套文档主题共用表格筛选与搜索框样式 &nbsp;-&nbsp; by **chufan** [<samp>(6d646)</samp>](https://github.com/142vip/core-x/commit/6d6468ff)
+- 增加可选悬浮联系入口并统一首页按钮换行 &nbsp;-&nbsp; by **chufan** [<samp>(40091)</samp>](https://github.com/142vip/core-x/commit/40091dea)
+- 为两套文档主题的代码标签增加滑动选中线 &nbsp;-&nbsp; by **chufan** [<samp>(e4897)</samp>](https://github.com/142vip/core-x/commit/e489725c)
+- **@142vip/axios**:
+  - 增加可取消的请求防抖与队列节流 &nbsp;-&nbsp; by **chufan** [<samp>(2f5f2)</samp>](https://github.com/142vip/core-x/commit/2f5f25e0)
+- **@142vip/release-version**:
+  - 支持发版时只提交目标包清单 &nbsp;-&nbsp; by **chufan** [<samp>(3d51a)</samp>](https://github.com/142vip/core-x/commit/3d51a37a)
+- **@142vip/utils**:
+  - 校验裸包名并补充镜像同步地址 &nbsp;-&nbsp; by **chufan** [<samp>(6126c)</samp>](https://github.com/142vip/core-x/commit/6126c080)
+  - 新增构建时图标入口 `VipIcons` &nbsp;-&nbsp; by **chufan** [<samp>(ac519)</samp>](https://github.com/142vip/core-x/commit/ac519af8)
+- **@142vip/vitepress**:
+  - 导出导航图标工具并统一联系按钮图标 &nbsp;-&nbsp; by **chufan** [<samp>(5fa35)</samp>](https://github.com/142vip/core-x/commit/5fa35bcf)
+- **@142vip/vuepress**:
+  - 接入 `VipIcons` 并统一内置功能图标 &nbsp;-&nbsp; by **chufan** [<samp>(4df2b)</samp>](https://github.com/142vip/core-x/commit/4df2bb8a)
+
+### 🐛 Bug Fixes
+
+- 两套文档主题共用联系二维码，深色模式保留中心图标原色 &nbsp;-&nbsp; by **chufan** [<samp>(d621f)</samp>](https://github.com/142vip/core-x/commit/d621fed9)
+- 让代码块横向滚动条铺满代码区并为复制按钮留出空间 &nbsp;-&nbsp; by **chufan** [<samp>(44e30)</samp>](https://github.com/142vip/core-x/commit/44e3081f)
+- 分离 `Mermaid` 汇入箭头并对齐思维导图的多行文字 &nbsp;-&nbsp; by **chufan** [<samp>(53143)</samp>](https://github.com/142vip/core-x/commit/53143868)
+- 消除代码块多余的横向滚动并保留原生滑块行程 &nbsp;-&nbsp; by **chufan** [<samp>(92667)</samp>](https://github.com/142vip/core-x/commit/926673b6)
+- **@142vip/axios**:
+  - 正确解析下载接口返回的 `JSON` 错误信息 &nbsp;-&nbsp; by **chufan** [<samp>(9855e)</samp>](https://github.com/142vip/core-x/commit/9855ee47)
+- **@142vip/changelog**:
+  - 优先使用 `--github` 指定的目标仓库 &nbsp;-&nbsp; by **chufan** [<samp>(91bb0)</samp>](https://github.com/142vip/core-x/commit/91bb0899)
+- **@142vip/fairy-cli**:
+  - 搜索限流时允许手动输入完整包名 &nbsp;-&nbsp; by **chufan** [<samp>(0e235)</samp>](https://github.com/142vip/core-x/commit/0e235e43)
+  - 校正指定包发版的目录、预览和推送行为 &nbsp;-&nbsp; by **chufan** [<samp>(1baf2)</samp>](https://github.com/142vip/core-x/commit/1baf2567)
+- **@142vip/utils**:
+  - 按图标的实际尺寸生成 `SVG` 画布 &nbsp;-&nbsp; by **chufan** [<samp>(c7f39)</samp>](https://github.com/142vip/core-x/commit/c7f39396)
+  - 修复工具版本误判和工作区清单漏项 &nbsp;-&nbsp; by **chufan** [<samp>(3b810)</samp>](https://github.com/142vip/core-x/commit/3b8101a4)
+- **@142vip/vitepress**:
+  - 合并图表与异步组件预构建依赖，保留站点排除和禁用设置 &nbsp;-&nbsp; by **chufan** [<samp>(8b9ba)</samp>](https://github.com/142vip/core-x/commit/8b9badb6)
+  - 修复服务端渲染时主题图片加载失败 &nbsp;-&nbsp; by **chufan** [<samp>(86af3)</samp>](https://github.com/142vip/core-x/commit/86af34b1)
+  - 兼容 `Windows` 工作区清单路径 &nbsp;-&nbsp; by **chufan** [<samp>(90b78)</samp>](https://github.com/142vip/core-x/commit/90b782f2)
+- **@142vip/vuepress**:
+  - 正文已展示联系方式时隐藏重复入口 &nbsp;-&nbsp; by **chufan** [<samp>(f35ea)</samp>](https://github.com/142vip/core-x/commit/f35eaf45)
+  - 让移动端菜单遵循侧边栏和目录开关 &nbsp;-&nbsp; by **chufan** [<samp>(79f82)</samp>](https://github.com/142vip/core-x/commit/79f82dea)
+
+### 💅 Refactors
+
+- 工程化文档站复用主题的导航和项目图标 &nbsp;-&nbsp; by **chufan** [<samp>(53197)</samp>](https://github.com/142vip/core-x/commit/53197975)
+
+### 📖 Documentation
+
+- 同步二维码、依赖预构建和代码滚动条说明 &nbsp;-&nbsp; by **chufan** [<samp>(32b99)</samp>](https://github.com/142vip/core-x/commit/32b99ff1)
+- 补充主题配置示例和首页、表格浏览器回归测试 &nbsp;-&nbsp; by **chufan** [<samp>(c8621)</samp>](https://github.com/142vip/core-x/commit/c8621c79)
+- 精简工程工具与数据源的安装、调用和验证说明 &nbsp;-&nbsp; by **chufan** [<samp>(af8ae)</samp>](https://github.com/142vip/core-x/commit/af8ae46a)
+- 核对 `Egg` 数据与通信插件的加载方式和实例用法 &nbsp;-&nbsp; by **chufan** [<samp>(672a6)</samp>](https://github.com/142vip/core-x/commit/672a623a)
+- 说明插件能力边界、共享常量与数据层用法 &nbsp;-&nbsp; by **chufan** [<samp>(9ffea)</samp>](https://github.com/142vip/core-x/commit/9ffeaca1)
+- 统一 `NestJS` 模块接入示例并校正缓存过期时间单位 &nbsp;-&nbsp; by **chufan** [<samp>(be91f)</samp>](https://github.com/142vip/core-x/commit/be91f504)
+- 明确包文档分工与公共能力复用规则 &nbsp;-&nbsp; by **chufan** [<samp>(17c45)</samp>](https://github.com/142vip/core-x/commit/17c45929)
+- 简化工程化站点标题和团队成员署名 &nbsp;-&nbsp; by **chufan** [<samp>(59028)</samp>](https://github.com/142vip/core-x/commit/59028e6a)
+- 更新工作区安装、模块构建和本地预览说明 &nbsp;-&nbsp; by **chufan** [<samp>(af7a0)</samp>](https://github.com/142vip/core-x/commit/af7a0f50)
+- **@142vip/commit-linter**:
+  - 说明提交校验范围和失败退出码 &nbsp;-&nbsp; by **chufan** [<samp>(be65a)</samp>](https://github.com/142vip/core-x/commit/be65aa3f)
+- **@142vip/data-source**:
+  - 补充数据库、文件和接口的返回值与异常说明 &nbsp;-&nbsp; by **chufan** [<samp>(a61d5)</samp>](https://github.com/142vip/core-x/commit/a61d53e3)
+- **@142vip/utils**:
+  - 补充图标入口、工具检测和工作区查询示例 &nbsp;-&nbsp; by **chufan** [<samp>(1857a)</samp>](https://github.com/142vip/core-x/commit/1857a4f6)
+- **typedoc**:
+  - 同步接口文档和 `GitHub Wiki` &nbsp;-&nbsp; by **chufan** [<samp>(79d5b)</samp>](https://github.com/142vip/core-x/commit/79d5b00a)
+
+### 📦 Build
+
+- 新包复用文档模板并在站点构建前校验模块说明 &nbsp;-&nbsp; by **chufan** [<samp>(011ea)</samp>](https://github.com/142vip/core-x/commit/011ea35e)
+
+### 😏 Release Packages
+
+- **@142vip/agent-skills**:
+  - Publish `v0.0.1-alpha.16` &nbsp;-&nbsp; by **chufan** [<samp>(9cbd8)</samp>](https://github.com/142vip/core-x/commit/9cbd861f)
+- **@142vip/axios**:
+  - Publish `v0.0.1-alpha.15` &nbsp;-&nbsp; by **chufan** [<samp>(7706b)</samp>](https://github.com/142vip/core-x/commit/7706b46f)
+  - Publish `v0.0.1-alpha.16` &nbsp;-&nbsp; by **chufan** [<samp>(4176a)</samp>](https://github.com/142vip/core-x/commit/4176a0f5)
+- **@142vip/changelog**:
+  - Publish `v0.0.1-alpha.28` &nbsp;-&nbsp; by **chufan** [<samp>(ce6e1)</samp>](https://github.com/142vip/core-x/commit/ce6e1ebc)
+- **@142vip/commit-linter**:
+  - Publish `v0.0.1-alpha.5` &nbsp;-&nbsp; by **chufan** [<samp>(fe0ea)</samp>](https://github.com/142vip/core-x/commit/fe0eab36)
+- **@142vip/data-source**:
+  - Publish `v0.0.1-alpha.10` &nbsp;-&nbsp; by **chufan** [<samp>(ef770)</samp>](https://github.com/142vip/core-x/commit/ef770a2a)
+- **@142vip/fairy-cli**:
+  - Publish `v0.0.3-alpha.47` &nbsp;-&nbsp; by **chufan** [<samp>(e4eb7)</samp>](https://github.com/142vip/core-x/commit/e4eb791e)
+  - Publish `v0.0.3-alpha.48` &nbsp;-&nbsp; by **chufan** [<samp>(bfe99)</samp>](https://github.com/142vip/core-x/commit/bfe99c27)
+- **@142vip/release-version**:
+  - Publish `v0.0.1-alpha.19` &nbsp;-&nbsp; by **chufan** [<samp>(3cb9c)</samp>](https://github.com/142vip/core-x/commit/3cb9c45a)
+- **@142vip/utils**:
+  - Publish `v0.0.1-alpha.67` &nbsp;-&nbsp; by **chufan** [<samp>(8d547)</samp>](https://github.com/142vip/core-x/commit/8d547d9a)
+  - Publish `v0.0.1-alpha.68` &nbsp;-&nbsp; by **chufan** [<samp>(12e0c)</samp>](https://github.com/142vip/core-x/commit/12e0c98f)
+- **@142vip/vitepress**:
+  - Publish `v0.0.1-alpha.38` &nbsp;-&nbsp; by **chufan** [<samp>(52b4a)</samp>](https://github.com/142vip/core-x/commit/52b4af3b)
+  - Publish `v0.0.1-alpha.39` &nbsp;-&nbsp; by **chufan** [<samp>(22d28)</samp>](https://github.com/142vip/core-x/commit/22d281a2)
+  - Publish `v0.0.1-alpha.40` &nbsp;-&nbsp; by **chufan** [<samp>(a7be4)</samp>](https://github.com/142vip/core-x/commit/a7be42f8)
+- **@142vip/vuepress**:
+  - Publish `v0.0.1-alpha.38` &nbsp;-&nbsp; by **chufan** [<samp>(5d8d3)</samp>](https://github.com/142vip/core-x/commit/5d8d36a8)
+  - Publish `v0.0.1-alpha.39` &nbsp;-&nbsp; by **chufan** [<samp>(a2900)</samp>](https://github.com/142vip/core-x/commit/a2900a33)
+
+**Release New Version v0.0.1-alpha.50 [👉 View Changes On GitHub](https://github.com/142vip/core-x/compare/v0.0.1-alpha.49...v0.0.1-alpha.50)**
+
 ## v0.0.1-alpha.49 (2026-12-31)
 
 ### ✨ Features
