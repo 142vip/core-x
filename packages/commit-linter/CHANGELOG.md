@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.5 (2027-01-02)
+
+### 📖 Documentation
+
+- 说明提交校验范围和失败退出码 &nbsp;-&nbsp; by **chufan** [<samp>(be65a)</samp>](https://github.com/142vip/core-x/commit/be65aa3f)
+
+**Release New Version v0.0.1-alpha.5 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/commit-linter)**
+
 ## v0.0.1-alpha.4 (2026-10-09)
 
 ### 🐛 Bug Fixes
