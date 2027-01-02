@@ -91,6 +91,8 @@ test('排版、图表与品牌组件可静态渲染，不依赖外部图片服�
 
   const brand = read('vip/community.html')
   assert.match(brand, /vip-team__members/)
+  assert.match(brand, /class="title"[^>]*>贡献者</)
+  assert.doesNotMatch(brand, />Creator<|class="at"/)
   assert.match(brand, /vip-contact-author__wechat/)
   const repos = read('example/open-source.html')
   assert.equal(repos.match(/role="combobox"/g)?.length, 2)

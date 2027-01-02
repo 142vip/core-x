@@ -124,9 +124,7 @@ export const vipTeamMembers = [
   {
     avatar: 'https://www.github.com/mmdapl.png',
     name: '储凡',
-    title: 'Creator',
-    org: '142vip',
-    orgLink: 'https://github.com/142vip',
+    title: '贡献者',
     links: [
       { icon: 'github', link: 'https://github.com/mmdapl' },
     ],

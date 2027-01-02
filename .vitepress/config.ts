@@ -129,7 +129,7 @@ export default defineVipVitepressConfig({
       showBadge: true,
       pkgVersion: pkg.version,
     }),
-    siteTitle: '@142vip工程化',
+    siteTitle: '142vip工程化',
     search: {
       ...zhLocalSearch,
       options: {
