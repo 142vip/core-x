@@ -65,10 +65,12 @@ html:not(.dark) .vip-mermaid[data-diagram-theme="neutral"] {
   box-shadow: 0 0 0 2px var(--diagram-paper);
 }
 
-.vip-mermaid svg[aria-roledescription^="flowchart"] path.flowchart-link:not([style*="stroke:"]),
+.vip-mermaid svg[aria-roledescription^="flowchart"] path.flowchart-link:not([style*="stroke:"], .edge-thickness-invisible, .edge-thickness-thick),
 .vip-mermaid svg[aria-roledescription="sequence"] :is(.messageLine0, .messageLine1) {
   stroke: var(--diagram-line) !important;
   stroke-width: 1.4px !important;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .vip-mermaid svg:is([aria-roledescription^="flowchart"], [aria-roledescription="sequence"]) marker path {
@@ -138,6 +140,16 @@ html:not(.dark) .vip-mermaid[data-diagram-theme="neutral"] {
   .node .nodeLabel:not([style*="color"]) {
     color: var(--diagram-ink) !important;
   }
+}
+
+/* 标签容器仍居中。Mermaid 分别使用 HTML 和 SVG 两种排字方式。 */
+.vip-mermaid .vip-mindmap .mindmap-node foreignObject :is(div, span, p) {
+  text-align: left !important;
+  text-wrap: wrap;
+}
+
+.vip-mermaid .vip-mindmap .mindmap-node .text-outer-tspan {
+  text-anchor: start !important;
 }
 
 .vip-mermaid svg[aria-roledescription="mindmap"] .edgePaths .edge {

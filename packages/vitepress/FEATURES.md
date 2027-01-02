@@ -43,7 +43,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 - `vipMermaidMarkdown(md)`：注册 `mermaid` 和 `mmd` 围栏。`mermaid.css` 统一流程图、时序图、思维导图、排期和统计图的颜色，预览层与正文使用相同的主题变量。宽图按正文宽度等比缩放。
 - 两端共用 `shared/docs-theme/VipDiagram.vue`，`mermaid-engine.ts` 串行初始化和渲染，`mermaid-viewport.ts` 处理缩放、平移与适应画布。右上角的全屏按钮用 `Teleport defer` 移动原 SVG，等当前页面挂载完成再定位弹窗。只刷新页面无法覆盖站内跳转时的挂载时序，回归时必须从导航栏进入图表页。换色使用 CSS 变量；切换明暗模式会重绘，但保留视野。
-- `mermaid-layout.ts` 根据已渲染的节点和边排布从左向右的思维导图，遇到无法识别的结构保留原布局。柱宽上限为 32 个 SVG 单位，横向柱图按高度限宽。流程图只校正矩形和菱形的连线端点。保留 Dagre 的中间路由点；缺少路径数据、节点形状不匹配或自环时沿用原路径。升级 Mermaid 后要复查双分支、回路和多行标签。
+- `mermaid-layout.ts` 根据已渲染的节点和边排布从左向右的思维导图，遇到无法识别的结构保留原布局。柱宽上限为 32 个 SVG 单位，横向柱图按高度限宽。思维导图多行标签左对齐。流程图沿 Dagre 的通道走圆角折线，`mermaid-route.ts` 负责错开汇入点和安排外侧回路。自环、缺少路径数据和不支持的节点保留原线。升级 Mermaid 时复查矩形、菱形、圆柱、双分支及带文字的回路。
 - 两个 Demo 的「Mermaid 图表示例」共用 `shared/docs-examples/mermaid.md`。只写一次围栏，示例站在 Markdown 分块前生成折叠源码，不改变主题包的默认渲染。新增图表后，同步核对 `verify-mermaid.mjs` 和 `verify-browser.mjs` 的图表数量，并在两站检查浅色、深色和窄屏全屏预览。
 - `mergeVipMermaidViteConfig(vite)`
 - `configureVipMermaid(options?)`、`getVipMermaidOptions()`

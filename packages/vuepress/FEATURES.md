@@ -163,7 +163,7 @@ getVipHopeTheme(userConfig?, behavior?): ThemeObject
 - `markdown.echarts`、`markdown.mermaid` 和 `markdown.mark` 默认开启。图表在客户端按需渲染，切换明暗模式时更新 ECharts 实例和 Mermaid 主题。`applyVipMarkdownEnhance` 只在注册了 Mermaid 渲染器时将 `mmd` 围栏改写为 `mermaid`。
 - `client-theme.ts` 仅在正文增强开启且图表插件已注册 `Mermaid` 时注册 `VipMermaid`。传入 `source` 原文，由 `encodeData` 转为插件的 `code`，不另建渲染器。动态示例与页面源码共用 `CacheSequence.vue`。
 - 两端共用 `shared/docs-theme/VipDiagram.vue`，`mermaid-engine.ts` 串行初始化和渲染，`mermaid-viewport.ts` 处理缩放、平移与适应画布。右上角的全屏按钮用 `Teleport defer` 移动原 SVG，等当前页面挂载完成再定位弹窗。只刷新页面无法覆盖站内跳转时的挂载时序，回归时必须从导航栏进入图表页。换色使用 CSS 变量；切换明暗模式会重绘，但保留视野。
-- `mermaid-layout.ts` 根据已渲染的节点和边排布从左向右的思维导图，遇到无法识别的结构保留原布局。柱宽上限为 32 个 SVG 单位，横向柱图按高度限宽。流程图只校正矩形和菱形的连线端点。保留 Dagre 的中间路由点；缺少路径数据、节点形状不匹配或自环时沿用原路径。升级 Mermaid 后要复查双分支、回路和多行标签。
+- `mermaid-layout.ts` 根据已渲染的节点和边排布从左向右的思维导图，遇到无法识别的结构保留原布局。柱宽上限为 32 个 SVG 单位，横向柱图按高度限宽。思维导图多行标签左对齐。流程图沿 Dagre 的通道走圆角折线，`mermaid-route.ts` 负责错开汇入点和安排外侧回路。自环、缺少路径数据和不支持的节点保留原线。升级 Mermaid 时复查矩形、菱形、圆柱、双分支及带文字的回路。
 - 两个 Demo 的「Mermaid 图表示例」共用 `shared/docs-examples/mermaid.md`。每张图只写一次围栏，示例站在 Markdown 分块前生成折叠源码。新增图表后，同步核对 `verify-mermaid.mjs` 和 `verify-browser.mjs` 的图表数量，并在两站切换明暗模式，检查坐标轴、图例和中文标签。
 - 开发模式下，`extendsBundlerOptions` 以 `@142vip/vuepress > mermaid` 预构建本包的依赖。工作区同时使用多个版本时，直接写 `mermaid` 可能命中根目录的其他版本。若仅开发预览报 dayjs 缺少默认导出，先检查 Vite 缓存的 `deps/_metadata.json`，再重启预览验证。
 

@@ -1,12 +1,14 @@
-interface Point {
-  x: number
-  y: number
-}
+import type { FlowNode, Point } from './mermaid-route'
+import { entryPoint, flowRoute, returnLane, roundedPath } from './mermaid-route'
 
-interface FlowNode extends Point {
-  halfWidth: number
-  halfHeight: number
-  diamond: boolean
+interface Route {
+  path: SVGPathElement
+  from: FlowNode
+  to: FlowNode
+  via: Point[]
+  startGap: number
+  endGap: number
+  label?: SVGGElement
 }
 
 // Mermaid 11 / 12 都保留 Dagre 的原始路由点。不要从已平滑的 d 属性反推折点和箭头位置。
@@ -23,20 +25,28 @@ function readRoute(encoded: string): Point[] {
   return []
 }
 
-function readNodes(root: Element): FlowNode[] {
+function readNodes(root: Element, horizontal: boolean, local: (point: Point) => Point): FlowNode[] {
   const nodes: FlowNode[] = []
   root.querySelectorAll<SVGGElement>(':scope > .nodes > g.node').forEach((node) => {
     const shape = node.querySelector(':scope > .label-container')
     const diamond = shape instanceof SVGPolygonElement && shape.points.length === 4
       && shape.points.getItem(0).x === shape.points.getItem(2).x
       && shape.points.getItem(1).y === shape.points.getItem(3).y
-    if (!diamond && !(shape instanceof SVGRectElement)) {
+    // 严格模式会清理 label-offset-y。圆柱由顶面两段弧、两条竖边和底边弧组成。
+    const cylinder = shape instanceof SVGPathElement
+      && shape.getAttribute('d')?.replace(/[^a-z]/giu, '') === 'Maalal'
+    if (!diamond && !cylinder && !(shape instanceof SVGRectElement))
       return
-    }
     const { width, height } = shape.getBBox()
     const position = node.transform.baseVal[0]?.matrix
     if (width && height && position) {
-      nodes.push({ x: position.e, y: position.f, halfWidth: width / 2, halfHeight: height / 2, diamond })
+      nodes.push({
+        ...local({ x: position.e, y: position.f }),
+        halfWidth: (horizontal ? height : width) / 2,
+        halfHeight: (horizontal ? width : height) / 2,
+        diamond,
+        cylinder,
+      })
     }
   })
   return nodes
@@ -46,74 +56,99 @@ function readNodes(root: Element): FlowNode[] {
 function touches(node: FlowNode, point: Point): boolean {
   const dx = Math.abs(point.x - node.x) / node.halfWidth
   const dy = Math.abs(point.y - node.y) / node.halfHeight
-  return Math.abs((node.diamond ? dx + dy : Math.max(dx, dy)) - 1) < 0.01
+  if (node.cylinder)
+    return dx <= 1.01 && dy <= 1.01
+  // 两个版本的菱形交点计算相差半个 SVG 单位。按实际距离容差，短标签也能正确匹配。
+  const distance = Math.abs((node.diamond ? dx + dy : Math.max(dx, dy)) - 1)
+  return distance * Math.min(node.halfWidth, node.halfHeight) <= 1.5
 }
 
-// 在节点附近提前分开进出线，避免回路的箭头和另一条分支共用一段切线。
-function drawRoute(points: Point[], vertical: boolean): string {
-  let path = `M${points[0].x},${points[0].y}`
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1]
-    const b = points[i]
-    if (a.x === b.x || a.y === b.y) {
-      path += `L${b.x},${b.y}`
-      continue
-    }
-    const dx = b.x - a.x
-    const dy = b.y - a.y
-    const start = i === 1 ? 0.22 : 0
-    const end = i === points.length - 1 ? 0.22 : 0
-    path += vertical
-      ? `C${a.x + dx * start},${a.y + dy / 2} ${b.x - dx * end},${b.y - dy / 2} ${b.x},${b.y}`
-      : `C${a.x + dx / 2},${a.y + dy * start} ${b.x - dx / 2},${b.y - dy * end} ${b.x},${b.y}`
-  }
-  return path
-}
-
-/** 矩形取边中点，菱形取同方向的顶点。分支经过原标签中心，回边沿原折点绕行。 */
-function alignMermaidFlow(svg: SVGSVGElement): void {
-  if (!svg.matches('[aria-roledescription^="flowchart"]')) {
+function alignMermaidFlow(svg: SVGSVGElement, source: string): void {
+  const direction = source.match(/^\s*(?:flowchart|graph)\s+(TD|TB|BT|LR|RL)\b/imu)?.[1].toUpperCase()
+  if (!direction || !svg.matches('[aria-roledescription^="flowchart"]'))
     return
-  }
+  const horizontal = direction === 'LR' || direction === 'RL'
+  const sign = direction === 'BT' || direction === 'RL' ? -1 : 1
+  const local = ({ x, y }: Point) => horizontal ? { x: y, y: sign * x } : { x, y: sign * y }
+  const screen = ({ x, y }: Point) => horizontal ? { x: sign * y, y: x } : { x, y: sign * y }
+
   svg.querySelectorAll('g.root').forEach((root) => {
-    const nodes = readNodes(root)
-    root.querySelectorAll<SVGPathElement>(':scope > .edgePaths > path.flowchart-link[data-points]').forEach((edge) => {
-      const points = readRoute(edge.dataset.points ?? '')
-      if (points.length < 3 || !edge.getAttribute('d')?.includes('C')) {
-        return
-      }
-      const last = points.length - 1
-      const from = nodes.find(node => touches(node, points[0]))
-      const to = nodes.find(node => touches(node, points[last]))
-      if (!from || !to || from === to) {
-        return
-      }
-
-      // 两端都要有足够空间出线。跨列分支即使横向更长，折点也可能在目标矩形的正上方。
-      const firstTurn = points[1]
-      const lastTurn = points[last - 1]
-      const dx = Math.sign(to.x - from.x)
-      const dy = Math.sign(to.y - from.y)
-      const verticalSpace = Math.min((firstTurn.y - from.y) * dy - from.halfHeight, (to.y - lastTurn.y) * dy - to.halfHeight)
-      const horizontalSpace = Math.min((firstTurn.x - from.x) * dx - from.halfWidth, (to.x - lastTurn.x) * dx - to.halfWidth)
-      if (Math.max(verticalSpace, horizontalSpace) <= 0) {
-        return
-      }
-      const vertical = verticalSpace >= horizontalSpace
-      const axis = vertical ? 'y' : 'x'
-      const side = vertical ? 'halfHeight' : 'halfWidth'
-      const sign = vertical ? dy : dx
-      // 箭头尖端超出 path，沿新切线保留渲染器预留的长度。
-      const start = edge.getPointAtLength(0)
-      const end = edge.getPointAtLength(edge.getTotalLength())
-      const startGap = Math.round(Math.hypot(points[0].x - start.x, points[0].y - start.y))
-      const endGap = Math.round(Math.hypot(points[last].x - end.x, points[last].y - end.y))
-      points[0] = { x: from.x, y: from.y, [axis]: from[axis] + sign * (from[side] + startGap) }
-      points[last] = { x: to.x, y: to.y, [axis]: to[axis] - sign * (to[side] + endGap) }
-
-      edge.setAttribute('d', drawRoute(points, vertical))
+    const nodes = readNodes(root, horizontal, local)
+    const labels = new Map<string, SVGGElement>()
+    root.querySelectorAll<SVGGElement>(':scope > .edgeLabels > g.edgeLabel').forEach((group) => {
+      const id = group.querySelector<SVGGElement>('.label')?.dataset.id
+      if (id && group.textContent?.trim())
+        labels.set(id, group)
     })
+
+    const incoming = new Map<FlowNode, Route[]>()
+    let laneSpace = 24
+    root.querySelectorAll<SVGPathElement>(':scope > .edgePaths > path.flowchart-link[data-points]').forEach((path) => {
+      const points = readRoute(path.dataset.points ?? '').map(local)
+      if (points.length < 3 || !path.getAttribute('d')?.includes('C'))
+        return
+      const first = points[0]
+      const last = points[points.length - 1]
+      const from = nodes.find(node => touches(node, first))
+      const to = nodes.find(node => touches(node, last))
+      if (!from || !to || from === to || Math.abs(from.y - to.y) <= from.halfHeight + to.halfHeight)
+        return
+
+      // 箭头尖端超出路径，沿新切线保留 Mermaid 计算的长度。
+      const start = local(path.getPointAtLength(0))
+      const end = local(path.getPointAtLength(path.getTotalLength()))
+      const startGap = Math.round(Math.hypot(first.x - start.x, first.y - start.y))
+      const endGap = Math.round(Math.hypot(last.x - end.x, last.y - end.y))
+      const label = labels.get(path.dataset.id ?? '')
+      if (from.y > to.y) {
+        const box = label?.getBBox()
+        const size = box ? (horizontal ? box.height : box.width) : 0
+        const lane = returnLane(from, to, nodes, horizontal ? -1 : 1, laneSpace + size / 2)
+        if (lane === undefined)
+          return
+        laneSpace += size + 20
+        const side = Math.sign(lane - from.x)
+        const route = [
+          { x: from.x + side * (from.halfWidth + startGap), y: from.y },
+          { x: lane, y: from.y },
+          { x: lane, y: to.y },
+          { x: to.x + side * (to.halfWidth + endGap), y: to.y },
+        ]
+        path.setAttribute('d', roundedPath(route.map(screen)))
+        const pos = screen({ x: lane, y: (from.y + to.y) / 2 })
+        label?.setAttribute('transform', `translate(${pos.x} ${pos.y})`)
+        return
+      }
+
+      const via = points.slice(1, -1)
+      // 子图可以单独指定方向。若原始折点不沿本图方向排列，不改动其布局。
+      if (via[0].y <= from.y + from.halfHeight + startGap || via[via.length - 1].y >= to.y - to.halfHeight - endGap)
+        return
+      const routes = incoming.get(to) ?? []
+      routes.push({ path, from, to, via, startGap, endGap, label })
+      incoming.set(to, routes)
+    })
+
+    for (const routes of incoming.values()) {
+      routes.sort((a, b) => a.via[a.via.length - 1].x - b.via[b.via.length - 1].x)
+      routes.forEach(({ path, from, to, via, startGap, endGap, label }, index) => {
+        const start = { x: from.x, y: from.y + from.halfHeight + startGap }
+        const end = entryPoint(to, index, routes.length)
+        end.y -= endGap
+        const route = flowRoute(start, end, via, !!label)
+        path.setAttribute('d', roundedPath(route.map(screen)))
+      })
+    }
   })
+
+  // 侧面的回边和标签可能超出原始画布。扩展 viewBox，正文、全屏和 SVG 下载使用同一范围。
+  const box = svg.getBBox()
+  const view = svg.viewBox.baseVal
+  const x = Math.min(view.x, box.x - 8)
+  const y = Math.min(view.y, box.y - 8)
+  const width = Math.max(view.x + view.width, box.x + box.width + 8) - x
+  const height = Math.max(view.y + view.height, box.y + box.height + 8) - y
+  svg.setAttribute('viewBox', `${x} ${y} ${width} ${height}`)
 }
 
 interface Branch extends Point {
@@ -179,6 +214,8 @@ function layoutMindmap(svg: SVGSVGElement): void {
   if (count !== nodes.size)
     return
 
+  // 对齐多行 SVG 文字后重新测量标签，使修改后的文字框在节点内居中。
+  svg.classList.add('vip-mindmap')
   for (const node of nodes.values()) {
     const { group, label, x, y, width, height } = node
     const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
@@ -196,7 +233,6 @@ function layoutMindmap(svg: SVGSVGElement): void {
       child.edge?.setAttribute('d', `M${start},${y} C${mid},${y} ${mid},${child.y} ${child.x},${child.y}`)
     }
   }
-  svg.classList.add('vip-mindmap')
   svg.setAttribute('viewBox', `-8 -8 ${right + 16} ${bottom + 16}`)
 }
 
@@ -217,6 +253,6 @@ export function layoutDiagram(svg: SVGSVGElement, source: string): void {
     })
   }
   else {
-    alignMermaidFlow(svg)
+    alignMermaidFlow(svg, source)
   }
 }

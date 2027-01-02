@@ -124,7 +124,7 @@ function download(): void {
     if (!(node instanceof SVGElement || node instanceof HTMLElement))
       return
     const style = getComputedStyle(elements[i])
-    for (const key of ['fill', 'stroke', 'stroke-width', 'color', 'background-color', 'font-family', 'font-size', 'font-weight', 'line-height', 'paint-order']) {
+    for (const key of ['fill', 'stroke', 'stroke-width', 'stroke-linejoin', 'stroke-linecap', 'color', 'background-color', 'font-family', 'font-size', 'font-weight', 'line-height', 'text-align', 'text-anchor', 'text-wrap', 'paint-order']) {
       const value = style.getPropertyValue(key)
       if (value && !value.includes('url('))
         node.style.setProperty(key, value, 'important')

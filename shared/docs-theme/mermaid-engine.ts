@@ -15,7 +15,7 @@ export function createVipMermaidConfig(theme: VipMermaidTheme = 'default'): Merm
     layout: 'dagre',
     fontFamily: 'DM Sans, PingFang SC, Microsoft YaHei, sans-serif',
     // 给判断分支和标签留出空间，避免短箭头压住文字。
-    flowchart: { useMaxWidth: false, curve: 'basis', padding: 10, nodeSpacing: 32, rankSpacing: 64 },
+    flowchart: { useMaxWidth: false, curve: 'basis', padding: 10, nodeSpacing: 40, rankSpacing: 72 },
     sequence: { useMaxWidth: false, width: 94, height: 42, diagramMarginX: 12, actorMargin: 24, wrapPadding: 6, actorFontWeight: 600, messageFontWeight: 450 },
     state: { useMaxWidth: false },
     timeline: { useMaxWidth: false, leftMargin: 32, padding: 12 },
