@@ -71,11 +71,7 @@ swagger: defaultPluginConfig('@142vip/egg-swagger', {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 ```
 
 `apps/egg-demo` 未默认启用 `swagger` 插件。
-
-## 演示
-
-无

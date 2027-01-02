@@ -1,8 +1,8 @@
 # @142vip/egg-validate
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/egg-validate?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-validate)
+[![npm version](https://img.shields.io/npm/v/@142vip/egg-validate?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-validate)
 
-基于 `joi` 的 Egg.js 插件骨架，尚未提供参数校验接口。
+这个 Egg.js 插件目前只初始化空的 Joi 规则，没有提供请求参数校验接口。
 
 ## 安装
 
@@ -14,16 +14,9 @@ npm install @142vip/egg-validate @142vip/egg joi
 pnpm add @142vip/egg-validate @142vip/egg joi
 ```
 
-## 功能
+## 快速开始
 
-- 插件注册与 `EggPluginBoot` 生命周期
-- 依赖 `joi@17`
-- **骨架状态**：`createEggValidateInstance` 使用空 `Joi.object({})`，未提供可用的校验 API
-- **配置键不一致**：`eggPlugin.name` 为 `validate`，但包内 `config/config.default.js` 顶层键误写为 `swagger`（历史拷贝），运行时读取 `config.validate`，需在应用内自行提供 `validate` 配置
-
-## 配置
-
-`config/plugin.js`：
+在 Egg.js 应用的 `config/plugin.js` 中启用插件：
 
 ```js
 module.exports = {
@@ -34,7 +27,7 @@ module.exports = {
 }
 ```
 
-应用 `config/config.default.js`（**须使用 `validate` 键**，勿照搬插件仓库内的 `swagger` 键）：
+在 `config/config.default.js` 中配置：
 
 ```js
 module.exports = {
@@ -44,27 +37,25 @@ module.exports = {
 }
 ```
 
-## 使用
+应用必须显式配置 `validate`。插件加载成功不代表参数已通过校验。需要校验请求时，请直接调用 Joi。
+
+## 常用配置
+
+例如，在 Controller 的异步方法里校验页码：
 
 ```js
-// 插件加载后（实现完成前实例行为未定义）
-this.app.validate.getInstance()
-```
+const Joi = require('joi')
 
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/egg-validate
+const schema = Joi.object({ page: Joi.number().integer().min(1).required() })
+const query = await schema.validateAsync(this.ctx.query)
 ```
 
 ## 参考
 
-- [@142vip/egg-validate](https://www.npmjs.com/package/@142vip/egg-validate)
 - [@142vip/egg](https://www.npmjs.com/package/@142vip/egg)
 - [joi](https://joi.dev/)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

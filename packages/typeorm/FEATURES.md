@@ -6,6 +6,8 @@
 
 提供 TypeORM 实体基类，统一主键与时间戳（及可选软删）字段，供 `@142vip/nest-typeorm` 与业务实体继承。
 
+维护入口：`src/base.entity.ts` 定义字段及装饰器。变更列名、类型或默认值会影响所有继承实体，需检查已有数据库的迁移方案。
+
 ## 功能
 
 ### 子路径
@@ -30,7 +32,7 @@
 
 ## 配置
 
-无
+基类不创建连接。数据库连接和实体注册由使用方的 DataSource 配置。
 
 ## 最佳实践
 
@@ -47,9 +49,6 @@
 ## 验证
 
 ```shell
-cd packages/typeorm && pnpm build && pnpm typecheck
+pnpm --dir packages/typeorm build
+pnpm --dir packages/typeorm typecheck
 ```
-
-## 演示
-
-无

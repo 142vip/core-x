@@ -82,11 +82,7 @@ module.exports = {
 ## 验证
 
 ```shell
-cd apps/egg-demo && pnpm test
+pnpm --dir apps/egg-demo test
 ```
 
 `apps/egg-demo` 未默认启用 `validate` 插件。
-
-## 演示
-
-无

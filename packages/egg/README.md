@@ -1,8 +1,8 @@
 # @142vip/egg
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/egg?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg)
+[![npm version](https://img.shields.io/npm/v/@142vip/egg?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg)
 
-Egg.js 框架二次封装：插件 Boot 基类、实例挂载约定，以及 MySQL / Sequelize / Redis 客户端工厂。
+为 Egg.js 插件提供启动基类和实例管理。只需要访问数据库或发送请求时，可直接安装对应插件。
 
 ## 安装
 
@@ -14,92 +14,49 @@ npm install @142vip/egg
 pnpm add @142vip/egg
 ```
 
-## 功能
+## 快速开始
 
-- `EggPluginBoot`：子插件生命周期与 `didLoad` 时注册实例
-- `EggPluginManager`：单实例 / 多实例挂载到 `app[pluginName]`
-- `defaultPluginConfig` / `mergeConfig`：插件默认配置合并
-- `RegisterEggPluginName` / `PluginLoader`：插件名与加载时机枚举
-- `VipEggPluginLogger`：基于 `app.coreLogger` 的插件日志
-- `VipMySQLPool`：mysql2 连接池封装
-- `SequelizeORM` / `VipSequelize`：Sequelize 连接与实体约定
-- `IORedis` / `RedisMode`：ioredis 客户端工厂
-- `registerPlugin`：基于 Egg.js `addSingleton` 的简易注册（旧路径）
-
-## 配置
-
-本包为库，无 Egg.js `plugin.js` 条目。子插件通过 `defaultPluginConfig` 生成 `config.default.js` 顶层键（如 `axios`、`mysql`）。
-
-子插件 `config/config.default.js` 最小示例：
+以 HTTP 插件为例。在插件自己的 `config/config.default.js` 中声明默认配置：
 
 ```js
 const { defaultPluginConfig } = require('@142vip/egg')
-const { name: pkgName } = require('../package.json')
+const { name } = require('../package.json')
 
 module.exports = {
-  axios: defaultPluginConfig(pkgName, {
-    default: { timeout: 5000 },
-    client: {},
-    // 多实例时使用 clients: { db1: {}, db2: {} }
-  }),
+  axios: defaultPluginConfig(name, { client: { timeout: 5000 } }),
 }
 ```
 
-挂载后访问约定（各 `egg-*` 插件一致）：
+在插件的 `app.js` 注册工厂。这里用一个简单对象演示实例挂载，不会发起网络请求。
 
 ```js
-app.axios.getInstance() // 单实例，名称为 default
-app.axios.getInstance('example1') // 多实例
-app.axios.getInstances()
-app.axios.getInstanceNames()
-```
+const { EggPluginBoot, RegisterEggPluginName } = require('@142vip/egg')
 
-## 使用
-
-```js
-const {
-  EggPluginBoot,
-  RegisterEggPluginName,
-  defaultPluginConfig,
-  VipMySQLPool,
-  SequelizeORM,
-  RedisMode,
-} = require('@142vip/egg')
-```
-
-在自定义 Egg.js 插件 `app.js` 中继承 `EggPluginBoot`：
-
-```js
-const { RegisterEggPluginName, EggPluginBoot } = require('@142vip/egg')
-const { createMyInstance } = require('./core/my-plugin')
-
-class MyPluginAppBoot extends EggPluginBoot {
+module.exports = class extends EggPluginBoot {
   constructor(app) {
     super({
-      pluginName: RegisterEggPluginName.EGG_AXIOS, // 换成对应枚举值
       appOrAgent: app,
-      createEggPluginInstance: createMyInstance,
+      pluginName: RegisterEggPluginName.EGG_AXIOS,
+      createEggPluginInstance: config => ({ timeout: config.timeout }),
     })
   }
 }
-
-module.exports = MyPluginAppBoot
 ```
 
-## 升级
+在应用中启用该插件后，`app.axios.getInstance().timeout` 的值为 `5000`。示例使用了 `axios` 这个名称，不要同时启用同名插件。
 
-```shell
-# 依赖更新
-pnpm upgrade @142vip/egg
-```
+## 常用配置
+
+单实例使用 `client`，名称为 `default`。多实例使用 `clients`，通过 `getInstance('名称')` 取值。`getInstanceNames()` 列出名称，`getInstances()` 返回全部实例。工厂是异步函数时，调用方需要等待它返回的 Promise。
 
 ## 参考
 
-- [@142vip/egg](https://www.npmjs.com/package/@142vip/egg)
 - [Egg.js 应用启动](https://www.eggjs.org/zh-CN/basics/app-start)
-- 配套插件：`@142vip/egg-axios`、`@142vip/egg-mysql`、`@142vip/egg-redis`、`@142vip/egg-sequelize`、`@142vip/egg-grpc-client`、`@142vip/egg-grpc-server`、`@142vip/egg-swagger`、`@142vip/egg-validate`
+- [HTTP 请求](https://www.npmjs.com/package/@142vip/egg-axios)
+- [MySQL 连接池](https://www.npmjs.com/package/@142vip/egg-mysql)
+- [Redis 客户端](https://www.npmjs.com/package/@142vip/egg-redis)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

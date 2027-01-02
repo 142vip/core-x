@@ -1,12 +1,10 @@
 # @142vip/oauth2.0
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/oauth2.0?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/oauth2.0)
+[![npm version](https://img.shields.io/npm/v/@142vip/oauth2.0?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/oauth2.0)
 
-OAuth 2.0 接口骨架，尚未实现授权流程。
+`StandardOauthV2` 仅提供 OAuth 2.0 方法定义，尚未实现授权、令牌交换或身份验证。请勿用于登录或访问控制。
 
 ## 安装
-
-> npm 包名为 `@142vip/oauth2.0`，仓库目录为 `packages/oauth`。
 
 ```shell
 # npm
@@ -16,42 +14,24 @@ npm install @142vip/oauth2.0
 pnpm add @142vip/oauth2.0
 ```
 
-## 功能
+## 快速开始
 
-- 导出 `StandardOauthV2` 类骨架
-- `authorize` / `getToken` / `authenticate` / `refreshToken` **当前为空实现（stub）**
-
-## 配置
-
-无（尚未提供配置项与端点定义）。
-
-## 使用
+如需检查接口形状，可以导入类并查看方法。
 
 ```ts
 import { StandardOauthV2 } from '@142vip/oauth2.0'
 
 const oauth = new StandardOauthV2()
-// 以下方法已声明但暂无实现体
-await oauth.authorize()
-await oauth.getToken()
-await oauth.authenticate()
-await oauth.refreshToken()
+console.log(typeof oauth.authorize) // function
 ```
 
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/oauth2.0
-```
+`authorize`、`getToken`、`authenticate`、`refreshToken` 都不会发起请求或返回令牌。
 
 ## 参考
 
-- [@142vip/oauth2.0](https://www.npmjs.com/package/@142vip/oauth2.0)
 - [OAuth 2.0 RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749)
-- [142vip-oauth 仓库](https://github.com/142vip/142vip-oauth)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

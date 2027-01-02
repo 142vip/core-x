@@ -1,8 +1,8 @@
 # @142vip/open-source
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/open-source?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/open-source)
+[![npm version](https://img.shields.io/npm/v/@142vip/open-source?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/open-source)
 
-汇集开源项目的仓库地址、常量和枚举。
+在站点导航或页脚中引用 142VIP 的仓库、文档站和作者信息。
 
 ## 安装
 
@@ -14,17 +14,7 @@ npm install @142vip/open-source
 pnpm add @142vip/open-source
 ```
 
-## 功能
-
-- `OPEN_SOURCE_ADDRESS` 枚举：仓库、主页、域名、Docker、备案等地址常量
-- `OPEN_SOURCE_AUTHOR` 作者信息对象
-- `VipAuthorInfo` 类型
-
-## 站点地址
-
-`OPEN_SOURCE_ADDRESS.SITE_DEPLOY_CORE_X_GITHUB` 指向 GitHub Pages 主站，`SITE_DEPLOY_CORE_X_NETLIFY` 指向备用站。旧版的 `*_VERCEL` 枚举已移除，调用方请改用对应的 `*_GITHUB` 或 `*_NETLIFY`。
-
-## 使用
+## 快速开始
 
 ```ts
 import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
@@ -33,18 +23,9 @@ console.log(OPEN_SOURCE_ADDRESS.GITHUB_REPO_CORE_X)
 console.log(OPEN_SOURCE_AUTHOR.name)
 ```
 
-## 升级
+`OPEN_SOURCE_ADDRESS.SITE_DEPLOY_CORE_X_GITHUB` 指向 GitHub Pages 主站，`SITE_DEPLOY_CORE_X_NETLIFY` 指向备用站。旧版的 `*_VERCEL` 枚举已移除，调用方请改用对应的 `*_GITHUB` 或 `*_NETLIFY`。
 
-```shell
-# 依赖更新
-pnpm upgrade @142vip/open-source
-```
-
-## 参考
-
-- [@142vip/open-source](https://www.npmjs.com/package/@142vip/open-source)
-
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

@@ -1,8 +1,8 @@
 # @142vip/egg-swagger
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/egg-swagger?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-swagger)
+[![npm version](https://img.shields.io/npm/v/@142vip/egg-swagger?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/egg-swagger)
 
-Egg.js 的 Swagger 插件骨架，尚未实现文档生成。
+这个 Egg.js 插件目前只能验证插件加载，不生成 OpenAPI 文档，也不提供 Swagger UI。
 
 ## 安装
 
@@ -14,15 +14,9 @@ npm install @142vip/egg-swagger @142vip/egg
 pnpm add @142vip/egg-swagger @142vip/egg
 ```
 
-## 功能
+## 快速开始
 
-- 插件注册与 `EggPluginBoot` 生命周期
-- `app.swagger.getInstance()` 挂载约定
-- `createEggSwaggerInstance` 仅打印初始化日志，**未**集成 Swagger UI / OpenAPI 生成
-
-## 配置
-
-`config/plugin.js`：
+在 Egg.js 应用的 `config/plugin.js` 中启用插件：
 
 ```js
 module.exports = {
@@ -33,7 +27,7 @@ module.exports = {
 }
 ```
 
-`config/config.default.js`：
+在 `config/config.default.js` 中配置：
 
 ```js
 module.exports = {
@@ -43,27 +37,13 @@ module.exports = {
 }
 ```
 
-## 使用
-
-```js
-// 插件加载后
-this.app.swagger.getInstance()
-// 当前无可用 Swagger 运行时 API
-```
-
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/egg-swagger
-```
+重启应用后查看插件初始化日志。当前版本不会注册文档路由，`getInstance()` 也不会返回可调用的 Swagger 客户端。
 
 ## 参考
 
-- [@142vip/egg-swagger](https://www.npmjs.com/package/@142vip/egg-swagger)
 - [@142vip/egg](https://www.npmjs.com/package/@142vip/egg)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

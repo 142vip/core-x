@@ -1,8 +1,8 @@
 # @142vip/typeorm
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/typeorm?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/typeorm)
+[![npm version](https://img.shields.io/npm/v/@142vip/typeorm?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/typeorm)
 
-为 TypeORM 提供实体基类和数据库操作工具。
+给 TypeORM 实体添加自增主键、创建时间和更新时间。
 
 ## 安装
 
@@ -14,42 +14,42 @@ npm install @142vip/typeorm typeorm
 pnpm add @142vip/typeorm typeorm
 ```
 
-## 功能
+## 快速开始
 
-- `BaseEntity`：自增 `id`、`createTime`、`updateTime`
-- `BaseEntityWithDeleted`：含 `deleted` 软删字段
-
-## 配置
-
-无（实体字段通过 TypeORM 装饰器定义；连接配置在应用层 `DataSource`）。
-
-## 使用
+在已启用装饰器的 TypeORM 项目中创建 `user.entity.ts`，再把 `User` 加入数据源的 `entities`。
 
 ```ts
-import { BaseEntity, BaseEntityWithDeleted } from '@142vip/typeorm'
+import { BaseEntityWithDeleted } from '@142vip/typeorm'
 import { Column, Entity } from 'typeorm'
 
 @Entity()
-class User extends BaseEntityWithDeleted {
+export class User extends BaseEntityWithDeleted {
   @Column()
   name!: string
 }
 ```
 
-## 升级
+`BaseEntityWithDeleted` 额外提供默认值为 `false` 的布尔字段 `deleted`。不需要这个字段时，继承 `BaseEntity` 即可。
 
-```shell
-# 依赖更新
-pnpm upgrade @142vip/typeorm
+## 常用配置
+
+`deleted` 只是标记，不会自动过滤查询，也不是 TypeORM 的 `@DeleteDateColumn`。例如，查询未删除的用户时要显式指定条件：
+
+```ts
+import type { DataSource } from 'typeorm'
+import { User } from './user.entity'
+
+export async function findActiveUsers(dataSource: DataSource) {
+  return await dataSource.getRepository(User).findBy({ deleted: false })
+}
 ```
 
 ## 参考
 
-- [@142vip/typeorm](https://www.npmjs.com/package/@142vip/typeorm)
 - [TypeORM 文档](https://typeorm.io/)
 - [@142vip/nest-typeorm](https://www.npmjs.com/package/@142vip/nest-typeorm)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

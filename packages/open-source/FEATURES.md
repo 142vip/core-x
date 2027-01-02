@@ -6,6 +6,8 @@
 
 集中维护 142vip 生态的开源地址、作者信息与站点常量，供 `@142vip/utils`、根文档站 `.vitepress/`、各包 README 链接引用，避免魔法字符串散落。
 
+维护入口：`src/constants.ts` 维护公开地址，`src/author.interface.ts` 定义作者信息。调整链接后检查引用方的站点导航。
+
 ## 功能
 
 ### 子路径
@@ -123,7 +125,7 @@
 
 ## 配置
 
-无
+常量在构建时确定，不读取环境变量。
 
 ## 最佳实践
 
@@ -140,9 +142,6 @@
 ## 验证
 
 ```shell
-cd packages/open-source && pnpm build && pnpm typecheck
+pnpm --dir packages/open-source build
+pnpm --dir packages/open-source typecheck
 ```
-
-## 演示
-
-无

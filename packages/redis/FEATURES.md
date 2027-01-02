@@ -6,6 +6,8 @@
 
 薄封装 `ioredis@5.6.0`，统一单机/哨兵与集群客户端创建入口，供 Nest 插件与脚本复用。
 
+维护入口：`src/core/redis.factory.ts` 创建客户端，`src/core/redis.interface.ts` 定义参数。连接创建与 `@142vip/nest-redis` 的缓存序列化分开维护。
+
 ## 功能
 
 ### 子路径
@@ -57,9 +59,6 @@
 ## 验证
 
 ```shell
-cd packages/redis && pnpm build && pnpm typecheck
+pnpm --dir packages/redis build
+pnpm --dir packages/redis typecheck
 ```
-
-## 演示
-
-无

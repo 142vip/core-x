@@ -6,6 +6,8 @@
 
 `@142vip/egg-*` 插件族的公共基座（unbuild 双格式库）。提供 Boot 生命周期、`defaultPluginConfig` / `mergeConfig` 配置合并、`EggPluginManager` 单/多实例挂载约定，以及 MySQL / Sequelize / Redis 工具类；**不包含** Egg 插件入口文件（`app.js` / `agent.js`）。
 
+维护入口：`src/plugin/boot.ts` 进入生命周期，`src/plugin/manager.ts` 按进程和实例名挂载。管理器保留工厂的原始返回值，不会自动等待 Promise。排查异步客户端时先看对应插件的 `core/`。
+
 ## 功能
 
 ### 包入口导出（`src/index.ts` → `dist/index.mjs` / `dist/index.cjs`）
@@ -106,14 +108,14 @@
 `unbuild` 双格式（`.mjs` + `.cjs`）。
 
 ```shell
-cd packages/egg && pnpm build
+pnpm --dir packages/egg build
 ```
 
 ## 验证
 
 ```shell
-cd packages/egg && pnpm test
-cd packages/egg && pnpm typecheck
+pnpm --dir packages/egg test
+pnpm --dir packages/egg typecheck
 ```
 
 ## 演示
