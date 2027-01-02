@@ -49,6 +49,9 @@
     "axios": "1.20.0",
     "axios-retry": "4.5.0"
   },
+  "devDependencies": {
+    "p-throttle": "8.1.1"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"

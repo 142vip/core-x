@@ -6,6 +6,8 @@
 
 在 `axios@1.20.0` 之上封装工厂、拦截器模板与 HTTP 枚举，供 Node 爬虫与业务 HTTP 客户端复用。
 
+维护入口：`src/core/axios.factory.ts` 创建实例，`src/core/request-scheduling.ts` 控制单个调用方的请求频率。测试入口是 `test/request-scheduling.spec.ts`，不把队列挂到共享的 `vipAxios` 实例。
+
 ## 功能
 
 ### 子路径
@@ -28,6 +30,13 @@
 
 - `defaultAxiosConfig: CreateAxiosDefaults`
 - `createAxiosConfig(userAxiosConfig?: Partial<CreateAxiosDefaults>): CreateAxiosDefaults`
+
+### 请求调度（`core/request-scheduling.ts`）
+
+- `createDebouncedRequest(request, wait)` 返回 `(input, signal?) => Promise<Result>`。等待时间以毫秒计，允许为零。每次有效输入都取消上一次调用；取消时拒绝旧 Promise，不把新结果交给旧调用方。
+- `createThrottledRequest(request, options)` 返回 `(input) => Promise<Result>`。同一函数共用一份配额，默认 `strict: true`。批次信号同时传给队列和请求回调，取消后不再接收新任务。
+- 两种回调都接收输入和取消信号。节流未配置批次信号时，回调的第二个参数为 `undefined`。需要多个业务参数时，组合为一个对象传入。
+- `p-throttle` 为 ESM 包，由 `unbuild` 内联到两种产物。构建钩子从安装目录复制许可到 `dist/LICENSE.p-throttle`，发布时须保留此文件，公开类型不依赖该包。测试从构建后的包入口导入，先构建再运行。
 
 ### 响应体转换（`core/axios-response.transform.ts`）
 
@@ -159,7 +168,7 @@ export * from 'axios-retry'
 
 ### `createAxiosConfig` 行为
 
-- 以 `defaultAxiosConfig` 为基准，`Object.assign` 浅合并 `userAxiosConfig`
+- 以 `defaultAxiosConfig` 为基准，用户配置覆盖同名字段，`headers` 单独合并。
 - 其余键遵循 [axios `CreateAxiosDefaults`](https://axios-http.com/docs/req_config)，本包不做字段白名单；常见可传 `baseURL`、`headers`、`adapter`、`params`、`auth`、`proxy`、`httpAgent`、`httpsAgent`、`maxRedirects`、`validateStatus`
 
 ## 最佳实践
@@ -177,11 +186,11 @@ export * from 'axios-retry'
 ## 验证
 
 ```shell
-cd packages/axios && pnpm build && pnpm test && pnpm typecheck
+pnpm --dir packages/axios build
+pnpm --dir packages/axios test
+pnpm --dir packages/axios typecheck
 ```
 
 HTTP 请求测试使用回环地址和系统分配的临时端口，验证请求方法、路径、查询参数与 JSON 收发，不访问公网。
 
-## 演示
-
-无
+防抖和节流的调用示例见 README。单元测试用模拟时钟检查时间窗口、取消和失败处理。
