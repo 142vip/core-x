@@ -1,3 +1,4 @@
+@use '../../../../shared/docs-theme/hero-actions.css';
 @use '../../../../shared/docs-theme/navigation.css';
 @use '../../../../shared/docs-theme/theme-transition.css';
 @use '../../../../shared/docs-theme/search.css';
@@ -410,8 +411,6 @@ html[data-vip-color]:not([data-vip-color='blue']) {
 }
 
 .VPHero .VPButton.medium {
-  border-radius: 8px;
-  padding-inline: 22px;
   transition: background-color var(--vip-ease), transform var(--vip-ease);
 }
 
@@ -737,6 +736,27 @@ html[data-vip-color]:not([data-vip-color='blue']) {
   align-items: flex-end;
   gap: 10px;
   pointer-events: none;
+}
+
+.vip-footer-floating-dock :is(.vip-contact-trigger, .vip-appearance) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  border: 1px solid var(--vip-fab-border);
+  border-radius: 50%;
+  color: var(--vip-fab-fg);
+  background: var(--vip-fab-bg);
+  box-shadow: var(--vip-fab-shadow);
+  backdrop-filter: blur(14px) saturate(120%);
+  transition: color var(--vip-ease), border-color var(--vip-ease), background-color var(--vip-ease);
+}
+
+.vip-footer-floating-dock :is(.vip-contact-trigger, .vip-appearance):is(:hover, :focus-visible, :has(+ :popover-open)) {
+  color: var(--vip-link);
+  background: var(--vip-fab-bg-hover);
+  border-color: var(--vip-fab-active-border);
 }
 
 html:has(.VPNavScreen, .VPLocalSearchBox, .VPSidebar.open, .vip-diagram-dialog[open]) {

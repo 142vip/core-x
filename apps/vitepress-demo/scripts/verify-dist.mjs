@@ -27,6 +27,11 @@ test('首页展示包名与工作区项目，品牌页脚只在专区预览', ()
   const article = read('guide/start.html')
   assert.doesNotMatch(article, /<footer class="global-footer"/)
   assert.match(article, /vip-footer-floating-dock/)
+  // 首页关闭了页脚，预览页和社区页已有联系方式。
+  for (const html of [home, article])
+    assert.match(html, /popovertarget="vip-contact"/)
+  for (const html of [footer, read('vip/community.html')])
+    assert.doesNotMatch(html, /popovertarget="vip-contact"/)
   assert.ok(chunks.some(file => file.includes('@localSearchIndexroot')))
 })
 
@@ -53,9 +58,10 @@ test('多级导航只高亮当前页，品牌配置不重复归入通用功能',
 
 test('表格使用工作区的公开字段，私有应用不链接 npm', () => {
   assert.match(read('example/projects.html'), /class="vip-project-table" data-vip-table="border stripe header"/)
+  assert.doesNotMatch(home, /type="search"/)
+  assert.match(read('example/projects.html'), /type="search"/)
   for (const html of [home, read('example/projects.html')]) {
     assert.match(html, /class="vip-project-table"/)
-    assert.match(html, /type="search"/)
     assert.match(html, /npmjs.com\/package\/@142vip\/vitepress"/)
     assert.match(html, /blob\/next\/apps\/vitepress-demo\/README.md/)
     assert.doesNotMatch(html, /npmjs.com\/package\/vitepress-demo"/)

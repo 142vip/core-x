@@ -1,3 +1,7 @@
+---
+floatingContact: false
+---
+
 <script setup>
 import { VipContactAuthor, VipOpenSource, VipTeam } from '@142vip/vitepress/components'
 import { ref } from 'vue'

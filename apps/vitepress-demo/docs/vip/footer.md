@@ -7,6 +7,8 @@ next: false
 
 # 142VIP 页脚预览
 
+设置 `themeConfig.floatingContact: true` 后，未展示品牌页脚的页面会在右下角显示「联系作者」。正文已有联系区时，在页面 frontmatter 中设置 `floatingContact: false`。
+
 本页使用 `@142vip/vitepress` 的品牌页脚。默认署名为「微信公众号：储凡」，包名和版本号来自 `package.json`。切换右下角的明暗模式，页脚会跟随页面变色。
 
 ## 自定义署名

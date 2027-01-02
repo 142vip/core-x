@@ -1,5 +1,6 @@
 /// <reference path="./css.d.ts" />
 import type { VipVuepressThemeEnhanceFlags } from '../plugins/plugin-theme-enhance'
+import heroActions from '../../../../shared/docs-theme/hero-actions.css'
 import markdown from '../../../../shared/docs-theme/markdown.css'
 import mermaid from '../../../../shared/docs-theme/mermaid.css'
 import navigation from '../../../../shared/docs-theme/navigation.css'
@@ -44,7 +45,7 @@ export function buildThemeStyles(flags: VipVuepressThemeEnhanceFlags, dock: bool
     styles.push(VIP_SIDEBAR_STYLES)
   }
   if (flags.home) {
-    styles.push(VIP_HOME_STYLES)
+    styles.push(heroActions, VIP_HOME_STYLES)
   }
   if (flags.content) {
     styles.push(markdown, mermaid, VIP_CONTENT_STYLES, VIP_BLOG_STYLES, VIP_PAGENAV_STYLES)

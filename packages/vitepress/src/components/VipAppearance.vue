@@ -25,27 +25,6 @@ const toggle = inject('toggle-appearance', async (event: MouseEvent) => {
 </template>
 
 <style scoped>
-.vip-appearance {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  pointer-events: auto;
-  border: 1px solid var(--vip-fab-border);
-  border-radius: 50%;
-  color: var(--vip-fab-fg);
-  background: var(--vip-fab-bg);
-  box-shadow: var(--vip-fab-shadow);
-  backdrop-filter: blur(14px) saturate(120%);
-  transition: color var(--vip-ease), border-color var(--vip-ease), background-color var(--vip-ease);
-}
-
-.vip-appearance:is(:hover, :focus-visible) {
-  color: var(--vip-link);
-  background: var(--vip-fab-bg-hover);
-  border-color: var(--vip-fab-active-border);
-}
-
 span {
   grid-area: 1 / 1;
   font-size: 18px;
@@ -55,12 +34,5 @@ span {
 html:not(.dark) .vpi-sun, html.dark .vpi-moon {
   opacity: 0;
   transform: rotate(-90deg) scale(.6);
-}
-
-@media (max-width: 768px) {
-  .vip-appearance {
-    width: 40px;
-    height: 40px;
-  }
 }
 </style>

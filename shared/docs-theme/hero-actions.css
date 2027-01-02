@@ -1,0 +1,60 @@
+/* VuePress 的链接是直接子项，VitePress 在链接外还有一层 .action。 */
+html .vp-project-home .vp-hero-actions,
+html .VPHero .main .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding-top: 2rem;
+}
+
+/* 先按图标和完整标题分行。只有单个按钮比容器还宽时，才允许文字折行。 */
+html .vp-project-home .vp-hero-actions .vp-hero-action,
+html .VPHero .actions .action {
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+html .vp-project-home .vp-hero-actions .vp-hero-action,
+html .VPHero .actions .VPButton.medium {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.5625rem 1.375rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+html .vp-project-home .vp-hero-action .vp-icon,
+html .VPHero .actions .VPButton svg {
+  flex: none;
+  margin: 0;
+}
+
+@media (max-width: 959px) {
+  html .vp-project-home .vp-hero-actions,
+  html .VPHero .main .actions {
+    justify-content: center;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 539px) {
+  html .vp-project-home .vp-hero-actions .vp-hero-action,
+  html .VPHero .actions .VPButton.medium {
+    padding-inline: 0.875rem;
+  }
+}

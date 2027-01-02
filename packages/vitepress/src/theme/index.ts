@@ -10,6 +10,7 @@ import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { computed, defineAsyncComponent, defineComponent, h, onBeforeUnmount, onMounted, provide } from 'vue'
 import VipAppearance from '../components/VipAppearance.vue'
+import VipFloatingContact from '../components/VipFloatingContact.vue'
 import VipNavGroup from '../components/VipNavGroup.vue'
 import { useVipFooter } from './composables/use-vip-footer'
 import VipThemeColor from './VipThemeColor.vue'
@@ -146,20 +147,23 @@ export default function defineVipExtendsTheme(
   const LayoutFooter = defineComponent({
     name: 'LayoutFooter',
     setup() {
-      const { theme } = useData<VipThemeConfig>()
+      const { theme, page, frontmatter } = useData<VipThemeConfig>()
       const { backTopLabel, footerProps, isVisible, showBackTop, showBrandLinks } = useVipFooter()
 
       return () => {
         const appearance = theme.value.floatingAppearance
-        if (!isVisible.value && !showBackTop.value && !appearance) {
+        // 以品牌页脚实际显隐为准，首页也可能通过 frontmatter 关闭页脚。
+        const contact = !isVisible.value && (frontmatter.value.floatingContact ?? theme.value.floatingContact)
+        if (!isVisible.value && !showBackTop.value && !appearance && !contact) {
           return null
         }
 
         const nodes = []
 
-        if (appearance || showBackTop.value) {
+        if (contact || appearance || showBackTop.value) {
           nodes.push(
             h('div', { class: 'vip-footer-floating-dock vip-element-plus-vp-theme' }, [
+              contact ? h(VipFloatingContact, { key: page.value.relativePath }) : null,
               appearance ? h(VipAppearance) : null,
               showBackTop.value
                 ? h(VipBackTop, {

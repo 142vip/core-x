@@ -73,6 +73,7 @@ export default defineVipVitepressConfig({
     search: zhLocalSearch,
     socialLinks: [],
     floatingAppearance: true,
+    floatingContact: true,
     outline: { label: '目录', level: [2, 3] },
     backTop: true,
     // 首页通过 frontmatter 关闭页脚，专区用无侧栏的预览页展示实际组件。

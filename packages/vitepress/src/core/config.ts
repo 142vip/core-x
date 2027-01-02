@@ -214,6 +214,8 @@ export type VipThemeConfig = Omit<DefaultTheme.Config, 'footer'> & {
   backTop?: boolean
   /** 将明暗切换从导航栏移到右下角，不改变站点的外观偏好与存储。 */
   floatingAppearance?: boolean
+  /** 无品牌页脚时显示联系作者。页面可通过同名 frontmatter 单独调整。 */
+  floatingContact?: boolean
   /** 在导航栏显示预设配色。关闭时不读写颜色偏好，保留站点自己的 CSS 变量。 */
   themeColor?: boolean
 }

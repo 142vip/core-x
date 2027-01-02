@@ -29,6 +29,7 @@ html .vp-project-home .vp-hero-image {
 
 html .vp-project-home .vp-hero-infos {
   min-width: 0;
+  max-width: 100%;
   margin: 0;
 }
 
@@ -60,35 +61,18 @@ html .vp-project-home #main-description {
   text-wrap: pretty;
 }
 
-html .vp-project-home .vp-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.875rem;
-  margin: 2rem 0 0;
-}
-
 html .vp-project-home .vp-hero-actions .vp-hero-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  box-sizing: border-box;
-  min-height: 2.75rem;
-  margin: 0;
-  padding: 0.625rem 1.375rem;
   border: 0;
-  border-radius: 0.5rem;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-strong);
-  font: 600 0.9375rem/1.5 var(--vp-font);
+  font-family: var(--vp-font);
+  font-weight: 600;
   text-decoration: none;
   transition: background-color var(--vip-motion-normal) var(--vip-motion-ease),
     color var(--vip-motion-normal) var(--vip-motion-ease);
 }
 
 html .vp-project-home .vp-hero-action .vp-icon {
-  margin-inline-end: 0;
   color: currentColor;
 }
 
@@ -200,21 +184,11 @@ html .vp-project-home .vp-feature-item.link:is(:hover, :focus-visible) .vp-featu
     font-size: 1rem;
     text-wrap: balance;
   }
-
-  html .vp-project-home .vp-hero-actions {
-    justify-content: center;
-    margin-top: 1.5rem;
-  }
 }
 
 @media (max-width: 539px) {
   html .vp-project-home .vp-hero-info-wrapper:not(.hero-fullscreen) {
     padding-block: 1.75rem 2.25rem;
-  }
-
-  html .vp-project-home .vp-hero-actions .vp-hero-action {
-    flex: 1 1 7rem;
-    padding-inline: 0.75rem;
   }
 
   html .vp-project-home .vp-features {

@@ -121,6 +121,7 @@ export default defineVipVitepressConfig({
     },
     socialLinks: [],
     floatingAppearance: true,
+    floatingContact: true,
     backTop: true,
     ...enableVipFooter({
       labels: { copyright: `版权所有 © 2015–{year} ${OPEN_SOURCE_ADDRESS.AUTHOR_NAME} ✨` },

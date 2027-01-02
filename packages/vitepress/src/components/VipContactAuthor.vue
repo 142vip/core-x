@@ -17,6 +17,8 @@ withDefaults(
      * 默认 `true`；仅需文案时可设为 `false`。
      */
     showMedia?: boolean
+    /** 浮层中只展示二维码和平台入口。 */
+    compact?: boolean
   }>(),
   {
     showMedia: true,
@@ -26,9 +28,11 @@ withDefaults(
 
 <template>
   <section class="vip-contact-author vip-doc-section vip-element-plus-vp-theme">
-    <h2>联系作者</h2>
+    <h2 v-if="!compact">
+      联系作者
+    </h2>
 
-    <p>
+    <p v-if="!compact">
       如果这些文章对你有帮助，欢迎关注公众号，或加微信交流。<strong>商务合作请备注来意</strong>
     </p>
 
