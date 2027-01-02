@@ -9,7 +9,7 @@ export default defineVipExtendsTheme(undefined, {
     'home-hero-info-before': () => version ? h('small', { class: 'demo-version' }, `使用手册 · v${version}`) : null,
   },
   homePage: {
-    tables: [{ title: '工作区项目', data: projects, searchable: true }],
+    tables: [{ title: '工作区项目', data: projects }],
     showTeam: false,
     showOpenSource: false,
   },

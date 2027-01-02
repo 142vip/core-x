@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { VipProjectTableProps } from '../core/vip'
 import { computed, ref } from 'vue'
-import { renderVipInlineMarkdown, tableAttributes } from '#markdown-table'
+import { filterTableRows, renderVipInlineMarkdown, tableAttributes } from '#markdown-table'
 
 const props = withDefaults(defineProps<VipProjectTableProps>(), {
   title: '项目目录',
@@ -11,14 +11,8 @@ const props = withDefaults(defineProps<VipProjectTableProps>(), {
 
 const query = ref('')
 const search = ref<HTMLInputElement>()
-const keyword = computed(() => props.searchable ? query.value.trim().toLowerCase() : '')
-const rows = computed(() => {
-  if (!keyword.value)
-    return props.data
-  return props.data.filter(({ name, description, version }) =>
-    [name, description, version].some(value => value?.toLowerCase().includes(keyword.value)),
-  )
-})
+const keyword = computed(() => props.searchable ? query.value.trim() : '')
+const rows = computed(() => filterTableRows(props.data, ['name', 'description', 'version'], keyword.value))
 
 function resetSearch() {
   query.value = ''
@@ -40,8 +34,7 @@ const links = [
       </h2>
       <template v-if="searchable">
         <span class="visually-hidden" role="status">{{ rows.length }} 个项目</span>
-        <label>
-          <span class="vpi-search" aria-hidden="true" />
+        <label class="vip-table-search">
           <input
             ref="search"
             v-model="query"
@@ -130,8 +123,9 @@ const links = [
 
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
   margin-bottom: 16px;
 }
 
@@ -144,7 +138,7 @@ header {
   letter-spacing: -.02em;
 }
 
-label, td.description, td.version {
+td.description, td.version {
   color: var(--vp-c-text-2);
 }
 
@@ -164,33 +158,6 @@ td.description :deep(a) {
   height: 18px;
   background: var(--vp-c-brand-1);
   mask: center / contain no-repeat;
-}
-
-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  min-width: 0;
-  width: min(230px, 55%);
-  padding-inline: 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  transition: border-color var(--vip-ease), box-shadow var(--vip-ease);
-}
-
-input {
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  color: var(--vp-c-text-1);
-  font-size: 14px;
-  outline: none;
-}
-
-label:focus-within {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
 }
 
 .vip-project-table {
@@ -385,12 +352,6 @@ a, button {
 @container (max-width: 539px) {
   .vip-project-table-block header h2 {
     font-size: 18px;
-  }
-
-  input {
-    flex: 1;
-    height: 40px;
-    font-size: 16px;
   }
 
   thead {

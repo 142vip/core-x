@@ -58,6 +58,15 @@ export interface VipTableColumn {
 
 export type VipTableRow = Record<string, string | number | boolean | null | undefined>
 
+/** 只匹配表格声明的字段，忽略未展示的标识和链接。 */
+export function filterTableRows<T>(rows: readonly T[], keys: readonly (keyof T)[], query: string): readonly T[] {
+  const keyword = query.trim().toLowerCase()
+  if (!keyword)
+    return rows
+
+  return rows.filter(row => keys.some(key => String(row[key] ?? '').toLowerCase().includes(keyword)))
+}
+
 const switches = [
   ['border', 'border'],
   ['stripe', 'stripe'],

@@ -7,6 +7,7 @@ export const switches = {
   stickyHeader: '固定表头',
   fixedFirst: '固定首列',
   nowrap: '不换行',
+  searchable: '表内搜索',
 }
 
 export const initialOptions = {
@@ -19,6 +20,7 @@ export const initialOptions = {
   stickyHeader: true,
   fixedFirst: true,
   nowrap: false,
+  searchable: false,
 }
 
 export const columns = [

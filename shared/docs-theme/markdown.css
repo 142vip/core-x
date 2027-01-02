@@ -23,6 +23,60 @@ html :is([vp-content], .vp-doc) :not(pre) > code:not(.vp-raw *) {
   -webkit-box-decoration-break: clone;
 }
 
+/* 项目目录和正文共用筛选框，输入时不随宽表横向滚动。 */
+.vip-table-search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: min(10.5rem, 100%);
+  margin-inline-start: auto;
+  padding-inline: 9px;
+  border: 1px solid var(--vip-table-border, var(--vp-c-divider));
+  border-radius: 7px;
+  color: var(--vip-muted);
+  transition: border-color var(--vip-ease);
+}
+
+.vip-table-search::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.vip-table-search:focus-within {
+  border-color: var(--vip-link);
+}
+
+.vip-table-search input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--vip-nav-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+@media (pointer: coarse) {
+  .vip-table-search input {
+    height: 36px;
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .vip-table-search {
+    display: none;
+  }
+}
+
 html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) {
   box-sizing: border-box;
   max-width: 100%;
@@ -31,6 +85,10 @@ html :is([vp-content], .vp-doc) :is(.vip-table-wrapper, .vip-table-scroll) {
   overscroll-behavior-x: contain;
   --table-rule: 1px solid var(--vip-table-border, var(--vp-c-divider));
   border-bottom: var(--table-rule);
+}
+
+html :is([vp-content], .vp-doc) .vip-table-search + .vip-table-scroll {
+  margin-top: 0.625rem;
 }
 
 html :is(.vip-table-wrapper, .vip-table-scroll):focus-visible {

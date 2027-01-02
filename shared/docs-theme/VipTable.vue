@@ -1,17 +1,24 @@
 <script setup lang="ts">
 import type { VipTableColumn, VipTableOptions, VipTableRow } from './markdown-table'
 import { computed, ref } from 'vue'
-import { renderVipInlineMarkdown, tableAttributes } from './markdown-table'
+import { filterTableRows, renderVipInlineMarkdown, tableAttributes } from './markdown-table'
+
+defineOptions({ inheritAttrs: false })
+
+const props = withDefaults(defineProps<Props>(), { hover: true, emptyText: '暂无数据' })
 
 interface Props extends VipTableOptions {
   columns: readonly VipTableColumn[]
   data: readonly VipTableRow[]
   rowKey: string
   label: string
+  /** 按可见列筛选，默认关闭。 */
+  searchable?: boolean
   emptyText?: string
 }
 
-const props = withDefaults(defineProps<Props>(), { hover: true, emptyText: '暂无数据' })
+const query = ref('')
+const keyword = computed(() => props.searchable ? query.value.trim() : '')
 const sortKey = ref('')
 const descending = ref(false)
 const collator = new Intl.Collator('zh-CN', { numeric: true })
@@ -38,12 +45,15 @@ function sortBy(key: string): void {
 }
 
 const rows = computed(() => {
+  const data = keyword.value
+    ? filterTableRows(props.data, props.columns.map(column => column.key), keyword.value)
+    : props.data
   const key = sortKey.value
   if (!key || !props.columns.some(column => column.key === key && column.sortable))
-    return props.data
+    return data
 
   const direction = descending.value ? -1 : 1
-  return [...props.data].sort((a, b) => {
+  return [...data].sort((a, b) => {
     const left = a[key]
     const right = b[key]
     // 缺失值在两种排序方向下都排到末尾，0 和 false 仍是正常数据。
@@ -58,7 +68,10 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <div class="vip-table-scroll" tabindex="0" :data-vip-table="tableAttributes(props) || undefined">
+  <label v-if="searchable" class="vip-table-search">
+    <input v-model="query" type="search" :aria-label="`筛选${label}`" placeholder="搜索表格" @keydown.esc="query = ''">
+  </label>
+  <div v-bind="$attrs" class="vip-table-scroll" tabindex="0" :data-vip-table="tableAttributes(props) || undefined">
     <table :aria-label="label">
       <thead>
         <tr>
@@ -95,7 +108,7 @@ const rows = computed(() => {
         <tr v-if="!rows.length">
           <td :colspan="columns.length" class="vip-table-empty">
             <slot name="empty">
-              {{ emptyText }}
+              {{ keyword ? '未找到匹配的数据' : emptyText }}
             </slot>
           </td>
         </tr>
