@@ -13,8 +13,8 @@ const PACKAGE_JSON_IN_WORKSPACE = /(?:^|\/)(?:packages|apps)\/([^/]+)\/package\.
 export function normalizeGlobPackageJsonModule<T extends Record<string, unknown> = Record<string, unknown>>(
   mod: unknown,
 ): T {
-  if (mod !== null && typeof mod === 'object' && 'default' in mod && (mod as { default: unknown }).default != null) {
-    return (mod as { default: T }).default
+  if (mod !== null && typeof mod === 'object' && 'default' in mod && mod.default != null) {
+    return mod.default as T
   }
   return mod as T
 }
@@ -27,7 +27,8 @@ export function indexWorkspacePackageJsonGlob<T extends Record<string, unknown> 
 ): Record<string, T> {
   const byDir: Record<string, T> = {}
   for (const [filePath, mod] of Object.entries(modules)) {
-    const m = filePath.match(PACKAGE_JSON_IN_WORKSPACE)
+    // Vite 使用正斜杠，Node 数据加载器在 Windows 上可能传入反斜杠。
+    const m = filePath.replaceAll('\\', '/').match(PACKAGE_JSON_IN_WORKSPACE)
     if (!m)
       continue
     byDir[m[1]] = normalizeGlobPackageJsonModule<T>(mod)

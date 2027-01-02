@@ -35,7 +35,7 @@ export default defineVipVitepressConfig({
 }, { brand: false, mermaid: true })
 ```
 
-在 `.vitepress/theme/index.ts` 中加载主题。两类站点都使用这个入口。
+在 `.vitepress/theme/index.ts` 中加载主题。
 
 ```ts
 import defineVipExtendsTheme from '@142vip/vitepress/theme'
@@ -43,7 +43,7 @@ import defineVipExtendsTheme from '@142vip/vitepress/theme'
 export default defineVipExtendsTheme()
 ```
 
-新建 `docs/index.md`，写入一级标题和正文。运行 `pnpm exec vitepress dev`；发布前执行 `pnpm exec vitepress build` 和 `pnpm exec vitepress preview`。npm 用户将 `pnpm exec` 换成 `npx`。默认输出在 `dist/`，资源在 `dist/static/`。
+新建 `docs/index.md`，写入一级标题和正文。运行 `pnpm exec vitepress dev` 预览。发布前执行 `pnpm exec vitepress build` 和 `pnpm exec vitepress preview`。npm 用户将 `pnpm exec` 换成 `npx`。默认输出在 `dist/`，资源在 `dist/static/`。
 
 ## 常用配置
 
@@ -91,7 +91,7 @@ export default defineVipVitepressConfig({
 | 配置项 | 用途 |
 | --- | --- |
 | `labels.copyright` | 自定义版权行。例如 `'© {year} 示例站'`，`{year}` 会替换为当前年份。 |
-| `showBadge` | 传 `true` 显示官网、GitHub 和 npm 链接；传数组自定义徽章；不传则隐藏。 |
+| `showBadge` | 传 `true` 显示官网、GitHub 和 NPM 链接。传数组可自定义徽章，默认隐藏。 |
 | `pkgName`、`pkgVersion` | 同时传入时显示包名和版本号。只传 `pkgVersion` 时显示 `Release Version 1.0.0`（以实际版本为准）。 |
 
 宽度小于 960px 时，`defineVipExtendsTheme()` 在底栏左侧显示「菜单」和「目录」图标，无需额外配置。菜单打开侧栏，目录列出本文标题。两者沿用 `themeConfig.sidebar` 和 `themeConfig.outline`，没有对应内容时不显示入口。顶部导航仍可操作。

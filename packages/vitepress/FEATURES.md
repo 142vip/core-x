@@ -81,10 +81,8 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 
 ### Workspace（`src/workspace/`）
 
-- `resolveWorkspacePackageMaps(...)`
-- `normalizeGlobPackageJsonModule<T>(module)`
-- `indexWorkspacePackageJsonGlob<T>(...)`
-- `WorkspacePackageMaps`
+- `resolveWorkspacePackageMaps` 按目录名分别索引应用和包。兼容 Vite 的正斜杠和 Windows 路径，只收录各项目根目录的 `package.json`，忽略构建产物中的嵌套清单。
+- `@142vip/vitepress/workspace` 导出上述函数和返回类型 `WorkspacePackageMaps`。内部的 `indexWorkspacePackageJsonGlob` 兼容默认导出与普通清单。
 
 ### Vue 组件（`@142vip/vitepress/components`）
 

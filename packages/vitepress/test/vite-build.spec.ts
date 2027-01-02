@@ -201,4 +201,12 @@ describe('Mermaid 与工作区', () => {
     expect(result.packagesByDir).toEqual({ docs: pkg })
     expect(result.appsByDir.docs.name).toBe('demo')
   })
+
+  it('识别 Windows 下的数据加载器路径，跳过嵌套清单', () => {
+    const result = resolveWorkspacePackageMaps({}, {
+      'C:\\repo\\apps\\admin\\package.json': { default: { name: 'vip-admin' } },
+      'C:\\repo\\apps\\admin\\dist\\package.json': { name: 'dist' },
+    })
+    expect(result.appsByDir).toEqual({ admin: { name: 'vip-admin' } })
+  })
 })
