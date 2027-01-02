@@ -12,12 +12,20 @@ import {
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 
 import { printSplitPkgCommitLogs, releaseMain } from '../src/commands/release'
+import { loadFairyConfig } from '../src/config'
 import { releasePackage } from '../src/utils/pkg.util'
 import { findCommand, runCliArgv } from './helpers/command-runner'
+
+const mockPrintReleasePlan = jest.fn()
+jest.mock('../src/config', () => ({
+  ...jest.requireActual<typeof import('../src/config')>('../src/config'),
+  loadFairyConfig: jest.fn(() => ({})),
+}))
 
 jest.mock('@142vip/release-version', () => ({
   releaseApi: {
     releaseVersion: jest.fn(() => Promise.resolve(undefined)),
+    releaseVersionInfo: jest.fn(async () => ({ printReleasePlan: mockPrintReleasePlan })),
   },
 }))
 
@@ -43,7 +51,7 @@ jest.mock('@142vip/utils', () => {
     },
     VipMonorepo: {
       ...actual.VipMonorepo,
-      getPackageJSONPathList: jest.fn(() => ['packages/utils/package.json']),
+      getReleasePkgJSON: jest.fn(() => [{ path: actual.VipNodeJS.pathResolve('packages/utils') }]),
       getPkgNames: jest.fn(() => ['@142vip/utils']),
       getPkgJSONPath: jest.fn(() => ({
         name: '@142vip/utils',
@@ -64,6 +72,7 @@ jest.mock('@142vip/utils', () => {
     vipLogger: {
       ...actual.vipLogger,
       logByBlank: jest.fn(),
+      println: jest.fn(),
     },
     VipConsole: {
       ...actual.VipConsole,
@@ -104,6 +113,8 @@ describe('releaseMain', () => {
     consoleLog.mockClear()
     mockedReleasePackage.mockClear()
     mockedReleaseVersion.mockClear()
+    jest.mocked(releaseApi.releaseVersionInfo).mockClear()
+    mockPrintReleasePlan.mockClear()
     promptSearch.mockReset()
     promptConfirmWithSuccessExit.mockReset()
   })
@@ -155,6 +166,55 @@ describe('releaseMain', () => {
     await runCliArgv(program, ['release', '--vip', '--dry-run'])
 
     expect(mockedReleasePackage).toHaveBeenCalledWith(undefined, { dryRun: true })
+  })
+
+  it('VIP 模式以命令行 --no-push 覆盖配置中的 push', async () => {
+    jest.mocked(loadFairyConfig).mockReturnValueOnce({ release: { vip: true, push: true } })
+    promptSearch.mockResolvedValueOnce('@142vip/utils')
+    const program = new VipPackageCliCommander('fa', '1.0.0')
+    await releaseMain(program)
+    await runCliArgv(program, ['release', '--no-push'])
+
+    expect(mockedReleasePackage).toHaveBeenCalledWith(
+      expect.objectContaining({ name: '@142vip/utils' }),
+      expect.objectContaining({ push: false }),
+    )
+  })
+
+  it('指定包预览只解析目标版本，不能进入正式发版', async () => {
+    jest.mocked(loadFairyConfig).mockReturnValueOnce({ release: { vip: true, push: false } })
+    const program = new VipPackageCliCommander('fa', '1.0.0')
+    await releaseMain(program)
+    await runCliArgv(program, ['release', '--no-vip', '--package', 'packages/utils', '--dry-run'])
+
+    expect(mockedReleaseVersion).not.toHaveBeenCalled()
+    expect(mockedReleasePackage).not.toHaveBeenCalled()
+    expect(releaseApi.releaseVersionInfo).toHaveBeenCalledWith(expect.objectContaining({
+      cwd: VipNodeJS.pathResolve('packages/utils'),
+      push: false,
+    }))
+    expect(mockPrintReleasePlan).toHaveBeenCalledTimes(1)
+  })
+
+  it('普通模式按规范化后的包路径发版，显式 --push 优先于配置', async () => {
+    jest.mocked(loadFairyConfig).mockReturnValueOnce({ release: { push: false } })
+    const program = new VipPackageCliCommander('fa', '1.0.0')
+    await releaseMain(program)
+    await runCliArgv(program, ['release', '--package', './packages/utils/', '--push'])
+
+    expect(mockedReleaseVersion).toHaveBeenCalledWith(expect.objectContaining({
+      cwd: VipNodeJS.pathResolve('packages/utils'),
+      commitPackageOnly: true,
+      push: true,
+    }))
+  })
+
+  it('未匹配的包路径不会回退到根目录', async () => {
+    const program = new VipPackageCliCommander('fa', '1.0.0')
+    await releaseMain(program)
+    await expect(runCliArgv(program, ['release', '--package', 'packages/unknown'])).rejects.toThrow('exit')
+    expect(mockedReleaseVersion).not.toHaveBeenCalled()
+    expect(releaseApi.releaseVersionInfo).not.toHaveBeenCalled()
   })
 
   it('根仓库文档生成失败时返回错误', async () => {

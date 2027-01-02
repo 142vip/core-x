@@ -26,9 +26,7 @@ npx fa sync @142vip/utils --dry-run
 
 最后一条命令不会发起网络请求。使用 pnpm 时也可以把 `npx fa` 换成 `pnpm exec fa`。
 
-## 常用配置
-
-### 常用命令
+## 常用命令
 
 | 任务 | 命令 | 说明 |
 | --- | --- | --- |
@@ -40,7 +38,7 @@ npx fa sync @142vip/utils --dry-run
 | 预览发版 | `npx fa release --vip --dry-run` | 在多包仓库中选包并查看计划 |
 | 检查技能 | `npx fa ai --check` | 对比项目与已安装的技能文件 |
 
-### 设置项目默认值
+## 项目配置
 
 在根目录新建 `fairy.config.ts`。命令行显式传入的选项优先于文件中的同名配置。
 
@@ -63,7 +61,20 @@ export default defineFairyConfig({
 })
 ```
 
-### 同步 npm 包
+## 预览发版
+
+在工作区根目录运行。已知包目录时用 `--package`，想从列表中选包时用 `--vip`。
+
+```shell
+npx fa release --no-vip --package ./packages/utils --dry-run
+npx fa release --vip -F './packages/*' --dry-run
+```
+
+第一条命令只读取指定包的版本，目录必须属于当前工作区。`--no-vip` 可以覆盖上面配置中的 `vip: true`。第二条命令会列出匹配的包，选择 `main` 表示根项目。
+
+选好目标版本后，`--dry-run` 只显示计划，不改文件、不执行发版脚本，也不提交或推送。用 `--no-vip --package` 正式发版时，Git 只提交目标包的 `package.json`。请先处理该文件尚未提交的修改。正式发版默认推送到远程。加上 `--no-push` 可关闭 Git 推送，版本更新、脚本和本地提交仍按配置执行。
+
+## 同步 npm 包
 
 已知完整包名时，执行 `npx fa sync @142vip/utils`，不带版本号。命令向 npmmirror 提交任务，约 2 秒后查询日志。
 

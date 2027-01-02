@@ -79,6 +79,8 @@ describe('buildReleaseVersionOptions', () => {
     expect(options.changelog).toBe(true)
     expect(options.commit).toBe('chore(release): publish v%s')
     expect(options.confirm).toBe(false)
+    expect(options.push).toBe(true)
+    expect(buildReleaseVersionOptions(undefined, { push: false }).push).toBe(false)
   })
 
   it('子包发版不打 tag 且写入 scopeName', () => {

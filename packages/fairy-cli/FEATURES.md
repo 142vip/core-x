@@ -109,26 +109,14 @@ src/
 - `-l, --list`：列出可用脚本名
 - 透传参数：`fa run build -- --filter pkg`
 
-**`release`**（aliases: `re`, `rel`）— 默认 `vip: true`
+**`release`**（别名 `re`、`rel`）
 
-- 未在命令行写出的参数采用 `fairy.config` → `release`。`--push` 默认 `true`、`--branch` 默认 `next` 只在配置也没写时生效
-- `--preid <preid>`：预发布标识
-- `--tag <tag>`：标签名（默认 false）
-- `--commit <msg>`：提交信息（默认 false）
-- `--push`：推送到远程（默认 true）
-- `--skip-confirm`：跳过确认框
-- `-r, --recursive`：递归更新所有 package.json version
-- `--execute <command>`：版本更新后执行的命令
-- `--package <package>`：指定发布的包
-- `--branch <branch>`：指定分支（默认 `next`）
-- `--check-release`：校验 Monorepo 子模块版本
-- `--check-branch [checkBranch]`：发布前校验分支（数组解析器，默认 `[]`）
-- `-F, --filter <filter>`：模块路径过滤（默认 `[]`）
-- `--prerelease`：GitHub Release 标记为 Pre-release（默认 Latest）
-- `--dry-run`：打印生效参数，以及将执行的命令/HTTP 步骤（`runOrDryRun` / `logVipCliDryRun` 的 `params`）
-- `--vip`：Monorepo 交互发版（`release` / `sync`）
-- `vip` 模式：`execVipRelease` 交互选包 → `releasePackage`
-- 非 `vip` + `--package`：`releaseVersion`（普通 release，部分路径待完善）
+- `commands/release.ts` 从 `RELEASE_EQUIVALENT_FLAGS` 取配置键，显式传入的选项优先于 `fairy.config.ts` 的 `release` 配置。
+- 默认按目录选包。`--package <dir>` 通过 `VipMonorepo.getReleasePkgJSON` 列出工作区成员，按绝对路径匹配后传入 `cwd`，找不到则退出。设置 `commitPackageOnly: true`，避免把其他已暂存文件带入发版提交。此模式支持 `--preid`、`--tag`、`--commit`、`--execute` 和 `--skip-confirm`。
+- 本仓库配置了 `release.vip: true`。传 `--no-vip` 可切回目录模式。`--vip` 由 `execVipRelease` 交互选包，`-F` 限定候选范围。正式发版仍需确认。根项目和子包的 Git 选项由 `buildReleaseVersionOptions` 生成，`--prerelease` 控制 GitHub Release 的预发布标记。
+- `--push` 默认开启。两种模式都支持 `--no-push`，仅关闭 Git 推送，不跳过本地步骤。
+- `--dry-run` 调用 `releaseApi.releaseVersionInfo` 和 `printReleasePlan`，交互选包模式还会预览更新日志。不要调用 `releaseVersionDryRun`，该方法会写入版本并执行脚本。
+- `--check-release` 只检查子包的发版记录。`--check-branch` 由 `VipGit.validateBranch` 校验。保留兼容参数 `--branch`、`--recursive`，当前命令不会切换分支或递归更新所有包的版本。
 
 **`changelog`**（aliases: `c`, `ch`, `cha`）
 
@@ -250,7 +238,7 @@ pnpm --dir packages/fairy-cli typecheck
 | `test/fairy.config.spec.ts` | `src/config.ts` |
 | `test/hooks.util.spec.ts` | `utils/hooks.util.ts` |
 | `test/scripts.util.spec.ts` | `utils/scripts.util.ts` + `commands/run.ts` |
-| `test/release.spec.ts` | `commands/release.ts`（含 `printSplitPkgCommitLogs`） |
+| `test/release.spec.ts` | `commands/release.ts`（命令行覆盖配置、目录校验、预览分支与交互选包） |
 | `test/release-package.spec.ts` | `utils/pkg.util.ts` |
 | `test/changelog.spec.ts` | `commands/changelog.ts` |
 | `test/publish.spec.ts` | `commands/publish.ts` |
@@ -275,4 +263,4 @@ pnpm --dir packages/fairy-cli typecheck
 
 ## 演示
 
-无独立 demo；在 Monorepo 根目录使用 `pnpm release`（封装 `fa release`）联调。
+在仓库根目录用 `pnpm exec fa release --no-vip --package ./packages/utils --dry-run` 核对指定包的版本。用 `pnpm exec fa release --vip --dry-run --no-push` 检查交互选包的预览，计划中不应出现推送步骤。

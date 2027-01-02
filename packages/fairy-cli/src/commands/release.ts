@@ -24,10 +24,6 @@ import {
   ReleasePackageOptions,
 } from '../utils'
 
-interface ReleaseOptions extends Pick<ReleaseVersionOptions, 'preid' | 'tag' | 'commit' | 'push' | 'all' | 'execute'> {
-  package?: string
-}
-
 interface ReleaseMainOptions extends Omit<VipCommanderOptions, 'help'> {
   preid?: string
   commit?: string
@@ -45,28 +41,39 @@ interface ReleaseMainOptions extends Omit<VipCommanderOptions, 'help'> {
   prerelease?: boolean
 }
 
-/**
- * 非 vip 模式的普通 release（待完善：仅支持 `--package` 指定路径）
- */
-async function execNormalRelease(args: ReleaseOptions): Promise<void> {
-  if (args.package == null) {
-    VipConsole.log(VipColor.red('报错，暂未支持！！'))
+/** 按目录精确匹配工作区成员。预览和正式发版必须指向同一个 package.json。 */
+async function execNormalRelease(args: ReleaseMainOptions): Promise<void> {
+  if (!args.package?.trim()) {
+    VipConsole.log(VipColor.red('请用 --package 指定包目录，或用 --vip 交互选择。'))
     VipNodeJS.existErrorProcess()
+    return
   }
 
-  const packageJSONList = VipMonorepo.getPackageJSONPathList()
-  if (!packageJSONList.includes(`${args.package}/package.json`)) {
-    VipConsole.log(VipColor.red('需要发布的包的package.json文件缺失！！'))
+  const cwd = VipNodeJS.pathResolve(args.package)
+  const packages = VipMonorepo.getReleasePkgJSON('./**', { rootFallback: false })
+  if (!packages.some(pkg => VipNodeJS.pathResolve(pkg.path) === cwd)) {
+    VipConsole.log(VipColor.red(`当前工作区找不到包目录：${args.package}`))
     VipNodeJS.existErrorProcess()
+    return
   }
 
-  await releaseApi.releaseVersion({
-    ...(args.preid != null ? { preid: args.preid } : { preid: 'alpha' }),
-    ...(args.tag != null ? { tag: args.tag } : {}),
-    ...(args.commit != null ? { commit: args.commit } : {}),
-    ...(args.push != null ? { push: args.push } : {}),
-    ...(args.execute != null ? { execute: args.execute } : {}),
-  })
+  const options: ReleaseVersionOptions = {
+    cwd,
+    commitPackageOnly: true,
+    preid: args.preid ?? 'alpha',
+    tag: args.tag,
+    commit: args.commit,
+    push: args.push,
+    execute: args.execute,
+    confirm: !args.skipConfirm,
+  }
+  if (args.dryRun) {
+    // releaseVersionDryRun 仍会写版本和执行生命周期脚本，预览只能解析版本。
+    const operation = await releaseApi.releaseVersionInfo(options)
+    operation.printReleasePlan('发布计划预览：')
+    return
+  }
+  await releaseApi.releaseVersion(options)
 }
 
 /** `fa release --vip`：交互选择根仓库或子包后发版 */
@@ -126,23 +133,7 @@ const RELEASE_EQUIVALENT_FLAGS = [
   { key: 'dryRun', flag: '--dry-run', kind: 'boolean', defaultValue: false, offFlag: '--no-dry-run' },
 ] as const
 
-const RELEASE_CONFIG_KEYS = [
-  'preid',
-  'tag',
-  'commit',
-  'push',
-  'skipConfirm',
-  'recursive',
-  'execute',
-  'package',
-  'branch',
-  'checkRelease',
-  'checkBranch',
-  'filter',
-  'prerelease',
-  'vip',
-  'dryRun',
-] as const
+const RELEASE_CONFIG_KEYS = RELEASE_EQUIVALENT_FLAGS.map(({ key }) => key)
 
 /** 注册 `fa release` 子命令。未在命令行写出的参数使用 `fairy.config` → `release` */
 export async function releaseMain(program: VipPackageCliCommander): Promise<void> {
@@ -163,7 +154,7 @@ export async function releaseMain(program: VipPackageCliCommander): Promise<void
       .option('--skip-confirm', '跳过确认框二次确认', false)
       .option('-r,--recursive', '递归更新所有package.json中的version字段信息', false)
       .option('--execute <command>', '版本更新后需要执行的命令')
-      .option('--package <package>', '指定需要发布的包')
+      .option('--package <package>', '指定当前工作区内的包目录')
       .option('--branch <branch>', '指定分支进行发布', 'next')
       .option('--check-release', '发布仓库主版本时，校验Monorepo中子模块版本', false)
       .option('--check-branch [checkBranch]', '发布版本时，是否校验分支', VipInquirerDefaultArrayParser, [])
@@ -186,6 +177,7 @@ async function execRelease(args: ReleaseMainOptions): Promise<void> {
   if (args.vip) {
     const releaseOptions: ReleasePackageOptions = {
       ...(args.dryRun ? { dryRun: true } : {}),
+      ...(args.push === false ? { push: false } : {}),
       ...(args.prerelease ? { changelogPrerelease: true } : {}),
     }
     await execVipRelease(args.filter, releaseOptions)

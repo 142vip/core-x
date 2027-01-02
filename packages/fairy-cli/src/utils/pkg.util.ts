@@ -33,6 +33,8 @@ export function resolveFairyCliBundledConfig(...segments: string[]): string {
  * 编排层策略（commit 文案、tag、cwd）在本模块维护，底层发版委托 `@142vip/release-version`。
  */
 export interface ReleasePackageOptions {
+  /** 默认推送提交和标签；关闭时仍可在本地提交。 */
+  push?: boolean
   /** 覆盖 changelog 默认的 GitHub Release 标记：`true` = Pre-release，`false` = Latest */
   changelogPrerelease?: boolean
   /** 试运行：预览版本与 CHANGELOG，不写文件、不提交、不推送 */
@@ -94,7 +96,7 @@ export function buildReleaseVersionOptions(
     changelog: true,
     execute: 'git add CHANGELOG.md',
     commit: commitMessage,
-    push: true,
+    push: options?.push ?? true,
     all: true,
     skipGitVerify: true,
     confirm: false,
