@@ -1,5 +1,5 @@
 import type { PackageJSONWithPath } from './package-json'
-import { VipYaml } from '../pkgs'
+import { join, relative } from 'node:path'
 import { VipNodeJS } from './nodejs'
 import { VipNpm } from './npm'
 import { VipPackageJSON } from './package-json'
@@ -19,32 +19,21 @@ function getRootPackageJSONWithPath(): PackageJSONWithPath[] {
 }
 
 /**
- * 获取monorepo下所有包的package.json，返回所有包的路径列表
+ * 从仓库根目录获取清单的相对路径。由 pnpm 展开工作区通配符并应用排除规则。
  */
 function getPackageJSONPathList(): string[] {
-  const pnpmYamlFileName = 'pnpm-workspace.yaml'
-  const pnpmWorkspace = VipNodeJS.existPath(pnpmYamlFileName)
-  const packageJSONList: string[] = []
+  const paths = new Set<string>()
+  if (VipNodeJS.existPath('package.json'))
+    paths.add('package.json')
 
-  // 存在pnpm monorepo
-  if (pnpmWorkspace) {
-    // read pnpm-workspace.yaml
-    const pnpmWorkspace = VipNodeJS.readFileToStrByUTF8(pnpmYamlFileName)
-    // parse yaml
-    const workspaces = VipYaml.load(pnpmWorkspace) as { packages: string[] }
-    // append package.json to each workspace string
-    const workspacesWithPackageJson = workspaces.packages.map(workspace => `${workspace}/package.json`)
-
-    // start with ! or already in files should be excluded
-    packageJSONList.concat(workspacesWithPackageJson.filter(workspace => !workspace.startsWith('!')))
+  if (VipNodeJS.existPath('pnpm-workspace.yaml')) {
+    const root = VipNodeJS.getProcessCwd()
+    for (const pkg of getReleasePkgJSON('./**', { rootFallback: false })) {
+      if (pkg.path && pkg.path !== root)
+        paths.add(join(relative(root, pkg.path), 'package.json'))
+    }
   }
-
-  // 如果根目录下的package.json存在，则返回根目录下的package.json
-  if (VipNodeJS.existPath('package.json')) {
-    packageJSONList.push('package.json')
-  }
-
-  return packageJSONList
+  return [...paths]
 }
 
 export interface VipMonorepoPkgQueryOptions {
@@ -65,22 +54,12 @@ function getReleasePkgJSON(
   filter?: string | string[],
   options?: VipMonorepoPkgQueryOptions,
 ): PackageJSONWithPath[] {
-  // 格式： --filter ./packages/*
-  let filterRgx = ''
-  if (filter == null || filter.length === 0) {
+  if (filter == null || filter.length === 0)
     return []
-  }
-  else {
-    if (Array.isArray(filter)) {
-      for (const f of filter) {
-        filterRgx += `--filter "${f}" `
-      }
-    }
-    else {
-      filterRgx = `--filter "${filter}"`
-    }
-  }
-  const command = `pnpm ls --json --only-projects ${filterRgx} --depth -1`
+
+  const filters = Array.isArray(filter) ? filter : [filter]
+  const args = filters.map(value => `--filter "${value}"`).join(' ')
+  const command = `pnpm ls --json --only-projects ${args} --depth -1`
   const packages = VipNpm.getPackageJSONByPnpm(command)
   if (packages.length > 0) {
     return packages

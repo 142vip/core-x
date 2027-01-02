@@ -20,11 +20,14 @@ function formatVersionStr(template: string, newVersion: string): string {
   return template.includes('%s') ? template.replace(/%s/g, newVersion) : `${template}${newVersion}`
 }
 
-/**
- * 获取npm版本
- */
+/** 直接读取工具的退出状态。用 echo 拼接前缀会把命令失败误判为版本号 v。 */
+async function readPrefixedVersion(command: string): Promise<string | null> {
+  const version = await VipExecutor.getCommandTrimResponse(command)
+  return version ? `v${version}` : null
+}
+
 async function getNpmVersion(): Promise<string | null> {
-  return await VipExecutor.getCommandTrimResponse('echo "v$(npm -v)"')
+  return await readPrefixedVersion('npm -v')
 }
 
 /**
@@ -35,7 +38,7 @@ async function getNodeVersion(): Promise<string | null> {
 }
 
 async function getPnpmVersion(): Promise<string | null> {
-  return await VipExecutor.getCommandTrimResponse('echo "v$(pnpm -v)"')
+  return await readPrefixedVersion('pnpm -v')
 }
 
 async function isExistNodeJs(): Promise<boolean> {
@@ -48,10 +51,6 @@ async function isExistNpm(): Promise<boolean> {
 
 async function isExistPnpm(): Promise<boolean> {
   return !!await getPnpmVersion()
-}
-
-async function isExistCorepack(): Promise<boolean> {
-  return !!await VipExecutor.getCommandTrimResponse('corepack --version')
 }
 
 async function getCorepackVersion(): Promise<string | null> {
@@ -76,7 +75,7 @@ async function logInstallToolchain(): Promise<void> {
 const COREPACK_NPM_REGISTRY_DEFAULT = RegistryAddressEnum.NPM
 
 async function getTurboPackVersion(): Promise<string | null> {
-  return await VipExecutor.getCommandTrimResponse('echo "v$(turbo --version)"')
+  return await readPrefixedVersion('turbo --version')
 }
 async function isExistTurboPack(): Promise<boolean> {
   return !!await getTurboPackVersion()
@@ -143,13 +142,12 @@ async function assertNodeAndNpmForInstall(): Promise<void> {
     vipLogger.error('未安装 Node.js，无法安装依赖。')
     VipNodeJS.exitProcess(1)
   }
-  const npmExist = await isExistNpm()
-  if (!npmExist) {
+  const npmVersion = await getNpmVersion()
+  if (!npmVersion) {
     vipLogger.error('未检测到 npm（请确认 Node.js 安装完整）。')
     VipNodeJS.exitProcess(1)
   }
-  const npmVersion = await getNpmVersion()
-  vipLogger.log(`npm 已就绪，版本: ${npmVersion ?? 'unknown'}`)
+  vipLogger.log(`npm 已就绪，版本: ${npmVersion}`)
 }
 
 /**
@@ -306,26 +304,24 @@ function formatCiPnpmInstallCommand(args: {
  * 确保 corepack / pnpm 可用（对齐 `fa ci`）。
  */
 async function ensureCorepackAndPnpm(corepackNpmRegistry: string): Promise<void> {
-  const corepackExist = await isExistCorepack()
-  if (!corepackExist) {
+  const corepackVersion = await getCorepackVersion()
+  if (!corepackVersion) {
     vipLogger.log('未检测到 corepack，正在安装...')
     await VipExecutor.commandStandardExecutor('npm i -g corepack@latest')
   }
   else {
-    const corepackVersion = await VipExecutor.getCommandTrimResponse('corepack --version')
-    vipLogger.log(`corepack 已安装，版本: ${corepackVersion ?? 'unknown'}`)
+    vipLogger.log(`corepack 已安装，版本: ${corepackVersion}`)
   }
 
-  const pnpmExist = await isExistPnpm()
-  if (!pnpmExist) {
+  const pnpmVersion = await getPnpmVersion()
+  if (!pnpmVersion) {
     vipLogger.log(`通过 corepack 启用 pnpm（COREPACK_NPM_REGISTRY=${corepackNpmRegistry}）`)
     await VipExecutor.commandStandardExecutor(
       `COREPACK_NPM_REGISTRY=${corepackNpmRegistry} corepack enable pnpm`,
     )
   }
   else {
-    const pnpmVersion = await getPnpmVersion()
-    vipLogger.log(`pnpm 已安装，版本: ${pnpmVersion ?? 'unknown'}`)
+    vipLogger.log(`pnpm 已安装，版本: ${pnpmVersion}`)
   }
 }
 
