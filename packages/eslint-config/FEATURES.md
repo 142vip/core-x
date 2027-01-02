@@ -6,6 +6,8 @@
 
 基于 [@antfu/eslint-config](https://www.npmjs.com/package/@antfu/eslint-config)（当前 `9.5.1`）的仓库统一 ESLint Flat Config 封装。core-x 经 `fa lint` 加载 `@142vip/fairy-cli` 内置配置；对 Markdown 内嵌代码块单独降级规则，避免教学示例误报。本包**仅 ESM 发布**（`emitCJS: false`），因上游与 `@antfu/eslint-config` 不可被 CJS `require`。
 
+维护入口：`src/eslint.config.ts` 组装配置。修改后同时检查使用端的忽略规则和 `packages/fairy-cli/config/default-eslint.config.mjs` 的调用。
+
 ## 功能
 
 ### 子路径
@@ -115,13 +117,14 @@ export default defineVipEslintConfig({
 `unbuild` 仅 ESM（`emitCJS: false`；依赖 `@antfu/eslint-config` 不可被 CJS `require`）
 
 ```shell
-cd packages/eslint-config && pnpm build
+pnpm --dir packages/eslint-config build
 ```
 
 ## 验证
 
 ```shell
-cd packages/eslint-config && pnpm build && pnpm typecheck
+pnpm --dir packages/eslint-config build
+pnpm --dir packages/eslint-config typecheck
 npx fa lint
 npx fa lint --fix
 # pre-commit 钩子是 npx fa lint --fix（fairy 默认 precommit）

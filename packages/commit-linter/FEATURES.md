@@ -6,6 +6,8 @@
 
 Git Commit 规范校验（Conventional Commits），依赖 `@142vip/utils`（`VipGit`、cosmiconfig 经 `vipConfig`）；源码在 `src/` 扁平目录。
 
+维护入口：`src/commit-linter.ts` 校验提交信息，配置见 `src/config.ts`。调整规则后同时验证普通提交、合并提交和不符合格式的输入。
+
 ## 功能
 
 ### 入口
@@ -33,7 +35,7 @@ Git Commit 规范校验（Conventional Commits），依赖 `@142vip/utils`（`Vi
 ## 构建
 
 ```shell
-cd packages/commit-linter && pnpm build
+pnpm --dir packages/commit-linter build
 ```
 
 `unbuild` 双格式；`dependencies` + `peerDependencies`：`@142vip/utils`。
@@ -41,9 +43,7 @@ cd packages/commit-linter && pnpm build
 ## 验证
 
 ```shell
-cd packages/commit-linter && pnpm test && pnpm build && pnpm typecheck
+pnpm --dir packages/commit-linter test
+pnpm --dir packages/commit-linter build
+pnpm --dir packages/commit-linter typecheck
 ```
-
-## 演示
-
-无

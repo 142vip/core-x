@@ -126,7 +126,7 @@ releasex [options]   # 别名 release
 ## 构建
 
 ```shell
-cd packages/release-version && pnpm build
+pnpm --dir packages/release-version build
 ```
 
 unbuild 双入口：`src/index`、`src/releasex-cli`。
@@ -134,8 +134,9 @@ unbuild 双入口：`src/index`、`src/releasex-cli`。
 ## 验证
 
 ```shell
-cd packages/release-version && pnpm test
-cd packages/release-version && pnpm build && pnpm typecheck
+pnpm --dir packages/release-version test
+pnpm --dir packages/release-version build
+pnpm --dir packages/release-version typecheck
 ```
 
 测试与源码对应：

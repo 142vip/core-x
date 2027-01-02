@@ -1,39 +1,22 @@
 # @142vip/copyright
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/copyright?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/copyright)
+[![npm version](https://img.shields.io/npm/v/@142vip/copyright?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/copyright)
 
-软著工具包，用于生成软著申请的文件材料。
+从源代码目录生成软件著作权申请用的 Word 文档。
 
 ## 安装
 
 ```shell
 # npm
-npm install @142vip/copyright
+npm install -D @142vip/copyright
 
 # pnpm
-pnpm add @142vip/copyright
+pnpm add -D @142vip/copyright
 ```
 
-## 功能
+## 快速开始
 
-- `VipCopyright` 扫描源码目录生成 docx
-- 输出前 30 页、后 30 页、连续 60 页源代码文档
-- `CopyrightFileType` 多语言扩展名支持
-- `quickGenerateDocx` 一行调用
-
-## 配置
-
-`CopyrightOptions`（可选）：
-
-| 字段 | 默认 | 说明 |
-|------|------|------|
-| `maxLineCountInPage` | `50` | 每页最大代码行数 |
-| `maxScanSourceLineCount` | `2000` | 扫描最大行数 |
-| `logger` | `false` | 终端打印路径与统计 |
-
-软件名称须以「平台」或「系统」结尾；版本号须以 `V` 开头（如 `V1.0`）。
-
-## 使用
+在项目根目录运行，示例只扫描 `src` 下的 TypeScript 文件。
 
 ```ts
 import { CopyrightFileType, VipCopyright } from '@142vip/copyright'
@@ -46,26 +29,32 @@ await VipCopyright.quickGenerateDocx({
 })
 ```
 
-或实例化：
+当前目录会生成三份 `.docx`：前 30 页、后 30 页和合并版。提交材料前请检查页数，并移除源码中的凭证和个人信息。
+
+## 常用配置
+
+`CopyrightOptions`（可选）：
+
+| 字段 | 默认 | 说明 |
+|------|------|------|
+| `maxLineCountInPage` | `50` | 每页最大代码行数 |
+| `maxScanSourceLineCount` | `2000` | 从头部或尾部扫描的行数上限 |
+| `logger` | `false` | 终端打印路径与统计 |
+
+本工具要求软件名称以「平台」或「系统」结尾；版本号须以 `V` 开头（如 `V1.0`）。
 
 ```ts
-const gen = new VipCopyright('示例业务平台', 'V1.0', { logger: true })
-await gen.generateDocx('./src', CopyrightFileType.TYPESCRIPT)
-```
+import { CopyrightFileType, VipCopyright } from '@142vip/copyright'
 
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/copyright
+const generator = new VipCopyright('图书管理系统', 'V1.0', { logger: true })
+await generator.generateDocx('./src', CopyrightFileType.TYPESCRIPT)
 ```
 
 ## 参考
 
-- [@142vip/copyright](https://www.npmjs.com/package/@142vip/copyright)
 - [中国版权保护中心](https://www.ccopyright.com.cn/)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

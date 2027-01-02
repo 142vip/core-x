@@ -6,6 +6,8 @@
 
 为多类型外部数据源提供统一的连接与查询入口（`DataSourceConnector`），返回 `DataSourceParseResponse`；覆盖 SQL、NoSQL、HTTP API 与 CSV。
 
+维护入口：`src/data-source.interface.ts` 定义契约，`src/data-source.manager.ts` 管理数据源。增加连接器时同时检查 `src/index.ts` 导出和 `apps/data-source-demo` 中的调用。
+
 ## 功能
 
 ### 子路径
@@ -158,7 +160,9 @@
 ## 验证
 
 ```shell
-cd packages/data-source && pnpm build && pnpm test && pnpm typecheck
+pnpm --dir packages/data-source build
+pnpm --dir packages/data-source test
+pnpm --dir packages/data-source typecheck
 ```
 
 默认测试不需要外部服务。CSV 使用内存数据，HTTP 使用本机临时端口，网关和 DTable 用例在 SDK 或 HTTP 层模拟返回。真实数据库用例由 Jest 标记为跳过，不以连接失败代替断言。
@@ -178,4 +182,4 @@ DATA_SOURCE_LIVE=1 pnpm --dir packages/data-source exec jest --runInBand --runTe
 
 ## 演示
 
-无
+`apps/data-source-demo` 提供只读查询示例，启动方式见该应用的 README。

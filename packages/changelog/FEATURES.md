@@ -110,7 +110,7 @@ CLI 流程：`parseCliOptions` → `generateChangelogInfo` → 打印预览 → 
 ## 构建
 
 ```shell
-cd packages/changelog && pnpm build
+pnpm --dir packages/changelog build
 ```
 
 unbuild 双入口：`src/index`、`src/changelog-cli`。
@@ -118,9 +118,10 @@ unbuild 双入口：`src/index`、`src/changelog-cli`。
 ## 验证
 
 ```shell
-cd packages/changelog && pnpm test
-cd packages/changelog && pnpm test:coverage
-cd packages/changelog && pnpm build && pnpm typecheck
+pnpm --dir packages/changelog test
+pnpm --dir packages/changelog test:coverage
+pnpm --dir packages/changelog build
+pnpm --dir packages/changelog typecheck
 ```
 
 ## 演示

@@ -6,6 +6,8 @@
 
 为中国软件著作权登记生成符合页数要求的源代码 docx（前 30 页、后 30 页、合计 60 页），基于 `docx@9.5.1` 排版。
 
+维护入口：`src/source-code.utils.ts` 处理源码，`src/copyright.ts` 生成文档。检查输出时分别统计原始行数、分页后行数和最终页数。
+
 ## 功能
 
 ### 子路径
@@ -111,9 +113,6 @@
 ## 验证
 
 ```shell
-cd packages/copyright && pnpm build && pnpm typecheck
+pnpm --dir packages/copyright build
+pnpm --dir packages/copyright typecheck
 ```
-
-## 演示
-
-无

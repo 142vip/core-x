@@ -1,31 +1,36 @@
 # @142vip/commit-linter
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/commit-linter?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/commit-linter)
+[![npm version](https://img.shields.io/npm/v/@142vip/commit-linter?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/commit-linter)
 
-Git Commit 信息校验工具（Conventional Commits）。运行依赖 `@142vip/utils`。
+在 Git 钩子或 Node.js 脚本中检查提交信息的格式、类型和作用域。
 
 ## 安装
 
 ```shell
 # npm
-npm install @142vip/commit-linter
+npm install -D @142vip/commit-linter
 
 # pnpm
-pnpm add @142vip/commit-linter
+pnpm add -D @142vip/commit-linter
 ```
 
-Monorepo 推荐 `fa commit`（默认交互）与 `fa commit --quiet -s './apps/*' -s './packages/*'`（commit-msg 钩子）；亦可直引本包 `commitLinter`。
+## 快速开始
 
-## 功能
+```ts
+import { commitLinter } from '@142vip/commit-linter'
 
-- `commitLinter` 校验 Conventional Commits 格式
-- `defineVipCommitLinterConfig` + cosmiconfig（`commit-linter.config.*`）
-- 可配置 `types` / `scopes` 与 `verify` 自定义校验
-- `printStandardCommitMessage` 打印规范模板
+const message = commitLinter({
+  scopes: ['utils'],
+  commit: 'feat(utils): 增加日期格式转换',
+})
+console.log(message.scope) // utils
+```
 
-## 配置
+校验不通过时会打印格式说明，并以退出码 `1` 结束进程。只传 `commit` 时仅解析格式；传入 `types`、`scopes` 或 `verify` 后才会执行附加校验。
 
-根目录 `commit-linter.config.ts`（或 `.commit-linterrc` 等，见 cosmiconfig）：
+## 常用配置
+
+在项目根目录创建 `commit-linter.config.ts`：
 
 ```ts
 import { defineVipCommitLinterConfig } from '@142vip/commit-linter'
@@ -33,41 +38,18 @@ import { defineVipCommitLinterConfig } from '@142vip/commit-linter'
 export default defineVipCommitLinterConfig({
   scopeGlobs: ['./packages/*'],
   scopes: ['@142vip/utils', 'README', 'CHANGELOG'],
-  verify: gitCommit => !gitCommit.subject.includes('WIP'),
+  verify: ({ subject }) => subject != null && !subject.includes('WIP'),
 })
 ```
 
-`scopeGlobs` 只写在配置文件里，由 `fa commit` 扫描为 `scopes`；CLI `-s` 优先于配置中的 `scopeGlobs`。
-
-直引 `loadCommitLinterConfig()` 仅走 cosmiconfig，**不会**合并 fairy-cli 内置默认；需要内置默认时用 `fa commit` 或从 `@142vip/fairy-cli` 引入 `loadCommitLinterConfigForCli`。
-
-## 使用
-
-```ts
-import { commitLinter, loadCommitLinterConfig } from '@142vip/commit-linter'
-
-// 钩子或脚本：待校验首行放在 commit 字段
-commitLinter({ scopes: ['@142vip/utils'], commit: 'feat(utils): 新增工具函数' })
-
-// 合并 cosmiconfig（勿把 scopeGlobs 传给 commitLinter）
-const { scopeGlobs: _scan, ...options } = loadCommitLinterConfig()
-commitLinter({ ...options, commit: 'docs(README): 更新说明' })
-```
-
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/commit-linter
-```
+脚本可用 `loadCommitLinterConfig()` 读取配置。`scopeGlobs` 由 `@142vip/fairy-cli` 的 `fa commit` 展开；直接调用 `commitLinter` 时请传入明确的 `scopes`。
 
 ## 参考
 
-- [@142vip/commit-linter](https://www.npmjs.com/package/@142vip/commit-linter)
 - [@142vip/utils](https://www.npmjs.com/package/@142vip/utils)
 - [@142vip/fairy-cli](https://www.npmjs.com/package/@142vip/fairy-cli)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 

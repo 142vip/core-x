@@ -1,8 +1,8 @@
 # @142vip/eslint-config
 
-[![NPM version](https://img.shields.io/npm/v/@142vip/eslint-config?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/eslint-config)
+[![npm version](https://img.shields.io/npm/v/@142vip/eslint-config?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/eslint-config)
 
-通用的 ESLint 配置规则和规范，简化 ESLint 配置。
+在 ESLint 的扁平配置中启用 JavaScript、TypeScript 和 Vue 规则。
 
 ## 安装
 
@@ -14,32 +14,30 @@ npm install -D @142vip/eslint-config eslint
 pnpm add -D @142vip/eslint-config eslint
 ```
 
-## 功能
+## 快速开始
 
-- `defineVipEslintConfig` 基于 `@antfu/eslint-config` 的扁平配置
-- 默认开启 TypeScript、Vue、JSONC、YAML、Markdown 处理
-- Markdown 内嵌代码块规则降级（教学示例不误报）
-- `baseEslintRules`：`no-console` warn 与受限 `console` 调用
-- 依赖 `@antfu/eslint-config` 9.x（ESM）；本包仅 `import` 导出，供 `fa lint` 与自建 `eslint.config.*` 使用
+在项目根目录新建 `eslint.config.mjs`：
 
-## 配置
-
-未建 `eslint.config.*` 时，安装 `@142vip/fairy-cli` 后执行 `fa lint` 会使用包内 `config/default-eslint.config.mjs`。也可自建 `eslint.config.js` / `eslint.config.mjs`，或 `fa lint -f ./eslint.config.mjs`。
-
-## 使用
-
-```js
-// eslint.config.js（可选；未建文件时用 fa lint 内置配置）
+```ts
 import { defineVipEslintConfig } from '@142vip/eslint-config'
 
 export default defineVipEslintConfig()
 ```
 
-自定义规则写在参数里即可，不必再 `.then()` 把配置拼到末尾。同名规则以后出现的整段替换。
+检查当前目录，下面两条命令任选一条。
+
+```shell
+npx eslint .
+pnpm exec eslint .
+```
+
+## 常用配置
 
 不带 `files` 的 `rules` 全局生效：
 
 ```js
+import { defineVipEslintConfig } from '@142vip/eslint-config'
+
 export default defineVipEslintConfig({
   rules: {
     'no-console': 'off',
@@ -47,9 +45,11 @@ export default defineVipEslintConfig({
 })
 ```
 
-只作用于部分文件时带上 `files`，或从第二个参数传入。这样不会和 antfu 第一参冲突，也不会让 Vue 规则套到其它文件上：
+只作用于部分文件时带上 `files`，或从第二个参数传入。例如，只在 Vue 单文件组件中检查组件名称：
 
 ```js
+import { defineVipEslintConfig } from '@142vip/eslint-config'
+
 export default defineVipEslintConfig({
   files: ['**/*.vue'],
   rules: {
@@ -64,19 +64,11 @@ export default defineVipEslintConfig({
 })
 ```
 
-## 升级
-
-```shell
-# 依赖更新
-pnpm upgrade @142vip/eslint-config
-```
-
 ## 参考
 
-- [@142vip/eslint-config](https://www.npmjs.com/package/@142vip/eslint-config)
 - [@antfu/eslint-config](https://github.com/antfu/eslint-config)
 
-## 证书
+## 许可证
 
 [MIT](https://opensource.org/license/MIT)
 
