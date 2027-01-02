@@ -1,7 +1,7 @@
 {
   "name": "@142vip/fairy-cli",
   "type": "module",
-  "version": "0.0.3-alpha.46",
+  "version": "0.0.3-alpha.47",
   "private": false,
   "description": "用 `fa` 安装依赖、检查代码和执行项目脚本",
   "author": {

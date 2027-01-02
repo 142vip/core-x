@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 
+## v0.0.3-alpha.47 (2027-01-02)
+
+### 🐛 Bug Fixes
+
+- 搜索限流时允许手动输入完整包名 &nbsp;-&nbsp; by **chufan** [<samp>(0e235)</samp>](https://github.com/142vip/core-x/commit/0e235e43)
+
+**Release New Version v0.0.3-alpha.47 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/fairy-cli)**
+
 ## v0.0.3-alpha.46 (2026-12-31)
 
 ### 🐛 Bug Fixes
