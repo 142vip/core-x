@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@142vip/data-source?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/data-source)
 
-用同一种返回格式读取数据库查询结果、HTTP 接口和 CSV 文件。
+通过 `getConnectionData` 查询数据库、请求 HTTP 接口或读取 CSV 文件。
 
 ## 安装
 
@@ -42,7 +42,9 @@ else {
 
 ## 常用配置
 
-其他数据源的参数见下列示例。按所选连接器安装对应的数据库驱动。
+- `VipMysql` 查询成功时，结果行在 `result.data` 中。上例返回一行，字段 `n` 的值为 `1`。查询结束后连接会自动关闭。
+- `VipCsv` 接收文件的 `Buffer`，把首行作为字段名，跳过空行。已知编码时可传 `encode: 'utf8'` 或 `encode: 'gbk'`。
+- `VipHttpApi` 收到 HTTP 200 时直接返回响应体，具体字段由接口决定。其他状态码默认返回 `{ success: false }`。连接失败或自定义 `validateStatus` 拒绝响应时，请在调用处捕获异常。
 
 ## 参考
 

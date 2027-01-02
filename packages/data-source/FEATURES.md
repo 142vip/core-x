@@ -6,7 +6,7 @@
 
 为多类型外部数据源提供统一的连接与查询入口（`DataSourceConnector`），返回 `DataSourceParseResponse`；覆盖 SQL、NoSQL、HTTP API 与 CSV。
 
-维护入口：`src/data-source.interface.ts` 定义契约，`src/data-source.manager.ts` 管理数据源。增加连接器时同时检查 `src/index.ts` 导出和 `apps/data-source-demo` 中的调用。
+`src/data-source.interface.ts` 定义结果与连接参数，`src/data-source.manager.ts` 只声明管理器接口。增加连接器时检查 `src/core/index.ts` 的导出和 `apps/data-source-demo` 中的调用。
 
 ## 功能
 
@@ -147,8 +147,8 @@
 
 ## 最佳实践
 
-- 仅安装实际用到的驱动，避免全量 peer 依赖
-- 用 `result.success` 分支处理，`message` 含失败原因
+- 新增数据库驱动时检查 `package.json` 的依赖声明和 `build.config.ts` 的打包配置，避免依赖工作区中其他包安装的驱动。
+- 数据库和 CSV 连接器用 `result.success` 区分成功与失败。HTTP 200 的响应体由上游接口定义，网络错误会抛出异常。
 - 密码日志用 `checkPasswordIsNil` 脱敏
 - SQL Server 连接固定 `encrypt: false`。tedious 默认加密，Node 不允许把 IP 当作 TLS ServerName；Azure 需要加密时在业务侧另建连接，不要改回默认 `true`
 - 元数据能力按 `DataSourceManager` 接口在业务层封装，当前包以 `getConnectionData` 为主
