@@ -1,7 +1,7 @@
 {
   "name": "@142vip/vuepress",
   "type": "module",
-  "version": "0.0.1-alpha.37",
+  "version": "0.0.1-alpha.38",
   "private": false,
   "description": "面向文档与专栏的 VuePress 主题、站点配置和 Markdown 扩展",
   "author": "mmdapl <mmdapl@163.com>",

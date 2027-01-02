@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.38 (2027-01-02)
+
+### ✨ Features
+
+- 接入 `VipIcons` 并统一内置功能图标 &nbsp;-&nbsp; by **chufan** [<samp>(4df2b)</samp>](https://github.com/142vip/core-x/commit/4df2bb8a)
+
+### 🐛 Bug Fixes
+
+- 正文已展示联系方式时隐藏重复入口 &nbsp;-&nbsp; by **chufan** [<samp>(f35ea)</samp>](https://github.com/142vip/core-x/commit/f35eaf45)
+
+**Release New Version v0.0.1-alpha.38 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vuepress)**
+
 ## v0.0.1-alpha.37 (2026-12-31)
 
 ### 💅 Refactors
