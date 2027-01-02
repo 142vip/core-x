@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@142vip/axios?labelColor=0b3d52&color=1da469&label=version)](https://www.npmjs.com/package/@142vip/axios)
 
-创建带独立配置的 Axios 客户端，为搜索和批量查询设置请求频率。
+为不同接口配置 Axios 客户端，处理文件下载、搜索防抖和批量请求限流。
 
 ## 安装
 
@@ -16,7 +16,7 @@ pnpm add @142vip/axios
 
 ## 快速开始
 
-先查看请求地址。下面的示例不访问网络。
+用 `getUri` 查看拼接后的地址，调用时不会发出请求。
 
 ```ts
 import { createVipAxios } from '@142vip/axios'
@@ -26,7 +26,7 @@ const url = client.getUri({ url: '/articles', params: { page: 1 } })
 console.log(url) // https://example.org/api/articles?page=1
 ```
 
-浏览器中，假设文章接口位于当前站点的 `/api/articles`，可这样请求第一页：
+如果文章接口位于当前站点的 `/api/articles`，可以在浏览器中请求第一页。
 
 ```ts
 import { createVipAxios } from '@142vip/axios'
@@ -38,13 +38,24 @@ console.log(data)
 
 ## 常用配置
 
-需要预设的 10 秒超时和 JSON 请求头时，使用 `createVipAxios(createAxiosConfig())`。直接调用 `createVipAxios()` 不会套用这份配置。默认返回完整的 Axios 响应。
+`createVipAxios()` 和 `vipAxios` 共用 Axios 默认实例。需要单独配置拦截器时，传入配置对象即可创建独立实例，例如 `createVipAxios({})`。使用 `createVipAxios(createAxiosConfig())` 可以预设 10 秒超时和 JSON 请求头。默认返回完整的 Axios 响应。
 
-搜索框只需要最后一次输入的结果，适合防抖。逐页读取数据时，每一页都需要，适合排队节流。这两种策略只作用于包装后的函数，不改变 `vipAxios` 或其他实例的行为。
+### 下载接口返回 JSON
+
+有些接口在下载成功时返回文件，失败时返回 JSON。即使指定了 `responseType: 'arraybuffer'`，也可以在拿到响应后读取错误信息。
+
+```ts
+import { axiosResponse, vipAxios } from '@142vip/axios'
+
+const response = await vipAxios.get('/api/export', { responseType: 'arraybuffer' })
+await axiosResponse.transform(response)
+```
+
+`transform` 只处理 `blob` 和 `arraybuffer` 请求。响应头为 `application/json` 且解析成功时，`response.data` 会替换为解析结果。其他文件保留原样。如果 Axios 因 HTTP 状态码抛出错误，可对异常中的 `error.response` 做同样处理。
 
 ### 输入停止后再搜索
 
-每个搜索框创建一次 `search`，不要在输入事件里重新创建。下面的例子等用户停输 400 毫秒再发请求。如果上次请求已经发出，新输入会触发取消。
+每个搜索框只创建一次 `search`。用户停止输入 400 毫秒后才发请求。再次输入时，仍在等待或执行的上一次查询会被取消。
 
 ```ts
 import { createDebouncedRequest, createVipAxios, isCancel } from '@142vip/axios'

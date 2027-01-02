@@ -24,7 +24,7 @@
   - `getConfig(): CreateAxiosDefaults | undefined`
   - `clearInterceptor(type?: InterceptorType): void`：`type` 为空时同时清理请求与响应拦截器
 - `createVipAxios(config?: CreateAxiosDefaults): VipAxiosInstance`
-- `vipAxios`：无参默认实例（`new AxiosFactory().createAxiosInstance()`）
+- `vipAxios`：与无参 `createVipAxios()` 共用 Axios 默认实例，传入配置对象才调用 `axios.create` 创建独立实例。
 
 ### 默认配置（`core/axios.config.ts`）
 
@@ -40,8 +40,9 @@
 
 ### 响应体转换（`core/axios-response.transform.ts`）
 
-- `AxiosResponseTransform`：非 JSON `responseType` 且 `Content-Type` 含 `application/json` 时，把 blob / arraybuffer 解析为 JSON
-- `axiosResponse`：上述类的默认实例
+- `axiosResponse.transform(response)` 仅处理 `responseType` 为 `blob` 或 `arraybuffer` 的下载请求。`Content-Type` 为 `application/json` 时解析响应，忽略大小写和字符集参数。
+- 字符串直接解析。浏览器的 Blob 用 `text()` 读取，ArrayBuffer 和 Node.js 的 Buffer 通过 `TextDecoder` 解码。切片需要保留原始偏移和长度，不能直接读取整个底层缓冲区。
+- 方法返回 `Promise<void>`，仅在解析成功后替换 `response.data`。测试见 `test/axios-response.spec.ts`。
 
 ### 重试（`core/axios-retry.ts`）
 
