@@ -34,6 +34,20 @@ console.log(data) // { name: 'Ada', age: 0 }
 - `@142vip/utils/node`：用于脚本和服务端，提供 `VipGit`、`VipNpm`、`VipNodeJS` 和 `VipMonorepo`。
 - `@142vip/utils/enums`：直接导入 `TimeDurationMs`、`HttpStatus` 等枚举。
 
+### 为页面生成图标
+
+在站点配置或数据加载器中调用 `@142vip/utils/icons`。使用 Element Plus 的页面优先使用 `ElIcon` 和 `@element-plus/icons-vue`，其他页面可在构建时选取 Lucide 图标。
+
+```ts
+import { VipIcons } from '@142vip/utils/icons'
+
+const icon = VipIcons.svg('book-open')
+const image = VipIcons.dataUrl('package')
+const label = VipIcons.navLabel('house', '首页')
+```
+
+`svg` 返回内联 SVG，`dataUrl` 可直接用于图片的 `src`，`navLabel` 返回带图标和纯文本标题的 HTML。图标名既可写 `house`，也可写 `lucide:house`。名称无效时构建会报错。只把生成的字符串交给页面，避免将整套图标打包进浏览器。
+
 ### 判断 npm 包名
 
 在 Node.js 脚本里拼接仓库地址前，用 `VipNpm.isBarePackageName` 区分包名和安装参数。它只检查格式，不查询 npm，也不判断名称是否可注册。

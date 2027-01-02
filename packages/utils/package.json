@@ -36,6 +36,11 @@
       "import": "./dist/browser.mjs",
       "require": "./dist/browser.cjs"
     },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.mjs",
+      "require": "./dist/icons.cjs"
+    },
     "./node": {
       "types": "./dist/index.d.ts",
       "import": "./dist/node.mjs",
@@ -70,6 +75,7 @@
   },
   "dependencies": {
     "@142vip/open-source": "workspace:*",
+    "@iconify-json/lucide": "1.2.169",
     "@inquirer/prompts": "7.4.0",
     "address": "2.0.3",
     "ansi-colors": "4.1.3",

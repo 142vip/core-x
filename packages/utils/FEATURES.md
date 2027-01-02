@@ -19,6 +19,12 @@ core-x 通用工具层：Node 文件/进程/Git/Docker/执行器、CLI（Command
 - `@142vip/utils/node` → `src/node.ts`（re-export 主入口）
 - `@142vip/utils/enums` → `src/enums/index.ts`
 
+### 构建时图标
+
+`@142vip/utils/icons` 单独编译 `src/icons.ts`，提供 `VipIcons` 和两个文档主题共同导出的 `iconSvg`、`iconDataUrl`、`navLabel`。图标取自 `@iconify-json/lucide`，支持当前集合中只改名称的别名。标题按文本转义，品牌标识保留原图。不要在默认入口或浏览器入口重新导出图标集。
+
+`test/icons.spec.ts` 覆盖名称、别名、无效输入和标题转义。更新图标集时，检查别名是否引入了旋转或翻转，并确认浏览器产物中没有 Lucide 数据。
+
 ### browser 包含 / 排除
 
 `@142vip/utils/browser` 来自 `core/index-browser` + `pkgs/index-browser` + `enums`：

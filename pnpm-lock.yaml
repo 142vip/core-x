@@ -554,6 +554,9 @@ importers:
       '@142vip/open-source':
         specifier: workspace:*
         version: link:../open-source
+      '@iconify-json/lucide':
+        specifier: 1.2.169
+        version: 1.2.169
       '@inquirer/prompts':
         specifier: 7.4.0
         version: 7.4.0(@types/node@26.6.3)
