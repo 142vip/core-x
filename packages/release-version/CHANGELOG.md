@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.19 (2027-01-02)
+
+### ✨ Features
+
+- 支持发版时只提交目标包清单 &nbsp;-&nbsp; by **chufan** [<samp>(3d51a)</samp>](https://github.com/142vip/core-x/commit/3d51a37a)
+
+**Release New Version v0.0.1-alpha.19 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/release-version)**
+
 ## v0.0.1-alpha.18 (2026-12-31)
 
 ### 🐛 Bug Fixes
