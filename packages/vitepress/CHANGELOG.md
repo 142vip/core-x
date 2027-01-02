@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## v0.0.1-alpha.39 (2027-01-02)
+
+### ✨ Features
+
+- 导出导航图标工具并统一联系按钮图标 &nbsp;-&nbsp; by **chufan** [<samp>(5fa35)</samp>](https://github.com/142vip/core-x/commit/5fa35bcf)
+
+### 🐛 Bug Fixes
+
+- 修复服务端渲染时主题图片加载失败 &nbsp;-&nbsp; by **chufan** [<samp>(86af3)</samp>](https://github.com/142vip/core-x/commit/86af34b1)
+
+**Release New Version v0.0.1-alpha.39 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/vitepress)**
+
 ## v0.0.1-alpha.38 (2027-01-02)
 
 ### 🐛 Bug Fixes
