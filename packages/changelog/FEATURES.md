@@ -11,8 +11,8 @@
 ```text
 src/
 ├── core/
-│   ├── apis/                  # 实现层 · GitCommitAPI · GithubAPI · MarkdownAPI
-│   └── apis/changelog.api.ts  # ChangelogApi 对外聚合
+│   ├── apis/                  # GitCommitAPI、GithubAPI、MarkdownAPI
+│   │   └── changelog.api.ts   # ChangelogApi 对外聚合
 │   ├── changelog.interface.ts # 全部类型与枚举
 │   └── config.ts              # 默认配置与 parseCliOptions
 ├── changelog-cli.ts           # CLI 注册 · standalone bin 入口
@@ -74,13 +74,13 @@ src/
 
 ```text
 fa changelog -h          # 业务参数 → --dry-run / --vip → --help（--trace 在 fa 根程序）
-changelog -h / releasex  # 业务参数 → --dry-run / --vip / --trace → --help（+ --version）
+changelog -h / ch -h     # 业务参数 → --dry-run / --vip / --trace → --help（+ --version）
 
 业务参数（changelog）：
   --token / --from / --to / --name / --github / --output / --scopeName / --prerelease
 ```
 
-CLI 流程：`parseCliOptions` → `generateChangelogInfo` → 打印预览 → `dryRun` 退出 → 写 `output` → 校验 token → `createGithubRelease`。
+`changelogCoreHandler` 先解析配置、生成并打印预览。传入 `--dry-run` 时在此退出。正式运行时先写入 `output`，再校验令牌并创建或更新 GitHub Release。令牌缺失或发布失败不会回滚本地文件。单独写入文件用 `writeChangelogFile`。
 
 ## 配置
 
@@ -88,6 +88,7 @@ CLI 流程：`parseCliOptions` → `generateChangelogInfo` → 打印预览 → 
 
 - 文件名：`changelog`（`vipConfig.loadCliConfig`）
 - 自定义：`defineChangelogConfig(config)`
+- `parseCliOptions` 按 `--github`、配置文件 `repo`、Git 的 `remote.origin.url` 依次确定仓库。前两者有值时不读取 Git 远程地址。优先级测试见 `test/config.spec.ts`。
 
 ### 环境变量
 
@@ -97,12 +98,12 @@ CLI 流程：`parseCliOptions` → `generateChangelogInfo` → 打印预览 → 
 
 - `contributors: true`、`capitalize: true`、`group: true`、`emoji: true`
 - `baseUrl: 'github.com'`、`baseUrlApi: 'api.github.com'`
-- `prerelease: false`（Latest；CLI `--prerelease` 可覆盖）
+- `prerelease` 初始值是 `false`。解析时优先使用显式传入的布尔值，否则按目标标签推断。
 
 ## 最佳实践
 
 - Monorepo 子包发版传 `--scopeName`
-- CI 须 `fetch-depth: 0`，否则浅克隆无提交记录
+- CI 使用 `fetch-depth: 0`，避免浅克隆缺少起始标签或区间内的提交
 - `fa release` / `release-version` 用 `changelogApi.writeChangelogFile`，勿 shell `npx changelog`
 - `fa changelog` 直接 `registerSubcommand(CHANGELOG_COMMAND_DETAIL, changelogCommandRegistration)`
 - 自定义 scope 显示名写在配置 `scopeMap`

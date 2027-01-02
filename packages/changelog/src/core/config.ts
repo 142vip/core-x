@@ -66,9 +66,8 @@ export function parseCliOptions(cliOptions: ChangelogCliOptions): ChangelogGener
     config.from = VipGit.getLastMatchingTag(config.to) || VipGit.getRecentCommitHash()
   }
 
-  if (config.repo == null) {
-    config.repo = VipGit.getGitHubRepo(config.baseUrl!)
-  }
+  // CLI 的 --github 对应配置文件的 repo，按字段名合并时不会自动覆盖。
+  config.repo = cliOptions.github?.trim() || (config.repo ?? VipGit.getGitHubRepo(config.baseUrl))
 
   if (typeof cliOptions.prerelease === 'boolean') {
     config.prerelease = cliOptions.prerelease

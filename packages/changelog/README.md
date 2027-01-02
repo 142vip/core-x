@@ -16,20 +16,32 @@ pnpm add -D @142vip/changelog
 
 ## 快速开始
 
-在 Git 仓库中运行，把示例标签换成项目里已有的两个标签。
+在 Git 仓库中运行，把示例中的两个标签换成项目已有的标签。`--dry-run` 只预览变更记录，不写文件，也不创建或更新 GitHub Release。
 
 ```shell
 npx changelog -h
 npx changelog --from v1.0.0 --to v1.1.0 --output CHANGELOG.md --dry-run
 ```
 
-确认预览后去掉 `--dry-run`，将结果写入 `CHANGELOG.md`。使用 pnpm 时可运行 `pnpm exec changelog`。
+去掉 `--dry-run` 后，命令会先写入 `--output` 指定的文件，再尝试创建或更新 GitHub Release。未提供令牌时，命令会报错退出，已写入的文件会保留。
+
+如果只想更新本地文件，可以在 Node.js 脚本中调用 `writeChangelogFile`。
+
+```ts
+import { changelogApi } from '@142vip/changelog'
+
+await changelogApi.writeChangelogFile({
+  from: 'v1.0.0',
+  to: 'v1.1.0',
+  output: 'CHANGELOG.md',
+})
+```
 
 ## 常用配置
 
-- `--scopeName`：在多包仓库中按包名筛选。
-- `--github`：指定 GitHub 仓库，格式为 `owner/repo`。
-- `--prerelease`：将 GitHub Release 标记为预发布版本。
+- 在多包仓库中，用 `--scopeName` 按提交的作用域筛选记录。
+- 用 `--github owner/repo` 指定目标仓库。省略时，先读取配置文件中的 `repo`，再尝试从 Git 远程地址 `origin` 解析。
+- 默认根据目标标签判断是否为预发布版本。加上 `--prerelease` 可将 GitHub Release 标记为预发布。
 
 创建 GitHub Release 时，通过环境变量 `GITHUB_TOKEN` 或 `TOKEN` 提供凭证。不要将令牌写进脚本。
 

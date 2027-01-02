@@ -1,4 +1,5 @@
-import { describe, expect, it } from '@jest/globals'
+import { vipConfig, VipGit } from '@142vip/utils'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
 import { ChangelogDefaultConfig, parseCliOptions } from '../src/core/config'
 
 const baseCliOptions = {
@@ -15,6 +16,27 @@ describe('ChangelogDefaultConfig', () => {
 })
 
 describe('parseCliOptions', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  it('--github 优先于配置文件，指定仓库后无需读取 origin', () => {
+    jest.spyOn(vipConfig, 'loadConfig').mockReturnValue({ repo: 'config/project' })
+    const readOrigin = jest.spyOn(VipGit, 'getGitHubRepo').mockReturnValue('origin/project')
+    expect(parseCliOptions(baseCliOptions).repo).toBe('142vip/core-x')
+    expect(readOrigin).not.toHaveBeenCalled()
+  })
+
+  it('未指定 --github 时先用配置文件，缺少 repo 时再读取 origin', () => {
+    const options = { ...baseCliOptions, github: undefined }
+    jest.spyOn(vipConfig, 'loadConfig').mockReturnValueOnce({ repo: 'config/project' }).mockReturnValue(undefined)
+    const readOrigin = jest.spyOn(VipGit, 'getGitHubRepo').mockReturnValue('origin/project')
+    expect(parseCliOptions(options).repo).toBe('config/project')
+    expect(readOrigin).not.toHaveBeenCalled()
+    expect(parseCliOptions(options).repo).toBe('origin/project')
+    expect(readOrigin).toHaveBeenCalledWith('github.com')
+  })
+
   it('未传 prerelease 时按目标版本推断（稳定版为 Latest）', () => {
     const config = parseCliOptions(baseCliOptions)
     expect(config.prerelease).toBe(false)
