@@ -38,6 +38,8 @@ export interface ReleaseVersionOptions {
   push?: boolean
   /** `git commit --all`（提交全部变更，不仅版本文件） */
   all?: boolean
+  /** 只提交 cwd 中的 package.json，保留其他已暂存文件。 */
+  commitPackageOnly?: boolean
   /** `true` 时发版前交互确认，默认 `true` */
   confirm?: boolean
   /** `git commit --no-verify` */

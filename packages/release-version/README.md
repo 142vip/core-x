@@ -50,6 +50,8 @@ operation.printReleasePlan()
 
 用 `--preid` 设置预发布标识，`--changelog` 生成变更记录，`--execute` 在版本更新后执行指定命令。完整选项见 `npx releasex -h`。
 
+单独发布工作区里的某个包时，可在 `releaseApi.releaseVersion` 中指定 `cwd` 和 `commitPackageOnly: true`。Git 只提交该目录的 `package.json`，其他已暂存文件保持原样。
+
 ## 参考
 
 - [@142vip/changelog](https://www.npmjs.com/package/@142vip/changelog)

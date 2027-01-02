@@ -89,6 +89,12 @@ export class ReleaseVersionOperation {
       await this.promptConfirmRelease()
     }
 
+    if (this.releaseOptions.commitPackageOnly && this.options.commit) {
+      const status = execFileSync('git', ['status', '--porcelain', '--', 'package.json'], { cwd: this.options.cwd })
+      if (status.length)
+        throw new Error('目标包的 package.json 存在未提交的修改，请先处理后再发版。')
+    }
+
     await this.runPreVersionScript()
     this.writePackageVersion()
     await this.writeChangelog()
@@ -325,22 +331,25 @@ export class ReleaseVersionOperation {
     }
 
     const commitOptions = this.options.commit
-    const args = ['--allow-empty']
-
-    if (commitOptions.all) {
-      args.push('--all')
-    }
-    if (commitOptions.skipGitVerify) {
-      args.push('--no-verify')
-    }
-
     const commitMessage = VipNpm.formatVersionStr(commitOptions.message, this.state.newVersion)
-    args.push('--message', `'${commitMessage}'`)
-
-    await VipExecutor.execShell({
-      command: `git commit ${args.join(' ')}`,
-      description: '提交 git commit 信息',
-    })
+    const args = commitOptions.skipGitVerify ? ['--no-verify'] : []
+    if (this.releaseOptions.commitPackageOnly) {
+      // --only 从工作区取目标文件，保留暂存区里的其他变更。
+      execFileSync('git', ['commit', ...args, '--only', '-m', commitMessage, '--', 'package.json'], {
+        cwd: this.options.cwd,
+        stdio: 'inherit',
+      })
+    }
+    else {
+      args.unshift('--allow-empty')
+      if (commitOptions.all)
+        args.push('--all')
+      args.push('--message', `'${commitMessage}'`)
+      await VipExecutor.execShell({
+        command: `git commit ${args.join(' ')}`,
+        description: '提交 git commit 信息',
+      })
+    }
     this.patchState({
       event: VersionProgressEvent.GitCommit,
       commitMessage,

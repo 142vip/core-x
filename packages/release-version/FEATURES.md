@@ -39,6 +39,7 @@ src/
 - `resolveVersions()`：读取当前版本、交互选择新版本（不写盘）
 - `prepareRelease()`：确认 → preversion → 写版本 → CHANGELOG → execute → version 脚本
 - `finalizeRelease()`：git commit → tag → postversion → push
+- `fa release --no-vip --package` 传入 `commitPackageOnly: true`，只提交目标目录的 `package.json`。发版前若该文件已有改动则退出，其他已暂存文件保持原样。
 
 ### 对外 API（`release.api.ts` · `releaseApi`）
 
