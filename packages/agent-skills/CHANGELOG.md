@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## v0.0.1-alpha.16 (2027-01-02)
+
+### 📖 Documentation
+
+- 明确包文档分工与公共能力复用规则 &nbsp;-&nbsp; by **chufan** [<samp>(17c45)</samp>](https://github.com/142vip/core-x/commit/17c45929)
+
+**Release New Version v0.0.1-alpha.16 [👉 View New Package On NPM](https://www.npmjs.com/package/@142vip/agent-skills)**
+
 ## v0.0.1-alpha.15 (2026-12-31)
 
 ### ✨ Features
