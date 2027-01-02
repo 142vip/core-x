@@ -4,6 +4,7 @@ import { encodeData } from '@vuepress/helper/client'
 import { defineEChartsConfig } from '@vuepress/plugin-markdown-chart/client'
 import { computed, defineAsyncComponent, defineComponent, h } from 'vue'
 import { defineClientConfig } from 'vuepress/client'
+import { setupCodeTabs } from '../../../shared/docs-theme/code-tabs'
 import { VipAd, VipContact, VipOutbound, VipSponsors } from './theme-components/Business'
 import VipFloatingDock, { resolveInjectedDockOptions } from './theme-components/FloatingDock'
 import { GitChangelog } from './theme-components/GitChangelog'
@@ -133,6 +134,7 @@ export default defineClientConfig({
     const flags = __VIP_VUEPRESS_THEME_ENHANCE__
     toggleMobileActionClasses(flags)
     if (flags.content) {
+      setupCodeTabs(app)
       // 普通 Markdown 表格只用静态样式，带排序和插槽的表格按需加载。
       app.component('VipTable', defineAsyncComponent(async () => {
         const table = await import('./components/VipTable.vue')

@@ -9,6 +9,7 @@ import ElLink from 'element-plus/es/components/link/index.mjs'
 import { dataSymbol, useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { computed, defineAsyncComponent, defineComponent, h, onBeforeUnmount, onMounted, provide } from 'vue'
+import { setupCodeTabs } from '../components/code-tabs'
 import VipAppearance from '../components/VipAppearance.vue'
 import VipFloatingContact from '../components/VipFloatingContact.vue'
 import VipNavGroup from '../components/VipNavGroup.vue'
@@ -247,6 +248,7 @@ export default function defineVipExtendsTheme(
     async enhanceApp(ctx) {
       setupVipAppBuildLog()
       const { app } = ctx
+      setupCodeTabs(app)
       for (const [name, component] of Object.entries({ VipMermaid, VipNavGroup, ElLink, ElImage, ElIcon })) {
         if (!app.component(name))
           app.component(name, component)

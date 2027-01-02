@@ -106,6 +106,7 @@ VitePress 文档站工具包：默认主题配置、Mermaid 图表、Element Plu
 - `defineVipExtendsTheme()` 在布局内将 `nav` 分组交给 `VipNavGroup.vue`。桌面点击分类展开下一级，手机沿用原生导航屏；普通链接和自定义组件不变。
 - `themeConfig.themeColor: true` 启用导航色盘，默认关闭。首屏脚本和 `VipThemeColor.vue` 共用 `core/theme-color.ts` 的颜色编号与存储键，站点自定义的 `nav-bar-content-after` 插槽仍保留。
 - `src/theme/vip-theme.scss` 在构建时引入 `shared/docs-theme/` 中的导航、本地搜索、Markdown、Mermaid 和滚动条样式。`search.css` 只匹配本地搜索，路径与摘要样式由 `vip-theme.scss` 补充。
+- `code-tabs.ts` 在切换前记录选中线的位置，`markdown.css` 控制滑动和淡入。开启「减少动态效果」时直接切换。选择和复制由 VitePress 处理。
 - Shiki 普通围栏只在首行预留复制按钮的宽度。行号列在滚动区外，`scrollbar.css` 按原生比例显示滑块，横轨两端各留 4px。修改后用两个示例站检查长行滚动和代码组切换。
 - `VipExtendsThemeOptions`：`layoutSlots?`、`homePage?`（`false` | `VipHomePageThemeOptions` | 自定义 VNode 函数）
 - `VipHomePageThemeOptions`：`tables?`、`tableSectionId?`、`showTeam?`、`showOpenSource?`、`defaultSlot?`

@@ -6,7 +6,7 @@ export default defineBuildConfig({
     {
       builder: 'mkdist',
       input: '../../shared/docs-theme',
-      pattern: ['VipContactQr.vue', 'VipGithubPins.vue', 'VipSelect.vue', 'VipDiagram.vue', 'VipTable.vue', 'markdown-table.ts', 'nav-menu.ts', 'theme-transition.ts', 'mermaid-*.ts'],
+      pattern: ['VipContactQr.vue', 'VipGithubPins.vue', 'VipSelect.vue', 'VipDiagram.vue', 'VipTable.vue', 'markdown-table.ts', 'code-tabs.ts', 'nav-menu.ts', 'theme-transition.ts', 'mermaid-*.ts'],
       outDir: 'dist/components',
       loaders: ['vue', 'js'],
     },

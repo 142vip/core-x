@@ -496,21 +496,25 @@ html :is([vp-content], .vp-doc) :is(.vp-code-tabs-nav, .vp-code-group > .tabs, .
   background: transparent;
 }
 
-html :is([vp-content], .vp-doc) :is(.vp-code-tabs, .vp-code-group, .code-block-with-title) {
+html :is([vp-content], .vp-doc) :is(div.vp-code-tabs, div.vp-code-group, div.code-block-with-title) {
   background: linear-gradient(var(--vp-c-divider), var(--vp-c-divider)) 0 2.5625rem / 100% 1px no-repeat var(--vp-c-bg-soft);
 }
 
 html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label) {
+  position: relative;
   flex: none;
   margin: 0;
-  padding: 0.625rem 0.875rem;
+  min-width: 0;
+  padding: 0.625rem var(--vip-tab-inset, 1rem);
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--vip-muted);
+  color: var(--vip-nav-text);
   font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.375rem;
-  transition: color var(--vip-ease);
+  cursor: pointer;
+  transition: none;
 }
 
 html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label)::before,
@@ -518,14 +522,47 @@ html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group
   content: none;
 }
 
-html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label):hover {
-  color: var(--vip-nav-text);
-}
-
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label):hover,
 html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav.active, .vp-doc .vp-code-group .tabs input:checked + label) {
   box-shadow: none;
   color: var(--vip-link);
-  font-weight: 600;
+}
+
+/* 选中线与文字等宽。渲染和键盘操作仍由各自的按钮或单选框负责。 */
+html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav.active, .vp-doc .vp-code-group .tabs input:checked + label)::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--vip-tab-inset, 1rem) 0;
+  width: auto;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--vip-link);
+  pointer-events: none;
+  transition: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label) {
+    transition: color var(--vip-ease);
+  }
+
+  html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav.active, .vp-doc .vp-code-group .tabs input:checked + label)::after {
+    animation: vip-tab-slide var(--vip-ease);
+  }
+
+  /* 代码原位淡入，行号和复制按钮保持不动。 */
+  html :is([vp-content] .vp-code-tab.active, .vp-doc .vp-code-group > .blocks > .active) pre > code {
+    animation: vip-code-enter var(--vip-ease);
+  }
+}
+
+@keyframes vip-tab-slide {
+  from { transform: var(--vip-tab-from, none); }
+  to { transform: none; }
+}
+
+@keyframes vip-code-enter {
+  from { opacity: 0.75; }
 }
 
 html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav:focus-visible, .vp-doc .vp-code-group .tabs input:focus-visible + label) {
@@ -602,8 +639,12 @@ html [vp-content] .vp-copy-code-button.copied::after {
     --vip-code-inset: 0.5rem;
   }
 
+  html :is([vp-content], .vp-doc) :is(.vp-code-tabs-nav, .vp-code-group > .tabs) {
+    padding-inline: 0.25rem;
+  }
+
   html :is([vp-content] .vp-code-tabs-nav .vp-code-tab-nav, .vp-doc .vp-code-group .tabs label) {
-    padding-inline: 0.4375rem;
+    --vip-tab-inset: 0.625rem;
     font-size: 0.8125rem;
   }
 }

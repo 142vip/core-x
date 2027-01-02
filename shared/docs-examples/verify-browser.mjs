@@ -301,6 +301,28 @@ test('窄屏表格：同时滚动两轴，表头和首列不动，打印时展�
   assert.ok(expanded)
 })
 
+test('窄屏代码组：选中线贴合文字，减少动态时直接切换', async (t) => {
+  const page = await visit(t, vite ? '/example/markdown.html' : '/example/code-tabs.html', true)
+  const group = page.locator(vite ? '.vp-code-group' : '.vp-code-tabs').first()
+  const tabs = group.locator(vite ? '.tabs label' : '.vp-code-tab-nav')
+  await tabs.nth(1).click()
+  const pre = group.locator('.active pre')
+  await pre.waitFor()
+  const line = await tabs.nth(1).evaluate((el) => {
+    const style = getComputedStyle(el, '::after')
+    const label = document.createRange()
+    label.selectNodeContents(el)
+    return { motion: style.animationName, width: Number.parseFloat(style.width), text: label.getBoundingClientRect().width }
+  })
+  assert.ok(Math.abs(line.width - line.text) < 1)
+  assert.equal(line.motion, 'none')
+  assert.equal(await pre.locator('code').evaluate(el => getComputedStyle(el).animationName), 'none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await tabs.first().click()
+  assert.equal(await tabs.first().evaluate(el => getComputedStyle(el, '::after').animationName), 'vip-tab-slide')
+  assert.equal(await pre.locator('code').evaluate(el => getComputedStyle(el).animationName), 'vip-code-enter')
+})
+
 test('普通围栏：复制按钮只占首行，横向滚动保留原生行程', async (t) => {
   const page = await visit(t, vite ? '/example/markdown.html' : '/example/code-tabs.html')
   const pre = page.locator('div[class*="language-"]:not(.vp-code-group *, .vp-code-tab *, .code-block-with-title *) > pre:visible').first()
